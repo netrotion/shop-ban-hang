@@ -29,6 +29,7 @@ const ITEM_ALIASES: Dictionary = {
 	"skin_courage_eggplant": ["chu cho nhut nhat", "cho nhut nhat", "courage", "cho hong", "bua courage", "skin courage", "do ca tim", "ca tim courage"],
 	"skin_tapi_potato": ["tapi potato", "tapi", "tapioca", "khoai tay", "be khoai tay", "goi bim bim", "bim bim", "bua tapi", "skin tapi", "snack hong"],
 	"skin_lollipop_kid": ["chong chong", "be chong chong", "keo mut", "lollipop", "lollipop kid", "skin chong chong", "bua chong chong", "mu chong chong"],
+	"skin_propeller_hamster": ["hamster chong chong", "be hamster", "chuot hamster", "propeller hamster", "hamster keo hong", "hamster ba lo", "bua hamster", "skin hamster"],
 	"weapon_rainbow_lollipop": ["keo mut xoáy", "keo mut cau vong", "cay keo mut", "keo mut", "rainbow lollipop", "lollipop"],
 	"armor_vanguard": ["giap long huyet", "ao long huyet", "giap than do", "giap do", "vanguard chest", "vanguard armor"],
 	"item_workbench": ["ban che tao", "ban tho", "workbench", "crafting table"],
@@ -574,6 +575,8 @@ static func _match_skin_id(folded: String, toks: Array[String]) -> String:
 		return "hero_hachiware"
 	if _has_any(folded, ["usagi", "tho vang", "yaha"]):
 		return "hero_usagi"
+	if _has_any(folded, ["hamster chong chong", "be hamster", "chuot hamster", "propeller hamster", "hamster keo hong", "hamster ba lo"]):
+		return "hero_propeller_hamster"
 	if _has_any(folded, ["ky lan", "unicorn", "hamster", "ngua cau vong"]):
 		return "hero_unicorn"
 	if _has_any(folded, ["purin", "pompompurin", "cho vang", "pudding"]):
@@ -1500,7 +1503,7 @@ static func _grant_pack(pack: String, game: Node, fwd: Vector3, right_v: Vector3
 			player.set_hotbar_slot(6, "item_workbench", 1)
 			player.set_hotbar_slot(7, "item_furnace", 1)
 			player.set_hotbar_slot(8, "item_boss_idol", 2)
-			for extra_id in ["helm_vanguard", "armor_vanguard", "greaves_vanguard", "acc_dash_shield", "acc_warrior_emblem", "skin_purin", "skin_unicorn", "skin_chiikawa", "skin_hachiware", "skin_usagi", "skin_courage_eggplant", "skin_tapi_potato", "skin_lollipop_kid", "weapon_rainbow_lollipop"]:
+			for extra_id in ["helm_vanguard", "armor_vanguard", "greaves_vanguard", "acc_dash_shield", "acc_warrior_emblem", "skin_purin", "skin_unicorn", "skin_chiikawa", "skin_hachiware", "skin_usagi", "skin_courage_eggplant", "skin_tapi_potato", "skin_lollipop_kid", "skin_propeller_hamster", "weapon_rainbow_lollipop"]:
 				player.add_to_bag(extra_id, 1)
 			for mat_pair in [["item_wood", 30], ["item_stone", 30], ["item_bar_copper", 12], ["item_bar_iron", 12], ["item_bar_aether", 12], ["item_crystal_aether", 12], ["item_gel", 12], ["item_lens", 6]]:
 				player.add_to_bag(String(mat_pair[0]), int(mat_pair[1]))
@@ -1547,10 +1550,10 @@ static func _grant_pack(pack: String, game: Node, fwd: Vector3, right_v: Vector3
 			player.sort_inventory()
 			return {"summary": "Bơm đầy Kho Nguyên Liệu (Gỗ, Đá, Quặng, Phôi, Tinh Thể, Gel, Hồn Cốt & Lõi Boss)", "hint": ""}
 		"skins":
-			for sid in ["skin_unicorn", "skin_chiikawa", "skin_hachiware", "skin_usagi", "skin_purin", "skin_courage_eggplant", "skin_tapi_potato", "skin_lollipop_kid"]:
+			for sid in ["skin_unicorn", "skin_chiikawa", "skin_hachiware", "skin_usagi", "skin_purin", "skin_courage_eggplant", "skin_tapi_potato", "skin_lollipop_kid", "skin_propeller_hamster"]:
 				player.add_to_bag(sid, 1)
 			player.add_to_bag("weapon_rainbow_lollipop", 1)
-			return {"summary": "Cấp đủ 8 Bùa Biến Hình 24-View (gồm Bé Chong Chóng Kẹo Mút + Kẹo Mút Xoáy Cầu Vồng) vào Túi [C]", "hint": ""}
+			return {"summary": "Cấp đủ 9 Bùa Biến Hình 24-View (gồm Bé Chong Chóng Kẹo Mút & Bé Hamster Chong Chóng Kẹo Hồng) vào Túi [C]", "hint": ""}
 		_:
 			# Default 'starter' pack when user asks generically "lấy items" / "lấy đồ"!
 			player.add_item("sword_rune", 1)

@@ -5,7 +5,7 @@ extends Node3D
 ## 4 Sub-Core Skeletal Hands is shattered.
 ##   - Full 24-View (8 Yaw x 3 Pitch, hframes=8, vframes=24, forced_row=-1) Pixel-PBR 2D3D sprite
 ##   - Never added to MainGame.enemies or get_targetable_parts() -> strictly invincible until boss defeat
-##   - Pursues nearest living 3D target at 11.0..12.6 m/s and weaves role-modded Nihilus attacks
+##   - Pursues nearest living 3D target at 15.6..17.8 m/s and weaves rapid role-modded Nihilus attacks
 ##   - Spirals inward into Nihilus's Chest Core and shatters in a pixel supernova on boss defeat
 
 const PROJ_SHEET: String = "res://assets/vfx/boss_skills/vfx_boss_x0_nihilus_singularity_eye"
@@ -17,10 +17,10 @@ var role_idx: int = 0
 var display_label: String = ""
 var pos3: Vector3 = Vector3.ZERO
 var vel3: Vector3 = Vector3.ZERO
-var move_speed: float = 11.4
+var move_speed: float = 16.2
 var orbit_radius: float = 5.6
 var orbit_dir: float = 1.0
-var attack_cd: float = 0.85
+var attack_cd: float = 0.45
 var attack_cycle: int = 0
 var anim_time: float = 0.0
 var is_collapsing: bool = false
@@ -71,29 +71,29 @@ func setup_wraith(
 			display_label = "∞ OÁN LINH XIỀNG XÍCH [BẤT TỬ]"
 			primary_color = Color("#c856ff")
 			orbit_radius = 5.6
-			move_speed = 11.4
+			move_speed = 16.2
 			orbit_dir = 1.0
 		1:
 			display_label = "∞ OÁN LINH LƯỠI HÁI [BẤT TỬ]"
 			primary_color = Color("#ff2a68")
 			orbit_radius = 5.2
-			move_speed = 12.6
+			move_speed = 17.8
 			orbit_dir = -1.0
 		2:
 			display_label = "∞ OÁN LINH ÁC MỘNG [BẤT TỬ]"
 			primary_color = Color("#46ffd2")
 			orbit_radius = 6.4
-			move_speed = 11.0
+			move_speed = 15.6
 			orbit_dir = 1.0
 		_:
 			display_label = "∞ OÁN LINH THỜI KHÔNG [BẤT TỬ]"
 			primary_color = Color("#62e8ff")
 			orbit_radius = 7.2
-			move_speed = 12.0
+			move_speed = 17.0
 			orbit_dir = -1.0
 
-	# Stagger attack cooldowns so multiple wraiths weave pressure cleanly
-	attack_cd = 0.85 + float(role_idx) * 0.35
+	# Stagger attack cooldowns so multiple wraiths weave relentless pressure cleanly
+	attack_cd = 0.45 + float(role_idx) * 0.22
 	position = pos3
 
 	if visual != null and is_instance_valid(visual):
@@ -160,9 +160,9 @@ func update_billboard_only(cam: Camera3D, sun_dir: Vector3) -> void:
 	var aim_xz := Vector2(_last_aim_pos.x - pos3.x, _last_aim_pos.z - pos3.z)
 	if aim_xz.length_squared() > 0.001:
 		visual.facing_yaw = atan2(aim_xz.x, aim_xz.y)
-	var col_w: int = int(floor(anim_time * 9.0 + float(role_idx) * 1.5)) % 5
+	var col_w: int = int(floor(anim_time * 12.5 + float(role_idx) * 1.5)) % 5
 	if _cast_anim_timer > 0.0:
-		var u_c: float = 1.0 - clampf(_cast_anim_timer / 0.36, 0.0, 1.0)
+		var u_c: float = 1.0 - clampf(_cast_anim_timer / 0.26, 0.0, 1.0)
 		col_w = 5 + mini(2, int(floor(u_c * 3.0)))
 	visual.update_billboard(cam, sun_dir, col_w, 0.0, 1.85, 1.1)
 
@@ -205,18 +205,18 @@ func step_wraith(
 
 	# 2. Full 3D high-speed orbital pursuit (climbs effortlessly to airborne targets)
 	var lim: float = World3DMap.WORLD_BOUND - 2.6
-	_orbit_angle += orbit_dir * (1.28 + float(role_idx) * 0.14) * dt
+	_orbit_angle += orbit_dir * (1.95 + float(role_idx) * 0.20) * dt
 	var want_x: float = clampf(tgt_pos.x + cos(_orbit_angle) * orbit_radius, -lim, lim)
 	var want_z: float = clampf(tgt_pos.z + sin(_orbit_angle) * orbit_radius, -lim, lim)
 	var ground_y: float = world_map.get_ground_y(want_x, want_z) if world_map != null else 0.0
-	var want_y: float = maxf(ground_y + 1.4, tgt_pos.y + 2.2 + sin(anim_time * 2.6 + float(role_idx)) * 1.1)
+	var want_y: float = maxf(ground_y + 1.4, tgt_pos.y + 2.2 + sin(anim_time * 3.2 + float(role_idx)) * 1.1)
 	want_y = clampf(want_y, ground_y + 1.4, ground_y + 20.0)
 	var desired_pos := Vector3(want_x, want_y, want_z)
 
 	var to_des: Vector3 = desired_pos - pos3
 	var dist_des: float = to_des.length()
-	var want_vel: Vector3 = (to_des / dist_des) * minf(move_speed, dist_des * 3.8) if dist_des > 0.05 else Vector3.ZERO
-	vel3 = vel3.lerp(want_vel, minf(1.0, dt * 6.8))
+	var want_vel: Vector3 = (to_des / dist_des) * minf(move_speed, dist_des * 5.4) if dist_des > 0.05 else Vector3.ZERO
+	vel3 = vel3.lerp(want_vel, minf(1.0, dt * 10.5))
 	pos3 += vel3 * dt
 	pos3.x = clampf(pos3.x, -lim, lim)
 	pos3.z = clampf(pos3.z, -lim, lim)
@@ -231,18 +231,18 @@ func step_wraith(
 		if aim_xz.length_squared() > 0.001:
 			visual.facing_yaw = atan2(aim_xz.x, aim_xz.z)
 
-		var col_w: int = int(floor(anim_time * 9.0)) % 5
+		var col_w: int = int(floor(anim_time * 12.5)) % 5
 		if _cast_anim_timer > 0.0:
-			var u_cast: float = 1.0 - clampf(_cast_anim_timer / 0.36, 0.0, 1.0)
+			var u_cast: float = 1.0 - clampf(_cast_anim_timer / 0.26, 0.0, 1.0)
 			col_w = 5 + mini(2, int(floor(u_cast * 3.0)))
 
-		var cast_sc: float = 1.14 if _cast_anim_timer > 0.16 else 1.0
+		var cast_sc: float = 1.16 if _cast_anim_timer > 0.12 else 1.0
 		if visual.sprite_quad != null:
-			visual.sprite_quad.scale = visual.sprite_quad.scale.lerp(Vector3(cast_sc, cast_sc, 1.0), minf(1.0, dt * 14.0))
+			visual.sprite_quad.scale = visual.sprite_quad.scale.lerp(Vector3(cast_sc, cast_sc, 1.0), minf(1.0, dt * 18.0))
 			if visual.shadow_proxy != null:
 				visual.shadow_proxy.scale = visual.sprite_quad.scale
 
-		var flash_w: float = 0.30 if _cast_anim_timer > 0.24 else 0.0
+		var flash_w: float = 0.30 if _cast_anim_timer > 0.17 else 0.0
 		visual.update_billboard(cam, sun_dir, col_w, flash_w, 1.85, 1.1)
 
 	# 4. Role-modded Nihilus attack weaving
@@ -251,8 +251,8 @@ func step_wraith(
 		var pace_m: float = 1.0
 		if boss_ref != null and is_instance_valid(boss_ref) and (boss_ref as Object).has_method("pace"):
 			pace_m = float((boss_ref as Object).call("pace"))
-		attack_cd = randf_range(1.85, 2.35) * clampf(pace_m, 0.55, 1.15)
-		_cast_anim_timer = 0.36
+		attack_cd = randf_range(1.10, 1.45) * clampf(pace_m, 0.36, 1.0)
+		_cast_anim_timer = 0.26
 		_fire_role_attack(tgt_pos, tgt_vel, world_map, vfx, audio, boss_ref, out_actions)
 		attack_cycle += 1
 
@@ -322,34 +322,34 @@ func _fire_role_attack(
 		0:
 			# Violet Shackle Wraith
 			if attack_cycle % 2 == 0:
-				var dmg_h: int = _calc_dmg(boss_ref, 18)
+				var dmg_h: int = _calc_dmg(boss_ref, 24)
 				var h_kin: Dictionary = {
 					"mode": "homing",
-					"turn_rate": 2.8,
-					"delay": 0.10,
+					"turn_rate": 4.4,
+					"delay": 0.06,
 					"homing_dur": 1.80,
 					"target_y": 0.85,
 				}
 				for sp in [-0.24, 0.0, 0.24]:
-					var vel_h: Vector3 = _aim_vel(pos3, tgt_pos, 13.8, 0.85, sp)
-					_emit_proj(out_actions, pos3, vel_h, dmg_h, Color("#d050ff"), false, 1.38, h_kin, 3.0)
+					var vel_h: Vector3 = _aim_vel(pos3, tgt_pos, 19.8, 0.85, sp)
+					_emit_proj(out_actions, pos3, vel_h, dmg_h, Color("#d050ff"), false, 1.38, h_kin, 2.6)
 				if audio != null:
 					audio.play_sfx("magic", 0.08, -5.5)
 			else:
-				var pred_p: Vector3 = _predict_pos(tgt_pos, tgt_vel, 0.36, world_map)
+				var pred_p: Vector3 = _predict_pos(tgt_pos, tgt_vel, 0.28, world_map)
 				var gy_p: float = world_map.get_ground_y(pred_p.x, pred_p.z) if world_map != null else 0.0
 				var sphere_c := Vector3(pred_p.x, maxf(gy_p + 1.45, pred_p.y + 0.85), pred_p.z)
-				var dmg_d: int = _calc_dmg(boss_ref, 22)
+				var dmg_d: int = _calc_dmg(boss_ref, 28)
 				if vfx != null:
 					if vfx.has_method("spawn_nihilus_pixel_doom_sphere"):
-						vfx.call("spawn_nihilus_pixel_doom_sphere", sphere_c, 2.25, 0.72, Color("#c856ff"), dmg_d, gy_p, SIGIL_X0_TEX)
+						vfx.call("spawn_nihilus_pixel_doom_sphere", sphere_c, 2.25, 0.50, Color("#c856ff"), dmg_d, gy_p, SIGIL_X0_TEX)
 					else:
-						vfx.spawn_aerial_sphere_aoe(sphere_c, 2.25, 0.72, Color("#c856ff"), dmg_d, gy_p)
+						vfx.spawn_aerial_sphere_aoe(sphere_c, 2.25, 0.50, Color("#c856ff"), dmg_d, gy_p)
 				out_actions.append({
 					"type": "pull_push",
 					"center": sphere_c,
 					"radius": 9.5,
-					"strength": 5.8,
+					"strength": 8.2,
 					"vertical_mult": 0.45,
 				})
 				if audio != null:
@@ -358,62 +358,62 @@ func _fire_role_attack(
 		1:
 			# Crimson Reaper Wraith
 			if attack_cycle % 2 == 0:
-				var dmg_b: int = _calc_dmg(boss_ref, 20)
+				var dmg_b: int = _calc_dmg(boss_ref, 26)
 				var b_kin: Dictionary = {
 					"mode": "boomerang",
 					"origin": pos3,
 					"return_pos": pos3,
-					"out_time": 0.56,
-					"hover_time": 0.14,
-					"return_speed": 19.5,
+					"out_time": 0.40,
+					"hover_time": 0.08,
+					"return_speed": 29.5,
 				}
 				for sp in [-0.26, 0.0, 0.26]:
-					var vel_b: Vector3 = _aim_vel(pos3, tgt_pos, 17.5, 0.85, sp)
-					_emit_proj(out_actions, pos3, vel_b, dmg_b, Color("#ff2468"), true, 1.48, b_kin, 2.8)
+					var vel_b: Vector3 = _aim_vel(pos3, tgt_pos, 24.5, 0.85, sp)
+					_emit_proj(out_actions, pos3, vel_b, dmg_b, Color("#ff2468"), true, 1.48, b_kin, 2.4)
 				if audio != null:
 					audio.play_sfx("swing", 0.07, -5.0)
 			else:
-				var dmg_r: int = _calc_dmg(boss_ref, 24)
+				var dmg_r: int = _calc_dmg(boss_ref, 30)
 				var aim_3d: Vector3 = tgt_pos + Vector3(0.0, 0.85, 0.0)
 				var dir_3d: Vector3 = aim_3d - pos3
 				dir_3d = dir_3d.normalized() if dir_3d.length_squared() > 0.001 else Vector3.FORWARD
 				var slash_end: Vector3 = _clamp_arena_3d(aim_3d + dir_3d * 7.5)
 				if vfx != null:
-					vfx.spawn_hazard_lane(pos3, slash_end, 1.35, 0.68, Color("#ff2a68"), dmg_r)
+					vfx.spawn_hazard_lane(pos3, slash_end, 1.35, 0.46, Color("#ff2a68"), dmg_r)
 				if audio != null:
 					audio.play_sfx("swing", 0.04, -4.5)
 
 		2:
 			# Emerald-Cyan Nightmare Wraith
 			if attack_cycle % 2 == 0:
-				var dmg_s: int = _calc_dmg(boss_ref, 18)
-				var climb_v: float = clampf(((tgt_pos.y + 0.85) - pos3.y) * 0.55, -1.6, 2.2)
-				for i in range(6):
-					var ang: float = float(i) * (TAU / 6.0) + anim_time * 0.6
+				var dmg_s: int = _calc_dmg(boss_ref, 24)
+				var climb_v: float = clampf(((tgt_pos.y + 0.85) - pos3.y) * 0.72, -2.0, 2.8)
+				for i in range(8):
+					var ang: float = float(i) * (TAU / 8.0) + anim_time * 0.6
 					var s_kin: Dictionary = {
 						"mode": "spiral_expand",
 						"center": pos3,
 						"angle": ang,
 						"radius": 1.2,
-						"ang_vel": 3.0 * orbit_dir,
-						"rad_vel": 3.4,
+						"ang_vel": 4.5 * orbit_dir,
+						"rad_vel": 5.4,
 						"base_y": pos3.y,
 						"climb_vel": climb_v,
 						"y_osc": 0.35,
 					}
-					var vel_s := Vector3(cos(ang) * 9.0, climb_v, sin(ang) * 9.0)
-					_emit_proj(out_actions, pos3 + Vector3(cos(ang) * 1.1, 0.0, sin(ang) * 1.1), vel_s, dmg_s, Color("#46ffd2"), false, 1.34, s_kin, 3.2)
+					var vel_s := Vector3(cos(ang) * 13.8, climb_v, sin(ang) * 13.8)
+					_emit_proj(out_actions, pos3 + Vector3(cos(ang) * 1.1, 0.0, sin(ang) * 1.1), vel_s, dmg_s, Color("#46ffd2"), false, 1.34, s_kin, 2.8)
 				if audio != null:
 					audio.play_sfx("magic", 0.09, -5.5)
 			else:
-				var pred_n: Vector3 = _predict_pos(tgt_pos, tgt_vel, 0.35, world_map)
+				var pred_n: Vector3 = _predict_pos(tgt_pos, tgt_vel, 0.28, world_map)
 				var gy_n: float = world_map.get_ground_y(pred_n.x, pred_n.z) if world_map != null else 0.0
-				var dmg_p: int = _calc_dmg(boss_ref, 24)
+				var dmg_p: int = _calc_dmg(boss_ref, 30)
 				if vfx != null:
 					vfx.spawn_ground_telegraph(
 						Vector3(pred_n.x, gy_n, pred_n.z),
 						2.4,
-						0.75,
+						0.50,
 						Color("#46ffd2"),
 						dmg_p,
 						true,
@@ -426,23 +426,23 @@ func _fire_role_attack(
 		_:
 			# Gold-Cyan Chrono-Ray Wraith
 			if attack_cycle % 2 == 0:
-				var dmg_c: int = _calc_dmg(boss_ref, 20)
+				var dmg_c: int = _calc_dmg(boss_ref, 26)
 				var aim_c: Vector3 = tgt_pos + Vector3(0.0, 0.85, 0.0)
 				var c_kin: Dictionary = {
 					"mode": "halt_and_snipe",
 					"target": aim_c,
-					"split_time": 0.42,
-					"halt_at": 0.24,
-					"fire_at": 0.66,
-					"snipe_speed": 23.0,
+					"split_time": 0.28,
+					"halt_at": 0.16,
+					"fire_at": 0.40,
+					"snipe_speed": 34.5,
 				}
 				for sp in [-0.42, -0.14, 0.14, 0.42]:
-					var vel_c: Vector3 = _aim_vel(pos3, tgt_pos, 11.5, 0.85, sp)
-					_emit_proj(out_actions, pos3, vel_c, dmg_c, Color("#62e8ff"), false, 1.38, c_kin, 3.0)
+					var vel_c: Vector3 = _aim_vel(pos3, tgt_pos, 16.5, 0.85, sp)
+					_emit_proj(out_actions, pos3, vel_c, dmg_c, Color("#62e8ff"), false, 1.38, c_kin, 2.6)
 				if audio != null:
 					audio.play_sfx("magic", 0.07, -5.0)
 			else:
-				var dmg_v: int = _calc_dmg(boss_ref, 26)
+				var dmg_v: int = _calc_dmg(boss_ref, 32)
 				var ray_tgt: Vector3 = tgt_pos + Vector3(0.0, 0.8, 0.0)
 				if pos3.distance_squared_to(ray_tgt) < 2.25:
 					ray_tgt = pos3 + Vector3(0.0, 0.0, 3.0)
@@ -452,8 +452,8 @@ func _fire_role_attack(
 						pos3,
 						ray_tgt,
 						1.35,
-						0.78,
-						0.44,
+						0.56,
+						0.28,
 						Color("#62e8ff"),
 						Color("#fff4fa"),
 						dmg_v

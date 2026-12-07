@@ -59,6 +59,7 @@ var slash_vfx: MeshInstance3D
 var slash_mat: ShaderMaterial
 var _hat_prop_quad: MeshInstance3D = null
 var _hat_prop_mat: ShaderMaterial = null
+var _hat_prop_skin: String = ""
 var _hat_prop_phase: float = 0.0
 var _hat_prop_ang_vel: float = 0.0
 
@@ -185,6 +186,7 @@ func set_skin_live(new_skin: String) -> void:
 		"hero_courage_eggplant",
 		"hero_tapi_potato",
 		"hero_lollipop_kid",
+		"hero_propeller_hamster",
 	]
 	if not valid_skins.has(new_skin):
 		return
@@ -355,9 +357,15 @@ func step_peer(
 				_net_aim_pitch
 			)
 		if _hat_prop_quad != null and _hat_prop_mat != null:
-			var prop_on: bool = (hero_skin == "hero_lollipop_kid") and is_alive() and visual.visible
+			var prop_on: bool = (hero_skin == "hero_lollipop_kid" or hero_skin == "hero_propeller_hamster") and is_alive() and visual.visible
 			_hat_prop_quad.visible = prop_on
 			if prop_on and visual.sprite_quad != null:
+				if _hat_prop_skin != hero_skin:
+					var p_pref: String = "res://assets/characters/prop_hat_propeller_hamster" if hero_skin == "hero_propeller_hamster" else "res://assets/characters/prop_hat_propeller"
+					_hat_prop_mat.set_shader_parameter("albedo_sheet", AssetLoader.load_png(p_pref + "_albedo.png"))
+					_hat_prop_mat.set_shader_parameter("normal_sheet", AssetLoader.load_png(p_pref + "_normal.png"))
+					_hat_prop_mat.set_shader_parameter("emissive_sheet", AssetLoader.load_png(p_pref + "_emissive.png"))
+					_hat_prop_skin = hero_skin
 				var mspd: float = Vector3(vel3.x, vel3.y * 0.65, vel3.z).length()
 				var target_w: float = clampf(10.0 + mspd * 2.4, 11.0, 32.0) if (mspd > 0.20 or anim_state == "walk") else 0.0
 				_hat_prop_ang_vel = move_toward(_hat_prop_ang_vel, target_w, (48.0 if target_w > 0.0 else 28.0) * delta)

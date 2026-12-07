@@ -16,11 +16,11 @@ const HELD_ATLAS_COLS: int = 8
 const HELD_BASE_ROWS: int = 6
 const HELD_ATLAS_ROWS: int = 24       # 4 3D Angle Bands x 6 Base Item Rows (DroppedItem uses Band 0: rows 0..5!)
 const EXT_ATLAS_COLS: int = 12
-const EXT_BASE_ROWS: int = 6
-const EXT_ATLAS_ROWS: int = 24        # 4 3D Angle Bands x 6 Base Rows (72 slots, 0..71 used!)
+const EXT_BASE_ROWS: int = 7
+const EXT_ATLAS_ROWS: int = 28        # 4 3D Angle Bands x 7 Base Rows (84 slots, 0..72 used!)
 const HAND_ATLAS_COLS: int = 8        # 4 Hold Postures x 2 Depth Layers (Back, Front)
-const TP_HAND_ROWS: int = 150         # 10 skins x 3 pitch bands x 5 canonical yaw slots
-const FP_HAND_ROWS: int = 30          # 10 skins x 3 FP camera pitch bands (Level, Look Down, Look Up)
+const TP_HAND_ROWS: int = 165         # 11 skins x 3 pitch bands x 5 canonical yaw slots
+const FP_HAND_ROWS: int = 33          # 11 skins x 3 FP camera pitch bands (Level, Look Down, Look Up)
 
 const ITEM_MAP: Dictionary = {
 	# Row 0 (0..7): Shafted tools, weapons, staff & handheld torch (grip pivot px (24, 36))
@@ -157,6 +157,7 @@ const EXT_ITEM_MAP: Dictionary = {
 	"scepter_nihilus_apocalypse": {"idx": 68, "style": "raised"},
 	"skin_lollipop_kid": {"idx": 69, "style": "carry"},
 	"weapon_rainbow_lollipop": {"idx": 70, "style": "tool"},
+	"skin_propeller_hamster": {"idx": 72, "style": "carry"},
 }
 
 const SKIN_ROW_MAP: Dictionary = {
@@ -170,6 +171,7 @@ const SKIN_ROW_MAP: Dictionary = {
 	"hero_courage_eggplant": 7,
 	"hero_tapi_potato": 8,
 	"hero_lollipop_kid": 9,
+	"hero_propeller_hamster": 10,
 }
 
 # Per-skin anatomical shoulder-socket anchors (exact 32 texels/m parity!) & carry kinematics
@@ -223,6 +225,11 @@ const SKIN_PROFILES: Dictionary = {
 		"hy_tool": 0.28, "hx_tool": 0.28,
 		"hy_carry": 0.30, "hx_carry": 0.26,
 		"side_x_mult": 0.62, "fp_scale": 0.98, "carry_bob": 1.34,
+	},
+	"hero_propeller_hamster": {
+		"hy_tool": 0.25, "hx_tool": 0.27,
+		"hy_carry": 0.27, "hx_carry": 0.25,
+		"side_x_mult": 0.62, "fp_scale": 0.98, "carry_bob": 1.32,
 	},
 }
 

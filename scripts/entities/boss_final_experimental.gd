@@ -6,12 +6,12 @@ extends BossBase
 ##   - Full 24-View (8 Yaw x 3 Pitch, forced_row=-1) True 2D3D Pixel-PBR Architecture across:
 ##       1) Colossal 28.5m x 22.8m 10-Winged Seraphic-Abyssal Body (16x24)
 ##       2) Separate Articulated Hooded Grim-Reaper Skull Head emitter organ (16x24, non-targetable)
-##       3) 4 Targetable Sub-Core Skeletal Hands (16x24, 3600 HP each = 14400 HP) + 4 Quadratic-Bezier
+##       3) 4 Targetable Sub-Core Skeletal Hands (16x24, 4600 HP each = 18400 HP) + 4 Quadratic-Bezier
 ##          9-Vertebrae Pixel-2D3D Spine-Tendril Chains
-##       4) 1 Targetable Main Chest Core ("Lõi Chính Tâm Ngực", 16x24, 7600 HP; Total = 22000 HP)
+##       4) 1 Targetable Main Chest Core ("Lõi Chính Tâm Ngực", 16x24, 9600 HP; Total = 28000 HP)
 ##       5) 4 Invincible Pursuing Hand Wraiths (NihilusHandWraith, 8x24) spawned when each Hand breaks
 ##   - Strict 4-Hand Core Lock: Main Chest Core CANNOT take damage until ALL 4 Sub-Core Hands fall!
-##   - High-Speed Full 3D Flight (13.8..23.5 m/s) + Supersonic AERIAL_BLITZ (30.0 m/s)
+##   - High-Speed Full 3D Flight (19.5..32.0 m/s) + Supersonic AERIAL_BLITZ (42.0 m/s)
 ##   - Cinematic 3-Stage SPAWN_INTRO (2.25s) & Cataclysmic 4-Act Body-Collapse Defeat (4.20s)
 ##   - Dispatches 22 Unique Handcrafted Multi-Part Skills via BossSkillsNihilus.
 
@@ -79,7 +79,7 @@ var short_name: String = "NIHILUS"
 var primary_color: Color = Color("#ff2a68")
 var secondary_color: Color = Color("#9b4dff")
 var base_hover_height: float = 2.4
-var base_move_speed: float = 13.8
+var base_move_speed: float = 19.5
 var quad_y_base: float = 9.8
 var torso_quad_size: Vector2 = Vector2(28.5, 22.8)
 
@@ -95,7 +95,7 @@ var _head_visual: Actor2D3DVisual = null
 var _head_target_local: Vector3 = HEAD_HOME_OFFSET
 var _head_target_world: Vector3 = Vector3.ZERO
 var _head_use_world_target: bool = false
-var _head_lerp_rate: float = 8.5
+var _head_lerp_rate: float = 13.5
 var _head_world_pos: Vector3 = Vector3.ZERO
 var _head_override_col: int = -1
 var _head_override_col_min: int = -1
@@ -110,7 +110,7 @@ var _wraiths_root: Node3D = null
 var state: int = State.STALK
 var skill_id: int = 1
 var sub_stage: int = 0
-var state_timer: float = 1.10
+var state_timer: float = 0.45
 var sub_step: int = 0
 var step_cd: float = 0.0
 var spiral_angle: float = 0.0
@@ -148,7 +148,7 @@ var _intro_stage: int = 0
 var _stalk_cycles_since_blitz: int = 0
 var _blitz_target: Vector3 = Vector3.ZERO
 var _blitz_dir: Vector3 = Vector3.FORWARD
-var _blitz_duration: float = 0.62
+var _blitz_duration: float = 0.44
 var _blitz_elapsed: float = 0.0
 
 # Cataclysmic 4-Act Defeat Body-Collapse State
@@ -171,10 +171,10 @@ func setup_nihilus(start_pos: Vector3) -> void:
 	boss_id = BOSS_ID
 	display_name = "Đấng Hư Vô Nihilus [FINAL BOSS THỬ NGHIỆM]"
 	short_name = "NIHILUS"
-	base_unscaled_max_hp = 22000
-	base_unscaled_touch_dmg = 38
-	max_hp = 22000
-	hp = 22000
+	base_unscaled_max_hp = 28000
+	base_unscaled_touch_dmg = 46
+	max_hp = 28000
+	hp = 28000
 	phase = 1
 	hit_radius = 4.2
 	touch_damage = scale_damage(base_unscaled_touch_dmg)
@@ -193,7 +193,7 @@ func setup_nihilus(start_pos: Vector3) -> void:
 	state = State.STALK
 	skill_id = 1
 	sub_stage = 0
-	state_timer = 1.10
+	state_timer = 0.45
 	sub_step = 0
 	step_cd = 0.0
 	spiral_angle = 0.0
@@ -253,7 +253,7 @@ func setup_nihilus(start_pos: Vector3) -> void:
 	position = pos3
 	_head_target_local = HEAD_HOME_OFFSET
 	_head_use_world_target = false
-	_head_lerp_rate = 8.5
+	_head_lerp_rate = 13.5
 	_head_override_col = -1
 	_head_override_col_min = -1
 	_head_override_col_max = -1
@@ -277,7 +277,7 @@ func _init_parts_registry() -> void:
 			"id": "claw_left_shackle",
 			"name": "Tả Hạ Thủ Xiềng Xích",
 			"short": "TẢ HẠ THỦ",
-			"base_hp": 3600,
+			"base_hp": 4600,
 			"sheet": "res://assets/creatures/boss_x0_nihilus_hand_ll",
 			"hframes": 16,
 			"vframes": 24,
@@ -292,7 +292,7 @@ func _init_parts_registry() -> void:
 			"id": "claw_right_reaper",
 			"name": "Hữu Hạ Thủ Lưỡi Hái",
 			"short": "HỮU HẠ THỦ",
-			"base_hp": 3600,
+			"base_hp": 4600,
 			"sheet": "res://assets/creatures/boss_x0_nihilus_hand_lr",
 			"hframes": 16,
 			"vframes": 24,
@@ -307,7 +307,7 @@ func _init_parts_registry() -> void:
 			"id": "wing_censer_left",
 			"name": "Tả Thượng Thủ Ác Mộng",
 			"short": "TẢ THƯỢNG THỦ",
-			"base_hp": 3600,
+			"base_hp": 4600,
 			"sheet": "res://assets/creatures/boss_x0_nihilus_hand_ul",
 			"hframes": 16,
 			"vframes": 24,
@@ -322,7 +322,7 @@ func _init_parts_registry() -> void:
 			"id": "wing_censer_right",
 			"name": "Hữu Thượng Thủ Thời Không",
 			"short": "HỮU THƯỢNG THỦ",
-			"base_hp": 3600,
+			"base_hp": 4600,
 			"sheet": "res://assets/creatures/boss_x0_nihilus_hand_ur",
 			"hframes": 16,
 			"vframes": 24,
@@ -337,7 +337,7 @@ func _init_parts_registry() -> void:
 			"id": "heart_singularity_core",
 			"name": "Lõi Chính Tâm Ngực",
 			"short": "LÕI CHÍNH",
-			"base_hp": 7600,
+			"base_hp": 9600,
 			"sheet": "res://assets/creatures/boss_x0_nihilus_core",
 			"hframes": 16,
 			"vframes": 24,
@@ -369,7 +369,7 @@ func _init_parts_registry() -> void:
 			"target_local": ho,
 			"target_world": wp,
 			"use_world_target": false,
-			"lerp_rate": 7.5,
+			"lerp_rate": 12.5,
 			"world_pos": wp,
 			"radius": float(sp["radius"]),
 			"half_h": float(sp["half_h"]),
@@ -1095,7 +1095,7 @@ func _begin_phase_roar(target_ph: int, vfx: VfxManager, audio: AudioManager) -> 
 	reset_all_part_poses()
 	state = State.PHASE_ROAR
 	sub_stage = 0
-	state_timer = 0.44
+	state_timer = 0.32
 	vel3 = Vector3.ZERO
 	active_skill_label = "THĂNG HOA PHA " + str(target_ph) + "!"
 	if vfx != null:
@@ -1107,7 +1107,7 @@ func _begin_phase_roar(target_ph: int, vfx: VfxManager, audio: AudioManager) -> 
 
 
 func _apply_phase_visuals() -> void:
-	var mult: float = 1.55 if phase >= 4 else (1.35 if phase == 3 else (1.18 if phase == 2 else 1.0))
+	var mult: float = 1.68 if phase >= 4 else (1.42 if phase == 3 else (1.22 if phase == 2 else 1.0))
 	touch_damage = scale_damage(int(round(float(base_unscaled_touch_dmg) * mult)))
 	if visual != null:
 		visual.forced_row = -1
@@ -1379,13 +1379,13 @@ func _step_spawn_intro(delta: float, dir_p: Vector3, vfx: VfxManager, audio: Aud
 			desired_scale = Vector3.ONE
 			reset_all_part_poses()
 			state = State.STALK
-			state_timer = 0.65
+			state_timer = 0.32
 			active_skill_label = "ÁP SÁT HƯ VÔ"
 
 
 func _begin_aerial_blitz(focus_pos: Vector3, vfx: VfxManager, audio: AudioManager) -> void:
 	state = State.AERIAL_BLITZ
-	_blitz_duration = randf_range(0.55, 0.72)
+	_blitz_duration = randf_range(0.38, 0.50)
 	state_timer = _blitz_duration
 	_blitz_elapsed = 0.0
 
@@ -1393,7 +1393,7 @@ func _begin_aerial_blitz(focus_pos: Vector3, vfx: VfxManager, audio: AudioManage
 	var f_dir: Vector3 = to_f.normalized() if to_f.length_squared() > 0.01 else Vector3.FORWARD
 	var flank_sgn: float = 1.0 if randf() < 0.5 else -1.0
 	var perp_f := Vector3(-f_dir.z, 0.0, f_dir.x) * flank_sgn
-	var dest_raw: Vector3 = focus_pos + perp_f * randf_range(9.5, 13.5) - f_dir * randf_range(4.0, 8.0)
+	var dest_raw: Vector3 = focus_pos + perp_f * randf_range(9.0, 13.0) - f_dir * randf_range(3.5, 7.5)
 	_blitz_target = clamp_arena(dest_raw, 6.5)
 	var b_vec := Vector3(_blitz_target.x - pos3.x, 0.0, _blitz_target.z - pos3.z)
 	_blitz_dir = b_vec.normalized() if b_vec.length_squared() > 0.01 else f_dir
@@ -1405,8 +1405,8 @@ func _begin_aerial_blitz(focus_pos: Vector3, vfx: VfxManager, audio: AudioManage
 	for pid in HAND_PART_IDS:
 		if is_part_alive(pid):
 			var side_x: float = -1.8 if (pid == "claw_left_shackle" or pid == "wing_censer_left") else 1.8
-			set_part_pose(pid, Vector3(side_x, -0.8, -2.6), 1, 6, 12.0)
-	set_part_pose("head_crown_eye", Vector3(0.0, -0.35, 1.35), 2, 13, 12.0)
+			set_part_pose(pid, Vector3(side_x, -0.8, -2.6), 1, 6, 18.0)
+	set_part_pose("head_crown_eye", Vector3(0.0, -0.35, 1.35), 2, 13, 18.0)
 
 	if vfx != null:
 		vfx.spawn_shockwave_ring(pos3 + Vector3(0.0, air_height * 0.4, 0.0), 15.0, get_phase_color(), 22.0, true)
@@ -1537,7 +1537,7 @@ func set_part_world_target(part_id: String, world_p: Vector3, anim_row: int = -1
 func reset_all_part_poses() -> void:
 	_head_use_world_target = false
 	_head_target_local = HEAD_HOME_OFFSET
-	_head_lerp_rate = 8.5
+	_head_lerp_rate = 13.5
 	_head_override_col = -1
 	_head_override_col_min = -1
 	_head_override_col_max = -1
@@ -1548,7 +1548,7 @@ func reset_all_part_poses() -> void:
 		var p: Dictionary = parts[pid]
 		p["use_world_target"] = false
 		p["target_local"] = Vector3(p["home_offset"])
-		p["lerp_rate"] = 7.5
+		p["lerp_rate"] = 12.5
 		if not bool(p["destroyed"]):
 			p["override_col"] = -1
 			p["override_col_min"] = -1
@@ -1556,8 +1556,12 @@ func reset_all_part_poses() -> void:
 
 
 func pace() -> float:
-	var base_p: float = 0.66 if phase >= 4 else (0.74 if phase == 3 else (0.86 if phase == 2 else 1.0))
+	var base_p: float = 0.36 if phase >= 4 else (0.46 if phase == 3 else (0.56 if phase == 2 else 0.68))
 	return base_p * mp_pace_mult
+
+
+func skill_speed_mult() -> float:
+	return 1.56 if phase >= 4 else (1.48 if phase == 3 else (1.40 if phase == 2 else 1.34))
 
 
 func dmg(mult: float = 0.85) -> int:
@@ -1589,7 +1593,7 @@ func aim_vel(from_p: Vector3, target_p: Vector3, speed: float, y_bias: float = 0
 	var dir_n: Vector3 = d.normalized()
 	if absf(spread_rad) > 0.0001:
 		dir_n = dir_n.rotated(Vector3.UP, spread_rad).normalized()
-	return dir_n * speed
+	return dir_n * (speed * skill_speed_mult())
 
 
 func emit_proj(
@@ -1637,12 +1641,13 @@ func emit_radial_3d(
 	var center_pitch: float = clampf(atan2(to_t.y, horiz_d), -0.95, 0.95)
 	var is_air: bool = absf(to_t.y) > 1.15
 	var kin_d: Dictionary = {} if kin_mode == "straight" else {"mode": kin_mode}
+	var eff_spd: float = speed * skill_speed_mult()
 	for i in range(count):
 		var a: float = base_ang + float(i) * (TAU / float(count))
 		var p_off: float = [-0.20, 0.0, 0.22][i % 3] if is_air else 0.0
 		var pitch_i: float = clampf(center_pitch + p_off, -1.05, 1.05)
 		var cp: float = cos(pitch_i)
-		var vel := Vector3(cos(a) * cp * speed, sin(pitch_i) * speed, sin(a) * cp * speed)
+		var vel := Vector3(cos(a) * cp * eff_spd, sin(pitch_i) * eff_spd, sin(a) * cp * eff_spd)
 		emit_proj(out, origin, vel, dmg_val, col, piercing, sc, kin_d, 3.2)
 
 
@@ -1780,7 +1785,7 @@ func finish_skill(next_stalk_sec: float = 0.85) -> void:
 	desired_scale = Vector3.ONE
 	reset_all_part_poses()
 	active_skill_label = "ÁP SÁT HƯ VÔ"
-	state_timer = maxf(0.25, next_stalk_sec) * pace()
+	state_timer = maxf(0.16, next_stalk_sec * 0.65) * pace()
 
 
 func _choose_next_skill() -> int:
@@ -2283,17 +2288,17 @@ func step_boss(
 		State.STALK:
 			state_timer -= delta
 			face_toward(dir_p)
-			var spd: float = 23.5 if phase >= 4 else (19.5 if phase == 3 else (16.5 if phase == 2 else base_move_speed))
+			var spd: float = 32.0 if phase >= 4 else (27.0 if phase == 3 else (23.0 if phase == 2 else base_move_speed))
 			var perp := Vector3(-dir_p.z, 0.0, dir_p.x)
-			var radial_push: float = clampf((dist - 12.5) * 0.58, -0.58, 1.0)
-			var want_v: Vector3 = dir_p * (radial_push * spd) + perp * (spd * 0.52 * sin(anim_time * 1.15))
-			vel3.x = lerpf(vel3.x, want_v.x, minf(1.0, delta * 5.2))
-			vel3.z = lerpf(vel3.z, want_v.z, minf(1.0, delta * 5.2))
+			var radial_push: float = clampf((dist - 11.8) * 0.72, -0.65, 1.0)
+			var want_v: Vector3 = dir_p * (radial_push * spd) + perp * (spd * 0.64 * sin(anim_time * 1.75))
+			vel3.x = lerpf(vel3.x, want_v.x, minf(1.0, delta * 8.4))
+			vel3.z = lerpf(vel3.z, want_v.z, minf(1.0, delta * 8.4))
 			pos3 += vel3 * delta
-			air_height = lerpf(air_height, desired_air, minf(1.0, delta * 7.5))
+			air_height = lerpf(air_height, desired_air, minf(1.0, delta * 11.5))
 			if state_timer <= 0.0:
 				_stalk_cycles_since_blitz += 1
-				if _stalk_cycles_since_blitz >= 2 or dist > 16.5:
+				if _stalk_cycles_since_blitz >= 1 or dist > 14.5:
 					_stalk_cycles_since_blitz = 0
 					_begin_aerial_blitz(focus_pos, vfx, audio)
 				else:
@@ -2308,37 +2313,37 @@ func step_boss(
 			var rem_d: float = to_bt.length()
 			if rem_d > 0.45:
 				var dir_b: Vector3 = to_bt / rem_d
-				var step_spd: float = minf(30.0, rem_d / maxf(delta, 0.016))
+				var step_spd: float = minf(42.0, rem_d / maxf(delta, 0.016))
 				vel3 = Vector3(dir_b.x * step_spd, 0.0, dir_b.z * step_spd)
 			else:
-				vel3 = _blitz_dir * (30.0 * (1.0 - u_b * 0.45))
+				vel3 = _blitz_dir * (42.0 * (1.0 - u_b * 0.35))
 			pos3 += vel3 * delta
-			var arc_air: float = clampf(desired_air + sin(u_b * PI) * 3.2, 2.2, 16.5)
-			air_height = lerpf(air_height, arc_air, minf(1.0, delta * 12.0))
-			skill_col = 13 + (int(floor(anim_time * 12.0)) % 2)
-			desired_scale = Vector3(1.12, 0.92, 1.0)
+			var arc_air: float = clampf(desired_air + sin(u_b * PI) * 3.4, 2.2, 16.5)
+			air_height = lerpf(air_height, arc_air, minf(1.0, delta * 16.0))
+			skill_col = 13 + (int(floor(anim_time * 16.0)) % 2)
+			desired_scale = Vector3(1.14, 0.90, 1.0)
 			face_toward(dir_p)
 			if state_timer <= 0.0:
 				if vfx != null:
-					vfx.spawn_shockwave_ring(pos3, 15.0, get_phase_color(), 20.0, true)
+					vfx.spawn_shockwave_ring(pos3, 16.5, get_phase_color(), 28.0, true)
 				var blitz_sk: int = _choose_next_skill()
 				start_skill_by_id(blitz_sk, focus_pos, vfx, audio)
 
 		State.PHASE_ROAR:
 			state_timer -= delta
-			vel3 = vel3.lerp(Vector3.ZERO, minf(1.0, delta * 10.0))
+			vel3 = vel3.lerp(Vector3.ZERO, minf(1.0, delta * 12.0))
 			face_toward(dir_p)
 			if sub_stage == 0:
-				air_height = lerpf(air_height, maxf(desired_air, base_hover_height + 1.4), minf(1.0, delta * 6.5))
+				air_height = lerpf(air_height, maxf(desired_air, base_hover_height + 1.4), minf(1.0, delta * 9.5))
 				desired_scale = Vector3(0.92, 1.10, 1.0)
-				set_part_pose("head_crown_eye", Vector3(0.0, -0.6, 0.4), 1, 0, 8.0)
+				set_part_pose("head_crown_eye", Vector3(0.0, -0.6, 0.4), 1, 0, 12.0)
 				for pid_c in PART_ORDER:
 					if parts.has(pid_c) and not bool(parts[pid_c]["destroyed"]):
 						var ho_c: Vector3 = parts[pid_c]["home_offset"]
-						set_part_pose(pid_c, Vector3(-ho_c.x * 0.28, 0.55, -ho_c.z * 0.28), 1, 0, 6.0)
+						set_part_pose(pid_c, Vector3(-ho_c.x * 0.28, 0.55, -ho_c.z * 0.28), 1, 0, 10.0)
 				if state_timer <= 0.0:
 					sub_stage = 1
-					state_timer = 0.62
+					state_timer = 0.44
 					if pending_phase > phase:
 						phase = pending_phase
 					pending_phase = 0
@@ -2374,12 +2379,12 @@ func step_boss(
 		State.EXECUTE_SKILL:
 			BossSkillsNihilus.tick_skill(self, delta, focus_pos, vfx, audio, actions)
 			if not custom_air_override:
-				air_height = lerpf(air_height, desired_air, minf(1.0, delta * 7.5))
+				air_height = lerpf(air_height, desired_air, minf(1.0, delta * 11.5))
 
 	# Automatic Pixel-2D3D afterimages during high-speed 3D flight (> 11.5 m/s)
 	if vel3.length() > 11.5 and afterimage_cd <= 0.0 and state != State.SPAWN_INTRO:
-		afterimage_cd = 0.07 if state == State.AERIAL_BLITZ else 0.14
-		spawn_afterimage(vfx, get_phase_color(), 0.26)
+		afterimage_cd = 0.05 if state == State.AERIAL_BLITZ else 0.10
+		spawn_afterimage(vfx, get_phase_color(), 0.24)
 
 	pos3.x = clampf(pos3.x, -World3DMap.WORLD_BOUND + 6.5, World3DMap.WORLD_BOUND - 6.5)
 	pos3.z = clampf(pos3.z, -World3DMap.WORLD_BOUND + 6.5, World3DMap.WORLD_BOUND - 6.5)
@@ -2428,19 +2433,19 @@ func _resolve_torso_col() -> int:
 		State.SPAWN_INTRO:
 			return clampi(skill_col if skill_col >= 0 else 6, 0, 15)
 		State.AERIAL_BLITZ:
-			return 13 + (int(floor(anim_time * 12.0)) % 2)
+			return 13 + (int(floor(anim_time * 16.0)) % 2)
 		State.PHASE_ROAR:
 			if sub_stage == 0:
-				return 6 + (int(floor(anim_time * 8.0)) % 3)
-			return 9 + (int(floor(anim_time * 10.0)) % 4)
+				return 6 + (int(floor(anim_time * 11.5)) % 3)
+			return 9 + (int(floor(anim_time * 14.5)) % 4)
 		State.EXECUTE_SKILL:
 			if skill_col >= 0:
 				return clampi(skill_col, 0, 15)
 			if sub_stage == 0:
-				return 6 + (int(floor(anim_time * 8.0)) % 3)
-			return 9 + (int(floor(anim_time * 10.0)) % 4)
+				return 6 + (int(floor(anim_time * 11.5)) % 3)
+			return 9 + (int(floor(anim_time * 14.5)) % 4)
 		_:
-			var beat_fps: float = 10.0 if phase >= 4 else (9.0 if phase == 3 else (8.2 if phase == 2 else 7.5))
+			var beat_fps: float = 14.0 if phase >= 4 else (12.6 if phase == 3 else (11.4 if phase == 2 else 10.2))
 			return int(floor(anim_time * beat_fps)) % 6
 
 
@@ -2448,17 +2453,17 @@ func _resolve_head_col() -> int:
 	if is_defeated:
 		return 15
 	if state == State.AERIAL_BLITZ:
-		return 13 + (int(floor(anim_time * 12.0)) % 2)
+		return 13 + (int(floor(anim_time * 16.0)) % 2)
 	if _head_override_col >= 0:
 		return clampi(_head_override_col, 0, 14)
 	if _head_override_col_min >= 0 and _head_override_col_max >= _head_override_col_min:
 		var span: int = _head_override_col_max - _head_override_col_min + 1
-		return _head_override_col_min + (int(floor(_head_pose_time * 10.5)) % span)
+		return _head_override_col_min + (int(floor(_head_pose_time * 14.5)) % span)
 	if state == State.PHASE_ROAR:
-		return (6 + (int(floor(anim_time * 8.0)) % 3)) if sub_stage == 0 else (9 + (int(floor(anim_time * 10.0)) % 4))
+		return (6 + (int(floor(anim_time * 11.5)) % 3)) if sub_stage == 0 else (9 + (int(floor(anim_time * 14.5)) % 4))
 	if state == State.EXECUTE_SKILL and active_deathray_flag:
-		return (6 + (int(floor(anim_time * 8.0)) % 3)) if sub_stage == 0 else (9 + (int(floor(anim_time * 11.0)) % 4))
-	return int(floor(anim_time * 7.2)) % 6
+		return (6 + (int(floor(anim_time * 11.5)) % 3)) if sub_stage == 0 else (9 + (int(floor(anim_time * 15.0)) % 4))
+	return int(floor(anim_time * 10.0)) % 6
 
 
 func _snap_parts_to_targets() -> void:
@@ -2668,17 +2673,17 @@ func _resolve_part_col(
 			return clampi(oc, 0, 14)
 		if cmin >= 0 and cmax >= cmin:
 			var span_f: int = cmax - cmin + 1
-			var step_off: int = int(floor(float(p.get("pose_time", 0.0)) * 11.5))
+			var step_off: int = int(floor(float(p.get("pose_time", 0.0)) * 16.0))
 			return cmin + ((maxi(0, oc - cmin) + step_off) % span_f)
 		return clampi(oc, 0, 14)
 
 	if cmin >= 0 and cmax >= cmin:
 		var span: int = cmax - cmin + 1
 		var ptime: float = float(p.get("pose_time", 0.0))
-		return cmin + (int(floor(ptime * 12.0)) % span)
+		return cmin + (int(floor(ptime * 16.0)) % span)
 
 	# Default living hand idle 5-finger phalangeal wave (cols 0..4)
-	return int(floor(anim_time * 7.4 + float(part_idx) * 1.4)) % 5
+	return int(floor(anim_time * 10.2 + float(part_idx) * 1.4)) % 5
 
 
 func _update_part_labels() -> void:

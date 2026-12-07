@@ -1951,6 +1951,386 @@ def bake_hero_lollipop_kid() -> tuple[dict[str, Image.Image], dict[str, Image.Im
     return {"albedo": alb_sheet, "normal": nrm_sheet, "emissive": emi_sheet}, prop_sheets
 
 
+def bake_prop_hat_propeller_hamster() -> dict[str, Image.Image]:
+    """
+    Bake dedicated True 2D3D 3-Blade Butter-Yellow Spinning Hat Propeller overlay
+    (8 spin angles x 3 pitch bands of 64x64 -> 512x192) for `hero_propeller_hamster`:
+      assets/characters/prop_hat_propeller_hamster_{albedo,normal,emissive}.png
+    3 plump butter-yellow petal blades spaced 120 deg apart spin seamlessly across 8 frames
+    (120 deg / 8 = 15 deg per frame) and stay pixel-locked on top of the coral-pink baseball cap!
+    """
+    fw, fh = 64, 64
+    M_HUB = 1
+    M_BLADE = 2
+    ramps = {
+        M_HUB: make_6tone_ramp("#8c6522", "#b88932", "#deaf48", "#f7d46c", "#ffea99", "#fff9d4"),
+        M_BLADE: make_6tone_ramp("#9c7830", "#c79e46", "#e8c462", "#fae086", "#fff1b3", "#fffce0"),
+    }
+    alb_s = Image.new("RGBA", (fw * 8, fh * 3), (0, 0, 0, 0))
+    nrm_s = Image.new("RGBA", (fw * 8, fh * 3), (128, 128, 255, 0))
+    emi_s = Image.new("RGBA", (fw * 8, fh * 3), (0, 0, 0, 0))
+
+    hub_pos = (0.0, 31.5, -0.2)
+    for p_i, (_pk, _pl, pitch_deg) in enumerate(CHARACTER_PITCH_BANDS):
+        foot_row = 11.0 if pitch_deg > 20.0 else (9.0 if pitch_deg < 0.0 else 8.5)
+        for col in range(8):
+            # 3-fold rotational symmetry -> 120 deg full seamless loop across 8 frames
+            spin_deg = 22.0 + (col / 8.0) * 120.0
+            buf = OrthoPixelBuffer(fw, fh, pitch_deg=pitch_deg, foot_row_from_bottom=foot_row)
+            buf.set_camera_yaw(0.0)
+
+            # Warm golden-butter central spinner hub button
+            buf.add_ellipsoid(hub_pos, (1.45, 1.38, 1.45), M_HUB, 10)
+            # Three cute plump butter-yellow petal blades spaced 120 deg apart with gentle upward V-tilt!
+            for b_i in range(3):
+                ang_b = spin_deg + b_i * 120.0
+                R_b = rot_y(ang_b)
+                R_blade = R_b @ rot_z(15.0) @ rot_x(22.0)
+                v_off = R_b @ np.array([3.65, 0.72, 0.0], dtype=np.float32)
+                b_c = (float(hub_pos[0] + v_off[0]), float(hub_pos[1] + v_off[1]), float(hub_pos[2] + v_off[2]))
+                buf.add_ellipsoid(b_c, (3.35, 1.32, 2.05), M_BLADE, 20 + b_i, local_rot=R_blade)
+
+            fa, fn, fe = shade_ortho_buffer(
+                buf, ramps, emissive_mats={}, spec_mat_ids={M_BLADE, M_HUB},
+                skin_mat_ids=set(), crown_y_min=30.0, outline_ink=(26, 20, 26),
+            )
+            alb_s.paste(fa, (col * fw, p_i * fh))
+            nrm_s.paste(fn, (col * fw, p_i * fh))
+            emi_s.paste(fe, (col * fw, p_i * fh))
+
+    out_dir = ASSETS / "characters"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    alb_s.save(out_dir / "prop_hat_propeller_hamster_albedo.png")
+    nrm_s.save(out_dir / "prop_hat_propeller_hamster_normal.png")
+    emi_s.save(out_dir / "prop_hat_propeller_hamster_emissive.png")
+    return {"albedo": alb_s, "normal": nrm_s, "emissive": emi_s}
+
+
+def _stamp_propeller_hamster_face(
+    albedo: np.ndarray,
+    buf: OrthoPixelBuffer,
+    anchors: dict[str, np.ndarray],
+) -> None:
+    """
+    Stamp adorable kawaii hand-drawn mochi hamster facial details matching reference artwork:
+      - Glossy black bead eyes with subtle upper catchlight
+      - Tiny pastel coral-pink oval nose
+      - Twin diagonal coral-pink cheek blush marks (// on viewer-left, \\ on viewer-right)
+      - Wavy 'w' mouth resting over the top of the pastel-pink spiral lollipop
+      - Crisp spiral candy swirl line drawn inside the pastel-pink lollipop disc
+      - Delicate curved dark whisker/ear flicks curling outward just below each round ear!
+    """
+    h, w = buf.h, buf.w
+    ink = (26, 20, 26, 255)
+    eye_hi = (255, 252, 248, 255)
+    nose_c = (246, 150, 156, 255)
+    nose_hi = (255, 184, 188, 255)
+    blush_c = (244, 134, 140, 255)
+    swirl_ink = (42, 26, 36, 255)
+
+    h_len = max(1e-4, math.hypot(float(anchors["fwd_cam"][0]), float(anchors["fwd_cam"][2])))
+    fwd_z = float(anchors["fwd_cam"][2]) / h_len
+    fwd_x = float(anchors["fwd_cam"][0]) / h_len
+
+    def to_px(v: np.ndarray) -> tuple[int, int]:
+        return (int(round(float(v[0]) + buf.cx_col)), int(round(h - 1 - buf.foot_row_from_bottom - float(v[1]))))
+
+    def put_part(x: int, y: int, col: tuple[int, int, int, int], parts: tuple[int, ...]) -> None:
+        if 0 <= x < w and 0 <= y < h and int(buf.part[y, x]) in parts:
+            albedo[y, x] = col
+
+    def put_any(x: int, y: int, col: tuple[int, int, int, int]) -> None:
+        if 0 <= x < w and 0 <= y < h:
+            albedo[y, x] = col
+
+    # 1. Delicate outward-curling whisker/cheek flicks just below each round ear (Front & 3/4 Front)
+    if fwd_z > 0.32:
+        for wk, sgn_w in (("whisk_r", -1), ("whisk_l", 1)):
+            wx, wy = to_px(anchors[wk])
+            # Draw 2-3px tiny curled lash/whisker flick curving gently outward & upward
+            put_any(wx, wy, ink)
+            put_any(wx + sgn_w, wy, ink)
+            put_any(wx + sgn_w * 2, wy - 1, ink)
+
+    if fwd_z <= 0.14:
+        return
+
+    ex_l, ey_l = to_px(anchors["eye_l"])
+    ex_r, ey_r = to_px(anchors["eye_r"])
+    nx, ny = to_px(anchors["nose"])
+    ch_l_x, ch_l_y = to_px(anchors["cheek_l"])
+    ch_r_x, ch_r_y = to_px(anchors["cheek_r"])
+    mx, my = to_px(anchors["mouth"])
+    lx, ly = to_px(anchors["lolli"])
+
+    # 2. Glossy black bead eyes (clean solid 2x2 kawaii bead dots matching reference!)
+    def _paint_bead_eye(cx: int, cy: int, big: bool) -> None:
+        if big:
+            for dy in (0, 1):
+                for dx in (0, 1):
+                    put_part(cx + dx, cy + dy, ink, (20,))
+        else:
+            put_part(cx, cy, ink, (20,))
+            put_part(cx, cy + 1, ink, (20,))
+
+    if fwd_z > 0.62:
+        _paint_bead_eye(ex_r, ey_r, True)
+        _paint_bead_eye(ex_l, ey_l, True)
+    elif fwd_x > 0.0:
+        _paint_bead_eye(ex_l, ey_l, True)
+        if fwd_z > 0.30:
+            _paint_bead_eye(ex_r, ey_r, False)
+    else:
+        _paint_bead_eye(ex_r, ey_r, True)
+        if fwd_z > 0.30:
+            _paint_bead_eye(ex_l, ey_l, False)
+
+    # 3. Tiny pastel coral-pink oval nose centered right between/below eyes
+    put_part(nx, ny, nose_hi, (20,))
+    put_part(nx + 1, ny, nose_c, (20,))
+    if fwd_z > 0.65:
+        put_part(nx - 1, ny, nose_c, (20,))
+
+    # 4. Twin diagonal coral-pink blush marks (// on viewer-left, \\ on viewer-right!)
+    def _paint_blush_pair(cx: int, cy: int, slant_right: bool) -> None:
+        s = 1 if slant_right else -1
+        # First slanted stroke
+        put_part(cx - 1, cy - 1, blush_c, (20,))
+        put_part(cx - 1 + s, cy, blush_c, (20,))
+        put_part(cx - 1 + s, cy + 1, blush_c, (20,))
+        # Second parallel slanted stroke
+        put_part(cx + 1, cy - 1, blush_c, (20,))
+        put_part(cx + 1 + s, cy, blush_c, (20,))
+        put_part(cx + 1 + s, cy + 1, blush_c, (20,))
+
+    if fwd_z > 0.62:
+        _paint_blush_pair(ch_r_x, ch_r_y, False)
+        _paint_blush_pair(ch_l_x, ch_l_y, True)
+    elif fwd_x > 0.0:
+        _paint_blush_pair(ch_l_x, ch_l_y, True)
+    else:
+        _paint_blush_pair(ch_r_x, ch_r_y, False)
+
+    # 5. Cute wavy 'w' hamster mouth arching right over the pastel-pink lollipop!
+    if fwd_z > 0.56:
+        for dx, dy in ((-4, 0), (-3, 0), (-2, -1), (-1, 0), (0, 0), (1, -1), (2, -1), (3, 0), (4, -1)):
+            put_part(mx + dx, my + dy, ink, (20,))
+    elif fwd_z > 0.24:
+        for dx, dy in ((-2, 0), (-1, -1), (0, 0), (1, -1), (2, 0)):
+            put_part(mx + dx, my + dy, ink, (20,))
+
+    # 6. Crisp spiral candy swirl line on the pastel-pink lollipop disc (part 26)!
+    if fwd_z > 0.30:
+        swirl_pts = [
+            (0, 0), (1, 0), (1, -1), (0, -2), (-1, -2), (-2, -1),
+            (-2, 0), (-2, 1), (-1, 2), (0, 2), (1, 2), (2, 1),
+        ]
+        for dx, dy in swirl_pts:
+            put_part(lx + dx, ly + dy, swirl_ink, (26,))
+
+
+def bake_hero_propeller_hamster() -> tuple[dict[str, Image.Image], dict[str, Image.Image]]:
+    """
+    24-View Multi-Pitch True 2D3D Character: 'Bé Hamster Chong Chóng Kẹo Hồng'
+    (`hero_propeller_hamster`, 16x24 of 64x64 = 1024x1536)
+    + Dedicated 3-Blade Butter-Yellow Spinning Hat Propeller (`prop_hat_propeller_hamster`, 8x3 of 64x64):
+      - Squat chubby warm cream-peach mochi hamster (#FFF0D6) with super-wide puffed cheeks,
+        round ears, outward whisker flicks, glossy bead eyes, coral-pink nose & diagonal cheek blush
+      - Pastel-pink spiral lollipop chomped in the wavy 'w' mouth with white stick angled down-right
+      - Coral-pink baseball cap (#FF828B) + pastel-lime curved visor brim (#D4F2A5) + yellow stem pin
+      - Pastel-lime & coral-pink mini backpack with shoulder straps hugging the shoulders & peeking on 3/4!
+    """
+    fw, fh = 64, 64
+    anim_schedule = (
+        [("idle", i / 4.0) for i in range(4)]
+        + [("walk", i / 6.0) for i in range(6)]
+        + [("attack", i / 6.0) for i in range(6)]
+    )
+    M_CAP_CORAL = 2
+    M_LIME = 3
+    M_STEM_YEL = 4
+    M_LOLLI_PINK = 5
+    M_LOLLI_STICK = 6
+    ramps = {
+        MAT_SKIN: make_6tone_ramp("#b8916b", "#d4ae84", "#e8c89e", "#f7deb9", "#ffeed4", "#fffaf0"),
+        M_CAP_CORAL: make_6tone_ramp("#822c38", "#b34452", "#db606e", "#f57d87", "#ff9ea6", "#ffd1d6"),
+        M_LIME: make_6tone_ramp("#567038", "#7d9c56", "#a6c478", "#c8e39a", "#dff2b8", "#f2fce0"),
+        M_STEM_YEL: make_6tone_ramp("#9c7830", "#c79e46", "#e8c462", "#fae086", "#fff1b3", "#fffce0"),
+        M_LOLLI_PINK: make_6tone_ramp("#a6587c", "#cc78a0", "#eb9cc2", "#ffc2df", "#ffdef0", "#fff5fa"),
+        M_LOLLI_STICK: make_6tone_ramp("#9698b0", "#babcd4", "#d9dcf0", "#eef0fa", "#f8faff", "#ffffff"),
+    }
+    alb_sheet = Image.new("RGBA", (fw * 16, fh * 24), (0, 0, 0, 0))
+    nrm_sheet = Image.new("RGBA", (fw * 16, fh * 24), (128, 128, 255, 0))
+    emi_sheet = Image.new("RGBA", (fw * 16, fh * 24), (0, 0, 0, 0))
+
+    for r_idx, pitch_deg, yaw_deg in (
+        (p_i * 8 + d_i, p_deg, y_deg)
+        for p_i, (_pk, _pl, p_deg) in enumerate(CHARACTER_PITCH_BANDS)
+        for d_i, (_dk, _dl, y_deg) in enumerate(TURNAROUND_DIRS)
+    ):
+        foot_row = 11.0 if pitch_deg > 20.0 else (9.0 if pitch_deg < 0.0 else 8.5)
+        for c_idx, (anim, phase) in enumerate(anim_schedule):
+            buf = OrthoPixelBuffer(fw, fh, pitch_deg=pitch_deg, foot_row_from_bottom=foot_row)
+            buf.set_camera_yaw(yaw_deg)
+            ang = phase * math.tau
+            active_wpn_hand = "right" if (20.0 < yaw_deg < 160.0) else "left"
+
+            bob = LOLLIPOP_KID_COL_BOB_PX[c_idx]
+            torso_twist = head_tilt_z = 0.0
+            stride_r = stride_l = lift_r = lift_l = arm_swing_r = arm_swing_l = slash_swing = 0.0
+            if anim == "idle":
+                s_id = math.sin(ang) if phase > 0.0 else 0.0
+                head_tilt_z = s_id * 0.5
+            elif anim == "walk":
+                s = math.sin(ang)
+                stride_l, stride_r = s * 2.2, -s * 2.2
+                lift_l = max(0.0, math.cos(ang)) * 1.7
+                lift_r = max(0.0, -math.cos(ang)) * 1.7
+                arm_swing_l, arm_swing_r = -s * 1.6, s * 1.6
+                torso_twist = -s * 7.5
+                head_tilt_z = s * 0.8
+            elif anim == "attack":
+                wpn_sign = 1.0 if active_wpn_hand == "left" else -1.0
+                if phase < 0.25:
+                    u = phase / 0.25
+                    slash_swing = -0.85 * u
+                    torso_twist = wpn_sign * 13.0 * u
+                    head_tilt_z = wpn_sign * 0.8 * u
+                elif phase < 0.58:
+                    u = (phase - 0.25) / 0.33
+                    slash_swing = -0.85 + 2.30 * (1.0 - (1.0 - u) ** 2)
+                    torso_twist = wpn_sign * (13.0 - 30.0 * u)
+                    head_tilt_z = -wpn_sign * 0.8 * u
+                else:
+                    u = (phase - 0.58) / 0.42
+                    slash_swing = 1.45 * (1.0 - u)
+                    torso_twist = -wpn_sign * 17.0 * (1.0 - u)
+                    head_tilt_z = -wpn_sign * 0.8 * (1.0 - u)
+
+            R_torso = rot_y(torso_twist)
+            R_head = rot_y(torso_twist * 0.55) @ rot_z(head_tilt_z)
+
+            def body_pt(lx: float, ly: float, lz: float) -> tuple[float, float, float]:
+                v = R_torso @ np.array([lx, ly, lz], dtype=np.float32)
+                return (float(v[0]), float(6.2 + bob * 0.75 + v[1]), float(v[2]))
+
+            def head_pt(lx: float, ly: float, lz: float) -> tuple[float, float, float]:
+                v = R_head @ np.array([lx, ly, lz], dtype=np.float32)
+                return (float(v[0]), float(16.4 + bob + v[1]), float(v[2]))
+
+            # 1. TWO TINY CHUBBY STUBBY HAMSTER FEET close together at the very bottom!
+            for sx, stride, lift in ((-2.4, stride_r, lift_r), (2.4, stride_l, lift_l)):
+                p_hip = (sx * 0.85, 3.8 + bob * 0.5 + lift * 0.3, stride * 0.35)
+                p_ft = (sx * 0.96, 1.35 + lift, 0.55 + stride * 0.75)
+                buf.add_tapered_capsule(p_hip, p_ft, 1.85, 1.45, MAT_SKIN, 10)
+                buf.add_ellipsoid((sx * 0.96, 1.25 + lift, 0.85 + stride * 0.75), (1.65, 1.15, 1.85), MAT_SKIN, 10)
+
+            # 2. SQUAT ROUND CHUBBY MOCHI BELLY (compact underneath massive puffed cheeks!)
+            buf.add_ellipsoid(body_pt(0.0, 0.2, 0.3), (6.4, 4.7, 5.4), MAT_SKIN, 10, local_rot=R_torso)
+
+            # 3. TINY STUBBY HAMSTER PAWS + PASTEL-LIME BACKPACK SHOULDER STRAPS!
+            for is_left_arm in (False, True):
+                side_s = 1.0 if is_left_arm else -1.0
+                is_wpn_arm = (active_wpn_hand == "left" and is_left_arm) or (active_wpn_hand == "right" and not is_left_arm)
+                swing = arm_swing_l if is_left_arm else arm_swing_r
+                sh = body_pt(side_s * 5.2, 1.4, 0.4)
+                if is_wpn_arm and anim == "attack":
+                    hand_p = body_pt(side_s * (8.4 - slash_swing * 1.8), 1.4 + slash_swing * 2.0, 2.6 + slash_swing * 2.6)
+                else:
+                    hand_p = body_pt(side_s * 8.1, 0.6 + abs(swing) * 0.2, 1.0 + swing * 0.65)
+                buf.add_tapered_capsule(sh, hand_p, 1.65, 1.35, MAT_SKIN, 10)
+                buf.add_ellipsoid(hand_p, (1.55, 1.45, 1.55), MAT_SKIN, 10)
+                # Pastel-lime backpack shoulder strap wrapping neatly over the shoulder & armpit!
+                strap_f = body_pt(side_s * 5.6, 2.0, 1.8)
+                strap_b = body_pt(side_s * 5.6, 1.4, -3.2)
+                buf.add_tapered_capsule(strap_f, strap_b, 1.10, 1.10, M_LIME, 42 if is_left_arm else 43)
+
+            # 4. PASTEL-LIME & CORAL-PINK MINI BACKPACK ON THE BACK (peeks out adorably on 3/4 & full 3D on side/back!)
+            buf.add_ellipsoid(body_pt(0.0, 2.8, -5.9), (7.6, 5.7, 4.5), M_LIME, 40, local_rot=R_torso)
+            # Coral-pink top flap crest & rear + side accent pockets!
+            buf.add_ellipsoid(body_pt(0.0, 6.8, -5.3), (5.0, 2.1, 3.0), M_CAP_CORAL, 41, local_rot=R_torso)
+            buf.add_ellipsoid(body_pt(0.0, 1.8, -9.3), (4.6, 3.4, 1.6), M_CAP_CORAL, 44, local_rot=R_torso)
+            for sx_p in (-1.0, 1.0):
+                buf.add_ellipsoid(body_pt(sx_p * 6.6, 2.2, -5.7), (1.7, 2.5, 2.4), M_CAP_CORAL, 45 if sx_p > 0 else 46, local_rot=R_torso)
+
+            # 5. MASSIVE PUFFED-CHEEK MOCHI HAMSTER HEAD + TWO ROUND HAMSTER EARS (seamless part_id=20!)
+            # Upper rounded hamster cranium
+            buf.add_ellipsoid(head_pt(0.0, 1.8, -0.2), (9.4, 7.6, 8.6), MAT_SKIN, 20, local_rot=R_head)
+            # Super-wide chubby hamster cheek pouches!
+            buf.add_ellipsoid(head_pt(0.0, -2.8, 0.5), (12.4, 6.2, 9.6), MAT_SKIN, 20, local_rot=R_head)
+            for sx_c in (-1.0, 1.0):
+                buf.add_ellipsoid(head_pt(sx_c * 8.4, -2.6, 1.8), (5.4, 5.0, 4.9), MAT_SKIN, 20, local_rot=R_head)
+            # Two cute round hamster ears sitting outside the baseball cap rim
+            for sx_e, ear_pid in ((-1.0, 21), (1.0, 22)):
+                buf.add_ellipsoid(head_pt(sx_e * 8.0, 6.4, -0.4), (2.55, 2.65, 1.75), MAT_SKIN, ear_pid, local_rot=R_head)
+
+            # 6. PASTEL-PINK SPIRAL LOLLIPOP HELD IN MOUTH + ANGLED WHITE STICK DOWN-RIGHT!
+            lolli_c = head_pt(0.5, -5.2, 8.9)
+            buf.add_ellipsoid(lolli_c, (3.5, 3.4, 1.15), M_LOLLI_PINK, 26, local_rot=R_head)
+            stick_top = head_pt(1.6, -7.8, 8.8)
+            stick_bot = head_pt(3.6, -11.4, 8.4)
+            buf.add_tapered_capsule(stick_top, stick_bot, 0.90, 0.84, M_LOLLI_STICK, 27)
+
+            # 7. CORAL-PINK BASEBALL CAP CROWN + PASTEL-LIME CURVED VISOR BRIM!
+            buf.add_ellipsoid(head_pt(0.0, 8.2, -0.3), (6.8, 4.8, 6.8), M_CAP_CORAL, 30, local_rot=R_head)
+            # Sculpted curved pastel-lime visor brim arching smoothly across forehead
+            brim_curve = [
+                (-5.6, 5.0, 3.8), (-4.0, 5.9, 6.2), (-2.0, 6.3, 7.6),
+                (0.0, 6.4, 8.2), (2.0, 6.3, 7.6), (4.0, 5.9, 6.2), (5.6, 5.0, 3.8),
+            ]
+            for bi in range(len(brim_curve) - 1):
+                p0 = head_pt(*brim_curve[bi])
+                p1 = head_pt(*brim_curve[bi + 1])
+                r_mid = 1.42 if bi in (2, 3) else (1.28 if bi in (1, 4) else 1.08)
+                buf.add_tapered_capsule(p0, p1, r_mid, r_mid, M_LIME, 31)
+            # Fill visor bridge slightly back into coral cap forehead so zero gap on top-down +28 deg pitch!
+            buf.add_ellipsoid(head_pt(0.0, 5.8, 5.8), (5.2, 1.45, 2.8), M_LIME, 31, local_rot=R_head)
+
+            # 8. BUTTER-YELLOW AXLE STEM PIN ON CAP CROWN (matches prop_hat_propeller_hamster hub_pos!)
+            stem_bot = (0.0, 29.0 + bob, -0.2)
+            stem_top = (0.0, 31.4 + bob, -0.2)
+            buf.add_tapered_capsule(stem_bot, stem_top, 0.95, 0.90, M_STEM_YEL, 32)
+            buf.add_ellipsoid((0.0, 29.3 + bob, -0.2), (1.55, 0.85, 1.55), M_STEM_YEL, 32)
+
+            anchors = {
+                "eye_l": buf.to_cam(head_pt(4.5, 1.8, 8.6)),
+                "eye_r": buf.to_cam(head_pt(-4.5, 1.8, 8.6)),
+                "nose": buf.to_cam(head_pt(0.0, 0.6, 9.4)),
+                "cheek_l": buf.to_cam(head_pt(8.2, -1.6, 7.4)),
+                "cheek_r": buf.to_cam(head_pt(-8.2, -1.6, 7.4)),
+                "mouth": buf.to_cam(head_pt(-0.2, -2.8, 10.0)),
+                "lolli": buf.to_cam(head_pt(0.5, -5.2, 9.9)),
+                "whisk_l": buf.to_cam(head_pt(10.6, 4.0, 0.4)),
+                "whisk_r": buf.to_cam(head_pt(-10.6, 4.0, 0.4)),
+                "fwd_cam": buf.char_to_cam @ (R_head @ np.array([0.0, 0.0, 1.0], dtype=np.float32)),
+            }
+
+            f_alb, f_nrm, f_emi = shade_ortho_buffer(
+                buf,
+                ramps,
+                emissive_mats={},
+                spec_mat_ids={M_STEM_YEL, M_LOLLI_PINK},
+                skin_mat_ids={MAT_SKIN, M_CAP_CORAL, M_LIME, M_LOLLI_STICK},
+                crown_y_min=26.0,
+                outline_ink=(26, 20, 26),
+                post_paint_fn=lambda a, _e, b, anc=anchors: _stamp_propeller_hamster_face(a, b, anc),
+            )
+            ox, oy = c_idx * fw, r_idx * fh
+            alb_sheet.paste(f_alb, (ox, oy))
+            nrm_sheet.paste(f_nrm, (ox, oy))
+            emi_sheet.paste(f_emi, (ox, oy))
+
+    _verify_sheet_margins("hero_propeller_hamster", alb_sheet, fw, fh)
+    out_dir = ASSETS / "characters"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    alb_sheet.save(out_dir / "hero_propeller_hamster_albedo.png")
+    nrm_sheet.save(out_dir / "hero_propeller_hamster_normal.png")
+    emi_sheet.save(out_dir / "hero_propeller_hamster_emissive.png")
+
+    prop_sheets = bake_prop_hat_propeller_hamster()
+    return {"albedo": alb_sheet, "normal": nrm_sheet, "emissive": emi_sheet}, prop_sheets
+
+
 def _stamp_chiikawa_face(
     albedo: np.ndarray,
     buf: OrthoPixelBuffer,
@@ -6026,7 +6406,7 @@ HELD_ITEM_SLOTS: list[tuple[str, str]] = [
     ("summon_terraprisma", "raised"),
 ]
 
-# Deterministic 10-skin order shared by fp_hands_2d3d (8x30 of 64x64) & tp_grips_2d3d (8x150 of 48x48):
+# Deterministic 11-skin order shared by fp_hands_2d3d (8x33 of 64x64) & tp_grips_2d3d (8x165 of 48x48):
 SKIN_HAND_ORDER: list[str] = [
     "hero_unicorn",
     "hero_chiikawa",
@@ -6038,10 +6418,11 @@ SKIN_HAND_ORDER: list[str] = [
     "hero_courage_eggplant",
     "hero_tapi_potato",
     "hero_lollipop_kid",
+    "hero_propeller_hamster",
 ]
 
 
-def bake_2d3d_held_items_and_hands() -> dict[str, dict[str, Image.Image]]:
+def bake_2d3d_held_items_and_hands(hands_only: bool = False) -> dict[str, dict[str, Image.Image]]:
     """
     Bake synchronized True 2D3D Pixel-PBR texture trios (Albedo + 3D Normal + Selective Inner Emissive) for:
       1) assets/items/held_items_2d3d_{albedo,normal,emissive}.png (8x24 of 48x48 = 384x1152) — all 45 items x 4 3D angle bands
@@ -6098,6 +6479,8 @@ def bake_2d3d_held_items_and_hands() -> dict[str, dict[str, Image.Image]]:
         ink: tuple[int, int, int] = (18, 14, 26),
         fire_mats: set[int] | None = None,
     ) -> None:
+        if hands_only:
+            return
         is_upright = foot_row < 8.0
         angle_specs = (
             (yaw_deg, pitch_deg, foot_row),
@@ -6623,9 +7006,14 @@ def bake_2d3d_held_items_and_hands() -> dict[str, dict[str, Image.Image]]:
         {1, 2},
     )
 
-    it_alb.save(out / "held_items_2d3d_albedo.png")
-    it_nrm.save(out / "held_items_2d3d_normal.png")
-    it_emi.save(out / "held_items_2d3d_emissive.png")
+    if not hands_only:
+        it_alb.save(out / "held_items_2d3d_albedo.png")
+        it_nrm.save(out / "held_items_2d3d_normal.png")
+        it_emi.save(out / "held_items_2d3d_emissive.png")
+    else:
+        it_alb = Image.open(out / "held_items_2d3d_albedo.png").convert("RGBA")
+        it_nrm = Image.open(out / "held_items_2d3d_normal.png").convert("RGBA")
+        it_emi = Image.open(out / "held_items_2d3d_emissive.png").convert("RGBA")
 
     # ------------------------------------------------------------------
     # PART 2 & 3: MULTI-ANGLE x 4-POSTURE x 7-SKIN 2D3D ARM CARRY & GRIP SHEETS!
@@ -6775,6 +7163,14 @@ def bake_2d3d_held_items_and_hands() -> dict[str, dict[str, Image.Image]]:
                 b_back.add_faceted_icosphere(palm, (6.0, 4.4, 5.2), 1, pid_base, detail=2, jitter=0.0)
                 b_front.add_faceted_prism((-8.0 + s_x * 8.0, -2.6, 2.2), (-8.0 + s_x * 3.8, -3.5, 3.0), 2.25, 2.05, 8, 1, pid_base + 10)
                 b_front.add_faceted_icosphere((-8.0 + s_x * 3.8, -3.5, 3.0), (2.15, 2.00, 2.10), 1, pid_base + 10, detail=1, jitter=0.0)
+            elif skin_key == "hero_propeller_hamster":
+                # Pastel-lime backpack strap shoulder -> chubby warm cream-peach mochi hamster arms & paws!
+                b_back.add_faceted_prism(sh, mid, 10.6, 8.0, 10, 2, pid_base)
+                b_back.add_faceted_prism(mid, palm, 8.0, 6.2, 10, 1, pid_base)
+                b_back.add_faceted_icosphere(palm, (6.5, 4.6, 5.4), 1, pid_base, detail=2, jitter=0.0)
+                b_back.add_faceted_icosphere((-8.0 + s_x * 5.8, -2.6, 3.1), (2.8, 1.8, 1.4), 3, pid_base, detail=1, jitter=0.0)
+                b_front.add_faceted_prism((-8.0 + s_x * 8.2, -2.6, 2.2), (-8.0 + s_x * 3.8, -3.5, 3.0), 2.30, 2.08, 8, 1, pid_base + 10)
+                b_front.add_faceted_icosphere((-8.0 + s_x * 3.8, -3.5, 3.0), (2.20, 2.02, 2.10), 1, pid_base + 10, detail=1, jitter=0.0)
 
     def _build_tp_multi_angle(
         b_back: OrthoPixelBuffer,
@@ -6848,6 +7244,12 @@ def bake_2d3d_held_items_and_hands() -> dict[str, dict[str, Image.Image]]:
             # Stubby marshmallow-white chibi stick-arm & round white ball hand (seamless part_id=10)!
             s_len, sh_y0, r_arm, r_wri = 5.6, 2.0, 2.35, 2.15
             m_up, m_lo, m_hand, m_pad = 1, 1, 1, 2
+            p_up, p_lo, p_hand = 10, 10, 10
+            is_plush = True
+        elif skin_key == "hero_propeller_hamster":
+            # Pastel-lime backpack strap shoulder (2) -> chubby warm cream-peach hamster paw (1)!
+            s_len, sh_y0, r_arm, r_wri = 5.6, 2.0, 2.85, 2.55
+            m_up, m_lo, m_hand, m_pad = 2, 1, 1, 3
             p_up, p_lo, p_hand = 10, 10, 10
             is_plush = True
         else:  # hero_vanguard
@@ -7508,6 +7910,47 @@ def bake_2d3d_held_items_and_hands() -> dict[str, dict[str, Image.Image]]:
         9, "hero_lollipop_kid", {1: r_lolli_white_h, 2: r_lolli_blush_h},
         set(), {1}, (20, 18, 28),
         _lolli_fp_tb, _lolli_fp_tf, _lolli_fp_rb, _lolli_fp_rf, _lolli_fp_cb, _lolli_fp_cf,
+    )
+
+    # Skin 10: Propeller-Cap Mochi Hamster (warm cream-peach plush arm + pastel-lime backpack strap shoulder!)
+    r_pham_cream_h = make_6tone_ramp("#b8916b", "#d4ae84", "#e8c89e", "#f7deb9", "#ffeed4", "#fffaf0")
+    r_pham_lime_h = make_6tone_ramp("#567038", "#7d9c56", "#a6c478", "#c8e39a", "#dff2b8", "#f2fce0")
+    r_pham_pink_h = make_6tone_ramp("#b85866", "#d97885", "#f29aa4", "#ffbec6", "#ffdce0", "#fff4f6")
+
+    def _pham_fp_tb(b: OrthoPixelBuffer) -> None:
+        b.add_faceted_prism((46.0, -54.0, 5.4), (16.2, -23.0, 0.9), 10.4, 8.0, 10, 2, 10)
+        b.add_faceted_prism((16.2, -23.0, 0.9), _fp_pt(3.8, -5.2, -1.6), 8.0, 6.2, 10, 1, 10)
+        b.add_faceted_icosphere(_fp_pt(0.6, -1.0, -1.4), (6.5, 5.6, 5.2), 1, 10, detail=2, jitter=0.0, local_rot=R_fp_grip)
+
+    def _pham_fp_tf(b: OrthoPixelBuffer) -> None:
+        for fi, fy in enumerate((2.8, 0.7, -1.3, -3.2)):
+            b.add_faceted_prism(_fp_pt(-3.5, fy, 1.4), _fp_pt(3.3, fy - 0.1, 1.8), 1.72, 1.60, 8, 1, 20 + fi)
+        b.add_faceted_prism(_fp_pt(-4.4, 4.2, 2.0), _fp_pt(0.8, 3.6, 2.9), 1.92, 1.66, 8, 1, 25)
+
+    def _pham_fp_rb(b: OrthoPixelBuffer) -> None:
+        b.add_faceted_prism((46.0, -52.0, 5.2), (16.4, -22.2, 0.9), 10.4, 8.0, 10, 2, 10)
+        b.add_faceted_prism((16.4, -22.2, 0.9), _fp_raise_pt(3.8, -5.0, -1.7), 8.0, 6.2, 10, 1, 10)
+        b.add_faceted_icosphere(_fp_raise_pt(0.8, -0.8, -1.5), (6.4, 5.5, 5.1), 1, 10, detail=2, jitter=0.0, local_rot=R_fp_raised)
+
+    def _pham_fp_rf(b: OrthoPixelBuffer) -> None:
+        for fi, fy in enumerate((2.7, 0.6, -1.4, -3.3)):
+            b.add_faceted_prism(_fp_raise_pt(-3.4, fy, 1.3), _fp_raise_pt(3.2, fy - 0.1, 1.7), 1.70, 1.58, 8, 1, 20 + fi)
+        b.add_faceted_prism(_fp_raise_pt(-4.4, 4.2, 1.9), _fp_raise_pt(0.8, 3.6, 2.8), 1.88, 1.64, 8, 1, 25)
+
+    def _pham_fp_cb(b: OrthoPixelBuffer) -> None:
+        b.add_faceted_prism((46.0, -54.0, 5.4), (15.8, -22.6, 0.9), 10.4, 8.0, 10, 2, 10)
+        b.add_faceted_prism((15.8, -22.6, 0.9), _fp_carry_pt(4.2, -3.2, -1.6), 8.0, 6.2, 10, 1, 10)
+        b.add_faceted_icosphere(_fp_carry_pt(0.0, -2.2, -1.4), (9.4, 4.6, 5.8), 1, 10, detail=2, jitter=0.0, local_rot=R_fp_carry)
+
+    def _pham_fp_cf(b: OrthoPixelBuffer) -> None:
+        b.add_faceted_prism(_fp_carry_pt(-7.4, -1.4, 2.0), _fp_carry_pt(-1.6, -2.4, 3.0), 2.20, 1.98, 8, 1, 25)
+        b.add_faceted_icosphere(_fp_carry_pt(-1.6, -2.4, 3.0), (2.10, 1.94, 2.04), 1, 25, detail=1, jitter=0.0, local_rot=R_fp_carry)
+        b.add_faceted_icosphere(_fp_carry_pt(3.6, -2.8, 2.4), (2.25, 1.98, 2.08), 1, 26, detail=1, jitter=0.0, local_rot=R_fp_carry)
+
+    _bake_skin_all_angles(
+        10, "hero_propeller_hamster", {1: r_pham_cream_h, 2: r_pham_lime_h, 3: r_pham_pink_h},
+        set(), {1, 2}, (26, 20, 26),
+        _pham_fp_tb, _pham_fp_tf, _pham_fp_rb, _pham_fp_rf, _pham_fp_cb, _pham_fp_cf,
     )
 
     fp_alb.save(out / "fp_hands_2d3d_albedo.png")
@@ -10211,7 +10654,7 @@ if __name__ == "__main__":
     elif "--only-lollipop-kid" in sys.argv:
         t_lk0 = time.perf_counter()
         lk_sh, lk_prop = bake_hero_lollipop_kid()
-        held_lk = bake_2d3d_held_items_and_hands()
+        held_lk = bake_2d3d_held_items_and_hands(hands_only=True)
         render_held_tools_qa_board(held_lk).save(EXPORTS / "turnaround_held_tools_2d3d.png")
         lk_prev = _composite_lollipop_kid_preview_sheets(lk_sh, lk_prop)
         b_lk = render_multipitch_turnaround_board(
@@ -10220,7 +10663,20 @@ if __name__ == "__main__":
             title="LOLLIPOP PROPELLER KID (24-VIEW: TOP +28° / LEVEL +8.5° / LOW -16° + SPINNING PROPELLER)",
         )
         b_lk.save(EXPORTS / "turnaround_hero_lollipop_kid.png")
-        print(f"[Terraria3D] Baked Lollipop Propeller Kid (24-view 16x24 + 8x3 Spinning Propeller) & 10-skin TP/FP hands in {time.perf_counter() - t_lk0:.2f}s!")
+        print(f"[Terraria3D] Baked Lollipop Propeller Kid (24-view 16x24 + 8x3 Spinning Propeller) & 11-skin TP/FP hands in {time.perf_counter() - t_lk0:.2f}s!")
+    elif "--only-propeller-hamster" in sys.argv:
+        t_ph0 = time.perf_counter()
+        ph_sh, ph_prop = bake_hero_propeller_hamster()
+        held_ph = bake_2d3d_held_items_and_hands(hands_only=True)
+        render_held_tools_qa_board(held_ph).save(EXPORTS / "turnaround_held_tools_2d3d.png")
+        ph_prev = _composite_lollipop_kid_preview_sheets(ph_sh, ph_prop)
+        b_ph = render_multipitch_turnaround_board(
+            ph_prev["albedo"], ph_prev["emissive"], ph_prev["normal"],
+            64, 64, scale=3,
+            title="PROPELLER-CAP MOCHI HAMSTER (24-VIEW: TOP +28° / LEVEL +8.5° / LOW -16° + 3-BLADE YELLOW PROPELLER)",
+        )
+        b_ph.save(EXPORTS / "turnaround_hero_propeller_hamster.png")
+        print(f"[Terraria3D] Baked Propeller-Cap Mochi Hamster (24-view 16x24 + 8x3 3-Blade Yellow Propeller) & 11-skin TP/FP hands in {time.perf_counter() - t_ph0:.2f}s!")
     elif "--only-terraprisma" in sys.argv:
         t_tp0 = time.perf_counter()
         bake_all_lowpoly_3d_items()

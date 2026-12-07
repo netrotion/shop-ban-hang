@@ -2249,7 +2249,8 @@ def render_qa_showcase(
             cy = gy + 16
             dr.rectangle((cx, cy, cx + 97, cy + 97), fill=(36, 40, 58, 255), outline=(86, 94, 124, 255))
             if bi < 4:
-                rr = bi * 6 + base_r
+                ext_base_rows = max(6, ext_alb.height // (4 * 48))
+                rr = bi * ext_base_rows + base_r
                 crop = ext_alb.crop((col_i * 48, rr * 48, (col_i + 1) * 48, (rr + 1) * 48))
             elif bi == 4:
                 crop = ext_nrm.crop((col_i * 48, base_r * 48, (col_i + 1) * 48, (base_r + 1) * 48))

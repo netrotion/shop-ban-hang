@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-08 01:35:09",
+  "updated_at": "2026-12-08 03:07:28",
   "vault_path": "D:\\LEVIETHUNG\\SOURCE CODE\\terraria3d\\vault",
   "summary": {
-    "total_nodes": 330,
-    "total_edges": 3679,
+    "total_nodes": 332,
+    "total_edges": 3694,
     "counts_by_type": {
       "hub": 4,
-      "hero": 11,
-      "item": 119,
+      "hero": 12,
+      "item": 120,
       "recipe": 95,
       "resource_node": 8,
       "station": 4,
@@ -20,7 +20,7 @@
       "dungeon": 12
     },
     "broken_links_count": 0,
-    "in_sync": true
+    "in_sync": false
   },
   "nodes": {
     "00-MOC-Gameplay-Graph": {
@@ -141,6 +141,7 @@
         "hero_courage_eggplant",
         "hero_hachiware",
         "hero_lollipop_kid",
+        "hero_propeller_hamster",
         "hero_purin",
         "hero_tapi_potato",
         "hero_unicorn",
@@ -215,6 +216,7 @@
         "skin_courage_eggplant",
         "skin_hachiware",
         "skin_lollipop_kid",
+        "skin_propeller_hamster",
         "skin_purin",
         "skin_tapi_potato",
         "skin_unicorn",
@@ -378,6 +380,7 @@
         "hero_courage_eggplant",
         "hero_hachiware",
         "hero_lollipop_kid",
+        "hero_propeller_hamster",
         "hero_purin",
         "hero_tapi_potato",
         "hero_unicorn",
@@ -545,6 +548,7 @@
         "skin_courage_eggplant",
         "skin_hachiware",
         "skin_lollipop_kid",
+        "skin_propeller_hamster",
         "skin_purin",
         "skin_tapi_potato",
         "skin_unicorn",
@@ -783,6 +787,7 @@
         "hero_courage_eggplant",
         "hero_hachiware",
         "hero_lollipop_kid",
+        "hero_propeller_hamster",
         "hero_purin",
         "hero_tapi_potato",
         "hero_unicorn",
@@ -914,8 +919,40 @@
       ],
       "in": [
         "00-MOC-Gameplay-Graph",
+        "hero_propeller_hamster",
         "skin_lollipop_kid",
         "weapon_rainbow_lollipop"
+      ]
+    },
+    "hero_propeller_hamster": {
+      "id": "hero_propeller_hamster",
+      "name": "Bé Hamster Chong Chóng Kẹo Hồng (8-Dir)",
+      "type": "hero",
+      "path": "01-Heroes/hero_propeller_hamster.md",
+      "tags": [
+        "hero"
+      ],
+      "desc": "",
+      "stats": {},
+      "code_refs": [
+        "scripts/entities/player_2d3d.gd",
+        "scripts/entities/held_item_2d3d.gd",
+        "scripts/multiplayer/peer_player_2d3d.gd",
+        "tools/bake_game_assets.py"
+      ],
+      "out": [
+        "00-MOC-Gameplay-Graph",
+        "companion_gemini",
+        "hero_lollipop_kid",
+        "skill_dash",
+        "skin_propeller_hamster",
+        "sys_combat_and_physics",
+        "vfx_slash_arc",
+        "vfx_transform_burst"
+      ],
+      "in": [
+        "00-MOC-Gameplay-Graph",
+        "skin_propeller_hamster"
       ]
     },
     "hero_purin": {
@@ -3413,6 +3450,37 @@
         "00-MOC-Gameplay-Graph",
         "hero_lollipop_kid",
         "weapon_rainbow_lollipop"
+      ]
+    },
+    "skin_propeller_hamster": {
+      "id": "skin_propeller_hamster",
+      "name": "Bùa Hamster Chong Chóng Kẹo Hồng (8-Dir)",
+      "type": "item",
+      "path": "02-Items/Armor-Skins/skin_propeller_hamster.md",
+      "tags": [
+        "item",
+        "item/skin"
+      ],
+      "desc": "Chuột phải để hóa thân Bé Hamster Chong Chóng Kẹo Hồng 24 góc nhìn (chong chóng 3 cánh vàng trên mũ tự quay mượt khi di chuyển)!",
+      "stats": {
+        "kind": "skin_propeller_hamster",
+        "tier": 0
+      },
+      "code_refs": [
+        "scripts/core/game_data.gd",
+        "scripts/entities/player_2d3d.gd",
+        "scripts/entities/held_item_2d3d.gd",
+        "scripts/main_game.gd"
+      ],
+      "out": [
+        "00-MOC-Gameplay-Graph",
+        "hero_propeller_hamster",
+        "sys_crafting_and_inventory",
+        "vfx_transform_burst"
+      ],
+      "in": [
+        "00-MOC-Gameplay-Graph",
+        "hero_propeller_hamster"
       ]
     },
     "skin_purin": {
@@ -10658,9 +10726,9 @@
       ],
       "desc": "",
       "stats": {
-        "max_hp": 22000,
-        "touch_damage": 38,
-        "move_speed": 13.8
+        "max_hp": 28000,
+        "touch_damage": 46,
+        "move_speed": 19.5
       },
       "code_refs": [
         "tools/bake_final_boss_nihilus.py",
@@ -11807,6 +11875,7 @@
         "hero_courage_eggplant",
         "hero_hachiware",
         "hero_lollipop_kid",
+        "hero_propeller_hamster",
         "hero_purin",
         "hero_tapi_potato",
         "hero_unicorn",
@@ -12481,6 +12550,7 @@
         "hero_courage_eggplant",
         "hero_hachiware",
         "hero_lollipop_kid",
+        "hero_propeller_hamster",
         "hero_purin",
         "hero_tapi_potato",
         "hero_unicorn",
@@ -12672,11 +12742,13 @@
         "decisions-log",
         "hero_courage_eggplant",
         "hero_lollipop_kid",
+        "hero_propeller_hamster",
         "hero_tapi_potato",
         "skin_chiikawa",
         "skin_courage_eggplant",
         "skin_hachiware",
         "skin_lollipop_kid",
+        "skin_propeller_hamster",
         "skin_purin",
         "skin_tapi_potato",
         "skin_unicorn",
@@ -13249,6 +13321,7 @@
         "hero_courage_eggplant",
         "hero_hachiware",
         "hero_lollipop_kid",
+        "hero_propeller_hamster",
         "hero_purin",
         "hero_tapi_potato",
         "hero_unicorn",
@@ -13530,6 +13603,7 @@
         "skin_courage_eggplant",
         "skin_hachiware",
         "skin_lollipop_kid",
+        "skin_propeller_hamster",
         "skin_purin",
         "skin_tapi_potato",
         "skin_unicorn",

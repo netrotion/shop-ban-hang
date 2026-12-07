@@ -6,9 +6,9 @@ boss_category: event
 event_order: 8
 campaign_mode: mode_3_hardmode
 status: implemented
-max_hp: 22000
-touch_damage: 38
-move_speed: 13.8
+max_hp: 28000
+touch_damage: 46
+move_speed: 19.5
 summon_item: item_sigil_nihilus
 drops:
 - scepter_nihilus_apocalypse
@@ -53,20 +53,21 @@ code_refs:
 # Đấng Hư Vô Nihilus [FINAL BOSS THỬ NGHIỆM] (`boss_x0_nihilus_abyssal_apocalypse`)
 
 > **Phân loại**: *Final Boss Thử Nghiệm Khổng Lồ Đa Bộ Phận (`X0` — Boss thứ 20)*  
-> **Giai đoạn đề xuất**: [[mode_3_hardmode]] (Endgame / Sandbox Thử Nghiệm) · **HP Tổng**: `22000 HP`  
+> **Giai đoạn đề xuất**: [[mode_3_hardmode]] (Endgame / Sandbox Thử Nghiệm) · **HP Tổng**: `28000 HP`  
 > **Vật phẩm triệu hồi**: [[item_sigil_nihilus]] (chế tạo qua [[recipe_sigil_nihilus]] tại [[station_altar]], hoặc gọi trực tiếp qua `[B]` / Bestiary / AI)  
 > **Lãnh địa bầu trời**: `Vực Thẳm Hư Vô Nhật Thực Tuyệt Vọng (Nihilus)` · **Nhạc nền**: `bgm_boss_nihilus_apocalypse.wav` ([[sys_adaptive_soundtrack_bgm]])
 
 ## 1. Cấu Trúc Giải Phẫu 24 Góc Nhìn (8 Yaw × 3 Pitch) · Thân Nhà Thờ Gothic Cũ + 4 Tầng Cánh Mới + 4 Tay Xương Xoay Khớp + Đầu Lâu Giải Phẫu
 Nihilus là thực thể siêu khổng lồ **24 góc nhìn 360° (`vframes = 24`, `forced_row = -1` đồng bộ góc xoay như 19 boss khác)** trên toàn bộ thân, đầu, 4 bàn tay xương, lõi ngực và 4 Oán Linh Bất Tử (**Thân Giáo Đường Hắc Diện Thạch–Vàng cổ điển với áo choàng rách tầng, 6 cặp xương sườn Gothic, giáp vai chóp nhọn & vòng Nhật Thực ở mặt trước kết hợp 4 tầng cánh Thiên Thần–Ác Quỷ gắn phía sau lưng `28.5m × 22.8m`**, `quad_y = 9.8m`, `16×24` khung `256×208` px; **Đầu Tử Thần Trùm Mũ Viền Vàng với hộp sọ người chuẩn giải phẫu sắc nét** `7.4m × 7.4m`; **4 Khớp Nối Cánh Tay Xương X-Quang 2 Đoạn Vai→Khuỷu→Cổ Tay** đồng bộ hướng xoay cổ tay tự nhiên cho cả 4 bàn tay):
-1. **Tả Hạ Thủ Xiềng Xích (`TẢ HẠ THỦ`, `9.2m × 9.2m`, `3600 HP`, `boss_x0_nihilus_hand_ll`)**: Bàn tay xương X-Quang bọc thịt hư vô xanh đậm mod **Còng Cổ Tay Rune Tím, Xích Treo & Nhãn Xích Tâm Bàn Tay**. Khi bị phá hủy → sinh **Oán Linh Xiềng Xích Bất Tử (`nihilus_hand_wraith_0`)** truy sát người chơi gần nhất và spam Cầu Xích dẫn đường + Cầu Hố Đen hút 3D!
-2. **Hữu Hạ Thủ Lưỡi Hái (`HỮU HẠ THỦ`, `9.2m × 9.2m`, `3600 HP`, `boss_x0_nihilus_hand_lr`)**: Bàn tay xương X-Quang mod **Móng Lưỡi Hái Đỏ Thẫm, Vây Dao Cắt Không Gian & Nhãn Xẻ Không Gian**. Khi bị phá hủy → sinh **Oán Linh Lưỡi Hái Bất Tử (`nihilus_hand_wraith_1`)** spam Lưỡi Hái Boomerang + Tia Cắt Chéo 3D!
-3. **Tả Thượng Thủ Ác Mộng (`TẢ THƯỢNG THỦ`, `8.8m × 8.8m`, `3600 HP`, `boss_x0_nihilus_hand_ul`)**: Bàn tay xương X-Quang mod **Vòng Lư Hương Hồn Hỏa Ngọc Bích & Gai Xương Cổ Tay**. Khi bị phá hủy → sinh **Oán Linh Ác Mộng Bất Tử (`nihilus_hand_wraith_2`)** spam Xoắn Ốc Hồn Cầu + Cột Ấn Chống Bay `10.5m`!
-4. **Hữu Thượng Thủ Thời Không (`HỮU THƯỢNG THỦ`, `8.8m × 8.8m`, `3600 HP`, `boss_x0_nihilus_hand_ur`)**: Bàn tay xương X-Quang mod **Vòng Bánh Răng Thiên Văn Vàng-Lam & Khớp Thời Không**. Khi bị phá hủy → sinh **Oán Linh Thời Không Bất Tử (`nihilus_hand_wraith_3`)** spam Đạn Tạm Dừng Bắn Tỉa + Tiểu Tử Quang Pixel Quét 3D!
-5. **Lõi Chính Tâm Ngực (`LÕI CHÍNH` / `★LÕI`, `8.2m × 8.2m`, `7600 HP`, `boss_x0_nihilus_core`)**: **KHÓA TUYỆT ĐỐI (`🔒 PHÁ 4 TAY TRƯỚC!`)** — miễn nhiễm 100% sát thương cho tới khi **cả 4/4 Tay Xương Lõi Phụ bị đánh bại**! Khi cả 4 tay gãy, Lõi Chính phơi bày vào Pha 4; chỉ khi hạ gục Lõi Chính thì cả 4 Oán Linh Bất Tử mới bị hút sập và tan biến cùng boss!
+1. **Tả Hạ Thủ Xiềng Xích (`TẢ HẠ THỦ`, `9.2m × 9.2m`, `4600 HP`, `boss_x0_nihilus_hand_ll`)**: Bàn tay xương X-Quang bọc thịt hư vô xanh đậm mod **Còng Cổ Tay Rune Tím, Xích Treo & Nhãn Xích Tâm Bàn Tay**. Khi bị phá hủy → sinh **Oán Linh Xiềng Xích Bất Tử (`nihilus_hand_wraith_0`)** truy sát người chơi gần nhất ở tốc độ `16.2 m/s` và spam Cầu Xích dẫn đường + Cầu Hố Đen hút 3D!
+2. **Hữu Hạ Thủ Lưỡi Hái (`HỮU HẠ THỦ`, `9.2m × 9.2m`, `4600 HP`, `boss_x0_nihilus_hand_lr`)**: Bàn tay xương X-Quang mod **Móng Lưỡi Hái Đỏ Thẫm, Vây Dao Cắt Không Gian & Nhãn Xẻ Không Gian**. Khi bị phá hủy → sinh **Oán Linh Lưỡi Hái Bất Tử (`nihilus_hand_wraith_1`)** truy sát `17.8 m/s`, spam Lưỡi Hái Boomerang siêu tốc + Tia Cắt Chéo 3D!
+3. **Tả Thượng Thủ Ác Mộng (`TẢ THƯỢNG THỦ`, `8.8m × 8.8m`, `4600 HP`, `boss_x0_nihilus_hand_ul`)**: Bàn tay xương X-Quang mod **Vòng Lư Hương Hồn Hỏa Ngọc Bích & Gai Xương Cổ Tay**. Khi bị phá hủy → sinh **Oán Linh Ác Mộng Bất Tử (`nihilus_hand_wraith_2`)** truy sát `15.6 m/s`, spam Xoắn Ốc 8 Hồn Cầu + Cột Ấn Chống Bay `10.5m`!
+4. **Hữu Thượng Thủ Thời Không (`HỮU THƯỢNG THỦ`, `8.8m × 8.8m`, `4600 HP`, `boss_x0_nihilus_hand_ur`)**: Bàn tay xương X-Quang mod **Vòng Bánh Răng Thiên Văn Vàng-Lam & Khớp Thời Không**. Khi bị phá hủy → sinh **Oán Linh Thời Không Bất Tử (`nihilus_hand_wraith_3`)** truy sát `17.0 m/s`, spam Đạn Tạm Dừng Bắn Tỉa `34.5 m/s` + Tiểu Tử Quang Pixel Quét 3D!
+5. **Lõi Chính Tâm Ngực (`LÕI CHÍNH` / `★LÕI`, `8.2m × 8.2m`, `9600 HP`, `boss_x0_nihilus_core`)**: **KHÓA TUYỆT ĐỐI (`🔒 PHÁ 4 TAY TRƯỚC!`)** — miễn nhiễm 100% sát thương cho tới khi **cả 4/4 Tay Xương Lõi Phụ bị đánh bại**! Khi cả 4 tay gãy, Lõi Chính phơi bày vào Pha 4; chỉ khi hạ gục Lõi Chính thì cả 4 Oán Linh Bất Tử mới bị hút sập và tan biến cùng boss!
 
-### Cơ Chế Bay 3D Siêu Tốc, Hoạt Ảnh Xuất Hiện & Sụp Đổ Thân Thể
-- **Bay 3D Tốc Độ Cao**: `13.8 → 23.5 m/s` theo 4 pha, tự động nâng/hạ độ cao `1.6m–14.5m` bám theo người chơi bay cánh, kết hợp chiêu **Lướt Siêu Thanh Không Trung (`AERIAL_BLITZ`, `30.0 m/s`)** để lại chuỗi tàn ảnh Pixel 2D3D.
+### Cơ Chế Bay 3D Siêu Tốc, Nhịp Ra Đòn Dồn Dập, Hoạt Ảnh Xuất Hiện & Sụp Đổ Thân Thể
+- **Bay 3D Siêu Tốc & Áp Sát Cực Nhanh**: `19.5 → 32.0 m/s` theo 4 pha (`+40%` tốc bay & bám trục Y `1.6m–14.5m`), kết hợp chiêu **Lướt Siêu Thanh Không Trung (`AERIAL_BLITZ`, `42.0 m/s`, kích hoạt sau mỗi chu kỳ áp sát)** để lại chuỗi tàn ảnh Pixel 2D3D dày đặc.
+- **Tốc Độ Ra Đòn & Tốc Độ Chiêu Cường Hóa**: Nhịp tung chiêu `pace 0.68 → 0.36` (Pha 1–4), rút ngắn ~`35%` thời gian tụ lực/nghỉ giữa các loạt đòn, tăng `+34% → +56%` vận tốc đạn/kỹ năng cho cả 14 chế độ quỹ đạo 3D, quét 4 Pháo Tử Quang nhanh gấp ~`1.5×–1.85×` và cường hóa toàn bộ 4 Oán Linh Bất Tử (`15.6–17.8 m/s`, hồi chiêu `1.10–1.45s`).
 - **Hoạt Ảnh Xuất Hiện (`SPAWN_INTRO`, `2.25s`)**: Giáng lâm từ độ cao `17.5m` trong kén cánh cuộn chặt trên Ấn Nhật Thực `11m` → bùng nổ bung 10 cánh & 4 tay xương kèm gầm rú → 4 tia phong ấn tím-vàng khóa Lõi Chính.
 - **Hoạt Ảnh Sụp Đổ Khi Bại Trận (`4.20s` 4 Hồi)**: Vỡ Lõi Chính & hút nổ 4 Oán Linh Bất Tử → 4 chuỗi đốt sống đứt rời lần lượt làm 4 bàn tay xương rơi đập xuống mặt đất → thân 30m nghiêng gãy (`col 15`) rơi sập xuống đấu trường tạo song sóng chấn động `28m` → tan rã bùng nổ 3 tầng Siêu Tân Tinh Pixel 2D3D!
 

@@ -1307,6 +1307,13 @@ const ITEMS: Dictionary = {
 		"glow": Color(1.00, 0.56, 0.76),
 		"desc": "Kẹo mút xoáy 5 sắc màu! Đặc biệt khi Bé Chong Chóng Kẹo Mút cầm: hóa Kẹo Khổng Lồ x1.45 sát thương, quạt 5 lốc kẹo cầu vồng & hồi máu!",
 	},
+	"skin_propeller_hamster": {
+		"name": "Bùa Hamster Chong Chóng Kẹo Hồng (8-Dir)",
+		"kind": "skin_propeller_hamster",
+		"icon": "res://assets/items/skin_propeller_hamster.png",
+		"glow": Color(1.00, 0.62, 0.72),
+		"desc": "Chuột phải để hóa thân Bé Hamster Chong Chóng Kẹo Hồng 24 góc nhìn (chong chóng 3 cánh vàng trên mũ tự quay mượt khi di chuyển)!",
+	},
 }
 
 const RECIPES: Array = [

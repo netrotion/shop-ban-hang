@@ -134,17 +134,17 @@ def render_master_overhaul_sheet(
     EXPORTS.mkdir(parents=True, exist_ok=True)
     bw = 1620
     # Sec 1: 48 base + 2 legacy = 50 icons -> 12 cols x 5 rows @ 122px = 610px
-    # Sec 2: 72 ext slots -> 12 cols x 6 rows @ 122px = 732px
+    # Sec 2: 73 ext slots -> 12 cols x 7 rows @ 122px = 854px
     # Sec 3: 8 sample items (4 base + 4 ext) x 6 views -> 4 rows @ 132px = 528px
     # Sec 4: 12 UI icons -> 1 row @ 140px
-    bh = 2160
+    bh = 2290
     board = Image.new("RGBA", (bw, bh), (24, 26, 40, 255))
     dr = ImageDraw.Draw(board)
 
     dr.rectangle((0, 0, bw, 44), fill=(16, 18, 30, 255))
     dr.text(
         (24, 14),
-        "AETHERFALL 3D2D - COMPLETE 119-ITEM HIGH-DETAIL PIXEL-PBR OVERHAUL (121 ICONS 32x32 + 48 BASE & 72 EXT 4-ANGLE 48x48 ATLASES + 12 UI 24x24)",
+        "AETHERFALL 3D2D - COMPLETE 120-ITEM HIGH-DETAIL PIXEL-PBR OVERHAUL (122 ICONS 32x32 + 48 BASE & 73 EXT 4-ANGLE 48x48 ATLASES + 12 UI 24x24)",
         fill=(255, 232, 158, 255),
     )
 
@@ -168,10 +168,10 @@ def render_master_overhaul_sheet(
         board.alpha_composite(im.resize((96, 96), Image.Resampling.NEAREST), (x0 + 1, y0 + 1))
         dr.text((x0, y0 + 102), f"{tag}:{iid[:13]}", fill=(224, 232, 248, 255))
 
-    # --- SECTION 2: ALL 72 EXT ITEMS ---
+    # --- SECTION 2: ALL 73 EXT ITEMS ---
     y_s2 = y_s1 + 22 + 5 * ch + 12
-    dr.text((24, y_s2), "2) 10-CLASS WEAPONS, 9 BESPOKE ARMOR SETS, ACCESSORIES, ELIXIRS, ESSENCES & SPECIAL LOLLIPOP (#00..#71 @ 3x/2x):", fill=(255, 206, 148, 255))
-    for s in range(72):
+    dr.text((24, y_s2), "2) 10-CLASS WEAPONS, 9 BESPOKE ARMOR SETS, ACCESSORIES, ELIXIRS, ESSENCES, LOLLIPOP & HAMSTER CHARM (#00..#72 @ 3x/2x):", fill=(255, 206, 148, 255))
+    for s in range(73):
         r, c = divmod(s, cols)
         x0 = 24 + c * cw
         y0 = y_s2 + 22 + r * ch
@@ -187,7 +187,7 @@ def render_master_overhaul_sheet(
         dr.text((x0, y0 + 102), f"{s:02d}:{iid[:14]}", fill=(224, 232, 248, 255))
 
     # --- SECTION 3: 8 HEROIC 4-ANGLE HELD SAMPLES (BASE + EXT + NRM + EMI) ---
-    y_s3 = y_s2 + 22 + 6 * ch + 14
+    y_s3 = y_s2 + 22 + 7 * ch + 14
     dr.text((24, y_s3), "3) 4-ANGLE 3D HELD ATLAS VERIFICATION (B0:FRONT | B1:SIDE | B2:TOP +28 | B3:LOW -16 | B0:3D NORMAL | B0:HDR EMISSIVE):", fill=(168, 214, 255, 255))
     samples = [
         ("base", 5, "sword_bloodmoon"),
@@ -212,7 +212,8 @@ def render_master_overhaul_sheet(
             cy = gy + 16
             dr.rectangle((cx, cy, cx + 97, cy + 97), fill=(34, 38, 56, 255), outline=(86, 94, 124, 255))
             if bi < 4:
-                rr = bi * 6 + base_r
+                a_base_rows = 6 if atl == "base" else 7
+                rr = bi * a_base_rows + base_r
                 crop = alb_s.crop((col_i * 48, rr * 48, (col_i + 1) * 48, (rr + 1) * 48))
             elif bi == 4:
                 crop = nrm_s.crop((col_i * 48, base_r * 48, (col_i + 1) * 48, (base_r + 1) * 48))
@@ -257,7 +258,7 @@ def run_overhaul_bake() -> None:
     base_slots = sorted(s["slot"] for s in specs if s.get("atlas") == "base")
     ext_slots = sorted(s["slot"] for s in specs if s.get("atlas") == "ext")
     assert base_slots == list(range(48)), f"Base atlas slots mismatch: got {len(base_slots)} slots -> {base_slots}"
-    assert ext_slots == list(range(72)), f"Ext atlas slots mismatch: got {len(ext_slots)} slots -> {ext_slots}"
+    assert ext_slots == list(range(73)), f"Ext atlas slots mismatch: got {len(ext_slots)} slots -> {ext_slots}"
 
     # Parallel bake across CPU cores
     n_workers = max(1, min(os.cpu_count() or 4, 8))
@@ -270,9 +271,9 @@ def run_overhaul_bake() -> None:
     base_nrm = Image.new("RGBA", (8 * 48, 24 * 48), (128, 128, 255, 0))
     base_emi = Image.new("RGBA", (8 * 48, 24 * 48), (0, 0, 0, 0))
 
-    ext_alb = Image.new("RGBA", (12 * 48, 24 * 48), (0, 0, 0, 0))
-    ext_nrm = Image.new("RGBA", (12 * 48, 24 * 48), (128, 128, 255, 0))
-    ext_emi = Image.new("RGBA", (12 * 48, 24 * 48), (0, 0, 0, 0))
+    ext_alb = Image.new("RGBA", (12 * 48, 28 * 48), (0, 0, 0, 0))
+    ext_nrm = Image.new("RGBA", (12 * 48, 28 * 48), (128, 128, 255, 0))
+    ext_emi = Image.new("RGBA", (12 * 48, 28 * 48), (0, 0, 0, 0))
 
     base_icon_by_slot: dict[int, tuple[str, Image.Image]] = {}
     ext_icon_by_slot: dict[int, tuple[str, Image.Image]] = {}
@@ -314,13 +315,14 @@ def run_overhaul_bake() -> None:
                 im_e = Image.frombytes("RGBA", (48, 48), eb)
                 if not _check_border_clean(im_a):
                     clip_errors.append(f"held:{atlas}#{slot}:{item_id}:b{bi}")
-                rr = bi * 6 + base_r
+                a_base_rows = 6 if atlas == "base" else 7
+                rr = bi * a_base_rows + base_r
                 tgt_a.paste(im_a, (col_i * 48, rr * 48))
                 tgt_n.paste(im_n, (col_i * 48, rr * 48))
                 tgt_e.paste(im_e, (col_i * 48, rr * 48))
 
     assert not clip_errors, f"Border clipping detected in {len(clip_errors)} cells: {clip_errors[:12]}"
-    assert saved_icons == 121, f"Expected 121 saved 32x32 icons, got {saved_icons}"
+    assert saved_icons == 122, f"Expected 122 saved 32x32 icons, got {saved_icons}"
 
     # Save 384x1152 base & 576x1152 ext 4-angle held atlases
     base_alb.save(items_dir / "held_items_2d3d_albedo.png")

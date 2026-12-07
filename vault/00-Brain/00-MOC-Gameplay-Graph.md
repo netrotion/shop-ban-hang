@@ -14,7 +14,7 @@ code_refs:
 
 # Bản Đồ Tri Thức Gameplay — Aetherfall: Terraria 3D2D
 
-> **Nguồn Chân Lý Duy Nhất (Single Source of Truth)** cho toàn bộ thiết kế gameplay, **10 Hệ Chiến Đấu (10 Classes)**, **119 Items**, **95 Công Thức**, kịch bản phá đảo 3 giai đoạn, 12 cổng hầm ngục, 6 NPC, 20 Boss (gồm Final Boss Thử Nghiệm 6 Bộ Phận X0 Nihilus) và kỹ năng 2D3D.
+> **Nguồn Chân Lý Duy Nhất (Single Source of Truth)** cho toàn bộ thiết kế gameplay, **10 Hệ Chiến Đấu (10 Classes)**, **120 Items**, **95 Công Thức**, kịch bản phá đảo 3 giai đoạn, 12 cổng hầm ngục, 6 NPC, 20 Boss (gồm Final Boss Thử Nghiệm 6 Bộ Phận X0 Nihilus) và kỹ năng 2D3D.
 
 ## 1. Kiến Trúc, Kịch Bản & Đồng Bộ
 - [[01-Architecture-and-Sync-Spec]] — Quy trình Graph-First, Quy tắc 24-View Đa Góc Nghiêng & lệnh sync
@@ -30,7 +30,7 @@ code_refs:
 
 ## 3. Dàn 6 NPC Tương Tác & Nhân Vật 8 Hướng (24-View)
 - **NPC Thánh Địa**: [[npc_elder_lumina]] · [[npc_bobo_merchant]] · [[npc_torin_blacksmith]] · [[npc_lyra_huntress]] · [[npc_mira_alchemist]] · [[npc_chronos_gatekeeper]]
-- **Nhân vật chơi được & Đồng hành**: [[hero_unicorn]] · [[hero_purin]] · [[hero_chiikawa]] · [[hero_hachiware]] · [[hero_usagi]] · [[hero_courage_eggplant]] · [[hero_tapi_potato]] · [[hero_lollipop_kid]] · [[hero_wanderer]] · [[hero_vanguard]] · [[companion_gemini]]
+- **Nhân vật chơi được & Đồng hành**: [[hero_unicorn]] · [[hero_purin]] · [[hero_chiikawa]] · [[hero_hachiware]] · [[hero_usagi]] · [[hero_courage_eggplant]] · [[hero_tapi_potato]] · [[hero_lollipop_kid]] · [[hero_propeller_hamster]] · [[hero_wanderer]] · [[hero_vanguard]] · [[companion_gemini]]
 
 ## 4. 12 Cổng Hầm Ngục Viễn Chinh (0% → 100% Boss Seal)
 - **Begin Journey**: [[dungeon_01_emerald_grove]] · [[dungeon_02_rusted_quarry]] · [[dungeon_03_whispering_catacombs]]
@@ -57,9 +57,9 @@ code_refs:
 - **Reaper (`reaper`)**: [[scythe_crypt_warden]] · [[scythe_samhain_harvester]]
 - **Chronomancer (`chronomancer`)**: [[orb_chrono_pendulum]] · [[scepter_omega_singularity]]
 
-## 7. 12 Bộ Giáp (36 Món), 16 Phụ Kiện, Nguyên Liệu & Tiêu Hao (119 Items Tổng)
+## 7. 12 Bộ Giáp (36 Món), 16 Phụ Kiện, Nguyên Liệu & Tiêu Hao (120 Items Tổng)
 - **Công cụ & Xây dựng**: [[pickaxe_copper]] · [[pickaxe_iron]] · [[pickaxe_aether]] · [[item_torch]] · [[item_workbench]] · [[item_furnace]] · [[item_brick]] · [[item_banner_frame]] · [[item_boss_idol]] · [[item_sigil_nihilus]] (rèn qua [[recipe_sigil_nihilus]])
-- **Skin Hóa Thân**: [[skin_purin]] · [[skin_unicorn]] · [[skin_chiikawa]] · [[skin_hachiware]] · [[skin_usagi]] · [[skin_courage_eggplant]] · [[skin_tapi_potato]] · [[skin_lollipop_kid]]
+- **Skin Hóa Thân**: [[skin_purin]] · [[skin_unicorn]] · [[skin_chiikawa]] · [[skin_hachiware]] · [[skin_usagi]] · [[skin_courage_eggplant]] · [[skin_tapi_potato]] · [[skin_lollipop_kid]] · [[skin_propeller_hamster]]
 - **Vật liệu & Tinh hoa Boss**: [[item_wood]] · [[item_stone]] · [[item_gel]] · [[item_lens]] · [[item_ore_copper]] · [[item_bar_copper]] · [[item_ore_iron]] · [[item_bar_iron]] · [[item_crystal_aether]] · [[item_ore_crimson]] · [[item_bar_aether]] · [[item_core_crimson]] · [[item_essence_nature]] · [[item_gear_chrono]] · [[item_soul_ectoplasm]] · [[item_shard_solar]]
 - **Tiêu hao & Nâng Trần HP**: [[item_potion_heal]] · [[item_potion_mana]] · [[item_elixir_fury]] · [[item_elixir_ironskin]] · [[item_crystal_heart]] · [[item_worldtree_fruit]]
 - **3 Bộ Giáp Cơ Bản**: [[helm_copper]]/[[chest_copper]]/[[greaves_copper]] · [[helm_vanguard]]/[[armor_vanguard]]/[[greaves_vanguard]] · [[helm_aether]]/[[chest_aether]]/[[greaves_aether]]

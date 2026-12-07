@@ -685,7 +685,7 @@ static var BOSSES: Dictionary = {
 		"hframes": 16, "vframes": 24,
 		"action_sheet_grid": Vector2i(16, 24),
 		"quad_size": Vector2(28.5, 22.8), "quad_y": 10.2, "hit_radius": 4.2,
-		"max_hp": 22000, "touch_damage": 38, "move_speed": 13.8, "hover_height": 2.4,
+		"max_hp": 28000, "touch_damage": 46, "move_speed": 19.5, "hover_height": 2.4,
 		"primary_color": Color("#ff2a68"), "secondary_color": Color("#9b4dff"),
 		"proj_sheet": "res://assets/vfx/boss_skills/vfx_boss_x0_nihilus_singularity_eye",
 		"sigil_tex": "res://assets/vfx/boss_skills/sigil_x0.png",

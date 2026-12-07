@@ -401,6 +401,10 @@ static func get_skin_vfx_colors(skin_id: String) -> Array[Color]:
 			return [Color("#f49ad8"), Color("#a8dcff")]
 		"hero_tapi_potato":
 			return [Color("#ff78b6"), Color("#fff0aa")]
+		"hero_lollipop_kid":
+			return [Color("#5ec8ff"), Color("#ffe470")]
+		"hero_propeller_hamster":
+			return [Color("#ff828b"), Color("#fae086")]
 		"hero_vanguard":
 			return [Color("#ff4864"), Color("#ffd268")]
 		_:
@@ -1410,6 +1414,11 @@ func _handle_right_click() -> void:
 		audio.play_sfx("craft", 0.12, -5.0)
 		trigger_hero_transformation_vfx("hero_lollipop_kid")
 		hud.show_toast("Đã đổi nhân vật -> " + player.get_hero_skin_label(), 2.2)
+	elif kind == "skin_propeller_hamster":
+		player.set_hero_skin("hero_propeller_hamster")
+		audio.play_sfx("craft", 0.12, -5.0)
+		trigger_hero_transformation_vfx("hero_propeller_hamster")
+		hud.show_toast("Đã đổi nhân vật -> " + player.get_hero_skin_label(), 2.2)
 	elif kind == "structure":
 		if Vector2(wp.x - player.pos3.x, wp.z - player.pos3.z).length() <= 6.0:
 			var st_id: String = String(info["struct_id"])
@@ -1804,7 +1813,7 @@ func _handle_left_click_hold() -> void:
 				audio.play_sfx("magic", 0.1, -5.0)
 	elif kind == "ranged":
 		_execute_class_weapon(id_s, info, aim_pack)
-	elif kind == "structure" or kind == "consumable" or kind == "summon_boss" or kind == "armor" or kind == "accessory" or kind == "skin_purin" or kind == "skin_unicorn" or kind == "skin_chiikawa" or kind == "skin_hachiware" or kind == "skin_usagi" or kind == "skin_courage_eggplant" or kind == "skin_tapi_potato" or kind == "skin_lollipop_kid":
+	elif kind == "structure" or kind == "consumable" or kind == "summon_boss" or kind == "armor" or kind == "accessory" or kind == "skin_purin" or kind == "skin_unicorn" or kind == "skin_chiikawa" or kind == "skin_hachiware" or kind == "skin_usagi" or kind == "skin_courage_eggplant" or kind == "skin_tapi_potato" or kind == "skin_lollipop_kid" or kind == "skin_propeller_hamster":
 		player.action_cd = 0.35
 		_handle_right_click()
 
@@ -5537,6 +5546,89 @@ func _tick_qa_capture() -> void:
 			if is_instance_valid(old_r58):
 				old_r58.queue_free()
 		qa_showcase_held.clear()
+		vfx.clear_transient_vfx()
+		# QA 59: Bé Hamster Chong Chóng Kẹo Hồng (hero_propeller_hamster, 24-View + 3-Blade Yellow Spinning Propeller + Side-by-Side Propeller Duo!)
+		player.set_hero_skin("hero_propeller_hamster")
+		player.set_hotbar_slot(0, "skin_propeller_hamster", 1)
+		player.set_hotbar_slot(1, "weapon_rainbow_lollipop", 1)
+		player.select_slot(0)
+		player.pos3 = Vector3(0.0, 0.0, 1.85)
+		player.position = player.pos3
+		player.vel3 = Vector3.ZERO
+		player.anim_state = "walk"
+		player.qa_force_propeller_spin = true
+		player.visual.facing_yaw = deg_to_rad(10.0)
+		var prop_sh59: Shader = load("res://shaders/char_2d3d_pbr.gdshader") as Shader
+		var ham_alb59: Texture2D = AssetLoader.load_png("res://assets/characters/prop_hat_propeller_hamster_albedo.png")
+		var ham_nrm59: Texture2D = AssetLoader.load_png("res://assets/characters/prop_hat_propeller_hamster_normal.png")
+		var ham_emi59: Texture2D = AssetLoader.load_png("res://assets/characters/prop_hat_propeller_hamster_emissive.png")
+		var kid_alb59: Texture2D = AssetLoader.load_png("res://assets/characters/prop_hat_propeller_albedo.png")
+		var kid_nrm59: Texture2D = AssetLoader.load_png("res://assets/characters/prop_hat_propeller_normal.png")
+		var kid_emi59: Texture2D = AssetLoader.load_png("res://assets/characters/prop_hat_propeller_emissive.png")
+		var ham_lineup: Array[Dictionary] = [
+			{"skin": "hero_propeller_hamster", "item": "", "x": -3.2, "z": 0.4, "row": 0, "col_f": 0, "pcol": 0},
+			{"skin": "hero_propeller_hamster", "item": "skin_propeller_hamster", "x": -1.8, "z": -0.2, "row": 1, "col_f": 5, "pcol": 3},
+			{"skin": "hero_propeller_hamster", "item": "", "x": -0.5, "z": -0.7, "row": 4, "col_f": 4, "pcol": 5},
+			{"skin": "hero_propeller_hamster", "item": "weapon_rainbow_lollipop", "x": 1.1, "z": -0.6, "row": 8, "col_f": 6, "pcol": 2},
+			{"skin": "hero_propeller_hamster", "item": "skin_propeller_hamster", "x": 2.4, "z": -0.1, "row": 16, "col_f": 7, "pcol": 6},
+			{"skin": "hero_lollipop_kid", "item": "weapon_rainbow_lollipop", "x": 3.8, "z": 0.5, "row": 0, "col_f": 4, "pcol": 4},
+		]
+		for cl59 in ham_lineup:
+			var sk59: String = String(cl59["skin"])
+			var av59 := Actor2D3DVisual.new()
+			add_child(av59)
+			av59.setup("res://assets/characters/" + sk59, Vector2(2.0, 2.0), 0.71875, 16, 24, Vector2(0.94, 0.72), Color("#ff96a8"), 0.55, 3.2)
+			av59.position = Vector3(float(cl59["x"]), 0.0, float(cl59["z"]))
+			av59.forced_row = int(cl59["row"])
+			av59.forced_col = int(cl59["col_f"])
+			if int(cl59["pcol"]) >= 0 and av59.sprite_quad != null:
+				var pqm59 := QuadMesh.new()
+				pqm59.size = Vector2(2.0, 2.0)
+				var pmat59 := ShaderMaterial.new()
+				pmat59.shader = prop_sh59
+				var is_ham59: bool = (sk59 == "hero_propeller_hamster")
+				pmat59.set_shader_parameter("albedo_sheet", ham_alb59 if is_ham59 else kid_alb59)
+				pmat59.set_shader_parameter("normal_sheet", ham_nrm59 if is_ham59 else kid_nrm59)
+				pmat59.set_shader_parameter("emissive_sheet", ham_emi59 if is_ham59 else kid_emi59)
+				pmat59.set_shader_parameter("hframes", 8.0)
+				pmat59.set_shader_parameter("vframes", 3.0)
+				pmat59.set_shader_parameter("col_idx", float(int(cl59["pcol"])))
+				pmat59.set_shader_parameter("row_idx", float(clampi(int(cl59["row"]) / 8, 0, 2)))
+				pmat59.set_shader_parameter("normal_strength", 1.05)
+				pmat59.set_shader_parameter("emissive_energy", 1.5)
+				pmat59.set_shader_parameter("defeat_dissolve", 0.0)
+				var pmi59 := MeshInstance3D.new()
+				pmi59.mesh = pqm59
+				pmi59.layers = 2
+				pmi59.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				pmi59.material_override = pmat59
+				var bob59_m: float = Player2D3D.HAT_PROP_COL_BOB_PX[clampi(int(cl59["col_f"]), 0, 15)] / 32.0
+				pmi59.position = Vector3(0.0, bob59_m, 0.008)
+				av59.sprite_quad.add_child(pmi59)
+			qa_showcase_actors.append(av59)
+			var hr59 := HeldItem2D3D.new()
+			av59.add_child(hr59)
+			hr59.setup_third_person()
+			qa_showcase_held.append({"actor": av59, "rig": hr59, "item": String(cl59["item"]), "skin": sk59})
+		cam_orbit_yaw = deg_to_rad(8.0)
+		cam_zoom_mult = 0.86
+		set_camera_mode(CamMode.TPS_CENTER, false)
+		_cam_snap_next = true
+		hud.show_toast("NHÂN VẬT MỚI: BÉ HAMSTER CHONG CHÓNG KẸO HỒNG (24 GÓC NHÌN · CHONG CHÓNG 3 CÁNH VÀNG TỰ QUAY KHI DI CHUYỂN)!", 4.5)
+		qa_step = 58
+		qa_wait = 0
+	elif qa_step == 58 and qa_wait == 10:
+		_save_qa("qa_59_hero_propeller_hamster_24view_and_spinning_propeller_showcase.png")
+		player.qa_force_propeller_spin = false
+		for old_a59 in qa_showcase_actors:
+			if is_instance_valid(old_a59):
+				old_a59.queue_free()
+		qa_showcase_actors.clear()
+		for old_h59 in qa_showcase_held:
+			var old_r59: HeldItem2D3D = old_h59["rig"] as HeldItem2D3D
+			if is_instance_valid(old_r59):
+				old_r59.queue_free()
+		qa_showcase_held.clear()
 		_local_respawn_timer = 0.0
 		freeze_enemies = false
 		hud.toggle_chat(0)
@@ -5548,7 +5640,7 @@ func _tick_qa_capture() -> void:
 		cam_zoom_mult = 1.0
 		Engine.time_scale = 1.0
 		get_viewport().debug_draw = Viewport.DEBUG_DRAW_DISABLED
-		print("[Terraria3D QA] All 58 Dev Sandbox + 10-Class Expansion, 3D Anti-Air Boss Overhaul, Lollipop Kid + Nihilus Refinements & 119 Items QA shots captured successfully!")
+		print("[Terraria3D QA] All 59 Dev Sandbox + 10-Class Expansion, Nihilus Overdrive Buff, Propeller Hamster & 120 Items QA shots captured successfully!")
 		get_tree().quit()
 
 

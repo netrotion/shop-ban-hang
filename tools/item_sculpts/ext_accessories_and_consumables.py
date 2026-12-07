@@ -1661,8 +1661,74 @@ def _post_lollipop_kid(albedo: np.ndarray, emissive: np.ndarray, buf: SculptBuff
     _paint_eye_catchlights(albedo, emissive, buf, eye_parts=(20, 21), tooth_part=23)
 
 
+# 23. skin_propeller_hamster (Ext #72)
+def _build_skin_propeller_hamster(sc: ItemSculptBuilder, _m: dict[str, int]) -> None:
+    # Mats: 1=hamster_cream, 2=hamster_coral, 3=hamster_lime, 4=lollipop_yellow,
+    #       5=chiikawa_pink, 6=chiikawa_white, 7=obsidian
+    # Squat chubby cream-peach mochi hamster head with huge puffed cheeks & round ears!
+    sc.sculpt_ellipsoid((0.0, 10.6, 0.0), (8.2, 6.4, 7.2), 1, part_id=1)
+    sc.sculpt_ellipsoid((0.0, 7.6, 0.8), (10.4, 4.8, 7.6), 1, part_id=1)
+    for sx in (-1.0, 1.0):
+        sc.sculpt_ellipsoid((sx * 6.8, 7.8, 2.0), (4.2, 3.8, 3.8), 1, part_id=1)
+        # Round hamster ears peeking beside the baseball cap
+        sc.sculpt_ellipsoid((sx * 6.6, 15.2, -0.4), (2.2, 2.3, 1.5), 1, part_id=2 if sx < 0 else 3)
+
+    # Glossy black bead eyes, coral-pink nose & diagonal cheek blushes!
+    for sx, pid in ((-1.0, 20), (1.0, 21)):
+        sc.sculpt_ellipsoid((sx * 3.8, 11.4, 7.2), (1.15, 1.20, 0.95), 7, part_id=pid)
+        sc.sculpt_ellipsoid((sx * 6.4, 8.6, 6.5), (1.75, 1.25, 0.95), 2, part_id=22)
+    sc.sculpt_ellipsoid((0.0, 10.3, 7.8), (1.10, 0.78, 0.85), 2, part_id=23)
+
+    # Pastel-pink spiral lollipop held in the mouth + angled white candy stick down-right!
+    sc.sculpt_ellipsoid((0.6, 5.4, 8.0), (3.1, 3.1, 1.15), 5, part_id=24)
+    sc.sculpt_capsule((1.6, 3.0, 8.1), (3.4, -0.4, 8.2), 0.78, 0.72, mat_id=6, part_id=25)
+
+    # Coral-pink baseball cap crown + pastel-lime curved front visor brim!
+    cap_c = (0.0, 16.0, -0.2)
+    cap_tilt = rot_z(-5.0)
+    sc.sculpt_ellipsoid(cap_c, (6.2, 4.3, 6.2), 2, part_id=10, local_rot=cap_tilt)
+    # Pastel-lime curved visor brim arching across the forehead
+    brim_pts = [
+        _pt_rot(cap_c, (-5.2, -2.0, 3.6), cap_tilt),
+        _pt_rot(cap_c, (-2.6, -1.2, 6.4), cap_tilt),
+        _pt_rot(cap_c, (0.0, -0.9, 7.3), cap_tilt),
+        _pt_rot(cap_c, (2.6, -1.2, 6.4), cap_tilt),
+        _pt_rot(cap_c, (5.2, -2.0, 3.6), cap_tilt),
+    ]
+    sc.add_spline_tube(brim_pts, [1.05, 1.35, 1.48, 1.35, 1.05], [0.85, 1.05, 1.12, 1.05, 0.85], mat_id=3, part_id=11, n_rings=12, n_sides=8)
+
+    # Butter-yellow stem axle & 3-blade spinning propeller perched on cap crown!
+    pin_b = _pt_rot(cap_c, (0.0, 4.0, 0.0), cap_tilt)
+    pin_t = _pt_rot(cap_c, (0.0, 6.4, 0.0), cap_tilt)
+    sc.sculpt_capsule(pin_b, pin_t, 0.75, 0.70, mat_id=4, part_id=12)
+    sc.sculpt_ellipsoid(pin_t, (1.35, 1.15, 1.35), 4, part_id=13)
+    for bi in range(3):
+        ang_d = 24.0 + bi * 120.0
+        b_rot = cap_tilt @ rot_y(ang_d) @ rot_x(16.0)
+        b_mid = _pt_rot(pin_t, (3.6, 0.0, 0.0), b_rot)
+        sc.sculpt_ellipsoid(b_mid, (3.4, 0.95, 1.75), 4, part_id=14 + bi, local_rot=b_rot)
+
+    # Cute pastel-lime & coral-pink mini backpack peeking out behind the right cheek!
+    sc.sculpt_ellipsoid((7.6, 4.8, -3.4), (3.8, 3.8, 3.2), 3, part_id=30)
+    sc.sculpt_ellipsoid((9.2, 4.6, -2.6), (1.8, 2.2, 2.0), 2, part_id=31)
+
+
+def _post_propeller_hamster(albedo: np.ndarray, emissive: np.ndarray, buf: SculptBuffer, _bi: int = 0) -> None:
+    _paint_eye_catchlights(albedo, emissive, buf, eye_parts=(20, 21), tooth_part=None)
+    # Paint crisp delicate spiral swirl inside the pastel-pink lollipop candy (part 24)
+    ys, xs = np.nonzero(buf.part == 24)
+    if len(xs) >= 9:
+        cx = int(round(float(np.mean(xs))))
+        cy = int(round(float(np.mean(ys))))
+        swirl = (158, 72, 114, 255)
+        for dx, dy in ((0, 0), (1, -1), (-1, 0), (0, 1)):
+            nx, ny = cx + dx, cy + dy
+            if 0 <= nx < buf.w and 0 <= ny < buf.h and int(buf.part[ny, nx]) == 24:
+                albedo[ny, nx] = swirl
+
+
 # ==============================================================================
-# EXPORTED 22 ITEM SPECS (EXT SLOTS 47..67 & 69)
+# EXPORTED 23 ITEM SPECS (EXT SLOTS 47..67, 69 & 72)
 # ==============================================================================
 def get_specs() -> list[dict[str, Any]]:
     return [
@@ -2170,6 +2236,29 @@ def get_specs() -> list[dict[str, Any]]:
             "post_icon_fn": _post_lollipop_kid,
             "post_held_fn": _post_lollipop_kid,
         },
+        # 23. skin_propeller_hamster (Ext #72)
+        {
+            "item_id": "skin_propeller_hamster",
+            "icon_file": "skin_propeller_hamster.png",
+            "atlas": "ext",
+            "slot": 72,
+            "style": "carry",
+            "build_fn": _build_skin_propeller_hamster,
+            "mats": {
+                1: "hamster_cream",
+                2: "hamster_coral",
+                3: "hamster_lime",
+                4: "lollipop_yellow",
+                5: "chiikawa_pink",
+                6: "chiikawa_white",
+                7: "obsidian",
+            },
+            "spec_mats": {4, 5},
+            "icon_yaw_deg": -10.0,
+            "icon_pitch_deg": 8.0,
+            "post_icon_fn": _post_propeller_hamster,
+            "post_held_fn": _post_propeller_hamster,
+        },
     ]
 
 
@@ -2646,7 +2735,7 @@ def bake_upgraded_ui_icons(
 # ==============================================================================
 if __name__ == "__main__":
     specs = get_specs()
-    assert len(specs) == 22, f"Expected 22 specs, got {len(specs)}"
+    assert len(specs) == 23, f"Expected 23 specs, got {len(specs)}"
     validate_module_specs(specs, label="ext_accessories_and_consumables")
 
     palettes = build_item_palettes()
