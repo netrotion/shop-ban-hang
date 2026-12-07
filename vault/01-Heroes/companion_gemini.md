@@ -1,7 +1,7 @@
 ---
 id: companion_gemini
 entity_type: hero
-name: Trợ Lý Gemini Star-Spirit (8-Dir 2D3D)
+name: Linh Thú Tinh Hồn Star-Spirit (8-Dir 2D3D)
 tags:
 - hero
 - system
@@ -30,13 +30,12 @@ busy_cols:
 - 6
 - 7
 code_refs:
-- scripts/core/live_ai_bridge.gd
+- scripts/main_game.gd
 - tools/bake_game_assets.py
 ---
 
-# Trợ Lý Gemini Star-Spirit (`companion_gemini`)
+# Linh Thú Tinh Hồn Star-Spirit (`companion_gemini`)
 
-- Trợ lý AI đồng hành dạng **8-Direction Animated 2D3D Pixel-PBR (`48×48`)** bay bên vai nhân vật.
-- **Chờ (cột 0–3)**: Sao 4 cánh xanh cyan-tím, mắt pixel cyan phát sáng.
-- **Đang suy luận/sửa code Carbon-High (cột 4–7)**: Sao 4 cánh hóa vàng rực, mắt cười `^ ^` cùng 3 tia sao vàng quay 360°.
-- Điều khiển bởi: [[sys_live_agent_studio]] · [[00-MOC-Gameplay-Graph]].
+- Tinh linh sao đồng hành dạng **8-Direction Animated 2D3D Pixel-PBR (`48×48`)** bay lơ lửng bên vai nhân vật trong thế giới 3D2D.
+- **Trạng thái bay tuần tra (cột 0–3)**: Sao 4 cánh xanh cyan-tím phát sáng nhẹ đồng bộ cùng người chơi.
+- Liên kết: [[00-MOC-Gameplay-Graph]] · [[sys_sandbox_dev]].

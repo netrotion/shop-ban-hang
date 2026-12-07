@@ -11,6 +11,7 @@ signal party_count_changed(new_total: int)
 signal network_status_changed(status_text: String)
 signal remote_combat_event_received(ev: Dictionary)
 signal remote_boss_state_received(state: Dictionary)
+signal remote_chat_message_received(sender_name: String, text: String, color_hex: String, is_emote: bool)
 
 const DEFAULT_PORT: int = 7777
 const MAX_LAN_CLIENTS: int = 7
@@ -376,6 +377,12 @@ func broadcast_combat_event(ev: Dictionary) -> void:
 	_rpc_combat_event.rpc(ev)
 
 
+func broadcast_chat_message(sender_name: String, text: String, color_hex: String = "#7ceeff", is_emote: bool = false) -> void:
+	if not is_network_active():
+		return
+	_rpc_chat_message.rpc(sender_name, text, color_hex, is_emote)
+
+
 @rpc("any_peer", "unreliable_ordered")
 func _rpc_player_state(
 	p_pos: Vector3,
@@ -434,6 +441,23 @@ func _rpc_combat_event(ev: Dictionary) -> void:
 	var out_ev: Dictionary = ev.duplicate(true)
 	out_ev["sender_id"] = sender_id
 	remote_combat_event_received.emit(out_ev)
+
+
+@rpc("any_peer", "reliable")
+func _rpc_chat_message(sender_name: String, text: String, color_hex: String, is_emote: bool) -> void:
+	var sender_id: int = multiplayer.get_remote_sender_id()
+	if sender_id <= 0:
+		return
+	var clean_name: String = sender_name.strip_edges()
+	if clean_name == "":
+		if peers.has(sender_id) and is_instance_valid(peers[sender_id]):
+			clean_name = (peers[sender_id] as PeerPlayer2D3D).display_name
+		else:
+			clean_name = "Người chơi #%d" % sender_id
+	var clean_txt: String = text.strip_edges().substr(0, 220)
+	if clean_txt == "":
+		return
+	remote_chat_message_received.emit(clean_name, clean_txt, color_hex if color_hex != "" else "#7ceeff", is_emote)
 
 
 func _remove_peer_node(pid: int) -> void:

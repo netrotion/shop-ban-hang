@@ -1,14 +1,14 @@
 class_name GameHud
 extends CanvasLayer
 
-## 100% Pixel Low-Poly 9-Slice HUD + Interactive [Tab] Antigravity Live AI Chat Console!
+## 100% Pixel Low-Poly 9-Slice HUD + Minecraft-Style Bottom-Left In-Game Chat ([ENTER])!
 ## Zero smooth CSS-rounded panels: every frame, hotbar socket, 4x5 inventory slot, segmented
-## crystal HP bar, boss bar, button, and chat input uses FILTER_NEAREST 45°-chamfered pixel PNGs
+## crystal HP bar, boss bar, and button uses FILTER_NEAREST 45°-chamfered pixel PNGs
 ## + crisp aliased Vietnamese-safe pixel typography.
 
 signal craft_requested(recipe_idx: int)
 signal slot_clicked(slot_idx: int)
-signal prompt_submitted(prompt_text: String, force_code_edit: bool, force_screenshot: bool)
+signal chat_message_submitted(message_text: String)
 signal bag_item_clicked(item_id: String)
 signal camera_mode_clicked()
 signal equip_requested(item_id: String)
@@ -144,8 +144,12 @@ var _rec_ing_hbox: HBoxContainer
 var _rec_craft_btn: Button
 var _eq_watermarks: Dictionary = {}
 
-# Pixel Low-Poly 3-Tab Antigravity Agent Studio ([Tab] + [F3] Mini Debug Bar)
-var studio_panel: AgentStudioPanel
+# Minecraft-Style Bottom-Left In-Game Chat ([ENTER] / [/]) + Lightweight [F3] Mini Debug Bar
+var chat_box: InGameChatBox
+var qa_freeze_chat_fade: bool = false
+var mini_debug_enabled: bool = false
+var _mini_debug_panel: PanelContainer
+var _mini_debug_label: Label
 var banner_modal: BannerEditorModal
 var multiplayer_modal: MultiplayerModal
 var game_menu_modal: GameMenuModal
@@ -162,18 +166,13 @@ func setup() -> void:
 	_build_top_right_info()
 	_build_boss_bar_and_toast()
 	_build_crafting_and_inventory_drawer()
-	_build_ai_chat_console()
+	_build_in_game_chat()
+	_build_mini_debug_bar()
 	_build_banner_editor_modal()
 	_build_multiplayer_modal()
 	_build_game_menu_modal()
 	_build_campaign_hub_modal()
 	_build_pixel_crosshair()
-
-	append_chat_message(
-		"LUMINA AI",
-		"Chào bạn! Mình là Lumina (Gemini 4 Carbon-High). Nhấn [Tab] và yêu cầu trực tiếp trong game: 'triệu hồi boss', 'lấy items', 'lấy 10 tinh thể và kiếm lục bảo', '/items', xây đấu trường hay sửa mã nguồn trực tiếp!",
-		"system"
-	)
 
 
 func _init_pixel_styles() -> void:
@@ -471,9 +470,10 @@ func _build_hotbar_and_stats() -> void:
 	btn_row.add_child(btn_hub)
 
 	var btn_chat := Button.new()
-	btn_chat.text = "AI [TAB]"
+	btn_chat.text = "CHAT [↵]"
 	btn_chat.custom_minimum_size = Vector2(60, 24)
-	_style_pixel_button(btn_chat, 9, true)
+	_style_pixel_button(btn_chat, 9, false)
+	btn_chat.add_theme_color_override("font_color", Color("#b8f0ff"))
 	btn_chat.pressed.connect(func() -> void: toggle_chat())
 	btn_row.add_child(btn_chat)
 
@@ -602,7 +602,7 @@ func refresh_controls_help(settings: GameSettings) -> void:
 		k_drop = GameSettings.keycode_to_short_label(settings.get_key("drop_item"))
 	_controls_label.text = (
 		"ĐIỀU KHIỂN PIXEL LOW-POLY ([F1] Ẩn · [ESC] Menu):\n"
-		+ "• [J] 10 Hệ Phái, 12 Hầm Ngục & Bestiary | [TAB] AI\n"
+		+ "• [J] 10 Hệ Phái, 12 Hầm Ngục & Bestiary | [ENTER] Chat\n"
 		+ "• [" + k_cam + "] 3 Góc Nhìn | [P] Đổi Nhân Vật | [U] Co-op\n"
 		+ "• [F5/F9] Lưu/Nạp | [T] Xoay | [K] Trời | [N] Nhạc\n"
 		+ "• [" + k_move + "] Đi 3D | [" + k_orb + "] Xoay | [-/+] Zoom Cam\n"
@@ -1416,29 +1416,58 @@ func _format_item_stats_summary(info: Dictionary) -> String:
 	return " · ".join(bits)
 
 
-func _build_ai_chat_console() -> void:
-	studio_panel = AgentStudioPanel.new()
-	add_child(studio_panel)
-	studio_panel.setup({
-		"panel_chat": _sb_panel_chat,
-		"panel_midnight": _sb_panel_midnight,
-		"chip_pill": _sb_chip_pill,
-		"chip_pill_hover": _sb_chip_pill_hover,
-		"panel_slate": _sb_panel_slate,
-		"slot_normal": _sb_slot_normal,
-		"slot_selected": _sb_slot_selected,
-		"btn_ai": _sb_btn_ai,
-		"btn_normal": _sb_btn_normal,
-		"btn_hover": _sb_btn_hover,
-		"btn_disabled": _sb_btn_disabled,
-		"input_box": _sb_input_box,
-	}, _pixel_font, _pixel_font_bold, _pixel_font_compact)
-	studio_panel.prompt_submitted.connect(func(p: String, fc: bool, fs: bool) -> void:
-		prompt_submitted.emit(p, fc, fs)
+func _build_in_game_chat() -> void:
+	chat_box = InGameChatBox.new()
+	add_child(chat_box)
+	chat_box.setup()
+	chat_box.chat_submitted.connect(func(msg_txt: String) -> void:
+		chat_message_submitted.emit(msg_txt)
 	)
-	studio_panel.dock_clicked.connect(func() -> void:
-		toggle_chat(1)
-	)
+
+
+func _build_mini_debug_bar() -> void:
+	_mini_debug_panel = _make_pixel_panel(_sb_panel_midnight)
+	_mini_debug_panel.anchor_left = 0.5
+	_mini_debug_panel.anchor_right = 0.5
+	_mini_debug_panel.anchor_top = 0.0
+	_mini_debug_panel.anchor_bottom = 0.0
+	_mini_debug_panel.offset_left = -290
+	_mini_debug_panel.offset_right = 290
+	_mini_debug_panel.offset_top = 66
+	_mini_debug_panel.offset_bottom = 112
+	_mini_debug_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_mini_debug_panel.visible = false
+	add_child(_mini_debug_panel)
+
+	_mini_debug_label = Label.new()
+	_mini_debug_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_mini_debug_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_style_label(_mini_debug_label, 10, Color("#a8f0ff"), false, 2)
+	_mini_debug_panel.add_child(_mini_debug_label)
+
+
+func set_mini_debug_enabled(en: bool) -> void:
+	mini_debug_enabled = en
+	if _mini_debug_panel != null:
+		var in_title: bool = is_game_menu_open() and game_menu_modal.in_title_screen
+		_mini_debug_panel.visible = mini_debug_enabled and (not in_title)
+
+
+func refresh_debug_telemetry(data: Dictionary) -> void:
+	if not mini_debug_enabled or _mini_debug_label == null:
+		return
+	var fps_v: int = int(data.get("fps", 0))
+	var ms_v: float = float(data.get("frame_ms", 0.0))
+	var dc_v: int = int(data.get("draw_calls", 0))
+	var vram_v: int = int(data.get("vram_mb", 0))
+	var pos_v: Vector3 = data.get("pos", Vector3.ZERO)
+	var cam_s: String = String(data.get("cam_mode", ""))
+	var en_n: int = int(data.get("enemies", 0))
+	var giz_s: String = "BẬT" if bool(data.get("gizmos", false)) else "TẮT"
+	_mini_debug_label.text = (
+		"[F3 DEBUG] %d FPS (%.1f ms) · DC:%d · VRAM:%d MB · Quái:%d · [F4] Hitbox:%s\n"
+		+ "Pos:(%.1f, %.1f, %.1f) · Cam:%s · FOV:%.0f°"
+	) % [fps_v, ms_v, dc_v, vram_v, en_n, giz_s, pos_v.x, pos_v.y, pos_v.z, cam_s, float(data.get("fov", 23.0))]
 
 
 func set_hp_bar_theme(theme_name: String) -> void:
@@ -1447,42 +1476,62 @@ func set_hp_bar_theme(theme_name: String) -> void:
 		_hp_bar.add_theme_stylebox_override("fill", _hp_fills[theme_name])
 
 
-func set_daemon_status(connected: bool, mode_label: String, model_label: String = "Gemini 4 Carbon (High)") -> void:
-	if studio_panel != null:
-		studio_panel.set_daemon_status(connected, mode_label, model_label)
+func add_player_chat(sender_name: String, body: String, name_color_hex: String = "#7ceeff", custom_age: float = 0.0) -> void:
+	if chat_box != null:
+		chat_box.add_player_chat(sender_name, body, name_color_hex, custom_age)
 
 
-func append_chat_message(sender: String, text: String, kind: String = "system") -> void:
-	if studio_panel != null:
-		studio_panel.append_chat_message(sender, text, kind)
+func add_emote_chat(sender_name: String, action_text: String, custom_age: float = 0.0) -> void:
+	if chat_box != null:
+		chat_box.add_emote(sender_name, action_text, custom_age)
 
 
-func export_chat_history() -> Array:
-	return studio_panel.export_chat_history() if studio_panel != null else []
+func add_system_chat(text: String, color: Color = Color("#ffe082"), custom_age: float = 0.0) -> void:
+	if chat_box != null:
+		chat_box.add_system_message(text, color, custom_age)
 
 
-func import_chat_history(hist: Array) -> void:
-	if studio_panel != null:
-		studio_panel.import_chat_history(hist)
+func clear_chat() -> void:
+	if chat_box != null:
+		chat_box.clear_messages()
 
 
-func toggle_chat(open_force: int = -1) -> void:
-	if studio_panel == null:
+func open_chat(initial_text: String = "") -> void:
+	if chat_box == null:
 		return
-	studio_panel.toggle_open(open_force)
-	if studio_panel.is_open() and _craft_open:
+	if _craft_open:
 		toggle_crafting(0)
-	if studio_panel.is_open() and is_campaign_hub_open():
+	if is_campaign_hub_open():
 		close_campaign_hub()
+	chat_box.open_chat(initial_text)
+
+
+func close_chat() -> void:
+	if chat_box != null:
+		chat_box.close_chat()
+
+
+func toggle_chat(open_force: int = -1, initial_text: String = "") -> void:
+	if chat_box == null:
+		return
+	if open_force == 0:
+		close_chat()
+	elif open_force == 1:
+		open_chat(initial_text)
+	else:
+		if chat_box.is_chat_open():
+			close_chat()
+		else:
+			open_chat(initial_text)
 
 
 func is_chat_open() -> bool:
-	return studio_panel != null and studio_panel.is_open()
+	return chat_box != null and chat_box.is_chat_open()
 
 
 func set_chat_input_preview(text: String) -> void:
-	if studio_panel != null:
-		studio_panel.set_chat_input_preview(text)
+	if chat_box != null:
+		chat_box.set_qa_preview_text(text)
 
 
 func toggle_crafting(open_force: int = -1) -> void:
@@ -1508,8 +1557,10 @@ func toggle_crafting(open_force: int = -1) -> void:
 		_top_left_vbox.visible = not in_title
 	if _top_right_vbox != null:
 		_top_right_vbox.visible = not in_title
-	if studio_panel != null:
-		studio_panel.visible = not in_title
+	if chat_box != null:
+		chat_box.visible = not in_title
+	if _mini_debug_panel != null:
+		_mini_debug_panel.visible = mini_debug_enabled and (not in_title)
 
 	if _fp_bottom_dock != null:
 		_fp_bottom_dock.visible = _is_fp_layout and (not _craft_open) and (not is_banner_editor_open()) and (not is_multiplayer_open()) and (not is_game_menu_open()) and (not is_campaign_hub_open())
@@ -1604,8 +1655,10 @@ func _build_game_menu_modal() -> void:
 			_top_left_vbox.visible = true
 		if _top_right_vbox != null:
 			_top_right_vbox.visible = true
-		if studio_panel != null:
-			studio_panel.visible = true
+		if chat_box != null:
+			chat_box.visible = true
+		if _mini_debug_panel != null:
+			_mini_debug_panel.visible = mini_debug_enabled
 		if _fp_bottom_dock != null:
 			_fp_bottom_dock.visible = _is_fp_layout and (not _craft_open) and (not is_banner_editor_open()) and (not is_multiplayer_open())
 	)
@@ -1642,8 +1695,10 @@ func open_game_menu(
 			_top_left_vbox.visible = false
 		if _top_right_vbox != null:
 			_top_right_vbox.visible = false
-		if studio_panel != null:
-			studio_panel.visible = false
+		if chat_box != null:
+			chat_box.visible = false
+		if _mini_debug_panel != null:
+			_mini_debug_panel.visible = false
 		if _boss_panel != null:
 			_boss_panel.visible = false
 		if _cc_panel != null:
@@ -1838,8 +1893,10 @@ func set_camera_hud_state(cam_label: String, show_crosshair: bool, is_first_pers
 		_top_left_vbox.visible = not in_title
 	if _top_right_vbox != null:
 		_top_right_vbox.visible = not in_title
-	if studio_panel != null:
-		studio_panel.visible = not in_title
+	if chat_box != null:
+		chat_box.visible = not in_title
+	if _mini_debug_panel != null:
+		_mini_debug_panel.visible = mini_debug_enabled and (not in_title)
 
 	if _fp_bottom_dock != null:
 		_fp_bottom_dock.visible = _is_fp_layout and (not _craft_open) and (not is_banner_editor_open()) and (not is_multiplayer_open()) and (not is_game_menu_open())
@@ -1847,7 +1904,7 @@ func set_camera_hud_state(cam_label: String, show_crosshair: bool, is_first_pers
 
 func toggle_controls_help() -> void:
 	_user_hide_controls = not _user_hide_controls
-	_controls_panel.visible = (not _user_hide_controls) and (not is_chat_open())
+	_controls_panel.visible = not _user_hide_controls
 
 
 func show_toast(msg: String, duration: float = 3.2) -> void:
@@ -1886,7 +1943,7 @@ func refresh(player: Player2D3D, world_map: World3DMap, sky: SkyAndBackdrop, bos
 			_fp_item_title_lbl.text = String(sinfo["name"])
 	else:
 		_selected_title.text = "Tay Không"
-		_selected_desc.text = "— Chọn ô [1-9] hoặc nhấn [Tab] gọi AI!"
+		_selected_desc.text = "— Chọn ô [1-9] hoặc nhấn [ENTER] để mở chat!"
 		if _fp_item_title_lbl != null:
 			_fp_item_title_lbl.text = "Tay Không"
 	var in_title: bool = is_game_menu_open() and game_menu_modal.in_title_screen
@@ -1894,8 +1951,10 @@ func refresh(player: Player2D3D, world_map: World3DMap, sky: SkyAndBackdrop, bos
 		_top_left_vbox.visible = not in_title
 	if _top_right_vbox != null:
 		_top_right_vbox.visible = not in_title
-	if studio_panel != null:
-		studio_panel.visible = not in_title
+	if chat_box != null:
+		chat_box.visible = not in_title
+	if _mini_debug_panel != null:
+		_mini_debug_panel.visible = mini_debug_enabled and (not in_title)
 
 	if _fp_bottom_dock != null:
 		_fp_bottom_dock.visible = _is_fp_layout and (not _craft_open) and (not is_banner_editor_open()) and (not is_multiplayer_open()) and (not is_game_menu_open())
@@ -1945,7 +2004,7 @@ func refresh(player: Player2D3D, world_map: World3DMap, sky: SkyAndBackdrop, bos
 	elif _is_fp_layout:
 		_station_label.text = "Góc Thứ Nhất · [1-9] Đồ · [V] Góc · [C] Kho · [P] Skin"
 	else:
-		_station_label.text = "Sandbox Phát Triển Tính Năng & Items | [TAB] Agent Studio | [C] Kho Đồ | [P] Nhân Vật"
+		_station_label.text = "Sandbox Phát Triển Tính Năng & Items | [ENTER] Chat | [C] Kho Đồ | [P] Nhân Vật"
 
 	var mode_tag: String = "BÀN XOAY 8 HƯỚNG (2D3D)" if turnaround_mode else world_map.get_biome_name(player.pos3)
 	var bgm_line: String = ("\n♪ Nhạc [N]: " + bgm_label) if bgm_label != "" else ""
@@ -1957,7 +2016,7 @@ func refresh(player: Player2D3D, world_map: World3DMap, sky: SkyAndBackdrop, bos
 	)
 
 	if _controls_panel != null:
-		_controls_panel.visible = (not _user_hide_controls) and (not is_chat_open())
+		_controls_panel.visible = not _user_hide_controls
 
 	if boss != null and is_instance_valid(boss) and (boss.hp > 0 or boss.is_defeated) and not turnaround_mode and not in_title:
 		_boss_panel.visible = true
@@ -1986,6 +2045,10 @@ func refresh(player: Player2D3D, world_map: World3DMap, sky: SkyAndBackdrop, bos
 			_update_boss_panel_bounds()
 
 	_refresh_dread_and_cc_hud(player, boss, turnaround_mode, in_title, delta)
+
+	if chat_box != null:
+		chat_box.visible = (not in_title) and (not turnaround_mode)
+		chat_box.tick_chat(delta, _boss_panel.visible, qa_freeze_chat_fade)
 
 	if _craft_open:
 		var sig: String = (

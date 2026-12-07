@@ -76,7 +76,7 @@ tags:
 
 ---
 
-## 3. Dàn 6 NPC Tương Tác Tại Thánh Địa (+ Đồng Hành AI)
+## 3. Dàn 6 NPC Tương Tác Tại Thánh Địa & Tinh Linh Đồng Hành
 | NPC | Vai Trò Chính | Cách Mở Khóa |
 | --- | --- | --- |
 | [[npc_elder_lumina]] | Cốt truyện chính, giải mã Ấn Boss & mở Ô Phụ Kiện | Có sẵn đầu game |
@@ -85,7 +85,7 @@ tags:
 | [[npc_torin_blacksmith]] | Cường hóa, khảm Rune & Tẩy Phụ Trội có bảo hiểm Pity | Giải cứu ở 50% [[dungeon_02_rusted_quarry]] |
 | [[npc_mira_alchemist]] | Thuốc Buff chiến đấu & Hương Triệu Hồi 7 Boss Sự Kiện | Giải cứu ở 50% [[dungeon_04_spore_hive_caverns]] |
 | [[npc_chronos_gatekeeper]] | Quản lý 12 Cổng Hầm Ngục, Ngọc Độ Khó & Tháp Vô Tận | Hạ [[boss_s3_warden_graveknight]] |
-| [[companion_gemini]] | Trợ lý AI bay theo hỗ trợ trực tiếp trong game (`[Tab]`) | Có sẵn đầu game |
+| [[companion_gemini]] | Tinh linh sao 2D3D bay đồng hành bên vai nhân vật | Có sẵn đầu game |
 
 ---
 

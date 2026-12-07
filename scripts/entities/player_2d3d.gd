@@ -201,7 +201,7 @@ var _cc_alb: Texture2D = null
 var _cc_nrm: Texture2D = null
 var _cc_emi: Texture2D = null
 
-# Live AI Tuning Multipliers ([Tab] AI Console!) & Persistent Settings Reference
+# Tuning Multipliers (/god, /gamemode) & Persistent Settings Reference
 var speed_mult: float = 1.0
 var jump_mult: float = 1.0
 var dmg_mult: float = 1.0

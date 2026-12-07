@@ -10,18 +10,6 @@ extends Node3D
 ##   - 5-Shot Deterministic GPU Visual QA Harness (--fixed-fps 60 -- --capture-qa)
 
 const HARVEST_REACH: float = 4.6
-const DRAW_MODES: Array[Viewport.DebugDraw] = [
-	Viewport.DEBUG_DRAW_DISABLED,
-	Viewport.DEBUG_DRAW_WIREFRAME,
-	Viewport.DEBUG_DRAW_UNSHADED,
-	Viewport.DEBUG_DRAW_OVERDRAW,
-]
-const DRAW_LABELS: Array[String] = [
-	"CHUẨN PBR",
-	"KHUNG DÂY (WIREFRAME)",
-	"KHÔNG BÓNG (UNSHADED)",
-	"OVERDRAW",
-]
 
 enum CamMode {
 	TPS_CENTER = 0,
@@ -35,7 +23,8 @@ var world_map: World3DMap
 var vfx: VfxManager
 var player: Player2D3D
 var hud: GameHud
-var live_bridge: LiveAiBridge
+var _star_wisp_root: Node3D = null
+var _star_wisp_visual: Actor2D3DVisual = null
 var debug_vis: DebugVisualizer3D
 var mp_session: MultiplayerSession
 var terraprisma_mgr: TerraprismaManager
@@ -63,7 +52,6 @@ var _npc_buff_mira_applied: bool = false
 var bosses_slain: int = 0
 var freeze_enemies: bool = false
 var auto_spawn_enemies: bool = false
-var _draw_mode_idx: int = 0
 var _last_aim_3d: Vector3 = Vector3.ZERO
 var _mining_music_timer: float = 0.0
 var _in_sanctuary_town_bgm: bool = true
@@ -168,7 +156,7 @@ func _ready() -> void:
 	hud.setup()
 	hud.craft_requested.connect(_on_craft_requested)
 	hud.slot_clicked.connect(func(i: int) -> void: player.select_slot(i))
-	hud.prompt_submitted.connect(_on_ai_prompt_submitted)
+	hud.chat_message_submitted.connect(_on_chat_message_submitted)
 	hud.bag_item_clicked.connect(_on_bag_item_clicked)
 	hud.camera_mode_clicked.connect(cycle_camera_mode)
 	hud.equip_requested.connect(_on_equip_requested)
@@ -234,6 +222,7 @@ func _ready() -> void:
 	mp_session.network_status_changed.connect(_on_network_status_changed)
 	mp_session.remote_combat_event_received.connect(_on_remote_combat_event)
 	mp_session.remote_boss_state_received.connect(_on_remote_boss_state)
+	mp_session.remote_chat_message_received.connect(_on_remote_chat_message_received)
 
 	terraprisma_mgr = TerraprismaManager.new()
 	add_child(terraprisma_mgr)
@@ -274,52 +263,18 @@ func _ready() -> void:
 		hud.show_toast("Đã ngắt kết nối mạng LAN!", 2.4)
 	)
 
-	live_bridge = LiveAiBridge.new()
-	add_child(live_bridge)
-	live_bridge.ai_message.connect(func(s: String, t: String, k: String) -> void: hud.append_chat_message(s, t, k))
-	live_bridge.daemon_status_changed.connect(func(c: bool, m: String, ml: String) -> void: hud.set_daemon_status(c, m, ml))
-	live_bridge.agent_stream_updated.connect(hud.studio_panel.update_agent_stream)
-	live_bridge.checkpoints_updated.connect(hud.studio_panel.update_checkpoints)
-	live_bridge.pending_reload_changed.connect(hud.studio_panel.set_pending_reload_files)
-	live_bridge.hot_reload_ready.connect(_on_hot_reload_ready)
-	live_bridge.live_commands_received.connect(_on_live_commands_received)
-	live_bridge.setup(self)
-	hud.set_daemon_status(live_bridge.daemon_connected, live_bridge.daemon_mode_label, live_bridge.daemon_model_label)
-	hud.studio_panel.set_model_label(live_bridge.get_model_short_label())
-	hud.studio_panel.set_screenshot_enabled(live_bridge.attach_screenshot)
-	hud.studio_panel.set_auto_reload_enabled(live_bridge.auto_hot_reload)
+	_setup_star_wisp()
 
-	hud.studio_panel.cancel_requested.connect(live_bridge.request_cancel)
-	hud.studio_panel.model_cycled.connect(func() -> void:
-		var m: String = live_bridge.cycle_model()
-		hud.studio_panel.set_model_label(live_bridge.get_model_short_label(m))
-		hud.show_toast("Model Agent: " + live_bridge.get_model_short_label(m), 2.0)
-	)
-	hud.studio_panel.screenshot_toggled.connect(func(on: bool) -> void:
-		live_bridge.attach_screenshot = on
-	)
-	hud.studio_panel.auto_reload_toggled.connect(func(on: bool) -> void:
-		live_bridge.auto_hot_reload = on
-	)
-	hud.studio_panel.manual_reload_requested.connect(func() -> void:
-		_on_hot_reload_ready("🔄 Đang Hot-Reload thủ công toàn bộ script & shader...", live_bridge.pending_reload_files)
-	)
-	hud.studio_panel.rollback_requested.connect(live_bridge.request_rollback)
-	hud.studio_panel.debug_action_requested.connect(_on_debug_action)
-
-	# Clean Feature & Item Development Sandbox starts with zero ambient mobs (spawn on demand via [Tab] or [B])!
+	# Clean Feature & Item Development Sandbox starts with zero ambient mobs (spawn on demand via /summon or [B])!
 
 	apply_graphics_and_audio_settings()
 	hud.refresh_controls_help(game_settings)
 
-	# Restore full player/world/chat state automatically after an Antigravity Live Hot-Reload!
-	var snap: Dictionary = LiveAiBridge.consume_reload_snapshot()
-	if not snap.is_empty() and not qa_mode:
-		_restore_live_snapshot(snap)
-	elif not qa_mode:
+	if not qa_mode:
 		open_game_menu(true, 0)
+		hud.add_system_chat("Nhấn [ENTER] để mở thanh chat hoặc gõ /help để xem danh sách lệnh.", Color("#b8dcff"))
 	else:
-		hud.show_toast("SANDBOX PHÁT TRIỂN: Đã dọn sạch toàn bộ địa hình — sẵn sàng phát triển Tính Năng & Items! ([TAB] AI Studio | [C] Kho | [P] Nhân Vật)", 4.5)
+		hud.show_toast("SANDBOX PHÁT TRIỂN: Sẵn sàng phát triển Tính Năng & Items! ([ENTER] Chat | [C] Kho | [P] Nhân Vật)", 4.5)
 
 	_sync_adaptive_bgm()
 
@@ -621,19 +576,17 @@ func _input(event: InputEvent) -> void:
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		var kc: int = event.keycode
-		if kc == KEY_TAB:
-			if hud.is_game_menu_open():
-				if hud.game_menu_modal.in_title_screen:
-					return
-				hud.close_game_menu()
-			if hud.is_banner_editor_open():
-				hud.close_banner_editor()
-			if hud.is_multiplayer_open():
-				hud.close_multiplayer_modal()
-			if hud.is_campaign_hub_open():
-				hud.close_campaign_hub()
-			hud.toggle_chat()
-			get_viewport().set_input_as_handled()
+		if (kc == KEY_ENTER or kc == KEY_KP_ENTER or kc == KEY_SLASH) and not hud.is_chat_open():
+			if (
+				not hud.is_game_menu_open()
+				and not hud.is_crafting_open()
+				and not hud.is_banner_editor_open()
+				and not hud.is_multiplayer_open()
+				and not hud.is_campaign_hub_open()
+				and not turnaround_mode
+			):
+				hud.open_chat("/" if kc == KEY_SLASH else "")
+				get_viewport().set_input_as_handled()
 		elif kc == KEY_ESCAPE:
 			if hud.is_game_menu_open():
 				if not hud.game_menu_modal.in_title_screen:
@@ -645,7 +598,7 @@ func _input(event: InputEvent) -> void:
 			elif hud.is_banner_editor_open():
 				hud.close_banner_editor()
 			elif hud.is_chat_open():
-				hud.toggle_chat(0)
+				hud.close_chat()
 			elif hud.is_crafting_open():
 				hud.toggle_crafting(0)
 			else:
@@ -662,8 +615,8 @@ func _input(event: InputEvent) -> void:
 			_paste_clipboard_to_banner(active_bf)
 			get_viewport().set_input_as_handled()
 		elif kc == KEY_F3 and not hud.is_game_menu_open():
-			var next_f3: bool = not hud.studio_panel.mini_debug_enabled
-			hud.studio_panel.set_mini_debug_enabled(next_f3)
+			var next_f3: bool = not hud.mini_debug_enabled
+			hud.set_mini_debug_enabled(next_f3)
 			hud.show_toast("[F3] HUD Debug Nhỏ: " + ("BẬT" if next_f3 else "TẮT"), 1.8)
 			get_viewport().set_input_as_handled()
 		elif kc == KEY_F4 and not hud.is_game_menu_open():
@@ -836,201 +789,76 @@ func _on_hotbar_assign_requested(item_id: String, slot_idx: int) -> void:
 		hud.show_toast("Đã gắn " + iname + " vào ô phím [" + str(placed + 1) + "]!", 1.8)
 
 
-func _build_live_context() -> Dictionary:
-	return {
-		"biome": world_map.get_biome_name(player.pos3),
-		"player_pos": [snappedf(player.pos3.x, 0.1), snappedf(player.pos3.y, 0.1), snappedf(player.pos3.z, 0.1)],
-		"hp": player.hp,
-		"max_hp": player.max_hp,
-		"mana": player.get_mana_int(),
-		"max_mana": player.max_mana,
-		"armor_equipped": player.armor_equipped,
-		"hero_skin": player.hero_skin,
-		"selected_item": player.get_selected_item_id(),
-		"bag_items_count": player.bag.size(),
-		"sky_preset": sky.get_time_label(),
-		"hp_bar_theme": hud.hp_bar_theme,
-		"boss_active": (boss != null and is_instance_valid(boss)),
-		"boss_phase": boss.phase if (boss != null and is_instance_valid(boss)) else 0,
-		"fps": int(round(Performance.get_monitor(Performance.TIME_FPS))),
-		"frame_ms": snappedf(Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0, 0.1),
-		"draw_calls": int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)),
-		"primitives": int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)),
-		"vram_mb": int(round(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0)),
-		"cam_mode": get_camera_mode_label(),
-		"cam_fov": snappedf(main_cam.fov, 0.5),
-		"aim_3d": [snappedf(_last_aim_3d.x, 0.1), snappedf(_last_aim_3d.y, 0.1), snappedf(_last_aim_3d.z, 0.1)],
-		"enemy_count": enemies.size(),
-		"time_scale": snappedf(Engine.time_scale, 0.05),
-		"freeze_enemies": freeze_enemies,
-		"recent_errors": LiveAiBridge.read_recent_godot_logs(12),
-	}
+func _setup_star_wisp() -> void:
+	_star_wisp_root = Node3D.new()
+	_star_wisp_root.name = "StarSpiritWisp"
+	add_child(_star_wisp_root)
+
+	_star_wisp_visual = Actor2D3DVisual.new()
+	_star_wisp_root.add_child(_star_wisp_visual)
+	_star_wisp_visual.setup("res://assets/characters/companion_gemini", Vector2(1.5, 1.5), 0.75, 8, 24, Vector2(0.55, 0.42), Color("#6be8ff"), 1.05, 3.2)
 
 
-func _on_debug_action(action: String, value: Variant) -> void:
-	match action:
-		"toggle_f3":
-			var next_f3: bool = not hud.studio_panel.mini_debug_enabled
-			hud.studio_panel.set_mini_debug_enabled(next_f3)
-			hud.show_toast("[F3] HUD Debug Nhỏ: " + ("BẬT" if next_f3 else "TẮT"), 1.8)
-		"toggle_gizmos":
-			var next_f4: bool = not debug_vis.enabled
-			debug_vis.set_enabled(next_f4)
-			hud.show_toast("[F4] Vòng Hitbox & Tia Ngắm 3D: " + ("BẬT" if next_f4 else "TẮT"), 1.8)
-		"cycle_draw_mode":
-			_draw_mode_idx = (_draw_mode_idx + 1) % DRAW_MODES.size()
-			get_viewport().debug_draw = DRAW_MODES[_draw_mode_idx]
-			hud.show_toast("Chế độ Vẽ GPU: " + DRAW_LABELS[_draw_mode_idx], 2.0)
-		"toggle_freeze_ai":
-			freeze_enemies = not freeze_enemies
-			hud.show_toast("Đóng Băng AI Quái & Boss: " + ("BẬT" if freeze_enemies else "TẮT"), 2.0)
-		"set_time_scale":
-			Engine.time_scale = clampf(float(value), 0.1, 4.0)
-			hud.show_toast("Tốc độ thời gian Engine: " + str(snappedf(Engine.time_scale, 0.05)) + "×", 1.8)
-		"step_speed":
-			player.speed_mult = clampf(player.speed_mult + float(value), 0.4, 4.0)
-			hud.show_toast("Tốc độ chạy Hero: ×" + str(snappedf(player.speed_mult, 0.1)), 1.6)
-		"step_dmg":
-			player.dmg_mult = clampf(player.dmg_mult + float(value), 0.5, 10.0)
-			hud.show_toast("Sát thương Hero: ×" + str(snappedf(player.dmg_mult, 0.1)), 1.6)
-		"step_fov":
-			main_cam.fov = clampf(main_cam.fov + float(value), 16.0, 95.0)
-		"heal_full":
-			player.hp = player.max_hp
-			player.mana = float(player.max_mana)
-			vfx.spawn_burst(player.pos3 + Vector3(0.0, 1.0, 0.0), Color("#5cff8d"), 12, 4.4, true)
-			hud.show_toast("Đã hồi đầy " + str(player.max_hp) + " HP & " + str(player.max_mana) + " MP!", 1.8)
-		"toggle_god":
-			player.god_mode = not player.god_mode
-			hud.show_toast("Chế độ Bất Tử: " + ("BẬT" if player.god_mode else "TẮT"), 1.8)
-		"send_logs_to_ai":
-			var logs: Array[String] = LiveAiBridge.read_recent_godot_logs(24)
-			var log_blob: String = "\n".join(logs) if not logs.is_empty() else "(Không có dòng lỗi trong godot.log — hãy kiểm tra tổng quát hiệu năng & cảnh 3D hiện tại.)"
-			var diag_prompt: String = "Hãy kiểm tra log runtime Godot 4.4 sau đây cùng telemetry hiện tại; nếu có lỗi/cảnh báo hãy chẩn đoán nguyên nhân và sửa mã nguồn trực tiếp:\n" + log_blob
-			_on_ai_prompt_submitted(diag_prompt, true, false)
+func _tick_star_wisp(delta: float, t: float, p_pos: Vector3, p_yaw: float, show_wisp: bool, cam: Camera3D, sun_dir: Vector3) -> void:
+	if _star_wisp_root == null or _star_wisp_visual == null:
+		return
+	_star_wisp_root.visible = show_wisp
+	if not show_wisp:
+		return
+	var side_dir := Vector3(cos(p_yaw), 0.0, -sin(p_yaw))
+	var back_dir := Vector3(-sin(p_yaw), 0.0, -cos(p_yaw))
+	var hover_y: float = 1.28 + sin(t * 2.8) * 0.14
+	var desired: Vector3 = p_pos + side_dir * 1.15 + back_dir * 0.55 + Vector3(0.0, hover_y, 0.0)
+	_star_wisp_root.position = _star_wisp_root.position.lerp(desired, minf(1.0, delta * 5.2))
+	_star_wisp_visual.facing_yaw = p_yaw
+	var col_i: int = int(floor(t * 5.0)) % 4
+	_star_wisp_visual.update_billboard(cam, sun_dir, col_i, 0.0, 2.2, 1.05)
 
 
-func _on_live_commands_received(commands: Array, source_label: String) -> void:
-	var res: Dictionary = LiveAiDirector.execute_command_batch(commands, self)
-	if bool(res.get("handled", false)):
-		var rep: String = String(res.get("reply", "Đã thực thi lệnh trực tiếp!"))
-		hud.append_chat_message(source_label + " • THỰC THI", rep, "command")
-		audio.play_sfx("craft", 0.08, -6.0)
-		if live_bridge.companion_root != null:
-			vfx.spawn_burst(live_bridge.companion_root.position, Color("#5ce8ff"), 14, 4.4, true)
-		var acts_v: Variant = res.get("actions", [])
-		if acts_v is Array and not (acts_v as Array).is_empty():
-			var acts: Array = acts_v
-			hud.show_toast("⚡ AI Thực Thi: " + String(acts[0]) + (" (+" + str(acts.size() - 1) + " lệnh)" if acts.size() > 1 else ""), 2.6)
+func _get_local_chat_name() -> String:
+	if mp_session != null and mp_session.local_player_name.strip_edges() != "":
+		return mp_session.local_player_name.strip_edges()
+	return "Bạn"
 
 
-func _on_ai_prompt_submitted(prompt_text: String, force_code_edit: bool, force_screenshot: bool = false) -> void:
-	hud.append_chat_message("BẠN", prompt_text, "user")
-	if force_code_edit or force_screenshot:
-		live_bridge.dispatch_code_prompt(prompt_text, _build_live_context(), get_viewport(), force_screenshot)
+func _on_chat_message_submitted(msg_text: String) -> void:
+	var trimmed: String = msg_text.strip_edges()
+	if trimmed == "":
+		return
+	if trimmed.begins_with("/"):
+		var res: Dictionary = GameChatCommands.execute(trimmed, self)
+		if bool(res.get("clear_chat", false)):
+			hud.clear_chat()
+			return
+		var emote_s: String = String(res.get("emote", ""))
+		if emote_s != "":
+			var cname_e: String = _get_local_chat_name()
+			hud.add_emote_chat(cname_e, emote_s)
+			if mp_session != null and mp_session.is_network_active():
+				mp_session.broadcast_chat_message(cname_e, emote_s, "#e0b8ff", true)
+			return
+		var col_r: Color = res.get("color", Color("#88f5a8"))
+		var lines_v: Variant = res.get("lines", null)
+		if lines_v is Array:
+			for ln in (lines_v as Array):
+				hud.add_system_chat(String(ln), col_r)
+		else:
+			var rep_s: String = String(res.get("reply", ""))
+			if rep_s != "":
+				hud.add_system_chat(rep_s, col_r)
 		return
 
-	var res: Dictionary = LiveAiDirector.execute(prompt_text, self)
-	if bool(res.get("handled", false)):
-		var is_cmd: bool = bool(res.get("is_command", false))
-		var rep_s: String = String(res.get("reply", "Đã thực thi!"))
-		hud.append_chat_message("LUMINA • THỰC THI TRONG GAME" if is_cmd else "LUMINA AI", rep_s, "command" if is_cmd else "done")
-		audio.play_sfx("craft", 0.08, -6.0)
-		if live_bridge.companion_root != null:
-			vfx.spawn_burst(live_bridge.companion_root.position, Color("#5ce8ff"), 12, 4.2, true)
-		if is_cmd:
-			var acts_v: Variant = res.get("actions", [])
-			if acts_v is Array and not (acts_v as Array).is_empty():
-				var acts: Array = acts_v
-				hud.show_toast("⚡ AI: " + String(acts[0]) + (" (+" + str(acts.size() - 1) + ")" if acts.size() > 1 else ""), 2.4)
+	var cname: String = _get_local_chat_name()
+	hud.add_player_chat(cname, trimmed, "#7ceeff")
+	if mp_session != null and mp_session.is_network_active():
+		mp_session.broadcast_chat_message(cname, trimmed, "#7ceeff", false)
+
+
+func _on_remote_chat_message_received(sender_name: String, text: String, color_hex: String, is_emote: bool) -> void:
+	if is_emote:
+		hud.add_emote_chat(sender_name, text)
 	else:
-		live_bridge.dispatch_code_prompt(prompt_text, _build_live_context(), get_viewport(), false)
-
-
-func _on_hot_reload_ready(reply_text: String, modified_files: Array) -> void:
-	hud.append_chat_message("CARBON-HIGH", reply_text, "done")
-	Engine.time_scale = 1.0
-	get_viewport().debug_draw = Viewport.DEBUG_DRAW_DISABLED
-	var stations_out: Array = []
-	for st in world_map.placed_stations:
-		var k: String = String(st["kind"])
-		if k == "altar":
-			continue
-		if k == "banner_frame" and st.has("node") and is_instance_valid(st["node"]):
-			var bf_s: BannerFrame3D = st["node"] as BannerFrame3D
-			if bf_s != null:
-				stations_out.append(bf_s.export_state())
-				continue
-		var sp: Vector3 = st["pos"]
-		stations_out.append({"kind": k, "pos": [sp.x, sp.y, sp.z]})
-	var snap: Dictionary = {
-		"player": player.export_state(),
-		"cam_mode": cam_mode,
-		"cam_orbit_yaw": cam_orbit_yaw,
-		"cam_pitch": cam_pitch,
-		"cam_zoom_mult": cam_zoom_mult,
-		"cam_fov": main_cam.fov,
-		"sky_preset": sky.time_preset,
-		"bosses_slain": bosses_slain,
-		"hp_bar_theme": hud.hp_bar_theme,
-		"manual_bgm_track": audio.manual_bgm_track,
-		"stations": stations_out,
-		"chat_history": hud.export_chat_history(),
-		"chat_open": hud.is_chat_open(),
-		"mini_debug": hud.studio_panel.mini_debug_enabled,
-		"gizmos_on": debug_vis.enabled,
-		"freeze_enemies": freeze_enemies,
-		"selected_model": live_bridge.selected_model,
-		"auto_hot_reload": live_bridge.auto_hot_reload,
-		"attach_screenshot": live_bridge.attach_screenshot,
-	}
-	LiveAiBridge.save_reload_snapshot(snap)
-	LiveAiBridge.perform_hot_reload(get_tree(), modified_files)
-
-
-func _restore_live_snapshot(snap: Dictionary) -> void:
-	if snap.has("player") and snap["player"] is Dictionary:
-		player.import_state(snap["player"])
-	cam_mode = posmod(int(snap.get("cam_mode", CamMode.TPS_CENTER)), 3)
-	cam_orbit_yaw = float(snap.get("cam_orbit_yaw", 0.0))
-	cam_pitch = float(snap.get("cam_pitch", deg_to_rad(-10.0)))
-	cam_zoom_mult = float(snap.get("cam_zoom_mult", 1.0))
-	_cam_snap_next = true
-	main_cam.fov = float(snap.get("cam_fov", 23.0))
-	sky.apply_preset(int(snap.get("sky_preset", 0)))
-	bosses_slain = int(snap.get("bosses_slain", 0))
-	hud.set_hp_bar_theme(str(snap.get("hp_bar_theme", "red")))
-	audio.manual_bgm_track = str(snap.get("manual_bgm_track", ""))
-	freeze_enemies = bool(snap.get("freeze_enemies", false))
-	hud.studio_panel.set_mini_debug_enabled(bool(snap.get("mini_debug", false)))
-	debug_vis.set_enabled(bool(snap.get("gizmos_on", false)))
-	live_bridge.selected_model = str(snap.get("selected_model", "gemini-4-carbon-high"))
-	live_bridge.auto_hot_reload = bool(snap.get("auto_hot_reload", true))
-	live_bridge.attach_screenshot = bool(snap.get("attach_screenshot", false))
-	hud.studio_panel.set_model_label(live_bridge.get_model_short_label())
-	hud.studio_panel.set_auto_reload_enabled(live_bridge.auto_hot_reload)
-	hud.studio_panel.set_screenshot_enabled(live_bridge.attach_screenshot)
-	if snap.has("stations") and snap["stations"] is Array:
-		var st_arr: Array = snap["stations"]
-		for st_v in st_arr:
-			if st_v is Dictionary:
-				var sd: Dictionary = st_v
-				var k: String = str(sd.get("kind", ""))
-				var pa: Array = sd.get("pos", [0.0, 0.0, 0.0])
-				if pa.size() == 3:
-					var sp := Vector3(float(pa[0]), float(pa[1]), float(pa[2]))
-					if k == "banner_frame":
-						var bf_r: BannerFrame3D = world_map.place_banner_frame(sp, float(sd.get("yaw_deg", 0.0)), String(sd.get("image_path", BannerFrame3D.DEFAULT_SAMPLE_PATH)))
-						bf_r.import_state(sd)
-					else:
-						var mapped: String = "torch_brazier" if k == "torch" else ("wall_pillar" if k == "wall" else k)
-						world_map.place_structure(mapped, sp)
-	if snap.has("chat_history") and snap["chat_history"] is Array:
-		hud.import_chat_history(snap["chat_history"])
-	hud.append_chat_message("HỆ THỐNG", "✓ Đã Hot-Reload thành công! Toàn bộ vị trí, máu, trang bị, debug & công trình được giữ nguyên.", "done")
-	if bool(snap.get("chat_open", true)):
-		hud.toggle_chat(1)
-	hud.show_toast("Hot-Reload hoàn tất — Bản cập nhật từ Carbon-High đã có hiệu lực!", 3.8)
+		hud.add_player_chat(sender_name, text, color_hex)
 
 
 func clear_all_enemies(include_boss: bool = false) -> int:
@@ -1751,6 +1579,8 @@ func _try_summon_boss(allow_free: bool, boss_id_override: String = "", from_net:
 	var b_code: String = String(binfo.get("code", "B"))
 	var mp_note: String = (" [CO-OP " + str(party_n) + "P · HP ×" + String.num(boss.mp_hp_mult, 2) + " · ĐA MỤC TIÊU]" if party_n > 1 else "")
 	hud.show_toast("CẢNH BÁO [" + b_code + "]: " + boss.display_name.to_upper() + " (" + str(boss.max_hp) + " HP)" + mp_note + " ĐÃ XUẤT HIỆN!", 4.5)
+	if not qa_mode:
+		hud.add_system_chat("⚠ Boss " + boss.display_name + " đã xuất hiện!", Color("#ff9e7c"))
 	return true
 
 
@@ -2076,6 +1906,8 @@ func _finalize_boss_defeat() -> void:
 	_sync_adaptive_bgm()
 	var coop_tag: String = (" (Tổ đội " + str(party_n) + "P — Kho Báu ×" + str(party_n) + "!)" if party_n > 1 else "")
 	hud.show_toast("★ CHIẾN THẮNG! Đã hạ " + slain_name + coop_tag + " — Suối Kho Báu & Đài Chiến Tích đã xuất hiện!", 5.5)
+	if not qa_mode:
+		hud.add_system_chat("★ " + slain_name + " đã bị đánh bại!", Color("#ffe478"))
 	if game_settings != null and game_settings.auto_save_enabled and not qa_mode:
 		save_game_to_slot(save_manager.active_slot, true)
 
@@ -2477,6 +2309,8 @@ func _on_network_status_changed(status_text: String) -> void:
 	if hud.is_multiplayer_open():
 		hud.multiplayer_modal.refresh_from_session(mp_session)
 	hud.show_toast("LAN: " + status_text, 3.0)
+	if not qa_mode:
+		hud.add_system_chat("LAN: " + status_text, Color("#8ce8ff"))
 
 
 func _on_remote_combat_event(ev: Dictionary) -> void:
@@ -2659,6 +2493,8 @@ func trigger_local_player_death() -> void:
 		_local_respawn_timer = 3.2
 		_pending_solo_wipe = true
 		hud.show_toast("☠ R.I.P " + p1_name + "! Hồi sinh tại Quảng Trường Thánh Điện sau 3.2s...", 3.2)
+	if not qa_mode:
+		hud.add_system_chat("☠ " + p1_name + " đã gục ngã!", Color("#ff8a90"))
 
 
 func _hurt_player(raw_dmg: int, attacker_pos: Vector3) -> void:
@@ -2757,8 +2593,7 @@ func _process(delta: float) -> void:
 	audio.tick_bgm(delta)
 	var banner_bright: float = 0.68 if sky.time_preset == 2 else (0.78 if sky.time_preset == 0 else 0.84)
 	world_map.tick(delta, time_acc, main_cam, sun_dir, banner_bright)
-	live_bridge.tick_bridge(delta)
-	live_bridge.tick_companion(delta, time_acc, player.pos3, player.visual.facing_yaw, not turnaround_mode and cam_mode != CamMode.FIRST_PERSON and not (qa_mode and qa_step == 57), main_cam, sun_dir)
+	_tick_star_wisp(delta, time_acc, player.pos3, player.visual.facing_yaw, not turnaround_mode and cam_mode != CamMode.FIRST_PERSON and not (qa_mode and qa_step == 57), main_cam, sun_dir)
 
 	if turnaround_mode:
 		build_cursor.visible = false
@@ -3003,28 +2838,18 @@ func _process(delta: float) -> void:
 	hud.refresh(player, world_map, sky, boss, bosses_slain, turnaround_mode, delta, audio.get_current_bgm_title())
 	hud.refresh_party_hud(player, mp_session, _local_respawn_timer, turnaround_mode)
 
-	var telemetry: Dictionary = {
-		"fps": int(round(Performance.get_monitor(Performance.TIME_FPS))),
-		"frame_ms": Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0,
-		"draw_calls": int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)),
-		"primitives": int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)),
-		"vram_mb": int(round(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0)),
-		"ram_mb": int(round(Performance.get_monitor(Performance.MEMORY_STATIC) / 1048576.0)),
-		"node_count": int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT)),
-		"enemy_count": enemies.size(),
-		"proj_count": projectiles.size(),
-		"pos_str": str(snappedf(player.pos3.x, 0.1)) + ", " + str(snappedf(player.pos3.y, 0.1)) + ", " + str(snappedf(player.pos3.z, 0.1)),
-		"vel_str": str(snappedf(Vector2(player.vel3.x, player.vel3.z).length(), 0.1)) + " m/s",
-		"cam_label": get_camera_mode_label(),
-		"cam_fov": main_cam.fov,
-		"aim_str": str(snappedf(_last_aim_3d.x, 0.1)) + ", " + str(snappedf(_last_aim_3d.z, 0.1)),
-		"gizmos_on": debug_vis.enabled,
-		"draw_mode_label": DRAW_LABELS[_draw_mode_idx],
-		"freeze_enemies": freeze_enemies,
-		"god_mode": player.god_mode,
-		"model_short": live_bridge.get_model_short_label(),
-	}
-	hud.studio_panel.refresh_debug_telemetry(telemetry, hud.is_crafting_open())
+	if hud.mini_debug_enabled:
+		hud.refresh_debug_telemetry({
+			"fps": int(round(Performance.get_monitor(Performance.TIME_FPS))),
+			"frame_ms": Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0,
+			"draw_calls": int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)),
+			"vram_mb": int(round(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0)),
+			"pos": player.pos3,
+			"cam_mode": get_camera_mode_label(),
+			"fov": main_cam.fov,
+			"enemies": enemies.size(),
+			"gizmos": debug_vis.enabled,
+		})
 
 	if qa_mode:
 		_tick_qa_capture()
@@ -3508,7 +3333,7 @@ func _tick_qa_capture() -> void:
 		freeze_enemies = false
 		qa_step = 5
 		qa_wait = 0
-		# Shot 6: [Tab] Antigravity Agent Studio on Spotless Cleared Flat Sandbox Plane!
+		# Shot 6: Minecraft-Style Bottom-Left In-Game Chat ([ENTER] Open Mode) on Clean Flat Sandbox Plane!
 		if boss != null and is_instance_valid(boss):
 			boss.queue_free()
 			boss = null
@@ -3522,30 +3347,21 @@ func _tick_qa_capture() -> void:
 			if is_instance_valid(d_old):
 				d_old.queue_free()
 		drops.clear()
-		live_bridge.qa_force_busy_visual = true
 		sky.boss_blood_moon = 0.0
 		sky.apply_preset(1)
 		cam_orbit_yaw = deg_to_rad(-14.0)
 		player.pos3 = Vector3(0.0, 0.0, 1.8)
 		player.visual.facing_yaw = deg_to_rad(-28.0)
 		player.hp = 160
-		hud.toggle_chat(1)
-		hud.studio_panel.select_tab(0)
-		_on_ai_prompt_submitted("đổi thanh máu xanh dương", false)
-		_on_ai_prompt_submitted("tra cứu huyết nguyệt đại kiếm", false)
-		hud.studio_panel.update_agent_stream({
-			"active": true,
-			"actual_model": "gemini-4-carbon-high",
-			"elapsed_sec": 3.4,
-			"step_count": 2,
-			"input_tokens": 14200,
-			"output_tokens": 386,
-			"latest_thinking": "Đang truy vấn Obsidian Graph MCP (terraria3d-kg) -> đồng bộ item mới sang game_data.gd...",
-			"recent_tools": ["kg_get_node(sword_bloodmoon)", "kg_sync_gamedata(write_gdscript=true)"],
-			"modified_so_far": ["vault/02-Items/Weapons/sword_bloodmoon.md", "scripts/core/game_data.gd"],
-		})
-		hud.set_chat_input_preview("thêm item mới vào kho đồ...")
-		hud.show_toast("ANTIGRAVITY STUDIO [TAB] — Sẵn Sàng Phát Triển Tính Năng & Items!", 3.2)
+		hud.clear_chat()
+		hud.add_system_chat("Nhấn [ENTER] để mở thanh chat hoặc gõ /help để xem danh sách lệnh.", Color("#b8dcff"))
+		hud.add_player_chat("Bạn (P1)", "Chào mọi người! Chuẩn bị đánh Boss Huyết Nguyệt nhé!", "#7ceeff")
+		hud.add_player_chat("Linh Pháp Hachiware", "Đã sẵn sàng, mình mang Cánh Ánh Sao & Bình Mana rồi!", "#98ffba")
+		hud.add_emote_chat("Bạn (P1)", "rút Huyết Nguyệt Đại Kiếm sẵn sàng xung trận")
+		hud.add_system_chat("Đã hồi đầy 160 HP & 140 MP.", Color("#88f5a8"))
+		hud.open_chat("")
+		hud.set_chat_input_preview("Hẹn nhau ở quảng trường Thánh Địa nhé!")
+		hud.show_toast("CHAT TRONG GAME KIỂU MINECRAFT [ENTER] — Mở Thanh Nhập · Lịch Sử Cuộn · Không Còn AI!", 3.2)
 		main_cam.global_position = player.pos3 + Vector3(0.0, 6.4, 14.2).rotated(Vector3.UP, cam_orbit_yaw)
 		main_cam.look_at(player.pos3 + Vector3(1.4, 1.0, -0.5), Vector3.UP)
 	elif qa_step == 5 and qa_wait == 14:
@@ -3553,9 +3369,8 @@ func _tick_qa_capture() -> void:
 		qa_step = 6
 		qa_wait = 0
 		# Shot 7: [V] Mode 1 — Third-Person Over-the-Right-Shoulder View Across Calm Meadow & 3D Wildflowers!
-		live_bridge.qa_force_busy_visual = false
-		hud.studio_panel.update_agent_stream({"active": false})
-		hud.toggle_chat(0)
+		hud.close_chat()
+		hud.clear_chat()
 		sky.apply_preset(1)
 		player.pos3 = Vector3(0.0, 0.0, -3.2)
 		player.visual.facing_yaw = deg_to_rad(-160.0)
@@ -3568,7 +3383,7 @@ func _tick_qa_capture() -> void:
 		_save_qa("qa_7_cam_tps_right_shoulder.png")
 		qa_step = 7
 		qa_wait = 0
-		# Shot 8: [V] Mode 2 — Immersive First-Person View: Radiant Morning Sky, Cumulus Clouds, 3-Layer Mountains & Right-Middle [tab] AI Dock!
+		# Shot 8: [V] Mode 2 — Immersive First-Person View: Radiant Morning Sky, Cumulus Clouds, 3-Layer Mountains & Bottom-Center Hotbar!
 		sky.apply_preset(1)
 		player.pos3 = Vector3(0.0, 0.0, -4.2)
 		player.select_slot(0)
@@ -3576,31 +3391,29 @@ func _tick_qa_capture() -> void:
 		set_camera_mode(CamMode.FIRST_PERSON, false)
 		cam_pitch = deg_to_rad(4.0)
 		_cam_snap_next = true
-		hud.show_toast("BẦU TRỜI NẮNG SỚM HD-2D · MÂY TÍCH 4 TÔNG · NÚI CHÂN TRỜI & THẺ CHAT AI [TAB]!", 3.2)
+		hud.show_toast("BẦU TRỜI NẮNG SỚM HD-2D · MÂY TÍCH 4 TÔNG · NÚI CHÂN TRỜI & HOTBAR GÓC THỨ NHẤT!", 3.2)
 	elif qa_step == 7 and qa_wait == 10:
 		_save_qa("qa_8_cam_first_person.png")
 		qa_step = 8
 		qa_wait = 0
-		# Shot 9: Antigravity Agent Studio Tab 2 (Live Debug [F3/F4]) + 3D Hitbox & Raycast Gizmo Rings!
+		# Shot 9: Lightweight [F3] Mini Debug Bar + [F4] 3D Hitbox & Raycast Gizmo Rings (Zero AI Studio)!
 		set_camera_mode(CamMode.TPS_CENTER, false)
 		sky.apply_preset(0)
 		cam_orbit_yaw = deg_to_rad(-16.0)
 		player.pos3 = Vector3(0.0, 0.0, 1.8)
 		player.visual.facing_yaw = deg_to_rad(-35.0)
 		_cam_snap_next = true
-		hud.studio_panel.set_mini_debug_enabled(true)
+		hud.set_mini_debug_enabled(true)
 		debug_vis.set_enabled(true)
-		hud.toggle_chat(1)
-		hud.studio_panel.select_tab(1)
-		hud.show_toast("AGENT STUDIO TAB 2: LIVE DEBUG [F3/F4] — Telemetry FPS/VRAM & Hitbox 3D!", 3.2)
+		hud.show_toast("LIVE DEBUG [F3/F4] — Telemetry FPS/VRAM Gọn Nhẹ & Vòng Hitbox 3D!", 3.2)
 	elif qa_step == 8 and qa_wait == 12:
 		_save_qa("qa_9_live_debug_and_update_studio.png")
 		qa_step = 9
 		qa_wait = 0
 		# Shot 10: Close-Up Showcase of 8-Dir Purin Pudding Hero on Clean Flat Sandbox Pad!
 		set_npcs_visible(false)
-		hud.toggle_chat(0)
-		hud.studio_panel.set_mini_debug_enabled(false)
+		hud.close_chat()
+		hud.set_mini_debug_enabled(false)
 		debug_vis.set_enabled(false)
 		sky.apply_preset(1)
 		cam_orbit_yaw = deg_to_rad(-16.0)
@@ -3922,7 +3735,7 @@ func _tick_qa_capture() -> void:
 		_save_qa("qa_19_armor_sets_and_equipment_workshop.png")
 		qa_step = 19
 		qa_wait = 0
-		# Shot 20: Scenic Astral Night Sky (Cratered Moon, Milky Way Nebula, Diamond Stars, 3-Layer Mountains) + Open Right-Middle AI Chat!
+		# Shot 20: Scenic Astral Night Sky + Closed/Passive Fading Minecraft Chat Strips (Zero Right-Side AI Dock, Zero Overlap with Bottom-Center FP Hotbar)!
 		hud.toggle_crafting(0)
 		sky.apply_preset(2)
 		sky.boss_blood_moon = 0.0
@@ -3932,16 +3745,20 @@ func _tick_qa_capture() -> void:
 		set_camera_mode(CamMode.FIRST_PERSON, false)
 		cam_pitch = deg_to_rad(13.0)
 		_cam_snap_next = true
-		hud.studio_panel.update_agent_stream({"active": false})
-		hud.toggle_chat(1)
-		hud.studio_panel.select_tab(0)
-		hud.set_chat_input_preview("thêm sao băng và mây phát sáng...")
-		hud.show_toast("ĐÊM TINH VÂN AETHER (MẶT TRĂNG · NGÂN HÀ · NÚI 360°) & THANH CHAT AI GIỮA PHẢI!", 3.5)
+		hud.close_chat()
+		hud.clear_chat()
+		hud.qa_freeze_chat_fade = true
+		hud.add_system_chat("LAN: Cung Tinh Usagi đã tham gia phòng Co-op!", Color("#ffe082"), 6.2)
+		hud.add_player_chat("Cung Tinh Usagi", "Bầu trời Đêm Tinh Vân đẹp quá!", "#ffe270", 1.8)
+		hud.add_player_chat("Bạn (P1)", "Nhấn [ENTER] để chat bất cứ lúc nào!", "#7ceeff", 0.3)
+		hud.show_toast("ĐÊM TINH VÂN AETHER & CHAT MINECRAFT THỤ ĐỘNG (TỰ MỜ DẦN GÓC DƯỚI TRÁI)!", 3.5)
 	elif qa_step == 19 and qa_wait == 12:
 		_save_qa("qa_20_scenic_sky_and_right_ai_chat.png")
 		qa_step = 20
 		qa_wait = 0
 		# Shot 21: Boss Malakor Phase 3 — Thực Nhật Vĩnh Hằng (Cast Orb Pose + 3D Abyssal Pillars + Ground Danger Circles + Ghost Afterimages + Double-Helix + Enemy Waves!)
+		hud.qa_freeze_chat_fade = false
+		hud.clear_chat()
 		hud.toggle_chat(0)
 		hud.toggle_crafting(0)
 		vfx.clear_transient_vfx()
@@ -4115,7 +3932,7 @@ func _tick_qa_capture() -> void:
 		_save_qa("qa_24_multi_angle_arm_carry_hold_showcase.png")
 		qa_step = 24
 		qa_wait = 0
-		# Shot 25: Live In-Game AI Command Execution Showcase (Typo-tolerant "triệu hồi boxx" + "lấy items" + multi-clause item grant + autocomplete chips!)
+		# Shot 25: Minecraft-Style '/' Slash Commands Execution + Autocomplete Hint Strip + Dynamic Lift Above Boss Bar!
 		for old_a7 in qa_showcase_actors:
 			if is_instance_valid(old_a7):
 				old_a7.queue_free()
@@ -4142,21 +3959,23 @@ func _tick_qa_capture() -> void:
 		cam_orbit_yaw = deg_to_rad(-8.0)
 		cam_zoom_mult = 1.12
 		set_camera_mode(CamMode.TPS_CENTER, false)
-		hud.toggle_chat(1)
-		hud.studio_panel.select_tab(0)
-		_on_ai_prompt_submitted("lấy items", false)
-		_on_ai_prompt_submitted("triệu hồi boxx và lấy huyết nguyệt đại kiếm, 10 tinh thể aether", false)
+		hud.clear_chat()
+		_on_chat_message_submitted("/give sword_bloodmoon 1")
+		_on_chat_message_submitted("/give item_crystal_aether 10")
+		_on_chat_message_submitted("/summon malakor")
 		freeze_enemies = true
-		hud.studio_panel.preview_input_with_suggestions("lấy cúp")
+		hud.open_chat("/give pickaxe")
+		hud.set_chat_input_preview("/give pickaxe")
 		_cam_snap_next = true
-		hud.show_toast("AI CHẠY LỆNH TRỰC TIẾP TRONG GAME — Triệu hồi Boss ('boxx') · Lấy Items · Rớt Đồ 2D3D · Gợi Ý Tự Động!", 3.6)
+		hud.show_toast("LỆNH '/' CHAT KIỂU MINECRAFT — /give · /summon · Gợi Ý [Tab] & Tự Nâng Lên Trên Thanh Boss!", 3.6)
 	elif qa_step == 24 and qa_wait == 12:
 		_save_qa("qa_25_live_ai_command_execution_showcase.png")
 		qa_step = 25
 		qa_wait = 0
 		# Shot 26: Unified Placeable Blocks & Crafting Stations Showcase (All 4 Structures Placed + 2D3D Held/Dropped + Hotbar Icons on Sanctuary Plaza!)
 		freeze_enemies = false
-		hud.toggle_chat(0)
+		hud.close_chat()
+		hud.clear_chat()
 		hud.toggle_crafting(0)
 		clear_all_enemies(true)
 		vfx.clear_transient_vfx()
@@ -4333,9 +4152,9 @@ func _tick_qa_capture() -> void:
 		player.anim_state = "idle"
 		player.set_hotbar_slot(0, "sword_bloodmoon", 1)
 		player.select_slot(0)
-		hud.studio_panel.set_mini_debug_enabled(true)
+		hud.set_mini_debug_enabled(true)
 		_cam_snap_next = true
-		hud.show_toast("TOÀN BỘ CHỮ PIXEL FONT TIẾNG VIỆT — Damage Hit · Nhặt Đồ 3D · Info HUD · Kho Đồ · Chat AI!", 3.6)
+		hud.show_toast("TOÀN BỘ CHỮ PIXEL FONT TIẾNG VIỆT — Damage Hit · Nhặt Đồ 3D · Info HUD · Kho Đồ · Chat [ENTER]!", 3.6)
 	elif qa_step == 29 and qa_wait == 2:
 		# Spawn stacked 3D pickup labels (exact user screenshot phrases!) + crit/damage/MP numbers with clean separation
 		var base_p: Vector3 = player.pos3
@@ -4347,7 +4166,7 @@ func _tick_qa_capture() -> void:
 		vfx.spawn_floating_text(base_p + Vector3(2.95, 0.95, 0.25), "+60 MP", Color("#64e4ff"), 1.15)
 	elif qa_step == 29 and qa_wait == 6:
 		_save_qa("qa_30_pixel_font_damage_pickup_and_hud_showcase.png")
-		hud.studio_panel.set_mini_debug_enabled(false)
+		hud.set_mini_debug_enabled(false)
 		qa_step = 30
 		qa_wait = 0
 		# Shot 31: 24-View Multi-Pitch Mobs & Boss Showcase (Back: Top-Tilt +28° Move | Mid: Level +8.5° Peak Attack | Front: Low-Tilt -16° Aerial/Hoist!)

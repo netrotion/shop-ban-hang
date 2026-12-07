@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-08 03:07:28",
+  "updated_at": "2026-12-08 03:32:05",
   "vault_path": "D:\\LEVIETHUNG\\SOURCE CODE\\terraria3d\\vault",
   "summary": {
     "total_nodes": 332,
-    "total_edges": 3694,
+    "total_edges": 3695,
     "counts_by_type": {
       "hub": 4,
       "hero": 12,
@@ -20,7 +20,7 @@
       "dungeon": 12
     },
     "broken_links_count": 0,
-    "in_sync": false
+    "in_sync": true
   },
   "nodes": {
     "00-MOC-Gameplay-Graph": {
@@ -241,7 +241,7 @@
         "sys_crafting_and_inventory",
         "sys_dungeon_portals_and_progress",
         "sys_game_menu_save_and_settings",
-        "sys_live_agent_studio",
+        "sys_ingame_chat",
         "sys_mana_and_arcane_regen",
         "sys_multiplayer_and_coop_raid",
         "sys_npc_town_and_quests",
@@ -573,7 +573,7 @@
         "sys_crafting_and_inventory",
         "sys_dungeon_portals_and_progress",
         "sys_game_menu_save_and_settings",
-        "sys_live_agent_studio",
+        "sys_ingame_chat",
         "sys_mana_and_arcane_regen",
         "sys_multiplayer_and_coop_raid",
         "sys_npc_town_and_quests",
@@ -639,7 +639,6 @@
         "decisions-log",
         "sys_camera_3modes",
         "sys_combat_and_physics",
-        "sys_live_agent_studio",
         "sys_sandbox_dev"
       ]
     },
@@ -763,7 +762,7 @@
     },
     "companion_gemini": {
       "id": "companion_gemini",
-      "name": "Trợ Lý Gemini Star-Spirit (8-Dir 2D3D)",
+      "name": "Linh Thú Tinh Hồn Star-Spirit (8-Dir 2D3D)",
       "type": "hero",
       "path": "01-Heroes/companion_gemini.md",
       "tags": [
@@ -773,12 +772,12 @@
       "desc": "",
       "stats": {},
       "code_refs": [
-        "scripts/core/live_ai_bridge.gd",
+        "scripts/main_game.gd",
         "tools/bake_game_assets.py"
       ],
       "out": [
         "00-MOC-Gameplay-Graph",
-        "sys_live_agent_studio"
+        "sys_sandbox_dev"
       ],
       "in": [
         "00-MOC-Gameplay-Graph",
@@ -795,7 +794,6 @@
         "hero_wanderer",
         "mode_1_begin_journey",
         "npc_elder_lumina",
-        "sys_live_agent_studio",
         "sys_npc_town_and_quests"
       ]
     },
@@ -12798,7 +12796,7 @@
         "scripts/main_game.gd",
         "scripts/ui/game_hud.gd",
         "scripts/ui/game_menu_modal.gd",
-        "scripts/core/live_ai_director.gd",
+        "scripts/core/game_chat_commands.gd",
         "tools/compose_terraria_style_bgm.py",
         "scripts/core/campaign_roster.gd",
         "scripts/entities/boss_base.gd"
@@ -12825,7 +12823,7 @@
         "boss_s8_chrono_twins_castor_pollux",
         "boss_s9_verdant_behemoth_sylvanus",
         "sys_game_menu_save_and_settings",
-        "sys_live_agent_studio",
+        "sys_ingame_chat",
         "sys_sandbox_dev"
       ],
       "in": [
@@ -13743,34 +13741,37 @@
       "in": [
         "00-MOC-Gameplay-Graph",
         "decisions-log",
-        "sys_adaptive_soundtrack_bgm"
+        "sys_adaptive_soundtrack_bgm",
+        "sys_ingame_chat"
       ]
     },
-    "sys_live_agent_studio": {
-      "id": "sys_live_agent_studio",
-      "name": "Antigravity Agent Studio ([TAB]) & Obsidian KG MCP",
+    "sys_ingame_chat": {
+      "id": "sys_ingame_chat",
+      "name": "Hệ Thống Chat Trong Game Kiểu Minecraft ([ENTER])",
       "type": "system",
-      "path": "07-Systems/sys_live_agent_studio.md",
+      "path": "07-Systems/sys_ingame_chat.md",
       "tags": [
-        "system"
+        "system",
+        "ui",
+        "multiplayer"
       ],
       "desc": "",
       "stats": {},
       "code_refs": [
-        "scripts/ui/agent_studio_panel.gd",
-        "scripts/core/live_ai_bridge.gd",
-        "scripts/core/live_ai_director.gd",
-        "tools/antigravity_live_daemon.py",
-        "tools/obsidian_kg_mcp.py"
+        "scripts/ui/in_game_chat_box.gd",
+        "scripts/core/game_chat_commands.gd",
+        "scripts/multiplayer/multiplayer_session.gd",
+        "scripts/ui/game_hud.gd",
+        "scripts/main_game.gd"
       ],
       "out": [
         "00-MOC-Gameplay-Graph",
-        "01-Architecture-and-Sync-Spec",
-        "companion_gemini"
+        "sys_game_menu_save_and_settings",
+        "sys_multiplayer_and_coop_raid",
+        "sys_sandbox_dev"
       ],
       "in": [
         "00-MOC-Gameplay-Graph",
-        "companion_gemini",
         "decisions-log",
         "sys_adaptive_soundtrack_bgm"
       ]
@@ -13857,7 +13858,8 @@
         "00-MOC-Gameplay-Graph",
         "decisions-log",
         "prop_player_gravestone",
-        "sys_game_menu_save_and_settings"
+        "sys_game_menu_save_and_settings",
+        "sys_ingame_chat"
       ]
     },
     "sys_npc_town_and_quests": {
@@ -13960,6 +13962,7 @@
       ],
       "in": [
         "00-MOC-Gameplay-Graph",
+        "companion_gemini",
         "decisions-log",
         "node_crystal_aether",
         "node_ore_copper",
@@ -13970,6 +13973,7 @@
         "node_tree_blossom",
         "node_tree_oak",
         "sys_adaptive_soundtrack_bgm",
+        "sys_ingame_chat",
         "sys_npc_town_and_quests",
         "sys_polygonal_world_blocks"
       ]
@@ -14139,7 +14143,7 @@
         "sys_combat_and_physics",
         "sys_crafting_and_inventory",
         "sys_game_menu_save_and_settings",
-        "sys_live_agent_studio",
+        "sys_ingame_chat",
         "sys_mana_and_arcane_regen",
         "sys_multiplayer_and_coop_raid",
         "sys_npc_town_and_quests",

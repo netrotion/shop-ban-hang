@@ -10,7 +10,7 @@ code_refs:
 - scripts/main_game.gd
 - scripts/ui/game_hud.gd
 - scripts/ui/game_menu_modal.gd
-- scripts/core/live_ai_director.gd
+- scripts/core/game_chat_commands.gd
 - tools/compose_terraria_style_bgm.py
 - scripts/core/campaign_roster.gd
 - scripts/entities/boss_base.gd
@@ -44,7 +44,7 @@ code_refs:
 
 ## 3. Tự Động Chuyển Bài Theo Boss & Điều Khiển
 - Khi bất kỳ Boss nào trong 19 Boss đang chiến đấu (`!boss.is_defeated`), `_sync_adaptive_bgm()` tự động gọi `boss.get_bgm_track()` crossfade mượt (`0.45s`) sang đúng bản nhạc nền đặc trưng của loại Boss đó, và trả về nhạc thế giới khi hạ gục Boss.
-- Hỗ trợ phím `[N]`, Menu `[ESC]` ([[sys_game_menu_save_and_settings]]) và `[Tab]` AI Studio ([[sys_live_agent_studio]]).
+- Hỗ trợ phím `[N]`, Menu `[ESC]` ([[sys_game_menu_save_and_settings]]) và thanh chat `[ENTER]` ([[sys_ingame_chat]]).
 
 ## Liên kết đồ thị (Knowledge Graph)
-- [[00-MOC-Gameplay-Graph]] · [[boss_malakor]] · [[boss_e5_seraphina_prism_empress]] · [[boss_s12_aetherion_eternal_architect]] · [[boss_e7_omega_chronos_prime]] · [[sys_game_menu_save_and_settings]] · [[sys_live_agent_studio]] · [[sys_sandbox_dev]]
+- [[00-MOC-Gameplay-Graph]] · [[boss_malakor]] · [[boss_e5_seraphina_prism_empress]] · [[boss_s12_aetherion_eternal_architect]] · [[boss_e7_omega_chronos_prime]] · [[sys_game_menu_save_and_settings]] · [[sys_ingame_chat]] · [[sys_sandbox_dev]]

@@ -393,7 +393,7 @@ func _build_tab_main() -> Control:
 		"PHÍM HỆ THỐNG NHANH:\n"
 		+ "• [ESC] Mở / Đóng Menu Tạm Dừng (đóng băng chiến đấu)\n"
 		+ "• [F5] Lưu Nhanh vào ô đang chọn  ·  [F9] Tải Nhanh\n"
-		+ "• [U] Tổ Đội Co-op & LAN  ·  [TAB] Agent Studio AI\n"
+		+ "• [U] Tổ Đội Co-op & LAN  ·  [ENTER] Mở Thanh Chat\n"
 		+ "• Mọi cài đặt Di Chuyển, Đồ Họa & Phím Tắt tự lưu vào ổ đĩa!"
 	)
 	tips_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -808,7 +808,7 @@ func _build_tab_keybindings() -> Control:
 	vb.add_child(foot)
 
 	var note_l := Label.new()
-	note_l.text = "Phím cố định: [1–9] Ô Đồ · [TAB] AI Studio · [U] Co-op · [F5/F9] Lưu/Nạp · [ESC] Menu"
+	note_l.text = "Phím cố định: [1–9] Ô Đồ · [ENTER] Chat · [U] Co-op · [F5/F9] Lưu/Nạp · [ESC] Menu"
 	note_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_style_lbl(note_l, 10, Color("#a9bedb"), false, 2)
 	foot.add_child(note_l)
