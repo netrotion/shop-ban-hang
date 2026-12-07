@@ -1,0 +1,120 @@
+{
+  "engineer_brass": {
+    "title": "TRỌN BỘ KỸ SƯ ĐỒNG THAU KHỞI NGUYÊN",
+    "desc": "+14% Sát thương · +1 Ô Tháp Pháo · +10% Tốc đánh & +3 Giáp!",
+    "class_id": "engineer",
+    "dmg_bonus": 0.14,
+    "turret_slots": 1,
+    "haste_bonus": 0.1,
+    "defense": 3
+  },
+  "engineer_steam": {
+    "title": "TRỌN BỘ KỸ SƯ NỒI HƠI ÁP SUẤT",
+    "desc": "+18% Sát thương · +1 Ô Tháp Pháo · +12% Tốc đánh · +4 Giáp & +2.0 HP/s!",
+    "class_id": "engineer",
+    "dmg_bonus": 0.18,
+    "turret_slots": 1,
+    "haste_bonus": 0.12,
+    "defense": 4,
+    "hp_regen": 2.0
+  },
+  "engineer_clockwork": {
+    "title": "TRỌN BỘ KỸ SƯ DÂY CÓT TỰ ĐỘNG",
+    "desc": "+18% Sát thương · +2 Ô Tháp Pháo · +14% Tốc đánh · +10% Tốc chạy & +4 Giáp!",
+    "class_id": "engineer",
+    "dmg_bonus": 0.18,
+    "turret_slots": 2,
+    "haste_bonus": 0.14,
+    "move_bonus": 0.1,
+    "defense": 4
+  },
+  "engineer_pneumatic": {
+    "title": "TRỌN BỘ KHUNG KHÍ NÉN THIẾT ĐỒNG",
+    "desc": "+22% Sát thương · +2 Ô Tháp Pháo · +14% Tốc đánh · +6 Giáp & Giảm 8% Sát thương nhận!",
+    "class_id": "engineer",
+    "dmg_bonus": 0.22,
+    "turret_slots": 2,
+    "haste_bonus": 0.14,
+    "defense": 6,
+    "dmg_reduction": 0.08
+  },
+  "steam_vanguard": {
+    "title": "TRỌN BỘ TIÊN PHONG HƠI NƯỚC",
+    "desc": "+11% Sát thương Cận Chiến · +2 HP Hút máu · +5 Giáp & +8% Tốc đánh!",
+    "class_id": "melee",
+    "dmg_bonus": 0.11,
+    "lifesteal": 2,
+    "defense": 5,
+    "haste_bonus": 0.08
+  },
+  "clockwork_ranger": {
+    "title": "TRỌN BỘ XẠ THỦ DÂY CÓT",
+    "desc": "+16% Sát thương Tầm Xa · +12% Chí mạng · +12% Tốc chạy · +8% Tốc đánh & +4 Giáp!",
+    "class_id": "ranger",
+    "dmg_bonus": 0.16,
+    "crit_bonus": 0.12,
+    "move_bonus": 0.12,
+    "haste_bonus": 0.08,
+    "defense": 4
+  },
+  "aether_coil_mage": {
+    "title": "TRỌN BỘ PHÁP SƯ CUỘN CẢM AETHER",
+    "desc": "+20% Sát thương Phép · +10 MP/s Hồi Mana · -15% Hao Mana · +9% Tốc đánh & +5 Giáp!",
+    "class_id": "mage",
+    "dmg_bonus": 0.2,
+    "mp_regen": 10.0,
+    "mana_discount": 0.15,
+    "haste_bonus": 0.09,
+    "defense": 5
+  },
+  "automaton_summoner": {
+    "title": "TRỌN BỘ TRIỆU HỒI CƠ GIỚI KHÔI LỖI",
+    "desc": "+20% Sát thương Triệu Hồi · +2 Ô Linh Thú · +1 Ô Tháp Pháo · +8 MP/s & +5 Giáp!",
+    "class_id": "summoner",
+    "dmg_bonus": 0.2,
+    "summon_slots": 2,
+    "turret_slots": 1,
+    "mp_regen": 8.0,
+    "defense": 5
+  },
+  "gearshadow_rogue": {
+    "title": "TRỌN BỘ SÁT THỦ ẢNH RĂNG CƯA",
+    "desc": "+16% Sát thương Ám Sát · +12% Chí mạng · +14% Tốc chạy · +10% Tốc đánh & +4 Giáp!",
+    "class_id": "rogue",
+    "dmg_bonus": 0.16,
+    "crit_bonus": 0.12,
+    "move_bonus": 0.14,
+    "haste_bonus": 0.1,
+    "defense": 4
+  },
+  "ironclad_paladin": {
+    "title": "TRỌN BỘ THÁNH KỴ SĨ THIẾT GIÁP",
+    "desc": "+5 Giáp · Giảm 6% Sát thương nhận · +2.0 HP/s · Phản Đòn 35% & +10% Sát thương!",
+    "class_id": "paladin",
+    "defense": 5,
+    "dmg_reduction": 0.06,
+    "hp_regen": 2.0,
+    "thorns_pct": 0.35,
+    "dmg_bonus": 0.1
+  },
+  "brasshorn_bard": {
+    "title": "TRỌN BỘ NHẠC SƯ KÈN ĐỒNG",
+    "desc": "+14% Sát thương · +12% Tốc đánh · +12% Tốc chạy · +3.0 HP/s · +5 MP/s & +3 Giáp!",
+    "class_id": "bard",
+    "dmg_bonus": 0.14,
+    "haste_bonus": 0.12,
+    "move_bonus": 0.12,
+    "hp_regen": 3.0,
+    "mp_regen": 5.0,
+    "defense": 3
+  },
+  "alembic_alchemist": {
+    "title": "TRỌN BỘ GIẢ KIM BÌNH CHƯNG CẤT",
+    "desc": "+15% Sát thương Giả Kim · +2.5 HP/s · +8% Tốc đánh & +3 Giáp!",
+    "class_id": "alchemist",
+    "dmg_bonus": 0.15,
+    "hp_regen": 2.5,
+    "haste_bonus": 0.08,
+    "defense": 3
+  }
+}

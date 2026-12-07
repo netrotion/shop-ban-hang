@@ -254,6 +254,7 @@ var tool_mat: ShaderMaterial
 var front_mat: ShaderMaterial
 var _base_tool_mat: ShaderMaterial
 var _ext_tool_mat: ShaderMaterial
+var _batch_tool_mats: Dictionary = {}
 
 var _last_item_id: String = "__init__"
 var _last_skin_id: String = "__init__"
@@ -303,6 +304,20 @@ static func get_item_cell(item_id: String) -> Dictionary:
 			"cols": EXT_ATLAS_COLS,
 			"rows": EXT_ATLAS_ROWS,
 			"base_rows": EXT_BASE_ROWS,
+			"valid": true,
+		}
+	var batch_entry: Dictionary = HeldItemAtlasRegistry.get_batch_entry(item_id)
+	if not batch_entry.is_empty():
+		var b_idx: int = int(batch_entry.get("idx", 0))
+		var b_atl: String = String(batch_entry.get("atlas", "batch_01"))
+		return {
+			"col": b_idx % HeldItemAtlasRegistry.BATCH_COLS,
+			"row": b_idx / HeldItemAtlasRegistry.BATCH_COLS,
+			"style": String(batch_entry.get("style", "carry")),
+			"atlas": b_atl,
+			"cols": HeldItemAtlasRegistry.BATCH_COLS,
+			"rows": HeldItemAtlasRegistry.BATCH_ROWS,
+			"base_rows": HeldItemAtlasRegistry.BATCH_BASE_ROWS,
 			"valid": true,
 		}
 	return {
@@ -519,6 +534,32 @@ func _apply_item_and_skin(item_id: String, hero_skin: String) -> void:
 					var fb_mat: ShaderMaterial = _try_make_icon_fallback_material(item_id)
 					if fb_mat != null:
 						tool_mat = fb_mat
+						_cur_base_rows = 1
+						_base_item_col = 0
+						_base_item_row = 0
+						_is_single_icon_fallback = true
+					else:
+						_has_item = false
+			elif atlas_kind.begins_with("batch_"):
+				var bmat: ShaderMaterial = _batch_tool_mats.get(atlas_kind, null) as ShaderMaterial
+				if bmat == null and HeldItemAtlasRegistry.has_batch_atlas(atlas_kind):
+					var b_emi: float = 1.32 if is_first_person else 1.45
+					var b_amb: float = 0.20 if is_first_person else 0.16
+					bmat = _make_held_material(
+						"res://assets/items/batches/held_" + atlas_kind,
+						HeldItemAtlasRegistry.BATCH_COLS,
+						HeldItemAtlasRegistry.BATCH_ROWS,
+						b_emi,
+						b_amb
+					)
+					_batch_tool_mats[atlas_kind] = bmat
+				if bmat != null:
+					tool_mat = bmat
+					_cur_base_rows = HeldItemAtlasRegistry.BATCH_BASE_ROWS
+				else:
+					var fb_mat2: ShaderMaterial = _try_make_icon_fallback_material(item_id)
+					if fb_mat2 != null:
+						tool_mat = fb_mat2
 						_cur_base_rows = 1
 						_base_item_col = 0
 						_base_item_row = 0

@@ -1078,17 +1078,45 @@ func _quick_place_torch() -> void:
 		vfx.spawn_burst(wp + Vector3(0.0, 1.0, 0.0), Color("#ffad42"), 8, 3.4, true)
 
 
+const ELIXIR_BUFF_META: Dictionary = {
+	"fury": {"label": "CUỒNG NỘ (+25% DMG, +12% CRIT · 180s)!", "col": Color("#ff6838")},
+	"ironskin": {"label": "THIẾT GIÁP (+10 DEF, +4 HP/s · 180s)!", "col": Color("#ffd85c")},
+	"engineer_overdrive": {"label": "ÉP XUNG KỸ SƯ (+22% DMG, +18% HASTE, +1 THÁP PHÁO · 180s)!", "col": Color("#ffaa38")},
+	"titan_ward": {"label": "HỘ THUẪN KHỔNG LỒ (+14 DEF, +8% KHÁNG · 180s)!", "col": Color("#86d4ff")},
+	"starlight_focus": {"label": "TẬP TRUNG ÁNH SAO (+16% CRIT, -15% MANA · 180s)!", "col": Color("#c888ff")},
+	"hyper_haste": {"label": "SIÊU TỐC CƠ KHÍ (+22% TỐC ĐỘ, +18% HASTE · 180s)!", "col": Color("#56f2ff")},
+	"solar_surge": {"label": "BÙNG NỔ THÁI DƯƠNG (+24% DMG, +6 HP/s · 180s)!", "col": Color("#ffbe42")},
+	"aether_flow": {"label": "DÒNG CHẢY AETHER (+8 MP/s, -20% MANA · 180s)!", "col": Color("#4ef2ff")},
+	"void_instinct": {"label": "BẢN NĂNG HƯ KHÔNG (+20% CRIT, +15% TỐC CHẠY · 180s)!", "col": Color("#d866ff")},
+}
+
+
+func _find_best_consumable_with_key(stat_key: String) -> String:
+	var best_id: String = ""
+	var best_val: float = -1.0
+	for slot in player.hotbar:
+		var sid: String = String(slot.get("id", ""))
+		if sid != "" and int(slot.get("count", 0)) > 0 and GameData.ITEMS.has(sid):
+			var sinfo: Dictionary = GameData.ITEMS[sid]
+			if String(sinfo.get("kind", "")) == "consumable" and float(sinfo.get(stat_key, 0.0)) > best_val:
+				best_val = float(sinfo.get(stat_key, 0.0))
+				best_id = sid
+	for k in player.bag.keys():
+		var bid: String = String(k)
+		if int(player.bag[k]) > 0 and GameData.ITEMS.has(bid):
+			var binfo: Dictionary = GameData.ITEMS[bid]
+			if String(binfo.get("kind", "")) == "consumable" and float(binfo.get(stat_key, 0.0)) > best_val:
+				best_val = float(binfo.get(stat_key, 0.0))
+				best_id = bid
+	return best_id
+
+
 func _quick_heal() -> void:
 	if player.hp >= player.max_hp or player.heal_cd > 0.0:
 		return
-	if player.consume_item("item_potion_heal", 1):
-		var raw_h: int = int(round(55.0 * (1.0 + player.equip_potion_boost)))
-		var gain: int = mini(player.max_hp - player.hp, raw_h)
-		player.hp += gain
-		player.heal_cd = 1.8
-		audio.play_sfx("heal", 0.05, -5.0)
-		vfx.spawn_floating_text(player.pos3 + Vector3(0.0, 1.8, 0.0), "+" + str(gain) + " HP", Color("#5cff8d"), 1.1)
-		vfx.spawn_burst(player.pos3 + Vector3(0.0, 0.9, 0.0), Color("#ff4d6d"), 10, 4.0, true)
+	var target_pot: String = _find_best_consumable_with_key("heal")
+	if target_pot != "":
+		_consume_special_or_potion(target_pot)
 	else:
 		hud.show_toast("Hết Bình Máu! Chế tại Bàn Chế Tạo hoặc mua ở Bobo [J].", 2.2)
 
@@ -1096,23 +1124,14 @@ func _quick_heal() -> void:
 func _quick_mana() -> void:
 	if player.get_mana_int() >= player.max_mana or player.mana_cd > 0.0:
 		return
-	if player.consume_item("item_potion_mana", 1):
-		var gain_m: int = player.restore_mana(60.0 * (1.0 + player.equip_potion_boost))
-		player.mana_cd = 1.2
-		audio.play_sfx("heal", 0.18, -5.0)
-		vfx.spawn_floating_text(player.pos3 + Vector3(0.0, 1.85, 0.0), "+" + str(gain_m) + " MP", Color("#66dcff"), 1.1)
-		vfx.spawn_burst(player.pos3 + Vector3(0.0, 0.95, 0.0), Color("#46b8ff"), 10, 4.2, true)
+	var target_pot: String = _find_best_consumable_with_key("mana")
+	if target_pot != "":
+		_consume_special_or_potion(target_pot)
 	else:
 		hud.show_toast("Hết Bình Mana! Chế tại Bàn Chế Tạo hoặc mua ở Bobo [J].", 2.4)
 
 
 func _consume_special_or_potion(item_id: String) -> bool:
-	if item_id == "item_potion_mana":
-		_quick_mana()
-		return true
-	if item_id == "item_potion_heal":
-		_quick_heal()
-		return true
 	if not GameData.ITEMS.has(item_id):
 		return false
 	var info: Dictionary = GameData.ITEMS[item_id]
@@ -1140,16 +1159,46 @@ func _consume_special_or_potion(item_id: String) -> bool:
 			vfx.spawn_floating_text(player.pos3 + Vector3(0.0, 2.0, 0.0), "🍏 +10 MAX HP THẦN MỘC (" + str(player.worldtree_fruits_used) + "/20)!", Color("#ffe875"), 1.2)
 			hud.show_toast("🍏 Đã hấp thụ Quả Thần Mộc (" + str(player.worldtree_fruits_used) + "/20) — Máu tối đa: " + str(player.max_hp) + " HP!", 3.2)
 			return true
-	elif info.has("buff_id"):
-		var b_id: String = String(info["buff_id"])
+
+	var heal_amt: float = float(info.get("heal", 0.0))
+	var mana_amt: float = float(info.get("mana", 0.0))
+	var has_buff: bool = info.has("buff_id") and String(info.get("buff_id", "")) != ""
+	if heal_amt > 0.0 or mana_amt > 0.0 or has_buff:
+		if not has_buff:
+			if heal_amt > 0.0 and mana_amt <= 0.0 and (player.hp >= player.max_hp or player.heal_cd > 0.0):
+				return false
+			if mana_amt > 0.0 and heal_amt <= 0.0 and (player.get_mana_int() >= player.max_mana or player.mana_cd > 0.0):
+				return false
 		if player.consume_item(item_id, 1):
-			player.apply_elixir(b_id, 180.0)
-			audio.play_sfx("heal", 0.14, -4.0)
-			var bcol: Color = Color("#ff6838") if b_id == "fury" else Color("#ffd85c")
-			vfx.spawn_burst(player.pos3 + Vector3(0.0, 1.1, 0.0), bcol, 14, 5.4, true)
-			var btxt: String = "CUỒNG NỘ (+25% DMG, +12% CRIT · 180s)!" if b_id == "fury" else "THIẾT GIÁP (+10 DEF, +4 HP/s · 180s)!"
-			vfx.spawn_floating_text(player.pos3 + Vector3(0.0, 1.95, 0.0), "🧪 " + btxt, bcol, 1.1)
-			hud.show_toast("🧪 Đã kích hoạt Dược Phẩm " + btxt, 3.0)
+			var parts: Array[String] = []
+			var burst_col: Color = Color("#ff4d6d")
+			if heal_amt > 0.0:
+				var raw_h: int = int(round(heal_amt * (1.0 + player.equip_potion_boost)))
+				var gain: int = mini(player.max_hp - player.hp, raw_h)
+				player.hp += gain
+				player.heal_cd = 1.6
+				parts.append("+" + str(gain) + " HP")
+				vfx.spawn_floating_text(player.pos3 + Vector3(0.0, 1.82, 0.0), "+" + str(gain) + " HP", Color("#5cff8d"), 1.1)
+				burst_col = Color("#ff4d6d")
+			if mana_amt > 0.0:
+				var gain_m: int = player.restore_mana(mana_amt * (1.0 + player.equip_potion_boost))
+				player.mana_cd = 1.1
+				parts.append("+" + str(gain_m) + " MP")
+				vfx.spawn_floating_text(player.pos3 + Vector3(0.0, 2.05 if heal_amt > 0.0 else 1.85, 0.0), "+" + str(gain_m) + " MP", Color("#66dcff"), 1.1)
+				burst_col = Color("#46b8ff")
+			if has_buff:
+				var b_id: String = String(info["buff_id"])
+				var dur_s: float = float(info.get("buff_duration", 180.0))
+				player.apply_elixir(b_id, dur_s)
+				var bmeta: Dictionary = ELIXIR_BUFF_META.get(b_id, {"label": b_id.to_upper() + " (180s)!", "col": Color("#ffd85c")})
+				burst_col = bmeta["col"]
+				var btxt: String = String(bmeta["label"])
+				parts.append(btxt)
+				vfx.spawn_floating_text(player.pos3 + Vector3(0.0, 2.25 if (heal_amt > 0.0 or mana_amt > 0.0) else 1.95, 0.0), "🧪 " + btxt, burst_col, 1.1)
+			audio.play_sfx("heal", 0.12 if has_buff else (0.18 if mana_amt > 0.0 and heal_amt <= 0.0 else 0.05), -4.5)
+			vfx.spawn_burst(player.pos3 + Vector3(0.0, 1.0, 0.0), burst_col, 14 if has_buff else 10, 5.2, true)
+			if has_buff:
+				hud.show_toast("🧪 Đã dùng " + String(info.get("name", item_id)) + ": " + " · ".join(parts), 3.0)
 			return true
 	return false
 
@@ -1158,9 +1207,11 @@ func _try_spend_player_mana(raw_cost: int) -> bool:
 	var eff_cost: int = player.get_effective_mana_cost(raw_cost)
 	if eff_cost <= 0 or player.god_mode:
 		return true
-	if player.mana + 0.01 < float(eff_cost) and player.has_auto_mana and player.count_item("item_potion_mana") > 0:
-		if player.consume_item("item_potion_mana", 1):
-			var gain_m: int = player.restore_mana(60.0)
+	if player.mana + 0.01 < float(eff_cost) and player.has_auto_mana:
+		var mana_pot: String = _find_best_consumable_with_key("mana")
+		if mana_pot != "" and player.consume_item(mana_pot, 1):
+			var raw_mp: float = float(GameData.ITEMS[mana_pot].get("mana", 60.0))
+			var gain_m: int = player.restore_mana(raw_mp * (1.0 + player.equip_potion_boost))
 			audio.play_sfx("heal", 0.20, -6.0)
 			vfx.spawn_floating_text(player.pos3 + Vector3(0.0, 1.9, 0.0), "+" + str(gain_m) + " MP (Hoa Mana)", Color("#68e4ff"), 1.0)
 			vfx.spawn_burst(player.pos3 + Vector3(0.0, 0.95, 0.0), Color("#46c2ff"), 8, 3.8, true)
@@ -1195,7 +1246,7 @@ func _handle_right_click() -> void:
 		_consume_special_or_potion(id_s)
 	elif kind == "summon_boss":
 		var req_summon_bid: String = String(info.get("summon_boss_id", ""))
-		if _try_summon_boss(false, req_summon_bid):
+		if _try_summon_boss(false, req_summon_bid, false, Vector3.INF, id_s):
 			player.consume_item(id_s, 1)
 	elif kind == "summoner":
 		summon_terraprisma_blades(true, _compute_3d_combat_aim()["target_pos"])
@@ -1507,7 +1558,7 @@ func interact_with_npc(npc: NpcActor) -> String:
 	return greet + extra_note
 
 
-func _try_summon_boss(allow_free: bool, boss_id_override: String = "", from_net: bool = false, net_pos: Vector3 = Vector3.INF) -> bool:
+func _try_summon_boss(allow_free: bool, boss_id_override: String = "", from_net: bool = false, net_pos: Vector3 = Vector3.INF, summon_item_id: String = "") -> bool:
 	var target_id: String = boss_id_override if (boss_id_override != "" and CampaignRoster.BOSSES.has(boss_id_override)) else CampaignRoster.BOSS_ORDER[selected_boss_idx % CampaignRoster.BOSS_ORDER.size()]
 	var idx_found: int = CampaignRoster.BOSS_ORDER.find(target_id)
 	if idx_found >= 0:
@@ -1525,7 +1576,7 @@ func _try_summon_boss(allow_free: bool, boss_id_override: String = "", from_net:
 			boss.queue_free()
 			boss = null
 
-	var summon_item_req: String = "item_sigil_nihilus" if target_id == "boss_x0_nihilus_abyssal_apocalypse" else "item_boss_idol"
+	var summon_item_req: String = summon_item_id if summon_item_id != "" else ("item_sigil_nihilus" if target_id == "boss_x0_nihilus_abyssal_apocalypse" else "item_boss_idol")
 	if not allow_free and player.count_item(summon_item_req) <= 0:
 		hud.show_toast("Cần Ấn Triệu Hồi Boss (hoặc nhấn [B] / [Shift+B] để chọn & triệu hồi)!", 2.5)
 		return false
@@ -1627,21 +1678,26 @@ func _handle_left_click_hold() -> void:
 		or kind == "summoner_bee" or kind == "summoner_whip"
 		or kind == "rogue" or kind == "paladin" or kind == "bard"
 		or kind == "alchemist" or kind == "reaper" or kind == "chronomancer"
+		or kind.begins_with("engineer")
 	):
 		_execute_class_weapon(id_s, info, aim_pack)
 	elif kind == "pickaxe" or kind == "melee" or kind == "melee_wave":
-		_perform_melee_3d(info, aim3, kind != "pickaxe", id_s)
-		if kind == "melee_wave":
-			var w_cost: int = int(info.get("mana_cost", 0))
-			if _try_spend_player_mana(w_cost):
-				var spd: float = float(info.get("proj_speed", 22.0))
-				var gc: Color = info.get("glow", Color("#ff3850"))
-				var wdmg: int = int(round(float(info["damage"]) * player.dmg_mult * (1.0 + player.equip_dmg_bonus) * player.get_weapon_power_mult(id_s)))
-				var p_start: Vector3 = player.pos3 + Vector3(0.0, 0.92, 0.0) + aim3 * 0.9
-				_spawn_projectile(p_start, aim3 * spd, wdmg, true, gc, true, 1.35)
-				if mp_session != null and mp_session.is_network_active():
-					mp_session.broadcast_combat_event({"type": "spawn_proj", "pos": [p_start.x, p_start.y, p_start.z], "vel": [aim3.x * spd, aim3.y * spd, aim3.z * spd], "dmg": wdmg, "col": [gc.r, gc.g, gc.b], "piercing": true, "sc": 1.35})
-				audio.play_sfx("magic", 0.1, -5.0)
+		var has_custom_wave: bool = (kind == "melee" and (info.has("kin_mode") or int(info.get("proj_count", 0)) > 0 or float(info.get("proj_speed", 0.0)) > 0.0))
+		if has_custom_wave or (kind == "melee_wave" and (info.has("kin_mode") or int(info.get("proj_count", 1)) > 1)):
+			_execute_class_weapon(id_s, info, aim_pack)
+		else:
+			_perform_melee_3d(info, aim3, kind != "pickaxe", id_s)
+			if kind == "melee_wave":
+				var w_cost: int = int(info.get("mana_cost", 0))
+				if _try_spend_player_mana(w_cost):
+					var spd: float = float(info.get("proj_speed", 22.0))
+					var gc: Color = info.get("glow", Color("#ff3850"))
+					var wdmg: int = int(round(float(info["damage"]) * player.dmg_mult * (1.0 + player.equip_dmg_bonus) * player.get_weapon_power_mult(id_s)))
+					var p_start: Vector3 = player.pos3 + Vector3(0.0, 0.92, 0.0) + aim3 * 0.9
+					_spawn_projectile(p_start, aim3 * spd, wdmg, true, gc, true, 1.35)
+					if mp_session != null and mp_session.is_network_active():
+						mp_session.broadcast_combat_event({"type": "spawn_proj", "pos": [p_start.x, p_start.y, p_start.z], "vel": [aim3.x * spd, aim3.y * spd, aim3.z * spd], "dmg": wdmg, "col": [gc.r, gc.g, gc.b], "piercing": true, "sc": 1.35})
+					audio.play_sfx("magic", 0.1, -5.0)
 	elif kind == "ranged":
 		_execute_class_weapon(id_s, info, aim_pack)
 	elif kind == "structure" or kind == "consumable" or kind == "summon_boss" or kind == "armor" or kind == "accessory" or kind == "skin_purin" or kind == "skin_unicorn" or kind == "skin_chiikawa" or kind == "skin_hachiware" or kind == "skin_usagi" or kind == "skin_courage_eggplant" or kind == "skin_tapi_potato" or kind == "skin_lollipop_kid" or kind == "skin_propeller_hamster":
@@ -5523,6 +5579,74 @@ func _tick_qa_capture() -> void:
 		qa_wait = 0
 	elif qa_step == 60 and qa_wait == 4:
 		_save_qa("qa_61_nihilus_cataclysm_defeat_hypernova_showcase.png")
+		clear_all_enemies(true)
+		vfx.clear_transient_vfx()
+		sky.clear_boss_atmosphere()
+		sky.apply_preset(1)
+
+		# QA 62: Class #11 Engineer — 3x Brass Auto-Turrets (1 Overclocked), 3x Gyro-Drones, Exoskeleton & Expansion Boss S13!
+		player.pos3 = Vector3(0.0, 0.0, 6.2)
+		player.position = player.pos3
+		player.vel3 = Vector3.ZERO
+		player.visual.facing_yaw = PI
+		player.grant_class_trial_kit("engineer")
+		var eng_boss_id: String = "boss_s13_clockwork_colossus_automat" if CampaignRoster.BOSSES.has("boss_s13_clockwork_colossus_automat") else CampaignRoster.BOSS_ORDER[CampaignRoster.BOSS_ORDER.size() - 1]
+		var eng_b := CampaignBoss.new()
+		add_child(eng_b)
+		eng_b.setup_campaign_boss(eng_boss_id, Vector3(0.0, 0.0, -4.8), false)
+		boss = eng_b
+		sky.snap_boss_atmosphere(eng_boss_id, 0.72, false)
+		cam_orbit_yaw = deg_to_rad(-18.0)
+		cam_zoom_mult = 1.18
+		set_camera_mode(CamMode.TPS_CENTER, false)
+		_cam_snap_next = true
+		if class_combat != null:
+			class_combat.seed_engineer_qa_showcase(player.pos3, Vector3(0.0, 2.2, -4.8), main_cam, vfx)
+		hud.show_toast("CLASS #11 KỸ SƯ CƠ KHÍ AETHER — 3 THÁP PHÁO TỰ ĐỘNG + 3 DRONE QUAY + CỜ-LÊ ÉP XUNG ĐỐI ĐẦU " + eng_b.display_name.to_upper() + "!", 4.5)
+		qa_step = 61
+		qa_wait = 0
+	elif qa_step == 61 and qa_wait == 4:
+		_save_qa("qa_62_engineer_class_turrets_drones_and_exoskeleton_showcase.png")
+		if class_combat != null:
+			class_combat.clear_all()
+		clear_all_enemies(true)
+		vfx.clear_transient_vfx()
+
+		# QA 63: Expansion Pantheon Boss Showcase & Paginated High-Scale Crafting Catalog (up to 3,120 items & 40 bosses)!
+		player.pos3 = Vector3(0.0, 0.0, 7.2)
+		player.position = player.pos3
+		player.vel3 = Vector3.ZERO
+		player.visual.facing_yaw = PI
+		var latest_bid: String = CampaignRoster.BOSS_ORDER[CampaignRoster.BOSS_ORDER.size() - 1]
+		if latest_bid == "boss_x0_nihilus_abyssal_apocalypse" and CampaignRoster.BOSS_ORDER.size() > 20:
+			latest_bid = CampaignRoster.BOSS_ORDER[20]
+		var exp_b := CampaignBoss.new()
+		add_child(exp_b)
+		exp_b.setup_campaign_boss(latest_bid, Vector3(0.0, 0.0, -5.2), false)
+		exp_b.force_phase_3()
+		exp_b.force_pipeline("5", player.pos3 + Vector3(0.0, 2.0, 0.0), vfx, audio)
+		var sun_63 := Vector3(0.3, -0.7, 0.5).normalized()
+		for _s63 in range(6):
+			exp_b.step_boss(0.10, world_map, player.pos3, main_cam, sun_63, vfx, audio)
+			vfx.update_vfx(0.10, main_cam, sun_63)
+		boss = exp_b
+		sky.snap_boss_atmosphere(latest_bid, 0.85, false)
+		cam_orbit_yaw = deg_to_rad(14.0)
+		cam_zoom_mult = 1.24
+		set_camera_mode(CamMode.TPS_CENTER, false)
+		_cam_snap_next = true
+		hud.toggle_crafting(1)
+		hud.show_toast("MỞ RỘNG PANTHEON: %d BOSS (%d CHIÊU 3D) · %d VẬT PHẨM · %d CÔNG THỨC (PHÂN TRANG + TÌM KIẾM TỨC THÌ)!" % [
+			CampaignRoster.BOSS_ORDER.size(),
+			(CampaignRoster.BOSS_ORDER.size() - 1) * 12 + 22,
+			GameData.ITEMS.size(),
+			GameData.RECIPES.size(),
+		], 4.5)
+		qa_step = 62
+		qa_wait = 0
+	elif qa_step == 62 and qa_wait == 4:
+		_save_qa("qa_63_expansion_bosses_40_pantheon_and_3000_items_showcase.png")
+		hud.toggle_crafting(0)
 		_local_respawn_timer = 0.0
 		freeze_enemies = false
 		hud.toggle_chat(0)
@@ -5535,7 +5659,10 @@ func _tick_qa_capture() -> void:
 		vfx._hitstop_end_ms = 0
 		Engine.time_scale = 1.0
 		get_viewport().debug_draw = Viewport.DEBUG_DRAW_DISABLED
-		print("[Terraria3D QA] All 61 Dev Sandbox + Nihilus Apocalypse Summon & Cataclysm Defeat Cinematics + 120 Items QA shots captured successfully!")
+		print("[Terraria3D QA] All 63 Dev Sandbox + Engineer Class + %d Bosses + %d Items QA shots captured successfully!" % [
+			CampaignRoster.BOSS_ORDER.size(),
+			GameData.ITEMS.size(),
+		])
 		get_tree().quit()
 
 
@@ -6262,24 +6389,41 @@ func _run_10_classes_and_114_items_audit() -> void:
 				else:
 					weapons_fired += 1
 
-	# Verify 6-accessory slot equipping & wings tier 2
+	# Verify 6-accessory slot equipping, wings tier 2, and Engineer turret+drone combat
 	player.equip_item("acc_wings_architect", false)
 	var wing_ok: bool = (player.equip_wing_tier == 2 and player.wing_flight_max > 4.0)
-	if class_combat != null:
+	var eng_units_ok: bool = true
+	if class_combat != null and GameData.ITEMS.has("turret_brass_sentinel"):
+		class_combat.clear_all()
+		class_combat.execute_weapon_attack("turret_brass_sentinel", GameData.ITEMS["turret_brass_sentinel"], player, aim_mock, 45, [], null, vfx, audio)
+		if GameData.ITEMS.has("drone_clockwork_gyro"):
+			class_combat.execute_weapon_attack("drone_clockwork_gyro", GameData.ITEMS["drone_clockwork_gyro"], player, aim_mock, 35, [], null, vfx, audio)
+		var active_t: int = 0
+		for td in class_combat._turret_pool:
+			if bool(td.get("active", false)):
+				active_t += 1
+		var active_d: int = 0
+		for dd in class_combat._drone_pool:
+			if bool(dd.get("active", false)):
+				active_d += 1
+		eng_units_ok = (active_t >= 1 and active_d >= 1)
 		class_combat.clear_all()
 	vfx.clear_transient_vfx()
 	player.import_state(saved_state)
 
-	print("[10ClassAudit] Verified %d items (missing_icons=%d, missing_held=%d) · %d/10 classes w/ active 3pc sets · %d class weapons · 3D_Wings=%s · %d recipes!" % [
+	var expected_classes: int = ClassRegistry.CLASS_ORDER.size()
+	print("[11ClassAudit] Verified %d items (missing_icons=%d, missing_held=%d) · %d/%d classes w/ active 3pc sets · %d class weapons · EngUnits=%s · 3D_Wings=%s · %d recipes!" % [
 		GameData.ITEMS.size(),
 		missing_icons.size(),
 		missing_held.size(),
 		classes_ok,
+		expected_classes,
 		weapons_fired,
+		str(eng_units_ok),
 		str(wing_ok),
 		GameData.RECIPES.size(),
 	])
-	if GameData.ITEMS.size() < 114 or not missing_icons.is_empty() or not missing_held.is_empty() or classes_ok != 10 or not wing_ok:
-		push_error("[10ClassAudit] FAILED! items=%d icons_miss=%s held_miss=%s classes_ok=%d wing_ok=%s" % [
-			GameData.ITEMS.size(), str(missing_icons), str(missing_held), classes_ok, str(wing_ok)
+	if GameData.ITEMS.size() < 114 or not missing_icons.is_empty() or not missing_held.is_empty() or classes_ok != expected_classes or not wing_ok or not eng_units_ok:
+		push_error("[11ClassAudit] FAILED! items=%d icons_miss=%s held_miss=%s classes_ok=%d/%d eng_units=%s wing_ok=%s" % [
+			GameData.ITEMS.size(), str(missing_icons.slice(0, 12)), str(missing_held.slice(0, 12)), classes_ok, expected_classes, str(eng_units_ok), str(wing_ok)
 		])

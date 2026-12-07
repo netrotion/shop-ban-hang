@@ -35,6 +35,7 @@ const FALLBACK_CLASS_ORDER: Array[String] = [
 	"alchemist",
 	"reaper",
 	"chronomancer",
+	"engineer",
 ]
 
 const HERO_SKIN_CARDS: Array[Dictionary] = [
@@ -242,7 +243,7 @@ func setup(
 	hdr.add_child(title_col)
 
 	var title_lbl := Label.new()
-	title_lbl.text = "AETHERFALL — TRUNG TÂM CHIẾN DỊCH · 10 HỆ PHÁI · 12 HẦM NGỤC · 6 NPC"
+	title_lbl.text = "AETHERFALL — TRUNG TÂM CHIẾN DỊCH · " + str(ClassRegistry.CLASS_ORDER.size()) + " HỆ PHÁI · 12 HẦM NGỤC · 6 NPC"
 	_style_lbl(title_lbl, 14, Color("#ffe38a"), true, 3)
 	title_col.add_child(title_lbl)
 
@@ -288,7 +289,7 @@ func setup(
 	root_v.add_child(tab_row)
 
 	var tab_titles: Array[String] = [
-		"⚔ 10 HỆ PHÁI & TINH HỒN",
+		"⚔ " + str(ClassRegistry.CLASS_ORDER.size()) + " HỆ PHÁI & TINH HỒN",
 		"🌀 12 CỔNG HẦM NGỤC & THÁP VÔ TẬN",
 		"🏘 6 NPC THÁNH ĐỊA (Shop · Rèn · Giả Kim)",
 		"📖 SỔ TAY BESTIARY " + str(CampaignRoster.BOSS_ORDER.size()) + " BOSS & SĂN THƯỞNG",
@@ -413,7 +414,7 @@ func _build_tab_classes() -> Control:
 	left_v.add_child(left_hdr)
 
 	var l_title := Label.new()
-	l_title.text = "10 HỆ PHÁI (4 CHÍNH + 6 MỞ RỘNG)"
+	l_title.text = str(ClassRegistry.CLASS_ORDER.size()) + " HỆ PHÁI (4 CHÍNH + 6 MỞ RỘNG + KỸ SƯ)"
 	l_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_style_lbl(l_title, 11, Color("#7ef2ff"), true, 2)
 	left_hdr.add_child(l_title)

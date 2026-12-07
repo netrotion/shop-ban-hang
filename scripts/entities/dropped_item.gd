@@ -43,6 +43,13 @@ func setup(p_item_id: String, p_count: int, start_pos: Vector3) -> void:
 			v_rows = HeldItem2D3D.EXT_ATLAS_ROWS
 		else:
 			use_atlas = false
+	elif use_atlas and atlas_kind.begins_with("batch_"):
+		if HeldItemAtlasRegistry.has_batch_atlas(atlas_kind):
+			sheet_prefix = "res://assets/items/batches/held_" + atlas_kind
+			h_cols = HeldItemAtlasRegistry.BATCH_COLS
+			v_rows = HeldItemAtlasRegistry.BATCH_ROWS
+		else:
+			use_atlas = false
 	if use_atlas:
 		var sh: Shader = load("res://shaders/held_item_2d3d_pbr.gdshader") as Shader
 		var smat := ShaderMaterial.new()

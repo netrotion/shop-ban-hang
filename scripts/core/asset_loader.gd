@@ -5,11 +5,13 @@ extends RefCounted
 ## with caching + ResourceLoader fallback so assets load with zero import-cache failures.
 
 static var _tex_cache: Dictionary = {}
+static var _sheet_img_cache: Dictionary = {}
 static var _wav_cache: Dictionary = {}
 
 
 static func clear_cache() -> void:
 	_tex_cache.clear()
+	_sheet_img_cache.clear()
 	_wav_cache.clear()
 
 
@@ -17,6 +19,28 @@ static func load_png(res_path: String) -> Texture2D:
 	if _tex_cache.has(res_path):
 		var cached: Texture2D = _tex_cache[res_path]
 		return cached
+	var frag_pos: int = res_path.find("#idx=")
+	if frag_pos != -1:
+		var base_path: String = res_path.substr(0, frag_pos)
+		var idx: int = int(res_path.substr(frag_pos + 5))
+		var sheet_img: Image = _sheet_img_cache.get(base_path, null) as Image
+		if sheet_img == null:
+			var abs_sheet: String = ProjectSettings.globalize_path(base_path)
+			sheet_img = Image.new()
+			if sheet_img.load(abs_sheet) != OK:
+				push_error("[AssetLoader] Missing Icon Sheet PNG: " + base_path)
+				return null
+			_sheet_img_cache[base_path] = sheet_img
+		var cols_s: int = maxi(1, sheet_img.get_width() / 32)
+		var c_x: int = (idx % cols_s) * 32
+		var r_y: int = (idx / cols_s) * 32
+		if c_x + 32 > sheet_img.get_width() or r_y + 32 > sheet_img.get_height():
+			push_error("[AssetLoader] Icon index out of bounds: " + res_path)
+			return null
+		var sub_img: Image = sheet_img.get_region(Rect2i(c_x, r_y, 32, 32))
+		var sub_tex := ImageTexture.create_from_image(sub_img)
+		_tex_cache[res_path] = sub_tex
+		return sub_tex
 	var abs_path: String = ProjectSettings.globalize_path(res_path)
 	var img := Image.new()
 	var err: int = img.load(abs_path)

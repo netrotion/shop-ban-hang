@@ -1499,7 +1499,12 @@ def render_item_assets(
     p = build_item_palettes() if palettes is None else palettes
     sc = _build_item_scene(spec)
     icon_img = render_icon_32(spec, p, scene=sc) if spec.get("icon_file") else None
-    held_bands = render_held_4bands_48(spec, p, scene=sc) if spec.get("atlas") in ("base", "ext") else None
+    atlas_s = str(spec.get("atlas", "") or "")
+    held_bands = (
+        render_held_4bands_48(spec, p, scene=sc)
+        if (atlas_s in ("base", "ext") or atlas_s.startswith("batch_"))
+        else None
+    )
     return icon_img, held_bands
 
 
@@ -1524,7 +1529,7 @@ def validate_module_specs(specs: list[dict[str, Any]], label: str = "module") ->
         atlas = spec.get("atlas")
         slot = spec.get("slot")
         if atlas is not None:
-            assert atlas in ("base", "ext"), f"Invalid atlas '{atlas}' on '{iid}'"
+            assert atlas in ("base", "ext") or str(atlas).startswith("batch_"), f"Invalid atlas '{atlas}' on '{iid}'"
             assert isinstance(slot, int), f"Missing int slot on '{iid}'"
             key = (atlas, slot)
             assert key not in seen_slots, f"Duplicate slot {key} on '{iid}'"

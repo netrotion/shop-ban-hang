@@ -142,6 +142,16 @@ static func _pack_for(p_boss_id: String) -> int:
 			return 3
 		"boss_e1_sakura_stag_kami", "boss_e2_bloodmoon_jester", "boss_e3_sky_galleon_tempest", "boss_e4_mirage_sand_sphinx":
 			return 4
+		"boss_s13_clockwork_colossus_automat", "boss_s14_steam_locomotive_leviathan", "boss_s15_tesla_archon_voltaris", "boss_e8_neon_cyber_mantis":
+			return 6
+		"boss_s16_frost_wyvern_borealis", "boss_e9_glacial_valkyrie_skadi", "boss_s17_magma_hydra_pyroth", "boss_e10_cinder_phoenix_solenne":
+			return 7
+		"boss_s18_plague_alchemist_morbus", "boss_e11_ancient_treant_yggdrakon", "boss_s19_abyssal_kraken_charybdis", "boss_s20_solar_obelisk_amunra":
+			return 8
+		"boss_e12_crimson_count_nosferatu", "boss_s21_storm_dragon_zephyrus", "boss_e13_celestial_maestro_orpheus", "boss_s22_necro_lich_malphas":
+			return 9
+		"boss_e14_grand_inquisitor_luxion", "boss_s23_quantum_paradox_ourochron", "boss_e15_star_devourer_apophis", "boss_s24_deus_machina_arkheon":
+			return 10
 		_:
 			return 5
 
@@ -156,6 +166,16 @@ static func get_all_skill_labels(p_boss_id: String) -> Array[String]:
 			return BossSkillsS10S12.get_all_labels(p_boss_id)
 		4:
 			return BossSkillsE1E4.get_all_labels(p_boss_id)
+		6:
+			return BossSkillsExp1.get_all_labels(p_boss_id)
+		7:
+			return BossSkillsExp2.get_all_labels(p_boss_id)
+		8:
+			return BossSkillsExp3.get_all_labels(p_boss_id)
+		9:
+			return BossSkillsExp4.get_all_labels(p_boss_id)
+		10:
+			return BossSkillsExp5.get_all_labels(p_boss_id)
 		_:
 			return BossSkillsE5E7.get_all_labels(p_boss_id)
 
@@ -170,6 +190,16 @@ static func get_skill_label_for(p_boss_id: String, sk: int) -> String:
 			return BossSkillsS10S12.get_skill_label(p_boss_id, sk)
 		4:
 			return BossSkillsE1E4.get_skill_label(p_boss_id, sk)
+		6:
+			return BossSkillsExp1.get_skill_label(p_boss_id, sk)
+		7:
+			return BossSkillsExp2.get_skill_label(p_boss_id, sk)
+		8:
+			return BossSkillsExp3.get_skill_label(p_boss_id, sk)
+		9:
+			return BossSkillsExp4.get_skill_label(p_boss_id, sk)
+		10:
+			return BossSkillsExp5.get_skill_label(p_boss_id, sk)
 		_:
 			return BossSkillsE5E7.get_skill_label(p_boss_id, sk)
 
@@ -422,6 +452,16 @@ func start_skill_by_id(p_sk: int, player_pos: Vector3, vfx: VfxManager, audio: A
 			BossSkillsS10S12.start_skill(self, skill_id, focus_p, vfx, audio)
 		4:
 			BossSkillsE1E4.start_skill(self, skill_id, focus_p, vfx, audio)
+		6:
+			BossSkillsExp1.start_skill(self, skill_id, focus_p, vfx, audio)
+		7:
+			BossSkillsExp2.start_skill(self, skill_id, focus_p, vfx, audio)
+		8:
+			BossSkillsExp3.start_skill(self, skill_id, focus_p, vfx, audio)
+		9:
+			BossSkillsExp4.start_skill(self, skill_id, focus_p, vfx, audio)
+		10:
+			BossSkillsExp5.start_skill(self, skill_id, focus_p, vfx, audio)
 		_:
 			BossSkillsE5E7.start_skill(self, skill_id, focus_p, vfx, audio)
 
@@ -796,6 +836,16 @@ func step_boss(
 					BossSkillsS10S12.step_skill(self, skill_id, delta, world_map, focus_pos, vfx, audio, actions)
 				4:
 					BossSkillsE1E4.step_skill(self, skill_id, delta, world_map, focus_pos, vfx, audio, actions)
+				6:
+					BossSkillsExp1.step_skill(self, skill_id, delta, world_map, focus_pos, vfx, audio, actions)
+				7:
+					BossSkillsExp2.step_skill(self, skill_id, delta, world_map, focus_pos, vfx, audio, actions)
+				8:
+					BossSkillsExp3.step_skill(self, skill_id, delta, world_map, focus_pos, vfx, audio, actions)
+				9:
+					BossSkillsExp4.step_skill(self, skill_id, delta, world_map, focus_pos, vfx, audio, actions)
+				10:
+					BossSkillsExp5.step_skill(self, skill_id, delta, world_map, focus_pos, vfx, audio, actions)
 				_:
 					BossSkillsE5E7.step_skill(self, skill_id, delta, world_map, focus_pos, vfx, audio, actions)
 			col = skill_col

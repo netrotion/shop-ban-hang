@@ -85,6 +85,12 @@ const CLASS_TRIAL_KITS: Dictionary = {
 		"armor": ["helm_chrono", "chest_chrono", "greaves_chrono"],
 		"emblem": "acc_chrono_pocketwatch",
 	},
+	"engineer": {
+		"label": "Kỹ Sư Cơ Khí Aether (Engineer)",
+		"weapons": ["turret_brass_sentinel", "wrench_brass_overclock", "drone_clockwork_gyro", "railgun_steam_gauss"],
+		"armor": ["helm_engineer_brass", "chest_engineer_brass", "greaves_engineer_brass"],
+		"emblem": "acc_engineer_cog_emblem",
+	},
 }
 
 var pos3: Vector3 = Vector3(0.0, 0.0, 1.5)
@@ -147,6 +153,7 @@ var equip_hp_regen: float = 0.0
 var equip_potion_boost: float = 0.0
 var equip_thorns_pct: float = 0.0
 var equip_summon_slots: int = 0
+var equip_turret_slots: int = 0
 var equip_wing_tier: int = 0
 var equip_dmg_reduction: float = 0.0
 var wing_flight_max: float = 0.0
@@ -529,17 +536,29 @@ func assign_bag_item_to_hotbar(item_id: String, target_slot: int = -1) -> int:
 
 func sort_inventory() -> void:
 	var prio: Dictionary = {
+		"melee_zenith": 0,
 		"melee_wave": 0,
 		"melee": 0,
 		"ranged": 0,
+		"ranger": 0,
 		"mage": 0,
 		"summoner": 0,
+		"summoner_bee": 0,
+		"summoner_whip": 0,
 		"rogue": 0,
 		"paladin": 0,
 		"bard": 0,
 		"alchemist": 0,
 		"reaper": 0,
 		"chrono": 0,
+		"chronomancer": 0,
+		"engineer": 0,
+		"engineer_wrench": 0,
+		"engineer_turret": 0,
+		"engineer_drone": 0,
+		"engineer_railgun": 0,
+		"engineer_tesla": 0,
+		"engineer_mine": 0,
 		"pickaxe": 1,
 		"armor": 2,
 		"accessory": 3,
@@ -738,6 +757,7 @@ func recalculate_equipment_stats(heal_delta: bool = false) -> void:
 	equip_potion_boost = 0.0
 	equip_thorns_pct = 0.0
 	equip_summon_slots = 0
+	equip_turret_slots = 0
 	equip_wing_tier = 0
 	equip_dmg_reduction = 0.0
 
@@ -769,6 +789,8 @@ func recalculate_equipment_stats(heal_delta: bool = false) -> void:
 		equip_potion_boost += float(info.get("potion_boost", 0.0))
 		equip_thorns_pct += float(info.get("thorns_pct", 0.0))
 		equip_summon_slots += int(info.get("summon_slots", 0))
+		equip_turret_slots += int(info.get("turret_slots", 0))
+		equip_mine_bonus += float(info.get("mine_bonus", 0.0))
 		equip_dmg_reduction += float(info.get("dmg_reduction", 0.0))
 		var w_tier_item: int = int(info.get("wing_tier", 0))
 		if w_tier_item <= 0:
@@ -861,6 +883,25 @@ func recalculate_equipment_stats(heal_delta: bool = false) -> void:
 					equip_dmg_bonus += 0.25
 					equip_mana_discount += 0.22
 					equip_haste_bonus += 0.18
+				_:
+					var reg_set: Dictionary = ArmorSetRegistry.get_set_bonus(hs)
+					if not reg_set.is_empty():
+						set_bonus_title = String(reg_set.get("title", "TRỌN BỘ " + hs.to_upper()))
+						set_bonus_desc = String(reg_set.get("desc", "+20% DMG · +4 DEF"))
+						equip_dmg_bonus += float(reg_set.get("dmg_bonus", 0.0))
+						new_def += int(reg_set.get("defense", 0))
+						equip_crit_bonus += float(reg_set.get("crit_bonus", 0.0))
+						equip_haste_bonus += float(reg_set.get("haste_bonus", 0.0))
+						equip_speed_bonus += float(reg_set.get("move_bonus", 0.0))
+						equip_mp_regen_bonus += float(reg_set.get("mp_regen", 0.0))
+						equip_hp_regen += float(reg_set.get("hp_regen", 0.0))
+						equip_mana_discount += float(reg_set.get("mana_discount", 0.0))
+						equip_summon_slots += int(reg_set.get("summon_slots", 0))
+						equip_turret_slots += int(reg_set.get("turret_slots", 0))
+						equip_lifesteal += int(reg_set.get("lifesteal", 0))
+						equip_thorns_pct += float(reg_set.get("thorns_pct", 0.0))
+						equip_dmg_reduction += float(reg_set.get("dmg_reduction", 0.0))
+						equip_mine_bonus += float(reg_set.get("mine_bonus", 0.0))
 
 	# Active Elixir Buffs
 	if float(active_elixirs.get("fury", 0.0)) > 0.0:
@@ -869,6 +910,28 @@ func recalculate_equipment_stats(heal_delta: bool = false) -> void:
 	if float(active_elixirs.get("ironskin", 0.0)) > 0.0:
 		new_def += 10
 		equip_hp_regen += 4.0
+	if float(active_elixirs.get("engineer_overdrive", 0.0)) > 0.0:
+		equip_dmg_bonus += 0.22
+		equip_haste_bonus += 0.18
+		equip_turret_slots += 1
+	if float(active_elixirs.get("titan_ward", 0.0)) > 0.0:
+		new_def += 14
+		equip_dmg_reduction += 0.12
+	if float(active_elixirs.get("starlight_focus", 0.0)) > 0.0:
+		equip_mp_regen_bonus += 14.0
+		equip_mana_discount += 0.16
+	if float(active_elixirs.get("hyper_haste", 0.0)) > 0.0:
+		equip_speed_bonus += 0.22
+		equip_haste_bonus += 0.20
+	if float(active_elixirs.get("void_hunter", 0.0)) > 0.0:
+		equip_dmg_bonus += 0.30
+		equip_crit_bonus += 0.18
+	if float(active_elixirs.get("cryo_shield", 0.0)) > 0.0:
+		new_def += 12
+		equip_thorns_pct += 0.50
+	if float(active_elixirs.get("solar_surge", 0.0)) > 0.0:
+		equip_dmg_bonus += 0.28
+		equip_lifesteal += 5
 
 	# Active Bard Melody Buff (when not already using full Bard set which grants all 3!)
 	if active_armor_set != "bard" and bard_melody_timer > 0.0 and bard_melody_idx >= 0:
@@ -887,7 +950,13 @@ func recalculate_equipment_stats(heal_delta: bool = false) -> void:
 	equip_dmg_reduction = clampf(equip_dmg_reduction, 0.0, 0.65)
 	armor_equipped = (h_id != "" or b_id != "" or l_id != "")
 
-	if equip_wing_tier >= 2:
+	if equip_wing_tier >= 5:
+		wing_flight_max = 8.5
+	elif equip_wing_tier == 4:
+		wing_flight_max = 7.0
+	elif equip_wing_tier == 3:
+		wing_flight_max = 5.8
+	elif equip_wing_tier == 2:
 		wing_flight_max = 4.5
 	elif equip_wing_tier == 1:
 		wing_flight_max = 1.85

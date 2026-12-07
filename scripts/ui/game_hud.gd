@@ -139,6 +139,13 @@ var _craft_class_btn: Button
 var _c3_head: Label
 var _recipe_grid: GridContainer
 var _selected_recipe_idx: int = 0
+var _craft_search_box: LineEdit = null
+var _craft_search_query: String = ""
+var _craft_page: int = 0
+var _craft_page_lbl: Label = null
+var _craft_page_prev_btn: Button = null
+var _craft_page_next_btn: Button = null
+const RECIPES_PER_PAGE: int = 48
 var _rec_icon_frame: PanelContainer
 var _rec_icon: TextureRect
 var _rec_name: Label
@@ -1146,9 +1153,59 @@ func _build_crafting_and_inventory_drawer() -> void:
 	)
 	tab_h.add_child(_craft_ready_btn)
 
+	# Instant Vietnamese Search Bar + 48-Slot Pagination Bar (scales cleanly to 3,000+ recipes!)
+	var sp_row := HBoxContainer.new()
+	sp_row.add_theme_constant_override("separation", 4)
+	col3.add_child(sp_row)
+
+	_craft_search_box = LineEdit.new()
+	_craft_search_box.placeholder_text = "🔍 Tìm tên / hệ / kỹ sư..."
+	_craft_search_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_craft_search_box.custom_minimum_size = Vector2(0, 26)
+	_craft_search_box.add_theme_stylebox_override("normal", _sb_input_box)
+	_craft_search_box.add_theme_stylebox_override("focus", _sb_slot_selected)
+	_craft_search_box.add_theme_font_override("font", _pixel_font)
+	_craft_search_box.add_theme_font_size_override("font_size", 10)
+	_craft_search_box.add_theme_color_override("font_color", Color("#eef6ff"))
+	_craft_search_box.text_changed.connect(func(new_txt: String) -> void:
+		_craft_search_query = new_txt.strip_edges().to_lower()
+		_craft_page = 0
+		_last_craft_hash = ""
+	)
+	sp_row.add_child(_craft_search_box)
+
+	_craft_page_prev_btn = Button.new()
+	_craft_page_prev_btn.text = "◀"
+	_craft_page_prev_btn.custom_minimum_size = Vector2(28, 26)
+	_style_pixel_button(_craft_page_prev_btn, 10, false)
+	_craft_page_prev_btn.pressed.connect(func() -> void:
+		if _craft_page > 0:
+			_craft_page -= 1
+			_last_craft_hash = ""
+	)
+	sp_row.add_child(_craft_page_prev_btn)
+
+	_craft_page_lbl = Label.new()
+	_craft_page_lbl.text = "1/1"
+	_craft_page_lbl.custom_minimum_size = Vector2(46, 26)
+	_craft_page_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_craft_page_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_style_label(_craft_page_lbl, 10, Color("#ffe38a"), true, 2)
+	sp_row.add_child(_craft_page_lbl)
+
+	_craft_page_next_btn = Button.new()
+	_craft_page_next_btn.text = "▶"
+	_craft_page_next_btn.custom_minimum_size = Vector2(28, 26)
+	_style_pixel_button(_craft_page_next_btn, 10, false)
+	_craft_page_next_btn.pressed.connect(func() -> void:
+		_craft_page += 1
+		_last_craft_hash = ""
+	)
+	sp_row.add_child(_craft_page_next_btn)
+
 	# Scrollable 6-Column Visual Recipe Icon Grid
 	var rec_scroll := ScrollContainer.new()
-	rec_scroll.custom_minimum_size = Vector2(408, 252)
+	rec_scroll.custom_minimum_size = Vector2(408, 222)
 	rec_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	col3.add_child(rec_scroll)
 
@@ -1278,6 +1335,7 @@ func _create_equip_socket(slot_key: String, tag_text: String, box_sz: int) -> Pa
 
 func set_craft_filter(cat_id: String) -> void:
 	_craft_filter = cat_id
+	_craft_page = 0
 	for cid in _craft_filter_btns.keys():
 		var fb: Button = _craft_filter_btns[cid]
 		_style_pixel_button(fb, 10, String(cid) == _craft_filter)
@@ -1290,6 +1348,7 @@ func _cycle_craft_class_filter() -> void:
 		order.append(cid)
 	var cur_i: int = order.find(_craft_class_filter)
 	_craft_class_filter = order[(cur_i + 1) % order.size()]
+	_craft_page = 0
 	if _craft_class_btn != null:
 		if _craft_class_filter == "all":
 			_craft_class_btn.text = "Hệ: Tất Cả"
@@ -1343,6 +1402,16 @@ func _recipe_matches_filter(rec: Dictionary) -> bool:
 		if not match_cls:
 			return false
 
+	if _craft_search_query != "":
+		var hay: String = (
+			res_id.to_lower() + " "
+			+ String(info.get("name", "")).to_lower() + " "
+			+ String(info.get("weapon_class", "")).to_lower() + " "
+			+ String(info.get("desc", "")).to_lower()
+		)
+		if hay.find(_craft_search_query) == -1:
+			return false
+
 	if _craft_filter == "all":
 		return true
 	match _craft_filter:
@@ -1353,7 +1422,7 @@ func _recipe_matches_filter(rec: Dictionary) -> bool:
 				or k == "summoner" or k == "summoner_bee" or k == "summoner_whip"
 				or k == "rogue" or k == "paladin" or k == "bard"
 				or k == "alchemist" or k == "reaper" or k == "chronomancer"
-				or k == "pickaxe"
+				or k.begins_with("engineer") or k == "pickaxe"
 			)
 		"gear":
 			return k == "armor" or k == "accessory" or k.begins_with("skin_")
@@ -1401,6 +1470,8 @@ func _format_item_stats_summary(info: Dictionary) -> String:
 		bits.append("🧪 Thuốc +" + str(int(round(float(info["potion_boost"]) * 100.0))) + "%")
 	if info.has("summon_slots"):
 		bits.append("✦ +" + str(int(info["summon_slots"])) + " Triệu hồi")
+	if info.has("turret_slots"):
+		bits.append("⚙ +" + str(int(info["turret_slots"])) + " Tháp pháo")
 	if int(info.get("wing_tier", 0)) > 0:
 		bits.append("🪽 Cánh 3D Tầng " + str(int(info["wing_tier"])))
 	if int(info.get("double_jump", 0)) > 0 and int(info.get("wing_tier", 0)) <= 0:
@@ -2076,6 +2147,7 @@ func refresh(player: Player2D3D, world_map: World3DMap, sky: SkyAndBackdrop, bos
 			+ str(player.equipment) + "|" + str(player.bag) + "|" + str(player.hotbar) + "|"
 			+ str(player.selected_slot) + "|" + _bag_sel_id + "|"
 			+ _craft_filter + "|" + _craft_class_filter + "|" + str(_craft_only_ready) + "|" + str(_selected_recipe_idx)
+			+ "|" + _craft_search_query + "|" + str(_craft_page)
 			+ "|" + str(player.soul_level) + "|" + str(player.gold_coins)
 		)
 		if sig != _last_craft_hash:
@@ -2173,6 +2245,8 @@ func _rebuild_craft_and_bag_grid(player: Player2D3D, world_map: World3DMap) -> v
 		perks.append("🛡 Phản " + str(int(round(player.equip_thorns_pct * 100.0))) + "%")
 	if player.equip_summon_slots > 0:
 		perks.append("✦ +" + str(player.equip_summon_slots) + " Triệu hồi")
+	if player.equip_turret_slots > 0:
+		perks.append("⚙ +" + str(player.equip_turret_slots) + " Tháp pháo")
 	if player.equip_mine_bonus > 0.01:
 		perks.append("⛏ Đào +" + str(int(round(player.equip_mine_bonus * 100.0))) + "%")
 	_ws_perks_label.text = ("Đặc quyền: " + " · ".join(perks)) if not perks.is_empty() else "Đặc quyền: Đeo Phụ Kiện / Cánh 3D hoặc đủ 1 trong 12 Bộ Giáp!"
@@ -2444,7 +2518,24 @@ func _rebuild_craft_and_bag_grid(player: Player2D3D, world_map: World3DMap) -> v
 	if not visible_indices.is_empty() and not visible_indices.has(_selected_recipe_idx):
 		_selected_recipe_idx = visible_indices[0]
 
-	for idx in visible_indices:
+	var total_pages: int = maxi(1, (visible_indices.size() + RECIPES_PER_PAGE - 1) / RECIPES_PER_PAGE)
+	var sel_pos_in_vis: int = visible_indices.find(_selected_recipe_idx)
+	if sel_pos_in_vis >= 0 and _craft_page >= total_pages:
+		_craft_page = sel_pos_in_vis / RECIPES_PER_PAGE
+	_craft_page = clampi(_craft_page, 0, total_pages - 1)
+	if _c3_head != null:
+		_c3_head.text = "XƯỞNG RÈN (" + str(visible_indices.size()) + "/" + str(GameData.RECIPES.size()) + ")"
+	if _craft_page_lbl != null:
+		_craft_page_lbl.text = str(_craft_page + 1) + "/" + str(total_pages)
+	if _craft_page_prev_btn != null:
+		_craft_page_prev_btn.disabled = (_craft_page <= 0)
+	if _craft_page_next_btn != null:
+		_craft_page_next_btn.disabled = (_craft_page >= total_pages - 1)
+
+	var page_start: int = _craft_page * RECIPES_PER_PAGE
+	var page_end: int = mini(visible_indices.size(), page_start + RECIPES_PER_PAGE)
+	for vi in range(page_start, page_end):
+		var idx: int = visible_indices[vi]
 		var rec: Dictionary = GameData.RECIPES[idx]
 		var res_id: String = String(rec["result"])
 		var res_cnt: int = int(rec["count"])

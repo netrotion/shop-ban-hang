@@ -1,0 +1,1002 @@
+{
+  "wrench_brass_overclock": {
+    "atlas": "batch_01",
+    "idx": 0,
+    "style": "tool"
+  },
+  "wrench_copper_spanner": {
+    "atlas": "batch_01",
+    "idx": 1,
+    "style": "tool"
+  },
+  "wrench_iron_ratchet": {
+    "atlas": "batch_01",
+    "idx": 2,
+    "style": "tool"
+  },
+  "wrench_steam_torque": {
+    "atlas": "batch_01",
+    "idx": 3,
+    "style": "tool"
+  },
+  "wrench_verdigris_boiler": {
+    "atlas": "batch_01",
+    "idx": 4,
+    "style": "tool"
+  },
+  "wrench_voltaic_calibrator": {
+    "atlas": "batch_01",
+    "idx": 5,
+    "style": "tool"
+  },
+  "wrench_aether_chronometer": {
+    "atlas": "batch_01",
+    "idx": 6,
+    "style": "tool"
+  },
+  "turret_brass_sentinel": {
+    "atlas": "batch_01",
+    "idx": 7,
+    "style": "heavy"
+  },
+  "turret_copper_peashooter": {
+    "atlas": "batch_01",
+    "idx": 8,
+    "style": "heavy"
+  },
+  "turret_iron_gatling": {
+    "atlas": "batch_01",
+    "idx": 9,
+    "style": "heavy"
+  },
+  "turret_steam_flamethrower": {
+    "atlas": "batch_01",
+    "idx": 10,
+    "style": "heavy"
+  },
+  "turret_clockwork_mortar": {
+    "atlas": "batch_01",
+    "idx": 11,
+    "style": "heavy"
+  },
+  "turret_voltaic_pylon": {
+    "atlas": "batch_01",
+    "idx": 12,
+    "style": "heavy"
+  },
+  "turret_aether_bastion": {
+    "atlas": "batch_01",
+    "idx": 13,
+    "style": "heavy"
+  },
+  "drone_clockwork_gyro": {
+    "atlas": "batch_01",
+    "idx": 14,
+    "style": "heavy"
+  },
+  "drone_copper_scout": {
+    "atlas": "batch_01",
+    "idx": 15,
+    "style": "heavy"
+  },
+  "drone_steam_hornet": {
+    "atlas": "batch_01",
+    "idx": 16,
+    "style": "heavy"
+  },
+  "drone_iron_interceptor": {
+    "atlas": "batch_01",
+    "idx": 17,
+    "style": "heavy"
+  },
+  "drone_tesla_wasp": {
+    "atlas": "batch_01",
+    "idx": 18,
+    "style": "heavy"
+  },
+  "drone_aether_sentinel": {
+    "atlas": "batch_01",
+    "idx": 19,
+    "style": "heavy"
+  },
+  "railgun_steam_gauss": {
+    "atlas": "batch_01",
+    "idx": 20,
+    "style": "raised"
+  },
+  "railgun_copper_rivet": {
+    "atlas": "batch_01",
+    "idx": 21,
+    "style": "raised"
+  },
+  "railgun_piston_carbine": {
+    "atlas": "batch_01",
+    "idx": 22,
+    "style": "raised"
+  },
+  "railgun_foundry_lance": {
+    "atlas": "batch_01",
+    "idx": 23,
+    "style": "raised"
+  },
+  "railgun_clockwork_sniper": {
+    "atlas": "batch_01",
+    "idx": 24,
+    "style": "raised"
+  },
+  "railgun_aether_accelerator": {
+    "atlas": "batch_01",
+    "idx": 25,
+    "style": "raised"
+  },
+  "tesla_copper_sparker": {
+    "atlas": "batch_01",
+    "idx": 26,
+    "style": "raised"
+  },
+  "tesla_brass_dynamo": {
+    "atlas": "batch_01",
+    "idx": 27,
+    "style": "raised"
+  },
+  "tesla_steam_capacitor": {
+    "atlas": "batch_01",
+    "idx": 28,
+    "style": "raised"
+  },
+  "tesla_verdigris_inductor": {
+    "atlas": "batch_01",
+    "idx": 29,
+    "style": "raised"
+  },
+  "tesla_iron_stormcaster": {
+    "atlas": "batch_01",
+    "idx": 30,
+    "style": "raised"
+  },
+  "tesla_aether_overcharger": {
+    "atlas": "batch_01",
+    "idx": 31,
+    "style": "raised"
+  },
+  "mine_brass_shrapnel": {
+    "atlas": "batch_01",
+    "idx": 32,
+    "style": "heavy"
+  },
+  "mine_iron_pressure": {
+    "atlas": "batch_01",
+    "idx": 33,
+    "style": "heavy"
+  },
+  "mine_steam_cluster": {
+    "atlas": "batch_01",
+    "idx": 34,
+    "style": "heavy"
+  },
+  "mine_voltaic_snare": {
+    "atlas": "batch_01",
+    "idx": 35,
+    "style": "heavy"
+  },
+  "mine_aether_demolition": {
+    "atlas": "batch_01",
+    "idx": 36,
+    "style": "heavy"
+  },
+  "drill_copper_auger": {
+    "atlas": "batch_01",
+    "idx": 37,
+    "style": "tool"
+  },
+  "drill_brass_rotary": {
+    "atlas": "batch_01",
+    "idx": 38,
+    "style": "tool"
+  },
+  "drill_steam_jackhammer": {
+    "atlas": "batch_01",
+    "idx": 39,
+    "style": "tool"
+  },
+  "pickaxe_clockwork_breaker": {
+    "atlas": "batch_01",
+    "idx": 40,
+    "style": "tool"
+  },
+  "drill_aether_bore": {
+    "atlas": "batch_01",
+    "idx": 41,
+    "style": "tool"
+  },
+  "sword_brass_gearblade": {
+    "atlas": "batch_01",
+    "idx": 42,
+    "style": "tool"
+  },
+  "sword_steam_cutlass": {
+    "atlas": "batch_01",
+    "idx": 43,
+    "style": "tool"
+  },
+  "sword_boiler_claymore": {
+    "atlas": "batch_01",
+    "idx": 44,
+    "style": "tool"
+  },
+  "sword_clockwork_sabre": {
+    "atlas": "batch_01",
+    "idx": 45,
+    "style": "tool"
+  },
+  "bow_copper_compound": {
+    "atlas": "batch_01",
+    "idx": 46,
+    "style": "raised"
+  },
+  "bow_spring_recurve": {
+    "atlas": "batch_01",
+    "idx": 47,
+    "style": "raised"
+  },
+  "crossbow_brass_repeater": {
+    "atlas": "batch_01",
+    "idx": 48,
+    "style": "raised"
+  },
+  "crossbow_piston_arbalest": {
+    "atlas": "batch_01",
+    "idx": 49,
+    "style": "raised"
+  },
+  "staff_brass_astrolabe": {
+    "atlas": "batch_01",
+    "idx": 50,
+    "style": "raised"
+  },
+  "tome_steam_schematics": {
+    "atlas": "batch_01",
+    "idx": 51,
+    "style": "heavy"
+  },
+  "staff_voltaic_condenser": {
+    "atlas": "batch_01",
+    "idx": 52,
+    "style": "raised"
+  },
+  "whip_copper_filament": {
+    "atlas": "batch_01",
+    "idx": 53,
+    "style": "tool"
+  },
+  "whip_clockwork_chain": {
+    "atlas": "batch_01",
+    "idx": 54,
+    "style": "tool"
+  },
+  "staff_clockwork_hornet": {
+    "atlas": "batch_01",
+    "idx": 55,
+    "style": "raised"
+  },
+  "dagger_brass_scalpel": {
+    "atlas": "batch_01",
+    "idx": 56,
+    "style": "tool"
+  },
+  "chakram_sawtooth_gear": {
+    "atlas": "batch_01",
+    "idx": 57,
+    "style": "heavy"
+  },
+  "dagger_voltaic_stiletto": {
+    "atlas": "batch_01",
+    "idx": 58,
+    "style": "tool"
+  },
+  "hammer_pneumatic_maul": {
+    "atlas": "batch_01",
+    "idx": 59,
+    "style": "tool"
+  },
+  "lance_steam_piledriver": {
+    "atlas": "batch_01",
+    "idx": 60,
+    "style": "tool"
+  },
+  "hammer_aether_forge": {
+    "atlas": "batch_01",
+    "idx": 61,
+    "style": "tool"
+  },
+  "lute_brass_resonator": {
+    "atlas": "batch_01",
+    "idx": 62,
+    "style": "heavy"
+  },
+  "harp_steam_calliope": {
+    "atlas": "batch_01",
+    "idx": 63,
+    "style": "heavy"
+  },
+  "flask_boiler_naphtha": {
+    "atlas": "batch_01",
+    "idx": 64,
+    "style": "heavy"
+  },
+  "flask_verdigris_vitriol": {
+    "atlas": "batch_01",
+    "idx": 65,
+    "style": "heavy"
+  },
+  "scythe_brass_pendulum": {
+    "atlas": "batch_01",
+    "idx": 66,
+    "style": "tool"
+  },
+  "scythe_furnace_reaper": {
+    "atlas": "batch_01",
+    "idx": 67,
+    "style": "tool"
+  },
+  "orb_brass_escapement": {
+    "atlas": "batch_01",
+    "idx": 68,
+    "style": "heavy"
+  },
+  "orb_aether_chronograph": {
+    "atlas": "batch_01",
+    "idx": 69,
+    "style": "heavy"
+  },
+  "helm_engineer_brass": {
+    "atlas": "batch_01",
+    "idx": 70,
+    "style": "carry"
+  },
+  "chest_engineer_brass": {
+    "atlas": "batch_01",
+    "idx": 71,
+    "style": "heavy"
+  },
+  "greaves_engineer_brass": {
+    "atlas": "batch_01",
+    "idx": 72,
+    "style": "carry"
+  },
+  "helm_engineer_steam": {
+    "atlas": "batch_01",
+    "idx": 73,
+    "style": "carry"
+  },
+  "chest_engineer_steam": {
+    "atlas": "batch_01",
+    "idx": 74,
+    "style": "heavy"
+  },
+  "greaves_engineer_steam": {
+    "atlas": "batch_01",
+    "idx": 75,
+    "style": "carry"
+  },
+  "helm_engineer_clockwork": {
+    "atlas": "batch_01",
+    "idx": 76,
+    "style": "carry"
+  },
+  "chest_engineer_clockwork": {
+    "atlas": "batch_01",
+    "idx": 77,
+    "style": "heavy"
+  },
+  "greaves_engineer_clockwork": {
+    "atlas": "batch_01",
+    "idx": 78,
+    "style": "carry"
+  },
+  "helm_engineer_pneumatic": {
+    "atlas": "batch_01",
+    "idx": 79,
+    "style": "carry"
+  },
+  "chest_engineer_pneumatic": {
+    "atlas": "batch_01",
+    "idx": 80,
+    "style": "heavy"
+  },
+  "greaves_engineer_pneumatic": {
+    "atlas": "batch_01",
+    "idx": 81,
+    "style": "carry"
+  },
+  "helm_steam_vanguard": {
+    "atlas": "batch_01",
+    "idx": 82,
+    "style": "carry"
+  },
+  "chest_steam_vanguard": {
+    "atlas": "batch_01",
+    "idx": 83,
+    "style": "heavy"
+  },
+  "greaves_steam_vanguard": {
+    "atlas": "batch_01",
+    "idx": 84,
+    "style": "carry"
+  },
+  "helm_clockwork_ranger": {
+    "atlas": "batch_01",
+    "idx": 85,
+    "style": "carry"
+  },
+  "chest_clockwork_ranger": {
+    "atlas": "batch_01",
+    "idx": 86,
+    "style": "carry"
+  },
+  "greaves_clockwork_ranger": {
+    "atlas": "batch_01",
+    "idx": 87,
+    "style": "carry"
+  },
+  "helm_aether_coil_mage": {
+    "atlas": "batch_01",
+    "idx": 88,
+    "style": "carry"
+  },
+  "chest_aether_coil_mage": {
+    "atlas": "batch_01",
+    "idx": 89,
+    "style": "heavy"
+  },
+  "greaves_aether_coil_mage": {
+    "atlas": "batch_01",
+    "idx": 90,
+    "style": "carry"
+  },
+  "helm_automaton_summoner": {
+    "atlas": "batch_01",
+    "idx": 91,
+    "style": "carry"
+  },
+  "chest_automaton_summoner": {
+    "atlas": "batch_01",
+    "idx": 92,
+    "style": "carry"
+  },
+  "greaves_automaton_summoner": {
+    "atlas": "batch_01",
+    "idx": 93,
+    "style": "carry"
+  },
+  "helm_gearshadow_rogue": {
+    "atlas": "batch_01",
+    "idx": 94,
+    "style": "carry"
+  },
+  "chest_gearshadow_rogue": {
+    "atlas": "batch_01",
+    "idx": 95,
+    "style": "carry"
+  },
+  "greaves_gearshadow_rogue": {
+    "atlas": "batch_01",
+    "idx": 96,
+    "style": "carry"
+  },
+  "helm_ironclad_paladin": {
+    "atlas": "batch_01",
+    "idx": 97,
+    "style": "heavy"
+  },
+  "chest_ironclad_paladin": {
+    "atlas": "batch_01",
+    "idx": 98,
+    "style": "heavy"
+  },
+  "greaves_ironclad_paladin": {
+    "atlas": "batch_01",
+    "idx": 99,
+    "style": "heavy"
+  },
+  "helm_brasshorn_bard": {
+    "atlas": "batch_01",
+    "idx": 100,
+    "style": "carry"
+  },
+  "chest_brasshorn_bard": {
+    "atlas": "batch_01",
+    "idx": 101,
+    "style": "carry"
+  },
+  "greaves_brasshorn_bard": {
+    "atlas": "batch_01",
+    "idx": 102,
+    "style": "carry"
+  },
+  "helm_alembic_alchemist": {
+    "atlas": "batch_01",
+    "idx": 103,
+    "style": "carry"
+  },
+  "chest_alembic_alchemist": {
+    "atlas": "batch_01",
+    "idx": 104,
+    "style": "heavy"
+  },
+  "greaves_alembic_alchemist": {
+    "atlas": "batch_01",
+    "idx": 105,
+    "style": "carry"
+  },
+  "acc_engineer_cog_emblem": {
+    "atlas": "batch_01",
+    "idx": 106,
+    "style": "carry"
+  },
+  "acc_steam_jetpack_mk1": {
+    "atlas": "batch_01",
+    "idx": 107,
+    "style": "heavy"
+  },
+  "acc_brass_aether_jetpack": {
+    "atlas": "batch_01",
+    "idx": 108,
+    "style": "heavy"
+  },
+  "acc_clockwork_glider_wings": {
+    "atlas": "batch_01",
+    "idx": 109,
+    "style": "heavy"
+  },
+  "acc_pneumatic_servo_boots": {
+    "atlas": "batch_01",
+    "idx": 110,
+    "style": "carry"
+  },
+  "acc_brass_sprint_boots": {
+    "atlas": "batch_01",
+    "idx": 111,
+    "style": "carry"
+  },
+  "acc_turret_stabilizer_mk1": {
+    "atlas": "batch_01",
+    "idx": 112,
+    "style": "carry"
+  },
+  "acc_dual_turret_relay": {
+    "atlas": "batch_01",
+    "idx": 113,
+    "style": "carry"
+  },
+  "acc_copper_ram_buckler": {
+    "atlas": "batch_01",
+    "idx": 114,
+    "style": "heavy"
+  },
+  "acc_boiler_bulwark_shield": {
+    "atlas": "batch_01",
+    "idx": 115,
+    "style": "heavy"
+  },
+  "acc_rangefinder_monocle": {
+    "atlas": "batch_01",
+    "idx": 116,
+    "style": "carry"
+  },
+  "acc_overdrive_regulator": {
+    "atlas": "batch_01",
+    "idx": 117,
+    "style": "carry"
+  },
+  "acc_gyro_stabilizer_core": {
+    "atlas": "batch_01",
+    "idx": 118,
+    "style": "carry"
+  },
+  "acc_boiler_pressure_harness": {
+    "atlas": "batch_01",
+    "idx": 119,
+    "style": "heavy"
+  },
+  "acc_aether_capacitor_band": {
+    "atlas": "batch_01",
+    "idx": 120,
+    "style": "carry"
+  },
+  "acc_steam_blueprint_case": {
+    "atlas": "batch_01",
+    "idx": 121,
+    "style": "carry"
+  },
+  "acc_steam_vanguard_emblem": {
+    "atlas": "batch_01",
+    "idx": 122,
+    "style": "carry"
+  },
+  "acc_clockwork_marksman_ring": {
+    "atlas": "batch_01",
+    "idx": 123,
+    "style": "carry"
+  },
+  "acc_aether_coil_condenser": {
+    "atlas": "batch_01",
+    "idx": 124,
+    "style": "carry"
+  },
+  "acc_automaton_command_seal": {
+    "atlas": "batch_01",
+    "idx": 125,
+    "style": "carry"
+  },
+  "acc_gearshadow_chronometer": {
+    "atlas": "batch_01",
+    "idx": 126,
+    "style": "carry"
+  },
+  "acc_ironclad_kite_ward": {
+    "atlas": "batch_01",
+    "idx": 127,
+    "style": "heavy"
+  },
+  "acc_brasshorn_tuning_ring": {
+    "atlas": "batch_01",
+    "idx": 128,
+    "style": "carry"
+  },
+  "acc_alembic_distiller_charm": {
+    "atlas": "batch_01",
+    "idx": 129,
+    "style": "carry"
+  },
+  "acc_pneumatic_dash_boots": {
+    "atlas": "batch_01",
+    "idx": 130,
+    "style": "carry"
+  },
+  "acc_brass_reaper_signet": {
+    "atlas": "batch_01",
+    "idx": 131,
+    "style": "carry"
+  },
+  "acc_pendulum_brass_watch": {
+    "atlas": "batch_01",
+    "idx": 132,
+    "style": "carry"
+  },
+  "acc_copper_aegis_plate": {
+    "atlas": "batch_01",
+    "idx": 133,
+    "style": "heavy"
+  },
+  "acc_steam_feather_wings": {
+    "atlas": "batch_01",
+    "idx": 134,
+    "style": "heavy"
+  },
+  "acc_aether_auto_siphon": {
+    "atlas": "batch_01",
+    "idx": 135,
+    "style": "carry"
+  },
+  "mat_brass_ingot": {
+    "atlas": "batch_01",
+    "idx": 136,
+    "style": "carry"
+  },
+  "mat_brass_gear": {
+    "atlas": "batch_01",
+    "idx": 137,
+    "style": "carry"
+  },
+  "mat_steam_piston": {
+    "atlas": "batch_01",
+    "idx": 138,
+    "style": "carry"
+  },
+  "mat_copper_coil": {
+    "atlas": "batch_01",
+    "idx": 139,
+    "style": "carry"
+  },
+  "mat_clockwork_spring": {
+    "atlas": "batch_01",
+    "idx": 140,
+    "style": "carry"
+  },
+  "mat_servo_motor": {
+    "atlas": "batch_01",
+    "idx": 141,
+    "style": "carry"
+  },
+  "mat_aether_capacitor": {
+    "atlas": "batch_01",
+    "idx": 142,
+    "style": "carry"
+  },
+  "mat_boiler_plate": {
+    "atlas": "batch_01",
+    "idx": 143,
+    "style": "heavy"
+  },
+  "mat_brass_ore": {
+    "atlas": "batch_01",
+    "idx": 144,
+    "style": "carry"
+  },
+  "mat_bronze_alloy": {
+    "atlas": "batch_01",
+    "idx": 145,
+    "style": "carry"
+  },
+  "mat_solder_bar": {
+    "atlas": "batch_01",
+    "idx": 146,
+    "style": "carry"
+  },
+  "mat_rivet_pack": {
+    "atlas": "batch_01",
+    "idx": 147,
+    "style": "carry"
+  },
+  "mat_flywheel_disc": {
+    "atlas": "batch_01",
+    "idx": 148,
+    "style": "carry"
+  },
+  "mat_steam_valve": {
+    "atlas": "batch_01",
+    "idx": 149,
+    "style": "carry"
+  },
+  "mat_pressure_gauge": {
+    "atlas": "batch_01",
+    "idx": 150,
+    "style": "carry"
+  },
+  "mat_turbine_blade": {
+    "atlas": "batch_01",
+    "idx": 151,
+    "style": "carry"
+  },
+  "mat_steam_core": {
+    "atlas": "batch_01",
+    "idx": 152,
+    "style": "carry"
+  },
+  "mat_vacuum_diode": {
+    "atlas": "batch_01",
+    "idx": 153,
+    "style": "carry"
+  },
+  "mat_dynamo_magnet": {
+    "atlas": "batch_01",
+    "idx": 154,
+    "style": "carry"
+  },
+  "mat_copper_piping": {
+    "atlas": "batch_01",
+    "idx": 155,
+    "style": "carry"
+  },
+  "mat_clockwork_escapement": {
+    "atlas": "batch_01",
+    "idx": 156,
+    "style": "carry"
+  },
+  "mat_aether_coil_bus": {
+    "atlas": "batch_01",
+    "idx": 157,
+    "style": "carry"
+  },
+  "mat_blueprint_turret": {
+    "atlas": "batch_01",
+    "idx": 158,
+    "style": "carry"
+  },
+  "mat_blueprint_automaton": {
+    "atlas": "batch_01",
+    "idx": 159,
+    "style": "carry"
+  },
+  "mat_blueprint_rail_cannon": {
+    "atlas": "batch_01",
+    "idx": 160,
+    "style": "carry"
+  },
+  "mat_sulfur_ash": {
+    "atlas": "batch_01",
+    "idx": 161,
+    "style": "carry"
+  },
+  "mat_aether_quartz_cell": {
+    "atlas": "batch_01",
+    "idx": 162,
+    "style": "carry"
+  },
+  "mat_slag_scrap": {
+    "atlas": "batch_01",
+    "idx": 163,
+    "style": "carry"
+  },
+  "cons_brass_tonic_hp": {
+    "atlas": "batch_01",
+    "idx": 164,
+    "style": "carry"
+  },
+  "cons_steam_med_stim": {
+    "atlas": "batch_01",
+    "idx": 165,
+    "style": "carry"
+  },
+  "cons_alchemical_heart_flask": {
+    "atlas": "batch_01",
+    "idx": 166,
+    "style": "carry"
+  },
+  "cons_aether_coolant_mp": {
+    "atlas": "batch_01",
+    "idx": 167,
+    "style": "carry"
+  },
+  "cons_cryo_mana_canister": {
+    "atlas": "batch_01",
+    "idx": 168,
+    "style": "carry"
+  },
+  "cons_dual_flux_ampoule": {
+    "atlas": "batch_01",
+    "idx": 169,
+    "style": "carry"
+  },
+  "cons_stim_overdrive": {
+    "atlas": "batch_01",
+    "idx": 170,
+    "style": "carry"
+  },
+  "cons_elixir_overclock_brew": {
+    "atlas": "batch_01",
+    "idx": 171,
+    "style": "carry"
+  },
+  "cons_elixir_titan_plating": {
+    "atlas": "batch_01",
+    "idx": 172,
+    "style": "carry"
+  },
+  "cons_stim_aegis_boiler": {
+    "atlas": "batch_01",
+    "idx": 173,
+    "style": "carry"
+  },
+  "cons_elixir_starlight_focus": {
+    "atlas": "batch_01",
+    "idx": 174,
+    "style": "carry"
+  },
+  "cons_elixir_hyper_piston": {
+    "atlas": "batch_01",
+    "idx": 175,
+    "style": "carry"
+  },
+  "cons_stim_chrono_nitro": {
+    "atlas": "batch_01",
+    "idx": 176,
+    "style": "carry"
+  },
+  "cons_elixir_boiler_fury": {
+    "atlas": "batch_01",
+    "idx": 177,
+    "style": "carry"
+  },
+  "cons_elixir_rivet_skin": {
+    "atlas": "batch_01",
+    "idx": 178,
+    "style": "carry"
+  },
+  "cons_elixir_solar_furnace": {
+    "atlas": "batch_01",
+    "idx": 179,
+    "style": "carry"
+  },
+  "struct_eng_brass_lamppost": {
+    "atlas": "batch_01",
+    "idx": 180,
+    "style": "carry"
+  },
+  "struct_eng_clockwork_lantern": {
+    "atlas": "batch_01",
+    "idx": 181,
+    "style": "carry"
+  },
+  "struct_eng_steam_anvil": {
+    "atlas": "batch_01",
+    "idx": 182,
+    "style": "heavy"
+  },
+  "struct_eng_gear_barricade": {
+    "atlas": "batch_01",
+    "idx": 183,
+    "style": "heavy"
+  },
+  "struct_eng_aether_pylon": {
+    "atlas": "batch_01",
+    "idx": 184,
+    "style": "heavy"
+  },
+  "struct_eng_drafting_bench": {
+    "atlas": "batch_01",
+    "idx": 185,
+    "style": "heavy"
+  },
+  "struct_eng_steam_smelter": {
+    "atlas": "batch_01",
+    "idx": 186,
+    "style": "heavy"
+  },
+  "struct_eng_blast_furnace": {
+    "atlas": "batch_01",
+    "idx": 187,
+    "style": "heavy"
+  },
+  "struct_eng_bulkhead_pillar": {
+    "atlas": "batch_01",
+    "idx": 188,
+    "style": "heavy"
+  },
+  "struct_eng_chrono_fabricator": {
+    "atlas": "batch_01",
+    "idx": 189,
+    "style": "heavy"
+  },
+  "summon_s13_automat_key": {
+    "atlas": "batch_01",
+    "idx": 190,
+    "style": "raised"
+  },
+  "summon_s14_ignis_whistle": {
+    "atlas": "batch_01",
+    "idx": 191,
+    "style": "raised"
+  },
+  "relic_s13_automat_crown_gear": {
+    "atlas": "batch_01",
+    "idx": 192,
+    "style": "carry"
+  },
+  "relic_s13_pendulum_heart": {
+    "atlas": "batch_01",
+    "idx": 193,
+    "style": "carry"
+  },
+  "relic_s13_golem_optics": {
+    "atlas": "batch_01",
+    "idx": 194,
+    "style": "carry"
+  },
+  "relic_s13_automaton_codex": {
+    "atlas": "batch_01",
+    "idx": 195,
+    "style": "carry"
+  },
+  "relic_s14_ignis_furnace_heart": {
+    "atlas": "batch_01",
+    "idx": 196,
+    "style": "carry"
+  },
+  "relic_s14_leviathan_cowcatcher": {
+    "atlas": "batch_01",
+    "idx": 197,
+    "style": "heavy"
+  },
+  "relic_s14_aether_coal_gem": {
+    "atlas": "batch_01",
+    "idx": 198,
+    "style": "carry"
+  },
+  "relic_s14_rail_emblem": {
+    "atlas": "batch_01",
+    "idx": 199,
+    "style": "carry"
+  }
+}

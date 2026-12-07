@@ -1,7 +1,7 @@
 ---
 id: sys_classes_leveling_and_accessories
 entity_type: system
-name: Hệ Thống 10 Class Chiến Đấu, Cấp Tinh Hồn 1–100 & Lộ Trình Trang Bị
+name: Hệ Thống 11 Class Chiến Đấu (Gồm Kỹ Sư Cơ Khí), Cấp Tinh Hồn 1–100 & Lộ Trình Trang Bị
 status: implemented
 tags:
 - system
@@ -31,6 +31,7 @@ code_refs:
 | 8 | `alchemist` | **Giả Kim Thuật Sư** | Hệ Mở Rộng | [[flask_volatile_acid]] → [[launcher_hellfire_alembic]] | [[acc_alchemist_stone]] · `alchemist` |
 | 9 | `reaper` | **Tử Thần Hắc Liêm** | Hệ Mở Rộng | [[scythe_crypt_warden]] → [[scythe_samhain_harvester]] | [[acc_reaper_lantern]] · `reaper` |
 | 10 | `chronomancer` | **Thời Không Tinh Sư** | Hệ Mở Rộng | [[orb_chrono_pendulum]] → [[scepter_omega_singularity]] | [[acc_chrono_pocketwatch]] · `chrono` |
+| 11 | `engineer` | **Kỹ Sư Cơ Khí Aether** | Hệ Chuyên Gia | Cờ-lê Ép Xung · Tháp Pháo Tự Động 3D · Drone Quay Hộ Vệ · Pháo Ray Gauss · Súng Điện Từ Tesla | `engineer_brass`, `engineer_steam`, `engineer_tesla`, `engineer_mecha`, `engineer_quantum` |
 
 ## 2. Cấp Tinh Hồn (Lv 1 → 100) & Tăng Trần Máu Vĩnh Viễn
 - **Cấp Tinh Hồn (`xp_for_level`)**: Cày XP từ quái & 19 Boss trong 12 Cổng Hầm Ngục (`Lv 1 → 100`).

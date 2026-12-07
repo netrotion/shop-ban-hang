@@ -15,6 +15,7 @@ const CLASS_ORDER: Array[String] = [
 	"alchemist",
 	"reaper",
 	"chronomancer",
+	"engineer",
 ]
 
 const CLASSES: Dictionary = {
@@ -216,6 +217,26 @@ const CLASSES: Dictionary = {
 			"body": "chest_chrono",
 			"legs": "greaves_chrono",
 			"accessory": "acc_chrono_pocketwatch",
+		},
+	},
+	"engineer": {
+		"id": "engineer",
+		"name": "Kỹ Sư Cơ Khí Aether",
+		"short_name": "Kỹ Sư",
+		"tier_tag": "Hệ Chuyên Gia",
+		"color": Color(1.0, 0.640, 0.220),
+		"icon": "res://assets/ui/class_icon_engineer.png",
+		"role_desc": "Triển khai Tháp Pháo Tự Động 3D, Drone Quay Hộ Vệ, Súng Điện Từ Tesla & Pháo Ray Gauss.",
+		"mechanic_desc": "Đặt tối đa 2–6 Tháp Pháo 3D tự bắn Boss bay cao; vung Cờ-lê cạnh Tháp Pháo để Ép Xung +55% tốc bắn!",
+		"armor_sets": ["engineer_brass", "engineer_steam", "engineer_clockwork", "engineer_pneumatic", "engineer_tesla", "engineer_mecha", "engineer_quantum"],
+		"weapons": ["wrench_brass_overclock", "turret_brass_sentinel", "drone_clockwork_gyro", "railgun_steam_gauss"],
+		"emblem": "acc_engineer_cog_emblem",
+		"trial_kit": {
+			"weapon": "turret_brass_sentinel",
+			"head": "helm_engineer_brass",
+			"body": "chest_engineer_brass",
+			"legs": "greaves_engineer_brass",
+			"accessory": "acc_engineer_cog_emblem",
 		},
 	},
 }
@@ -522,10 +543,15 @@ static func detect_active_class(weapon_id: String, active_armor_set: String) -> 
 				return "mage"
 			"summoner", "summoner_bee", "summoner_whip":
 				return "summoner"
-			"rogue", "paladin", "bard", "alchemist", "reaper", "chronomancer":
+			"rogue", "paladin", "bard", "alchemist", "reaper", "chronomancer", "engineer":
 				return kind_s
+			"engineer_wrench", "engineer_turret", "engineer_drone", "engineer_railgun", "engineer_tesla", "engineer_mine":
+				return "engineer"
 
 	if active_armor_set != "":
+		var reg_cls: String = ArmorSetRegistry.get_set_class(active_armor_set)
+		if reg_cls != "" and CLASSES.has(reg_cls):
+			return reg_cls
 		for cid in CLASS_ORDER:
 			var cls: Dictionary = CLASSES[cid]
 			var sets_arr: Array = cls.get("armor_sets", [])
@@ -578,7 +604,7 @@ static func get_item_sell_price(item_id: String) -> int:
 	var info: Dictionary = GameData.ITEMS[item_id]
 	var kind_s: String = String(info.get("kind", "material"))
 	match kind_s:
-		"melee", "melee_wave", "melee_zenith", "ranged", "ranger", "mage", "summoner", "summoner_bee", "summoner_whip", "rogue", "paladin", "bard", "alchemist", "reaper", "chronomancer":
+		"melee", "melee_wave", "melee_zenith", "ranged", "ranger", "mage", "summoner", "summoner_bee", "summoner_whip", "rogue", "paladin", "bard", "alchemist", "reaper", "chronomancer", "engineer", "engineer_wrench", "engineer_turret", "engineer_drone", "engineer_railgun", "engineer_tesla", "engineer_mine":
 			return maxi(18, int(round(float(info.get("damage", 20)) * 2.4)))
 		"pickaxe":
 			return maxi(20, int(info.get("power", 40)) * 2)

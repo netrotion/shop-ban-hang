@@ -16,6 +16,11 @@ extends Node3D
 ##  11. Chronomancer      : orb_chrono_pendulum, scepter_omega_singularity (Temporal Star-Ring + 40% slow + dash refund)
 
 const MAX_BEE_POOL: int = 8
+const MAX_TURRET_POOL: int = 8
+const MAX_DRONE_POOL: int = 8
+const TURRET_LIFETIME: float = 28.0
+const TURRET_AGGRO_RANGE: float = 24.0
+const DRONE_AGGRO_RANGE: float = 22.0
 const MAX_CONSECRATION_ZONES: int = 3
 const CONSECRATION_DURATION: float = 4.5
 const CONSECRATION_RADIUS: float = 3.8
@@ -41,6 +46,8 @@ const SHEET_SOUL_SCYTHE: String = "res://assets/vfx/boss_skills/vfx_boss_s3_cryp
 const SHEET_JACK_LANTERN: String = "res://assets/vfx/boss_skills/vfx_boss_e6_samhain_jack_lantern"
 const SHEET_OMEGA_XBLADE: String = "res://assets/vfx/boss_skills/vfx_boss_e7_omega_phase_xblade"
 const SHEET_NIHILUS_EYE: String = "res://assets/vfx/boss_skills/vfx_boss_x0_nihilus_singularity_eye"
+const SHEET_ENG_TURRET: String = "res://assets/vfx/vfx_engineer_turret"
+const SHEET_ENG_DRONE: String = "res://assets/vfx/vfx_engineer_drone"
 
 const ZENITH_COLORS: Array[Color] = [
 	Color("#ff4688"),
@@ -68,6 +75,8 @@ var solar_combo_step: int = 0
 var enemy_slow_map: Dictionary = {}  # instance_id -> remaining_slow_sec
 
 var _bee_pool: Array[Dictionary] = []
+var _turret_pool: Array[Dictionary] = []
+var _drone_pool: Array[Dictionary] = []
 var _consecration_zones: Array[Dictionary] = []
 var _bard_aura_ring: MeshInstance3D = null
 
@@ -84,6 +93,14 @@ var _bee_emi: Texture2D = null
 var _bee_quad_mesh: QuadMesh = null
 var _bee_shadow_mesh: QuadMesh = null
 var _bee_shadow_mat: StandardMaterial3D = null
+var _turret_alb: Texture2D = null
+var _turret_nrm: Texture2D = null
+var _turret_emi: Texture2D = null
+var _drone_alb: Texture2D = null
+var _drone_nrm: Texture2D = null
+var _drone_emi: Texture2D = null
+var _turret_quad_mesh: QuadMesh = null
+var _drone_quad_mesh: QuadMesh = null
 
 var _facet_tex: Texture2D = null
 var _sigil_alb: Texture2D = null
@@ -203,6 +220,123 @@ func setup() -> void:
 	_bard_aura_ring.visible = false
 	add_child(_bard_aura_ring)
 
+	# Pre-allocate zero-churn pools for Engineer 2D3D Auto-Turrets (6) & Gyro-Combat Drones (6)
+	_turret_alb = AssetLoader.load_png(SHEET_ENG_TURRET + "_albedo.png")
+	_turret_nrm = AssetLoader.load_png(SHEET_ENG_TURRET + "_normal.png")
+	_turret_emi = AssetLoader.load_png(SHEET_ENG_TURRET + "_emissive.png")
+	if _turret_alb == null:
+		_turret_alb = _bee_alb
+		_turret_nrm = _bee_nrm
+		_turret_emi = _bee_emi
+	_drone_alb = AssetLoader.load_png(SHEET_ENG_DRONE + "_albedo.png")
+	_drone_nrm = AssetLoader.load_png(SHEET_ENG_DRONE + "_normal.png")
+	_drone_emi = AssetLoader.load_png(SHEET_ENG_DRONE + "_emissive.png")
+	if _drone_alb == null:
+		_drone_alb = _bee_alb
+		_drone_nrm = _bee_nrm
+		_drone_emi = _bee_emi
+
+	_turret_quad_mesh = QuadMesh.new()
+	_turret_quad_mesh.size = Vector2(2.0, 2.0)
+	_drone_quad_mesh = QuadMesh.new()
+	_drone_quad_mesh.size = Vector2(1.45, 1.45)
+
+	_turret_pool.clear()
+	for ti in range(MAX_TURRET_POOL):
+		var tmat := ShaderMaterial.new()
+		tmat.shader = _vfx_sprite_shader
+		tmat.set_shader_parameter("albedo_sheet", _turret_alb)
+		tmat.set_shader_parameter("normal_sheet", _turret_nrm)
+		tmat.set_shader_parameter("emissive_sheet", _turret_emi)
+		tmat.set_shader_parameter("hframes", 8.0)
+		tmat.set_shader_parameter("vframes", 3.0)
+		tmat.set_shader_parameter("col_idx", 0.0)
+		tmat.set_shader_parameter("row_idx", 0.0)
+		tmat.set_shader_parameter("tint", Color.WHITE)
+		tmat.set_shader_parameter("emissive_tint", Color("#ffbe54"))
+		tmat.set_shader_parameter("emissive_energy", 1.55)
+		tmat.set_shader_parameter("normal_strength", 1.05)
+
+		var tmi := MeshInstance3D.new()
+		tmi.mesh = _turret_quad_mesh
+		tmi.layers = 2
+		tmi.material_override = tmat
+		tmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		tmi.rotation_order = EULER_ORDER_YXZ
+		tmi.visible = false
+		add_child(tmi)
+
+		var tsh := MeshInstance3D.new()
+		tsh.mesh = _bee_shadow_mesh
+		tsh.material_override = _bee_shadow_mat
+		tsh.scale = Vector3(1.85, 1.85, 1.0)
+		tsh.rotation_degrees = Vector3(-90.0, 0.0, 0.0)
+		tsh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		tsh.visible = false
+		add_child(tsh)
+
+		_turret_pool.append({
+			"idx": ti,
+			"active": false,
+			"node": tmi,
+			"mat": tmat,
+			"shadow": tsh,
+			"pos": Vector3.ZERO,
+			"life": 0.0,
+			"fire_cd": 0.0,
+			"overclock": 0.0,
+			"dmg": 28,
+			"col": Color("#ffaa38"),
+			"style": "turret",
+			"aim_col": 0,
+		})
+
+	_drone_pool.clear()
+	for di in range(MAX_DRONE_POOL):
+		var dmat := ShaderMaterial.new()
+		dmat.shader = _vfx_sprite_shader
+		dmat.set_shader_parameter("albedo_sheet", _drone_alb)
+		dmat.set_shader_parameter("normal_sheet", _drone_nrm)
+		dmat.set_shader_parameter("emissive_sheet", _drone_emi)
+		dmat.set_shader_parameter("hframes", 8.0)
+		dmat.set_shader_parameter("vframes", 3.0)
+		dmat.set_shader_parameter("col_idx", float(di % 8))
+		dmat.set_shader_parameter("row_idx", 0.0)
+		dmat.set_shader_parameter("tint", Color.WHITE)
+		dmat.set_shader_parameter("emissive_tint", Color("#56f2ff"))
+		dmat.set_shader_parameter("emissive_energy", 1.55)
+		dmat.set_shader_parameter("normal_strength", 1.05)
+
+		var dmi := MeshInstance3D.new()
+		dmi.mesh = _drone_quad_mesh
+		dmi.layers = 2
+		dmi.material_override = dmat
+		dmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		dmi.rotation_order = EULER_ORDER_YXZ
+		dmi.visible = false
+		add_child(dmi)
+
+		var dsh := MeshInstance3D.new()
+		dsh.mesh = _bee_shadow_mesh
+		dsh.material_override = _bee_shadow_mat
+		dsh.rotation_degrees = Vector3(-90.0, 0.0, 0.0)
+		dsh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		dsh.visible = false
+		add_child(dsh)
+
+		_drone_pool.append({
+			"idx": di,
+			"active": false,
+			"node": dmi,
+			"mat": dmat,
+			"shadow": dsh,
+			"pos": Vector3.ZERO,
+			"fire_cd": 0.0,
+			"phase": float(di) * (TAU / float(MAX_DRONE_POOL)),
+			"dmg": 24,
+			"col": Color("#56f2ff"),
+		})
+
 
 func clear_all() -> void:
 	whip_tag_timer = 0.0
@@ -223,6 +357,27 @@ func clear_all() -> void:
 		if bs != null and is_instance_valid(bs):
 			bs.visible = false
 
+	for t in _turret_pool:
+		t["active"] = false
+		t["life"] = 0.0
+		t["overclock"] = 0.0
+		var tn: MeshInstance3D = t.get("node", null) as MeshInstance3D
+		if tn != null and is_instance_valid(tn):
+			tn.visible = false
+		var ts: MeshInstance3D = t.get("shadow", null) as MeshInstance3D
+		if ts != null and is_instance_valid(ts):
+			ts.visible = false
+
+	for d in _drone_pool:
+		d["active"] = false
+		d["fire_cd"] = 0.0
+		var dn: MeshInstance3D = d.get("node", null) as MeshInstance3D
+		if dn != null and is_instance_valid(dn):
+			dn.visible = false
+		var ds: MeshInstance3D = d.get("shadow", null) as MeshInstance3D
+		if ds != null and is_instance_valid(ds):
+			ds.visible = false
+
 	for z in _consecration_zones:
 		var zr: Node = z.get("root", null) as Node
 		if zr != null and is_instance_valid(zr):
@@ -237,6 +392,22 @@ func get_bee_count() -> int:
 	var cnt: int = 0
 	for b in _bee_pool:
 		if bool(b.get("active", false)):
+			cnt += 1
+	return cnt
+
+
+func get_turret_count() -> int:
+	var cnt: int = 0
+	for t in _turret_pool:
+		if bool(t.get("active", false)):
+			cnt += 1
+	return cnt
+
+
+func get_drone_count() -> int:
+	var cnt: int = 0
+	for d in _drone_pool:
+		if bool(d.get("active", false)):
 			cnt += 1
 	return cnt
 
@@ -1157,7 +1328,545 @@ func execute_weapon_attack(
 			if slowed_cnt > 0:
 				bundle["toast"] = "⧖ DỊCH CHUYỂN THỜI KHÔNG — LÀM CHẬM 40% (" + str(slowed_cnt) + " mục tiêu)!"
 
+		_:
+			# ==================================================================
+			# UNIVERSAL DATA-DRIVEN 11-CLASS & ENGINEER WEAPON DISPATCH (3,000+ ITEMS!)
+			# ==================================================================
+			_execute_generic_class_weapon(
+				bundle, projs, hits, item_id, info, player, p_pos, origin, target_pos,
+				dir3, right_3d, p_start, base_dmg, cd, glow_col, proj_spd, knock_val, armor_set, enemies, boss, vfx
+			)
+
 	return bundle
+
+
+func _execute_generic_class_weapon(
+	bundle: Dictionary,
+	projs: Array[Dictionary],
+	hits: Array[Dictionary],
+	_item_id: String,
+	info: Dictionary,
+	player: Variant,
+	p_pos: Vector3,
+	origin: Vector3,
+	target_pos: Vector3,
+	dir3: Vector3,
+	right_3d: Vector3,
+	p_start: Vector3,
+	base_dmg: int,
+	cd: float,
+	glow_col: Color,
+	proj_spd: float,
+	knock_val: float,
+	armor_set: String,
+	enemies: Array,
+	boss: Variant,
+	vfx: VfxManager
+) -> void:
+	var kind_s: String = String(info.get("kind", "melee")).to_lower()
+	var w_cls: String = String(info.get("weapon_class", "")).to_lower()
+	var p_cnt: int = maxi(1, int(info.get("proj_count", 1)))
+	var sp_deg: float = float(info.get("spread_deg", 10.0))
+	var kin_mode: String = String(info.get("kin_mode", "straight"))
+	var sheet_p: String = String(info.get("proj_sheet", ""))
+	bundle["handled"] = true
+	bundle["trigger_attack_dur"] = maxf(0.18, cd)
+	bundle["slash_col"] = glow_col
+
+	# --- CLASS #11: ENGINEER (Kỹ Sư Cơ Khí Aether) ---
+	if kind_s == "engineer_turret" or (w_cls == "engineer" and kind_s == "engineer_turret"):
+		bundle["sfx"] = "craft"
+		bundle["sfx_pitch"] = 0.14
+		var max_turrets: int = clampi(2 + _get_p_int(player, "equip_turret_slots", 0), 1, MAX_TURRET_POOL)
+		var place_p: Vector3 = p_pos + Vector3(dir3.x, 0.0, dir3.z).normalized() * 2.6
+		place_p.y = _resolve_ground_y(place_p.x, place_p.z, p_pos.y)
+		var deployed: int = _deploy_engineer_turret(place_p, base_dmg, glow_col, max_turrets, vfx)
+		bundle["toast"] = "⚙ ĐÃ TRIỂN KHAI THÁP PHÁO TỰ ĐỘNG (" + str(deployed) + "/" + str(max_turrets) + ")!"
+		return
+
+	if kind_s == "engineer_wrench":
+		bundle["slash_vfx"] = true
+		bundle["slash_scale"] = 1.45
+		bundle["sfx"] = "swing"
+		bundle["sfx_pitch"] = 0.06
+		var rng_w: float = float(info.get("range", 3.6))
+		_collect_sphere_hits(hits, origin + dir3 * (rng_w * 0.55), rng_w * 0.65, base_dmg, dir3 * knock_val, enemies, boss, false)
+		var oc_cnt: int = _overclock_nearby_turrets(p_pos, 5.2, 6.0, vfx)
+		if oc_cnt > 0:
+			bundle["toast"] = "⚡ ÉP XUNG " + str(oc_cnt) + " THÁP PHÁO (+55% TỐC BẮN 6s)!"
+		if vfx != null:
+			vfx.spawn_burst(origin + dir3 * 1.5, glow_col, 8, 5.6, true)
+		return
+
+	if kind_s == "engineer_drone":
+		bundle["sfx"] = "magic"
+		bundle["sfx_pitch"] = 0.24
+		var max_dr: int = clampi(2 + _get_p_int(player, "equip_turret_slots", 0) + _get_p_int(player, "equip_summon_slots", 0), 1, MAX_DRONE_POOL)
+		var dr_cnt: int = _deploy_engineer_drone(p_pos, base_dmg, glow_col, max_dr, vfx)
+		bundle["toast"] = "🛸 KÍCH HOẠT DRONE HỘ VỆ CƠ KHÍ (" + str(dr_cnt) + "/" + str(max_dr) + ")!"
+		return
+
+	if kind_s == "engineer_railgun":
+		bundle["sfx"] = "boss_explode"
+		bundle["sfx_pitch"] = 0.28
+		var beam_len: float = float(info.get("beam_range", 24.0))
+		var seg_b: Vector3 = origin + dir3 * beam_len
+		_collect_ray_hits(hits, origin, seg_b, 1.35, int(round(float(base_dmg) * 1.25)), dir3 * (knock_val * 1.2), enemies, boss, false)
+		if vfx != null:
+			vfx.spawn_hazard_lane(origin + dir3 * 0.6, seg_b, 0.62, 0.42, glow_col, 0)
+			vfx.spawn_shockwave_ring(Vector3(p_pos.x, p_pos.y + 0.2, p_pos.z), 5.0, glow_col, 15.0, true)
+			vfx.spawn_burst(origin + dir3 * 1.2, glow_col, 10, 7.5, true)
+		projs.append({
+			"pos": p_start, "vel": dir3 * maxf(34.0, proj_spd), "dmg": maxi(12, int(round(float(base_dmg) * 0.65))),
+			"col": glow_col, "piercing": true, "scale": 1.22,
+			"sheet": sheet_p if sheet_p != "" else SHEET_GEAR_LANCE,
+			"kin": {"mode": "accel_lance"}, "lifetime": 0.95,
+		})
+		return
+
+	if kind_s == "engineer_tesla" or kind_s == "engineer":
+		bundle["sfx"] = "magic"
+		bundle["sfx_pitch"] = 0.22
+		var arc_n: int = maxi(2, p_cnt)
+		var arc_scale: float = 0.56 if arc_n >= 4 else (0.68 if arc_n == 3 else 0.78)
+		for ai in range(arc_n):
+			var a_off: float = (float(ai) - float(arc_n - 1) * 0.5) * deg_to_rad(maxf(8.0, sp_deg))
+			var adir: Vector3 = dir3.rotated(Vector3.UP, a_off).normalized()
+			projs.append({
+				"pos": p_start, "vel": adir * maxf(24.0, proj_spd), "dmg": maxi(10, int(round(float(base_dmg) * arc_scale))),
+				"col": glow_col, "piercing": true, "scale": 1.15,
+				"sheet": sheet_p if sheet_p != "" else SHEET_GEAR_LANCE,
+				"kin": {"mode": "zigzag_bolt"}, "lifetime": 1.15,
+			})
+		if vfx != null:
+			vfx.spawn_burst(p_start, glow_col, 8, 6.2, true)
+		return
+
+	if kind_s == "engineer_mine":
+		bundle["sfx"] = "craft"
+		bundle["sfx_pitch"] = -0.05
+		var mine_n: int = maxi(1, p_cnt)
+		var mine_scale: float = 0.65 if mine_n >= 3 else (0.82 if mine_n == 2 else 1.10)
+		for mi in range(mine_n):
+			var m_off: float = (float(mi) - float(mine_n - 1) * 0.5) * deg_to_rad(14.0)
+			var mdir: Vector3 = dir3.rotated(Vector3.UP, m_off).normalized()
+			projs.append({
+				"pos": p_start, "vel": mdir * maxf(14.0, proj_spd * 0.72) + Vector3(0.0, 2.8, 0.0),
+				"dmg": maxi(12, int(round(float(base_dmg) * mine_scale))), "col": glow_col, "piercing": false, "scale": 1.24,
+				"sheet": sheet_p if sheet_p != "" else SHEET_MAGMA_METEOR,
+				"kin": {"mode": "lingering_mine"}, "lifetime": 4.2,
+			})
+		return
+
+	# --- UNIVERSAL 10-CLASS DATA-DRIVEN FALLBACKS ---
+	if kind_s == "melee_zenith" or kind_s == "melee_wave" or kind_s == "melee" or w_cls == "melee":
+		bundle["slash_vfx"] = true
+		bundle["slash_scale"] = 1.55
+		bundle["sfx"] = "swing"
+		var rng_m: float = float(info.get("range", 3.6))
+		_collect_sphere_hits(hits, origin + dir3 * (rng_m * 0.55), rng_m * 0.72, base_dmg, dir3 * knock_val, enemies, boss, false)
+		_apply_solar_combo_if_ready(armor_set, hits, origin + dir3 * 2.0, base_dmg, enemies, boss, vfx, null)
+		var wave_n: int = maxi(1, p_cnt)
+		for wi in range(wave_n):
+			var wa: float = (float(wi) - float(wave_n - 1) * 0.5) * deg_to_rad(sp_deg)
+			var wd: Vector3 = dir3.rotated(Vector3.UP, wa).normalized()
+			projs.append({
+				"pos": p_start, "vel": wd * maxf(22.0, proj_spd), "dmg": maxi(12, int(round(float(base_dmg) * 0.72))),
+				"col": glow_col, "piercing": true, "scale": 1.22,
+				"sheet": sheet_p if sheet_p != "" else SHEET_SWORD_WAVE,
+				"kin": {"mode": kin_mode}, "lifetime": 1.15,
+			})
+	elif kind_s == "paladin" or w_cls == "paladin":
+		bundle["slash_vfx"] = true
+		bundle["slash_scale"] = 1.65
+		bundle["sfx"] = "swing"
+		_collect_sphere_hits(hits, origin + dir3 * 2.1, 2.8, base_dmg, dir3 * (knock_val * 1.15), enemies, boss, false)
+		var z_c := Vector3(target_pos.x, _resolve_ground_y(target_pos.x, target_pos.z, p_pos.y), target_pos.z)
+		_spawn_consecration_zone(z_c, CONSECRATION_RADIUS, CONSECRATION_DURATION, 5, maxi(12, int(round(float(base_dmg) * 0.35))))
+		projs.append({
+			"pos": p_start, "vel": dir3 * maxf(22.0, proj_spd), "dmg": maxi(14, int(round(float(base_dmg) * 0.78))),
+			"col": glow_col, "piercing": true, "scale": 1.25,
+			"sheet": sheet_p if sheet_p != "" else SHEET_PRISM_LANCE,
+			"kin": {"mode": "accel_lance"}, "lifetime": 1.1,
+		})
+	elif kind_s == "bard" or w_cls == "bard":
+		bundle["sfx"] = "magic"
+		bundle["sfx_pitch"] = 0.20
+		if player != null and player is Object and (player as Object).has_method("trigger_bard_melody"):
+			(player as Object).call("trigger_bard_melody", -1, 8.5)
+		var note_n: int = maxi(2, p_cnt)
+		for bi in range(note_n):
+			var ba: float = (float(bi) - float(note_n - 1) * 0.5) * deg_to_rad(maxf(9.0, sp_deg))
+			var bd: Vector3 = dir3.rotated(Vector3.UP, ba).normalized()
+			projs.append({
+				"pos": p_start, "vel": bd * maxf(21.0, proj_spd), "dmg": maxi(12, int(round(float(base_dmg) * 0.78))),
+				"col": glow_col, "piercing": true, "scale": 1.16,
+				"sheet": sheet_p if sheet_p != "" else SHEET_SAKURA,
+				"kin": {"mode": "sine_slither"}, "lifetime": 1.25,
+			})
+	elif kind_s == "reaper" or w_cls == "reaper":
+		bundle["slash_vfx"] = true
+		bundle["slash_scale"] = 1.75
+		bundle["sfx"] = "swing"
+		_collect_sphere_hits(hits, p_pos + Vector3(0.0, 1.0, 0.0), 4.0, base_dmg, dir3 * knock_val, enemies, boss, false)
+		projs.append({
+			"pos": p_start, "vel": dir3 * maxf(22.0, proj_spd), "dmg": maxi(14, int(round(float(base_dmg) * 0.80))),
+			"col": glow_col, "piercing": true, "scale": 1.25,
+			"sheet": sheet_p if sheet_p != "" else SHEET_SOUL_SCYTHE,
+			"kin": {"mode": "boomerang", "out_time": 0.45, "hover_time": 0.08, "return_speed": 28.0, "return_pos": origin},
+			"lifetime": 1.35,
+		})
+	elif kind_s == "rogue" or w_cls == "rogue":
+		bundle["sfx"] = "swing"
+		bundle["sfx_pitch"] = 0.25
+		var r_mult: float = 1.0
+		if _get_p_float(player, "rogue_stealth", 0.0) >= 0.95:
+			r_mult = 2.0
+			_set_prop(player, "rogue_stealth", 0.0)
+			bundle["dash_cdr_refund"] = 0.45
+		var kn_n: int = maxi(2, p_cnt)
+		var kn_scale: float = 0.55 if kn_n >= 4 else (0.62 if kn_n == 3 else 0.72)
+		for ki in range(kn_n):
+			var ka: float = (float(ki) - float(kn_n - 1) * 0.5) * deg_to_rad(maxf(7.0, sp_deg))
+			var kd: Vector3 = dir3.rotated(Vector3.UP, ka).normalized()
+			projs.append({
+				"pos": p_start + right_3d * ((float(ki) - 0.5) * 0.2), "vel": kd * maxf(28.0, proj_spd),
+				"dmg": maxi(10, int(round(float(base_dmg) * r_mult * kn_scale))),
+				"col": glow_col, "piercing": true, "scale": 1.12,
+				"sheet": sheet_p if sheet_p != "" else SHEET_CRIMSON_CARD,
+				"kin": {"mode": kin_mode}, "lifetime": 1.05,
+			})
+	elif kind_s == "alchemist" or w_cls == "alchemist":
+		bundle["sfx"] = "magic"
+		var fl_n: int = maxi(1, p_cnt) + (2 if armor_set == "alchemist" else 0)
+		var fl_scale: float = 0.58 if fl_n >= 4 else (0.68 if fl_n == 3 else (0.78 if fl_n == 2 else 1.0))
+		for fi in range(fl_n):
+			var fa: float = (float(fi) - float(fl_n - 1) * 0.5) * deg_to_rad(14.0)
+			var fd: Vector3 = dir3.rotated(Vector3.UP, fa).normalized()
+			projs.append({
+				"pos": p_start, "vel": fd * maxf(18.0, proj_spd) + Vector3(0.0, 2.2, 0.0),
+				"dmg": maxi(10, int(round(float(base_dmg) * fl_scale))),
+				"col": glow_col, "piercing": false, "scale": 1.18,
+				"sheet": sheet_p if sheet_p != "" else SHEET_MAGMA_METEOR,
+				"kin": {"mode": "gravity_bounce"}, "lifetime": 1.6,
+			})
+	elif kind_s == "chronomancer" or w_cls == "chronomancer":
+		bundle["sfx"] = "magic"
+		_apply_chrono_slow(target_pos, 5.5, 3.0, enemies, vfx)
+		bundle["dash_cdr_refund"] = 0.25
+		var ch_n: int = maxi(2, p_cnt)
+		var ch_scale: float = 0.56 if ch_n >= 4 else (0.64 if ch_n == 3 else 0.76)
+		for ci in range(ch_n):
+			var ca: float = (float(ci) - float(ch_n - 1) * 0.5) * deg_to_rad(maxf(8.0, sp_deg))
+			var cd_v: Vector3 = dir3.rotated(Vector3.UP, ca).normalized()
+			projs.append({
+				"pos": p_start, "vel": cd_v * maxf(24.0, proj_spd), "dmg": maxi(10, int(round(float(base_dmg) * ch_scale))),
+				"col": glow_col, "piercing": true, "scale": 1.16,
+				"sheet": sheet_p if sheet_p != "" else SHEET_OMEGA_XBLADE,
+				"kin": {"mode": "homing"}, "lifetime": 1.35,
+			})
+	elif kind_s == "summoner_bee":
+		bundle["sfx"] = "magic"
+		bundle["sfx_pitch"] = 0.14
+		var summon_slots_b: int = _get_p_int(player, "equip_summon_slots", 0)
+		var base_cap_b: int = int(info.get("max_summons", 5))
+		var max_bees_b: int = clampi(base_cap_b + summon_slots_b, 1, _bee_pool.size())
+		var bee_dmg_b: int = maxi(12, base_dmg)
+		var full_swarm_b: bool = Input.is_key_pressed(KEY_SHIFT)
+		var spawned_b: int = 0
+		for bi in range(max_bees_b):
+			var slot_b: Dictionary = _bee_pool[bi]
+			slot_b["dmg"] = bee_dmg_b
+			if not bool(slot_b["active"]):
+				_activate_bee_slot(slot_b, origin, bi, max_bees_b)
+				spawned_b += 1
+				if not full_swarm_b:
+					break
+		whip_tag_pos = target_pos
+		if spawned_b > 0:
+			bundle["toast"] = "🐝 Triệu hồi " + String(info.get("name", "Ong Cơ Khí")) + " (" + str(get_bee_count()) + "/" + str(max_bees_b) + ")!"
+		else:
+			bundle["toast"] = "🐝 Bầy Ong Tập Kích mục tiêu (" + str(get_bee_count()) + "/" + str(max_bees_b) + ")!"
+		if vfx != null:
+			vfx.spawn_burst(origin + Vector3(0.0, 0.55, 0.0), glow_col, 8, 5.4, true)
+	elif kind_s == "summoner_whip" or w_cls == "summoner":
+		bundle["slash_vfx"] = true
+		bundle["sfx"] = "swing"
+		whip_tag_timer = WHIP_TAG_DURATION
+		whip_tag_pos = target_pos
+		_collect_sphere_hits(hits, origin + dir3 * 2.6, 2.9, base_dmg, dir3 * knock_val, enemies, boss, true)
+		projs.append({
+			"pos": p_start, "vel": dir3 * maxf(22.0, proj_spd), "dmg": maxi(12, int(round(float(base_dmg) * 0.72))),
+			"col": glow_col, "piercing": true, "scale": 1.14,
+			"sheet": sheet_p if sheet_p != "" else SHEET_BEE,
+			"kin": {"mode": "homing"}, "lifetime": 1.3,
+		})
+	else:
+		# Ranger / Mage / General Ranged projectile volley
+		bundle["sfx"] = "magic" if (w_cls == "mage" or kind_s == "mage") else "swing"
+		var shot_n: int = maxi(1, p_cnt)
+		var def_sh: String = SHEET_COSMIC_COMET if (w_cls == "mage" or kind_s == "mage") else SHEET_STAR_BOLT
+		for si in range(shot_n):
+			var sa: float = (float(si) - float(shot_n - 1) * 0.5) * deg_to_rad(sp_deg)
+			var sd: Vector3 = dir3.rotated(Vector3.UP, sa).normalized()
+			projs.append({
+				"pos": p_start, "vel": sd * maxf(24.0, proj_spd),
+				"dmg": maxi(12, int(round(float(base_dmg) * (0.78 if shot_n > 1 else 1.0)))),
+				"col": glow_col, "piercing": (w_cls == "mage" or shot_n == 1),
+				"scale": 1.15, "sheet": sheet_p if sheet_p != "" else def_sh,
+				"kin": {"mode": kin_mode}, "lifetime": 1.30,
+			})
+
+
+func _deploy_engineer_turret(place_p: Vector3, dmg: int, col: Color, max_slots: int, vfx: VfxManager) -> int:
+	var pick_idx: int = -1
+	var oldest_life: float = 999999.0
+	var active_cnt: int = 0
+	for i in range(mini(max_slots, _turret_pool.size())):
+		var t: Dictionary = _turret_pool[i]
+		if bool(t["active"]):
+			active_cnt += 1
+			if float(t["life"]) < oldest_life:
+				oldest_life = float(t["life"])
+				pick_idx = i
+		elif pick_idx == -1 or active_cnt < max_slots:
+			pick_idx = i
+			break
+	if pick_idx < 0:
+		pick_idx = 0
+	var slot: Dictionary = _turret_pool[pick_idx]
+	slot["active"] = true
+	slot["pos"] = place_p
+	slot["life"] = TURRET_LIFETIME
+	slot["fire_cd"] = 0.12
+	slot["overclock"] = 0.0
+	slot["dmg"] = maxi(14, int(round(float(dmg) * 0.72)))
+	slot["col"] = col
+	var tmi: MeshInstance3D = slot["node"] as MeshInstance3D
+	var tsh: MeshInstance3D = slot["shadow"] as MeshInstance3D
+	var tmat: ShaderMaterial = slot["mat"] as ShaderMaterial
+	if tmat != null:
+		tmat.set_shader_parameter("emissive_tint", col)
+	if tmi != null and is_instance_valid(tmi):
+		tmi.visible = true
+		tmi.position = place_p + Vector3(0.0, 0.72, 0.0)
+	if tsh != null and is_instance_valid(tsh):
+		tsh.visible = true
+		tsh.position = Vector3(place_p.x, place_p.y + 0.03, place_p.z)
+	if vfx != null:
+		vfx.spawn_shockwave_ring(place_p, 3.8, col, 12.0, true)
+		vfx.spawn_burst(place_p + Vector3(0.0, 0.7, 0.0), col, 10, 5.4, true)
+	return get_turret_count()
+
+
+func _overclock_nearby_turrets(ref_pos: Vector3, radius: float, dur: float, vfx: VfxManager) -> int:
+	var boosted: int = 0
+	for t in _turret_pool:
+		if not bool(t["active"]):
+			continue
+		var tp: Vector3 = t["pos"]
+		if Vector2(tp.x - ref_pos.x, tp.z - ref_pos.z).length() <= radius:
+			t["overclock"] = maxf(float(t["overclock"]), dur)
+			t["life"] = minf(TURRET_LIFETIME, float(t["life"]) + 8.0)
+			boosted += 1
+			if vfx != null:
+				vfx.spawn_burst(tp + Vector3(0.0, 1.0, 0.0), Color("#ffe45e"), 10, 5.8, true)
+				vfx.spawn_shockwave_ring(tp, 3.2, Color("#ffe45e"), 12.0, true)
+	return boosted
+
+
+func _deploy_engineer_drone(p_pos: Vector3, dmg: int, col: Color, max_slots: int, vfx: VfxManager) -> int:
+	var pick_idx: int = -1
+	for i in range(mini(max_slots, _drone_pool.size())):
+		if not bool(_drone_pool[i]["active"]):
+			pick_idx = i
+			break
+	if pick_idx < 0:
+		pick_idx = 0
+	var slot: Dictionary = _drone_pool[pick_idx]
+	slot["active"] = true
+	slot["pos"] = p_pos + Vector3(cos(float(slot["phase"])) * 1.9, 2.2, sin(float(slot["phase"])) * 1.9)
+	slot["fire_cd"] = 0.15
+	slot["dmg"] = maxi(12, int(round(float(dmg) * 0.58)))
+	slot["col"] = col
+	var dmi: MeshInstance3D = slot["node"] as MeshInstance3D
+	var dsh: MeshInstance3D = slot["shadow"] as MeshInstance3D
+	var dmat: ShaderMaterial = slot["mat"] as ShaderMaterial
+	if dmat != null:
+		dmat.set_shader_parameter("emissive_tint", col)
+	if dmi != null and is_instance_valid(dmi):
+		dmi.visible = true
+		dmi.position = slot["pos"]
+	if dsh != null and is_instance_valid(dsh):
+		dsh.visible = true
+	if vfx != null:
+		vfx.spawn_burst(slot["pos"], col, 8, 5.2, true)
+	return get_drone_count()
+
+
+func _step_engineer_units(
+	delta: float,
+	p_pos: Vector3,
+	enemies: Array,
+	boss: Variant,
+	cam: Camera3D,
+	vfx: VfxManager,
+	qa_mode: bool
+) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	var cam_b: Basis = cam.global_basis.orthonormalized() if (cam != null and is_instance_valid(cam)) else Basis.IDENTITY
+	var pitch_row: float = 0.0
+	if cam != null and is_instance_valid(cam):
+		var cam_p: float = rad_to_deg(-cam.global_rotation.x)
+		if cam_p >= 24.0:
+			pitch_row = 1.0
+		elif cam_p <= -8.0:
+			pitch_row = 2.0
+
+	# Nearest valid target center for auto-aiming turrets & drones
+	var best_tgt_pos := Vector3.ZERO
+	var best_tgt_type: String = ""
+	var best_e_idx: int = -1
+	var best_part_id: String = ""
+	var best_d2: float = TURRET_AGGRO_RANGE * TURRET_AGGRO_RANGE
+	if _is_boss_alive(boss):
+		if _boss_has_multi_parts(boss):
+			for bp in _get_boss_active_parts(boss):
+				var bpc: Vector3 = bp.get("center", _get_target_center(boss))
+				var d2b: float = p_pos.distance_squared_to(bpc)
+				if d2b < best_d2:
+					best_d2 = d2b
+					best_tgt_pos = bpc
+					best_tgt_type = "boss"
+					best_part_id = String(bp.get("part_id", ""))
+		else:
+			var bc: Vector3 = _get_target_center(boss)
+			var d2b2: float = p_pos.distance_squared_to(bc)
+			if d2b2 < best_d2:
+				best_d2 = d2b2
+				best_tgt_pos = bc
+				best_tgt_type = "boss"
+				best_part_id = ""
+	for ei in range(enemies.size()):
+		var e: Variant = enemies[ei]
+		if _is_enemy_alive(e):
+			var ec: Vector3 = _get_target_center(e)
+			var d2e: float = p_pos.distance_squared_to(ec)
+			if d2e < best_d2:
+				best_d2 = d2e
+				best_tgt_pos = ec
+				best_tgt_type = "enemy"
+				best_e_idx = ei
+
+	# 1. Step Engineer Auto-Turrets
+	for t in _turret_pool:
+		if not bool(t["active"]):
+			continue
+		var life_t: float = float(t["life"]) - (0.0 if qa_mode else delta)
+		t["life"] = life_t
+		var tmi: MeshInstance3D = t["node"] as MeshInstance3D
+		var tsh: MeshInstance3D = t["shadow"] as MeshInstance3D
+		var tmat: ShaderMaterial = t["mat"] as ShaderMaterial
+		if life_t <= 0.0:
+			t["active"] = false
+			if tmi != null:
+				tmi.visible = false
+			if tsh != null:
+				tsh.visible = false
+			continue
+		var oc: float = maxf(0.0, float(t["overclock"]) - delta)
+		t["overclock"] = oc
+		var tp: Vector3 = t["pos"]
+		if tmi != null and is_instance_valid(tmi):
+			tmi.position = tp + Vector3(0.0, 0.72, 0.0)
+			tmi.global_basis = cam_b
+		if tsh != null and is_instance_valid(tsh):
+			tsh.position = Vector3(tp.x, tp.y + 0.03, tp.z)
+		var fcd: float = float(t["fire_cd"]) - delta * (1.55 if oc > 0.0 else 1.0)
+		var firing_now: bool = false
+		if not qa_mode and best_tgt_type != "" and fcd <= 0.0:
+			fcd = 0.42
+			firing_now = true
+			var muzzle: Vector3 = tp + Vector3(0.0, 1.05, 0.0)
+			var tcol: Color = Color("#ffe45e") if oc > 0.0 else (t["col"] as Color)
+			if vfx != null:
+				vfx.spawn_hazard_lane(muzzle, best_tgt_pos, 0.28, 0.16, tcol, 0)
+				vfx.spawn_burst(best_tgt_pos, tcol, 4, 4.0, true)
+			out.append({
+				"type": "hit",
+				"target_type": best_tgt_type,
+				"enemy_idx": best_e_idx,
+				"part_id": best_part_id,
+				"dmg": int(t["dmg"]),
+				"hit_pos": best_tgt_pos,
+				"knock": (best_tgt_pos - muzzle).normalized() * 1.8,
+				"is_summon": true,
+			})
+		t["fire_cd"] = fcd
+		if tmat != null:
+			var aim_c: int = int(floor(fmod(_time_acc * (7.0 if oc > 0.0 else 3.5), 4.0))) * 2 + (1 if firing_now else 0)
+			tmat.set_shader_parameter("col_idx", float(aim_c % 8))
+			tmat.set_shader_parameter("row_idx", pitch_row)
+			tmat.set_shader_parameter("emissive_energy", 2.05 if oc > 0.0 else 1.55)
+
+	# 2. Step Engineer Orbiting Gyro-Drones
+	for d in _drone_pool:
+		if not bool(d["active"]):
+			continue
+		var ph: float = float(d["phase"]) + delta * 1.85
+		d["phase"] = ph
+		var goal: Vector3 = p_pos + Vector3(cos(ph) * 2.15, 2.25 + sin(ph * 2.2) * 0.28, sin(ph) * 2.15)
+		var dp: Vector3 = (d["pos"] as Vector3).lerp(goal, minf(1.0, delta * 9.0))
+		d["pos"] = dp
+		var dmi: MeshInstance3D = d["node"] as MeshInstance3D
+		var dsh: MeshInstance3D = d["shadow"] as MeshInstance3D
+		var dmat: ShaderMaterial = d["mat"] as ShaderMaterial
+		if dmi != null and is_instance_valid(dmi):
+			dmi.position = dp
+			dmi.global_basis = cam_b
+		if dsh != null and is_instance_valid(dsh):
+			var dgy: float = _resolve_ground_y(dp.x, dp.z, p_pos.y)
+			dsh.position = Vector3(dp.x, dgy + 0.025, dp.z)
+		if dmat != null:
+			dmat.set_shader_parameter("col_idx", float(int(floor(_time_acc * 12.0 + ph)) % 8))
+			dmat.set_shader_parameter("row_idx", pitch_row)
+		var dfcd: float = float(d["fire_cd"]) - delta
+		if not qa_mode and best_tgt_type != "" and dfcd <= 0.0:
+			dfcd = 0.56
+			var dcol: Color = d["col"] as Color
+			if vfx != null:
+				vfx.spawn_hazard_lane(dp, best_tgt_pos, 0.22, 0.14, dcol, 0)
+			out.append({
+				"type": "hit",
+				"target_type": best_tgt_type,
+				"enemy_idx": best_e_idx,
+				"part_id": best_part_id,
+				"dmg": int(d["dmg"]),
+				"hit_pos": best_tgt_pos,
+				"knock": Vector3.ZERO,
+				"is_summon": true,
+			})
+		d["fire_cd"] = dfcd
+
+	return out
+
+
+func seed_engineer_qa_showcase(player_pos: Vector3, target_pos: Vector3, cam: Camera3D, vfx: VfxManager) -> void:
+	setup()
+	clear_all()
+	var offsets: Array[Vector3] = [Vector3(-2.6, 0.0, -1.4), Vector3(2.6, 0.0, -1.4), Vector3(0.0, 0.0, -2.9)]
+	var cols: Array[Color] = [Color("#ffaa38"), Color("#4ef2ff"), Color("#ffe45e")]
+	for i in range(3):
+		var tp: Vector3 = player_pos + offsets[i]
+		tp.y = _resolve_ground_y(tp.x, tp.z, player_pos.y)
+		_deploy_engineer_turret(tp, 48, cols[i], 4, vfx)
+		if i == 0:
+			_turret_pool[0]["overclock"] = 6.0
+		if vfx != null:
+			vfx.spawn_hazard_lane(tp + Vector3(0.0, 1.05, 0.0), target_pos, 0.34, 2.5, cols[i], 0)
+	for j in range(3):
+		_deploy_engineer_drone(player_pos, 34, Color("#56f2ff"), 4, vfx)
+	_step_engineer_units(0.05, player_pos, [], null, cam, vfx, true)
 
 
 func step_system(
@@ -1323,6 +2032,11 @@ func step_system(
 	var bee_hits: Array[Dictionary] = _step_bees(delta, p_pos, enemies, boss, cam, vfx, qa_mode)
 	for bh in bee_hits:
 		actions.append(bh)
+
+	# 4. Step Zero-Churn Pooled Engineer Auto-Turrets & Gyro-Drones
+	var eng_hits: Array[Dictionary] = _step_engineer_units(delta, p_pos, enemies, boss, cam, vfx, qa_mode)
+	for eh in eng_hits:
+		actions.append(eh)
 
 	return actions
 

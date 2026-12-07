@@ -1,0 +1,359 @@
+"""Multi-Core 24-View Multi-Pitch (12x24) Expansion Boss, Bespoke Projectile & Arena Sigil Baker.
+
+Built directly on `tools/lib_boss_sculptor.py` & `lib_pixel_pbr.py` (`CHARACTER_PITCH_BANDS`:
++8.5 deg Level, +28.0 deg High-Angle, -16.0 deg Low-Angle x 8 Yaw = 24 views x 12 animation cols:
+  Cols 0..3: Idle breathing / hovering / rotating mechanisms
+  Cols 4..7: Move / charge / aerial pursuit
+  Cols 8..11: Telegraph windup -> Ultimate skill unleash + recoil glow
+).
+
+Produces per boss:
+  - `assets/creatures/<boss_id>_{albedo,normal,emissive}.png` (12x24 of 96x96 or 112x112, 0 clipped cells!)
+  - `assets/vfx/boss_skills/vfx_<boss_id>_proj_{albedo,normal,emissive}.png` (6x8 of 48x48)
+  - `assets/vfx/boss_skills/sigil_<code_lower>.png` (128x128 crisp glowing pixel magic circle)
+  - Composite turnaround & action inspection board `exports/turnaround_boss_batch_XX.png`
+"""
+from __future__ import annotations
+
+import math
+import os
+import sys
+import time
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+from typing import Any, Callable
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = Path(__file__).resolve().parent.parent
+TOOLS_DIR = ROOT / "tools"
+SKILL_SCRIPTS = ROOT / ".agents" / "skills" / "godot-3d2d-assets" / "scripts"
+for _p in (str(TOOLS_DIR), str(SKILL_SCRIPTS)):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+from lib_pixel_pbr import CHARACTER_PITCH_BANDS, TURNAROUND_DIRS, rot_x, rot_y, rot_z
+from lib_boss_sculptor import (
+    RELIEF_BARK,
+    RELIEF_BONE_VEIN,
+    RELIEF_BROCADE,
+    RELIEF_CHITIN,
+    RELIEF_FEATHER_BARBS,
+    RELIEF_FLUTED_ARMOR,
+    RELIEF_GEL_CAUSTIC,
+    RELIEF_HARLEQUIN,
+    RELIEF_NONE,
+    RELIEF_SCALES,
+    RELIEF_VORONOI_BASALT,
+    RELIEF_WOOD_PLANKS,
+    SculptBuffer,
+    shade_sculpt_buffer,
+)
+from lib_item_sculptor import ItemSculptBuilder, build_item_palettes
+
+ASSETS = ROOT / "assets"
+EXPORTS = ROOT / "exports"
+
+M1, M2, M3, M4, M5, M6 = 1, 2, 3, 4, 5, 6
+
+# Band foot-row safety offsets for 96x96 and 112x112 boss cells
+FOOT_FRAC_BY_BAND = (0.16, 0.21, 0.14)
+
+
+def _cell_border_clipped(img: Image.Image) -> bool:
+    a = np.asarray(img)[..., 3] > 0
+    return bool(np.any(a[0, :]) or np.any(a[-1, :]) or np.any(a[:, 0]) or np.any(a[:, -1]))
+
+
+def bake_single_boss_trio(
+    boss_id: str,
+    build_frame_fn: Callable[[ItemSculptBuilder, int, float], None],
+    mat_palette_keys: dict[int, str],
+    emissive_map: dict[int, tuple[tuple[int, int, int], tuple[int, int, int]]],
+    spec_mats: set[int] | None = None,
+    frame_px: int = 96,
+    base_scale: float = 1.0,
+) -> tuple[Image.Image, Image.Image, Image.Image]:
+    """Bake a full 12x24 Multi-Pitch boss texture trio with automatic zero-clip safety."""
+    pals = build_item_palettes()
+    ramps = {mid: pals[pk] for mid, pk in mat_palette_keys.items()}
+    s_mats = set(spec_mats or {M1, M2})
+
+    cols, rows = 12, 24
+    alb_sheet = Image.new("RGBA", (cols * frame_px, rows * frame_px), (0, 0, 0, 0))
+    nrm_sheet = Image.new("RGBA", (cols * frame_px, rows * frame_px), (128, 128, 255, 0))
+    emi_sheet = Image.new("RGBA", (cols * frame_px, rows * frame_px), (0, 0, 0, 0))
+
+    # Pre-build the 12 animation column 3D scenes once (huge speedup: 12 builds vs 288!)
+    col_scenes: list[ItemSculptBuilder] = []
+    for c in range(cols):
+        sc = ItemSculptBuilder()
+        phase = (c % 4) / 4.0
+        build_frame_fn(sc, c, phase)
+        col_scenes.append(sc)
+
+    # Determine safe global uniform scale so zero frames clip across all 24 views
+    eff_scale = float(base_scale)
+    for _try in range(5):
+        clipped_probe = False
+        for band_i, (_, _, pitch_deg) in enumerate(CHARACTER_PITCH_BANDS):
+            foot = frame_px * FOOT_FRAC_BY_BAND[band_i]
+            for dir_i in (0, 2, 4, 6):
+                yaw_deg = float(TURNAROUND_DIRS[dir_i][2])
+                for c_probe in (0, 6, 10):
+                    buf = SculptBuffer(frame_px, frame_px, pitch_deg=pitch_deg, foot_row_from_bottom=foot)
+                    buf.set_camera_yaw(yaw_deg)
+                    col_scenes[c_probe].render_transformed(buf, scale=eff_scale, min_capsule_r=0.0)
+                    alb, _, _ = shade_sculpt_buffer(buf, ramps, emissive_mats=emissive_map, spec_mat_ids=s_mats)
+                    if _cell_border_clipped(alb):
+                        clipped_probe = True
+                        break
+                if clipped_probe:
+                    break
+            if clipped_probe:
+                break
+        if not clipped_probe:
+            break
+        eff_scale *= 0.88
+
+    # Render all 24 rows x 12 cols with per-cell fallback shrink if any extreme frame touches border
+    clip_cnt = 0
+    for band_i, (_, _, pitch_deg) in enumerate(CHARACTER_PITCH_BANDS):
+        foot = frame_px * FOOT_FRAC_BY_BAND[band_i]
+        for dir_i in range(8):
+            row_i = band_i * 8 + dir_i
+            yaw_deg = float(TURNAROUND_DIRS[dir_i][2])
+            for c in range(cols):
+                sc_c = col_scenes[c]
+                cur_s = eff_scale
+                alb = nrm = emi = None
+                for _t2 in range(4):
+                    buf = SculptBuffer(frame_px, frame_px, pitch_deg=pitch_deg, foot_row_from_bottom=foot)
+                    buf.set_camera_yaw(yaw_deg)
+                    sc_c.render_transformed(buf, scale=cur_s, min_capsule_r=0.0)
+                    alb, nrm, emi = shade_sculpt_buffer(buf, ramps, emissive_mats=emissive_map, spec_mat_ids=s_mats)
+                    if not _cell_border_clipped(alb):
+                        break
+                    cur_s *= 0.90
+                assert alb is not None and nrm is not None and emi is not None
+                if _cell_border_clipped(alb):
+                    clip_cnt += 1
+                alb_sheet.paste(alb, (c * frame_px, row_i * frame_px))
+                nrm_sheet.paste(nrm, (c * frame_px, row_i * frame_px))
+                emi_sheet.paste(emi, (c * frame_px, row_i * frame_px))
+
+    assert clip_cnt == 0, f"Boss '{boss_id}' had {clip_cnt} clipped cells!"
+    out_dir = ASSETS / "creatures"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    alb_sheet.save(out_dir / f"{boss_id}_albedo.png")
+    nrm_sheet.save(out_dir / f"{boss_id}_normal.png")
+    emi_sheet.save(out_dir / f"{boss_id}_emissive.png")
+    return alb_sheet, nrm_sheet, emi_sheet
+
+
+def bake_boss_projectile_trio(
+    proj_prefix: str,
+    build_proj_fn: Callable[[ItemSculptBuilder, int], None],
+    mat_palette_keys: dict[int, str],
+    emissive_map: dict[int, tuple[tuple[int, int, int], tuple[int, int, int]]],
+    spec_mats: set[int] | None = None,
+) -> Path:
+    """Bake 6x8 (48x48) 8-dir x 6-frame animated Boss Pixel-PBR projectile trio."""
+    pals = build_item_palettes()
+    ramps = {mid: pals[pk] for mid, pk in mat_palette_keys.items()}
+    s_mats = set(spec_mats or {M1, M2})
+    fw = 48
+    alb_s = Image.new("RGBA", (6 * fw, 8 * fw), (0, 0, 0, 0))
+    nrm_s = Image.new("RGBA", (6 * fw, 8 * fw), (128, 128, 255, 0))
+    emi_s = Image.new("RGBA", (6 * fw, 8 * fw), (0, 0, 0, 0))
+
+    col_scenes = []
+    for c in range(6):
+        sc = ItemSculptBuilder()
+        build_proj_fn(sc, c)
+        col_scenes.append(sc)
+
+    for r in range(8):
+        yaw_deg = float(TURNAROUND_DIRS[r][2])
+        for c in range(6):
+            cur_s = 1.0
+            alb = nrm = emi = None
+            for _t in range(4):
+                buf = SculptBuffer(fw, fw, pitch_deg=12.0, foot_row_from_bottom=23.5)
+                buf.set_camera_yaw(yaw_deg)
+                col_scenes[c].render_transformed(buf, scale=cur_s, min_capsule_r=0.0)
+                alb, nrm, emi = shade_sculpt_buffer(buf, ramps, emissive_mats=emissive_map, spec_mat_ids=s_mats)
+                if not _cell_border_clipped(alb):
+                    break
+                cur_s *= 0.88
+            assert alb is not None and nrm is not None and emi is not None
+            alb_s.paste(alb, (c * fw, r * fw))
+            nrm_s.paste(nrm, (c * fw, r * fw))
+            emi_s.paste(emi, (c * fw, r * fw))
+
+    out_dir = ASSETS / "vfx" / "boss_skills"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    alb_s.save(out_dir / f"{proj_prefix}_albedo.png")
+    nrm_s.save(out_dir / f"{proj_prefix}_normal.png")
+    emi_s.save(out_dir / f"{proj_prefix}_emissive.png")
+    return out_dir / f"{proj_prefix}_albedo.png"
+
+
+def _load_boss_ui_font(size: int) -> ImageFont.ImageFont:
+    for fp in (
+        "C:/Windows/Fonts/segoeui.ttf",
+        "C:/Windows/Fonts/arial.ttf",
+        "C:/Windows/Fonts/tahoma.ttf",
+    ):
+        if Path(fp).exists():
+            try:
+                return ImageFont.truetype(fp, size)
+            except Exception:
+                pass
+    return ImageFont.load_default()
+
+
+def bake_boss_sigil_png(
+    sigil_filename: str,
+    primary_rgb: tuple[int, int, int],
+    secondary_rgb: tuple[int, int, int],
+    n_points: int = 8,
+    gear_notches: int = 12,
+    sigil_style: str = "star_gear",
+) -> Path:
+    """Bake a crisp 128x128 Pixel-Art Boss Arena Sigil strictly within r<=54.0 (>=9px transparent margin, 0 edge clips!)."""
+    sz = 128
+    cx = cy = 63.5
+    yy, xx = np.mgrid[0:sz, 0:sz].astype(np.float32)
+    dx, dy = xx - cx, yy - cy
+    rr = np.hypot(dx, dy)
+    ang = np.arctan2(dy, dx)
+
+    img = np.zeros((sz, sz, 4), dtype=np.uint8)
+    # Keep outermost tooth + halo strictly <= 54.0 so [0..9] and [118..127] are 100% transparent without hard shaving!
+    tooth = np.where(np.cos(ang * gear_notches) > 0.25, 3.2, 0.0)
+    m_outer = (rr >= 45.0) & (rr <= 49.0 + tooth)
+    m_mid = (rr >= 32.0) & (rr <= 35.2)
+    m_inner = (rr >= 13.5) & (rr <= 16.5)
+
+    # Distinct motif layers by sigil_style
+    m_motif = np.zeros((sz, sz), dtype=bool)
+    if sigil_style == "clockwork_gear":
+        # 12 Roman tick marks + bold clock hands (hour hand at -60 deg, minute hand at +35 deg) + inner escapement ring
+        m_ticks = (np.abs(np.sin(ang * 6.0)) <= 0.055) & (rr >= 36.5) & (rr <= 44.5)
+        a_hr = -math.pi / 3.0
+        a_mn = 0.62
+        proj_hr = dx * math.cos(a_hr) + dy * math.sin(a_hr)
+        perp_hr = np.abs(-dx * math.sin(a_hr) + dy * math.cos(a_hr))
+        proj_mn = dx * math.cos(a_mn) + dy * math.sin(a_mn)
+        perp_mn = np.abs(-dx * math.sin(a_mn) + dy * math.cos(a_mn))
+        m_hand_hr = (proj_hr >= -5.0) & (proj_hr <= 26.0) & (perp_hr <= 2.3)
+        m_hand_mn = (proj_mn >= -6.0) & (proj_mn <= 39.0) & (perp_mn <= 1.7)
+        m_inner_cog = (rr >= 22.0) & (rr <= 24.5 + np.where(np.cos(ang * 8.0) > 0.2, 2.2, 0.0))
+        m_motif = m_ticks | m_hand_hr | m_hand_mn | m_inner_cog
+    elif sigil_style == "railway_star":
+        # Twin parallel horizontal railway tracks + wooden cross-ties + bold 8-point fiery blast star!
+        m_rails = ((np.abs(np.abs(dy) - 11.5) <= 1.8) & (np.abs(dx) <= 43.0))
+        m_ties = ((np.abs(dy) <= 16.5) & (((np.round(dx + 64) % 9) <= 2)) & (np.abs(dx) <= 41.0))
+        r_burst = 26.0 + 18.0 * np.power(np.maximum(0.0, np.cos(ang * 4.0)), 4.0)
+        m_burst = (np.abs(rr - r_burst) <= 2.1) & (rr >= 16.0) & (rr <= 45.0)
+        m_motif = m_rails | m_ties | m_burst
+    else:
+        eff_pts = max(4, min(8, n_points))
+        a_mod = ((ang + math.pi) % (math.tau / eff_pts)) - (math.pi / eff_pts)
+        r_star = 42.5 * math.cos(math.pi / eff_pts) / np.maximum(0.32, np.cos(a_mod))
+        m_star = (np.abs(rr - r_star) <= 1.9) & (rr <= 46.5) & (rr >= 16.0)
+        m_spoke = (np.abs(np.sin(ang * (eff_pts * 0.5))) <= 0.065) & (rr >= 16.0) & (rr <= 45.5)
+        m_motif = m_star | m_spoke
+
+    p_hi = tuple(min(255, int(c * 1.22 + 20)) for c in primary_rgb)
+    s_hi = tuple(min(255, int(c * 1.18 + 18)) for c in secondary_rgb)
+    ink = (18, 12, 28, 232)
+
+    # Dark crisp halo strictly <= 54.0 radius (zero edge clips!)
+    m_halo = ((rr >= 43.4) & (rr <= 50.6 + tooth)) | ((rr >= 30.6) & (rr <= 36.6)) | ((rr >= 12.0) & (rr <= 18.0))
+    img[m_halo] = ink
+    img[m_outer] = (*primary_rgb, 245)
+    img[m_motif] = (*s_hi, 238)
+    img[m_mid] = (*p_hi, 248)
+    img[m_inner] = (*s_hi, 255)
+    img[rr <= 6.8] = (*p_hi, 255)
+    # Guarantee clean 6px safety border (already empty because rr<=53.8!)
+    img[:6, :] = 0
+    img[-6:, :] = 0
+    img[:, :6] = 0
+    img[:, -6:] = 0
+
+    out_p = ASSETS / "vfx" / "boss_skills" / sigil_filename
+    out_p.parent.mkdir(parents=True, exist_ok=True)
+    Image.fromarray(img, "RGBA").save(out_p)
+    return out_p
+
+
+def render_boss_batch_turnaround_board(
+    batch_num: int,
+    boss_entries: list[tuple[str, str, int, Image.Image, Image.Image, Image.Image, Path, Path]],
+) -> Path:
+    """Render composite visual QA board showing 8 Yaw x 3 Pitch + Attack Cols + Normal/Emissive + Proj/Sigil."""
+    EXPORTS.mkdir(parents=True, exist_ok=True)
+    bw = 1640
+    row_h = 460
+    bh = 56 + len(boss_entries) * row_h
+    board = Image.new("RGBA", (bw, bh), (20, 22, 36, 255))
+    dr = ImageDraw.Draw(board)
+    font_hdr = _load_boss_ui_font(15)
+    font_sub = _load_boss_ui_font(13)
+    dr.rectangle((0, 0, bw, 44), fill=(12, 14, 24, 255))
+    dr.text(
+        (20, 12),
+        f"AETHERFALL 3D2D — LÔ {batch_num:02d} BOSS MỚI 24 GÓC ĐA NGHIÊNG (8 YAW × 3 PITCH + ĐÒN ĐÁNH + NRM/EMI + ĐẠN + PHÁP TRẬN)",
+        fill=(255, 226, 142, 255),
+        font=font_hdr,
+    )
+
+    for bi, (bid, bname, fw, alb_s, nrm_s, emi_s, proj_p, sigil_p) in enumerate(boss_entries):
+        y0 = 54 + bi * row_h
+        dr.rectangle((14, y0, bw - 14, y0 + row_h - 10), fill=(28, 32, 48, 255), outline=(84, 96, 132, 255))
+        dr.text((26, y0 + 6), f"[{bid}] {bname} (12×24 ô {fw}×{fw}, 0 ô chạm mép)", fill=(156, 236, 255, 255), font=font_sub)
+        disp = 116
+        # Row 1: 8 Yaw views (Band 0 Level +8.5 deg, Col 0) + 4 Attack/Ultimate Cols (8..11 Front)
+        for d in range(8):
+            x = 26 + d * (disp + 8)
+            y = y0 + 32
+            dr.rectangle((x, y, x + disp + 2, y + disp + 2), fill=(40, 44, 66, 255), outline=(74, 84, 114, 255))
+            crop = alb_s.crop((0, d * fw, fw, (d + 1) * fw)).resize((disp, disp), Image.Resampling.NEAREST)
+            board.alpha_composite(crop, (x + 1, y + 1))
+            dr.text((x + 4, y + disp + 4), f"Y{d}:L0", fill=(196, 210, 236, 255))
+        for k, ac in enumerate((8, 9, 10, 11)):
+            x = 26 + (8 + k) * (disp + 8)
+            y = y0 + 32
+            dr.rectangle((x, y, x + disp + 2, y + disp + 2), fill=(48, 36, 56, 255), outline=(146, 92, 128, 255))
+            crop = alb_s.crop((ac * fw, 0, (ac + 1) * fw, fw)).resize((disp, disp), Image.Resampling.NEAREST)
+            board.alpha_composite(crop, (x + 1, y + 1))
+            dr.text((x + 4, y + disp + 4), f"ATK:{ac}", fill=(255, 186, 212, 255))
+
+        # Row 2: Top Pitch Band 1 (+28 deg, 4 dirs), Low Pitch Band 2 (-16 deg, 4 dirs), Normal, Emissive, Proj, Sigil
+        y2 = y0 + 186
+        samples2: list[tuple[str, Image.Image]] = []
+        for d_p in (0, 1, 2, 4):
+            samples2.append((f"TOP+28:Y{d_p}", alb_s.crop((0, (8 + d_p) * fw, fw, (9 + d_p) * fw))))
+        for d_p in (0, 1, 2, 4):
+            samples2.append((f"LOW-16:Y{d_p}", alb_s.crop((0, (16 + d_p) * fw, fw, (17 + d_p) * fw))))
+        samples2.append(("3D NRM", nrm_s.crop((0, 0, fw, fw))))
+        samples2.append(("HDR EMI", emi_s.crop((10 * fw, 0, 11 * fw, fw))))
+        if proj_p.exists():
+            p_im = Image.open(proj_p).convert("RGBA")
+            samples2.append(("PROJ 48px", p_im.crop((0, 0, 48, 48))))
+        if sigil_p.exists():
+            samples2.append(("SIGIL 128px", Image.open(sigil_p).convert("RGBA")))
+
+        for si, (lbl, im_c) in enumerate(samples2[:12]):
+            x = 26 + si * (disp + 8)
+            dr.rectangle((x, y2, x + disp + 2, y2 + disp + 2), fill=(36, 40, 58, 255), outline=(82, 92, 124, 255))
+            board.alpha_composite(im_c.resize((disp, disp), Image.Resampling.NEAREST), (x + 1, y2 + 1))
+            dr.text((x + 4, y2 + disp + 4), lbl, fill=(214, 224, 246, 255))
+
+    out_p = EXPORTS / f"turnaround_boss_batch_{batch_num:02d}.png"
+    board.save(out_p)
+    return out_p
