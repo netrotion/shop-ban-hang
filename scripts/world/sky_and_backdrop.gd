@@ -288,11 +288,22 @@ func get_time_label() -> String:
 
 
 func update_lighting(delta: float, boss_phase: int, active_boss: BossBase = null) -> void:
-	var has_live_boss: bool = (active_boss != null and is_instance_valid(active_boss) and not active_boss.is_defeated and active_boss.hp > 0)
+	var defeat_eclipse_hold: bool = (
+		active_boss != null
+		and is_instance_valid(active_boss)
+		and active_boss.is_defeated
+		and active_boss.has_method("keep_eclipse_sky_during_defeat")
+		and bool(active_boss.call("keep_eclipse_sky_during_defeat"))
+	)
+	var has_live_boss: bool = (
+		active_boss != null
+		and is_instance_valid(active_boss)
+		and ((not active_boss.is_defeated and active_boss.hp > 0) or defeat_eclipse_hold)
+	)
 	if has_live_boss:
 		active_boss_id = active_boss.boss_id
 		active_boss_enraged_day = active_boss.is_daytime_enraged()
-		var target_w: float = 1.0 if boss_phase >= 3 else (0.90 if boss_phase == 2 else 0.72)
+		var target_w: float = 1.0 if (defeat_eclipse_hold or boss_phase >= 3) else (0.90 if boss_phase == 2 else 0.72)
 		boss_atmo_weight = lerpf(boss_atmo_weight, target_w, minf(1.0, delta * 2.4))
 		boss_blood_moon = boss_atmo_weight if active_boss_id == "boss_malakor" else lerpf(boss_blood_moon, 0.0, minf(1.0, delta * 3.0))
 	elif boss_phase > 0:

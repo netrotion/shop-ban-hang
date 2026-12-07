@@ -19,6 +19,7 @@ drops:
 - item_worldtree_fruit
 uses_vfx:
 - vfx_nihilus_colossal_deathray
+- vfx_nihilus_apocalypse_cinematic
 - vfx_boss_defeat_nova
 tags:
 - boss
@@ -36,6 +37,7 @@ bgm_track: boss_nihilus_apocalypse
 arena_domain: Vực Thẳm Hư Vô Nhật Thực Tuyệt Vọng (Nihilus)
 code_refs:
 - tools/bake_final_boss_nihilus.py
+- tools/bake_nihilus_apocalypse_vfx.py
 - tools/lib_boss_sculptor.py
 - scripts/entities/nihilus_hand_wraith.gd
 - scripts/entities/boss_final_experimental.gd
@@ -68,8 +70,8 @@ Nihilus là thực thể siêu khổng lồ **24 góc nhìn 360° (`vframes = 24
 ### Cơ Chế Bay 3D Siêu Tốc, Nhịp Ra Đòn Dồn Dập, Hoạt Ảnh Xuất Hiện & Sụp Đổ Thân Thể
 - **Bay 3D Siêu Tốc & Áp Sát Cực Nhanh**: `19.5 → 32.0 m/s` theo 4 pha (`+40%` tốc bay & bám trục Y `1.6m–14.5m`), kết hợp chiêu **Lướt Siêu Thanh Không Trung (`AERIAL_BLITZ`, `42.0 m/s`, kích hoạt sau mỗi chu kỳ áp sát)** để lại chuỗi tàn ảnh Pixel 2D3D dày đặc.
 - **Tốc Độ Ra Đòn & Tốc Độ Chiêu Cường Hóa**: Nhịp tung chiêu `pace 0.68 → 0.36` (Pha 1–4), rút ngắn ~`35%` thời gian tụ lực/nghỉ giữa các loạt đòn, tăng `+34% → +56%` vận tốc đạn/kỹ năng cho cả 14 chế độ quỹ đạo 3D, quét 4 Pháo Tử Quang nhanh gấp ~`1.5×–1.85×` và cường hóa toàn bộ 4 Oán Linh Bất Tử (`15.6–17.8 m/s`, hồi chiêu `1.10–1.45s`).
-- **Hoạt Ảnh Xuất Hiện (`SPAWN_INTRO`, `2.25s`)**: Giáng lâm từ độ cao `17.5m` trong kén cánh cuộn chặt trên Ấn Nhật Thực `11m` → bùng nổ bung 10 cánh & 4 tay xương kèm gầm rú → 4 tia phong ấn tím-vàng khóa Lõi Chính.
-- **Hoạt Ảnh Sụp Đổ Khi Bại Trận (`4.20s` 4 Hồi)**: Vỡ Lõi Chính & hút nổ 4 Oán Linh Bất Tử → 4 chuỗi đốt sống đứt rời lần lượt làm 4 bàn tay xương rơi đập xuống mặt đất → thân 30m nghiêng gãy (`col 15`) rơi sập xuống đấu trường tạo song sóng chấn động `28m` → tan rã bùng nổ 3 tầng Siêu Tân Tinh Pixel 2D3D!
+- **Hoạt Ảnh Triệu Hồi 5 Giai Đoạn (`SPAWN_INTRO`, `5.40s`, [[vfx_nihilus_apocalypse_cinematic]])**: Khai mở Cổng Vực Thẳm Nhật Thực ở độ cao `21.5m` trên Song Trận Pháp `18.5m` + giáng 6 Trụ Quang Giáo Đường lục giác `26m` → Trụ Thiên Địa `30m` & 4 Tay Xương X-Quang lần lượt xé toạc không gian → lao thiên thạch bung 10 cánh kèm Hào Quang 12 Tia `16m`, 5 vòng sóng chấn động 3D & bão `38` lông vũ Hắc Thiên Thần → 4 Chùm Tia Phong Ấn Pixel-2D3D khóa Lõi Chính → sóng âm `30m` khai chiến!
+- **Hoạt Ảnh Sụp Đổ & Đại Vụ Nổ Khải Huyền 5 Hồi (`8.60s`, [[vfx_nihilus_apocalypse_cinematic]])**: Hồi I Lõi Chính quá tải bắn Hào Quang 12 Tia & hút nổ 4 nhịp 4 Oán Linh Bất Tử → Hồi II Đứt lìa 4 Tay Xương, 36 đốt sống văng mảnh xương/lông vũ & thân 30m sập chấn động `36m` → Hồi III 8 Cột Trụ Khải Huyền `28m` trồi quanh xác đang nứt tan → Hồi IV Hố Đen Điểm Kỳ Dị `20m` co rút tĩnh lặng → Hồi V Đại Vụ Nổ Siêu Tân Tinh Khải Huyền xuyên trời `36m`, 7 tầng Hypernova, sóng xung kích cầu nghiêng 3D & mưa 60 lông vũ/mảnh vàng phá tan bầu trời Nhật Thực!
 
 Toàn bộ vũ khí tầm xa, tia quét 3D, `TerraprismaManager` (phân bổ đều 13 Thánh Kiếm lên các bộ phận còn sống & chưa niêm phong) và `ClassCombatSystem` (Sphere / Cone / Ray / Bầy Ong Tinh Linh) đều nhắm & truyền `part_id` riêng cho từng bộ phận.
 
@@ -114,4 +116,4 @@ Toàn bộ vũ khí tầm xa, tia quét 3D, `TerraprismaManager` (phân bổ đ�
 - Chuỗi triệu hồi: [[recipe_sigil_nihilus]] → [[item_sigil_nihilus]] → [[boss_x0_nihilus_abyssal_apocalypse]] → [[scepter_nihilus_apocalypse]]
 - Đối chiếu Superboss endgame: [[boss_s12_aetherion_eternal_architect]] · [[boss_e7_omega_chronos_prime]] · [[boss_malakor]]
 - Di chuyển đối kháng: [[skill_dash]] · [[acc_wings_starlight]] · [[acc_wings_architect]]
-- Hiệu ứng: [[vfx_nihilus_colossal_deathray]] · [[vfx_boss_defeat_nova]]
+- Hiệu ứng: [[vfx_nihilus_colossal_deathray]] · [[vfx_nihilus_apocalypse_cinematic]] · [[vfx_boss_defeat_nova]]

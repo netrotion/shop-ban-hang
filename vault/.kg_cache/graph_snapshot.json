@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-08 03:32:05",
+  "updated_at": "2026-12-08 03:54:12",
   "vault_path": "D:\\LEVIETHUNG\\SOURCE CODE\\terraria3d\\vault",
   "summary": {
-    "total_nodes": 332,
-    "total_edges": 3695,
+    "total_nodes": 333,
+    "total_edges": 3704,
     "counts_by_type": {
       "hub": 4,
       "hero": 12,
@@ -13,7 +13,7 @@
       "station": 4,
       "boss": 20,
       "mob": 3,
-      "vfx": 30,
+      "vfx": 31,
       "system": 15,
       "campaign_mode": 3,
       "npc": 6,
@@ -269,6 +269,7 @@
         "vfx_boss_s7_vulcan_magma_meteor",
         "vfx_boss_s8_chrono_gear_lance",
         "vfx_boss_s9_sylvanus_thorn_lotus",
+        "vfx_nihilus_apocalypse_cinematic",
         "vfx_nihilus_colossal_deathray",
         "vfx_slash_arc",
         "vfx_star_bolt",
@@ -601,6 +602,7 @@
         "vfx_boss_s7_vulcan_magma_meteor",
         "vfx_boss_s8_chrono_gear_lance",
         "vfx_boss_s9_sylvanus_thorn_lotus",
+        "vfx_nihilus_apocalypse_cinematic",
         "vfx_nihilus_colossal_deathray",
         "vfx_slash_arc",
         "vfx_star_bolt",
@@ -10730,6 +10732,7 @@
       },
       "code_refs": [
         "tools/bake_final_boss_nihilus.py",
+        "tools/bake_nihilus_apocalypse_vfx.py",
         "tools/lib_boss_sculptor.py",
         "scripts/entities/nihilus_hand_wraith.gd",
         "scripts/entities/boss_final_experimental.gd",
@@ -10765,6 +10768,7 @@
         "sys_combat_and_physics",
         "sys_world_events_and_endgame",
         "vfx_boss_defeat_nova",
+        "vfx_nihilus_apocalypse_cinematic",
         "vfx_nihilus_colossal_deathray"
       ],
       "in": [
@@ -10773,6 +10777,7 @@
         "item_sigil_nihilus",
         "scepter_nihilus_apocalypse",
         "sys_combat_and_physics",
+        "vfx_nihilus_apocalypse_cinematic",
         "vfx_nihilus_colossal_deathray"
       ]
     },
@@ -11909,7 +11914,8 @@
         "00-MOC-Gameplay-Graph",
         "boss_x0_nihilus_abyssal_apocalypse",
         "decisions-log",
-        "sys_combat_and_physics"
+        "sys_combat_and_physics",
+        "vfx_nihilus_apocalypse_cinematic"
       ]
     },
     "vfx_boss_e1_hanami_sakura_petal": {
@@ -12482,6 +12488,39 @@
         "sys_combat_and_physics"
       ]
     },
+    "vfx_nihilus_apocalypse_cinematic": {
+      "id": "vfx_nihilus_apocalypse_cinematic",
+      "name": "Đại Cảnh Triệu Hồi Cổng Nhật Thực & Vụ Nổ Khải Huyền 5 Hồi (X0 Nihilus)",
+      "type": "vfx",
+      "path": "06-Skills-and-VFX/vfx_nihilus_apocalypse_cinematic.md",
+      "tags": [
+        "vfx",
+        "vfx/boss_skill"
+      ],
+      "desc": "",
+      "stats": {},
+      "code_refs": [
+        "tools/bake_nihilus_apocalypse_vfx.py",
+        "scripts/combat/vfx_manager.gd",
+        "scripts/entities/boss_final_experimental.gd",
+        "scripts/entities/nihilus_hand_wraith.gd",
+        "scripts/ui/game_hud.gd",
+        "scripts/world/sky_and_backdrop.gd",
+        "scripts/main_game.gd"
+      ],
+      "out": [
+        "00-MOC-Gameplay-Graph",
+        "boss_x0_nihilus_abyssal_apocalypse",
+        "sys_combat_and_physics",
+        "vfx_boss_defeat_nova",
+        "vfx_nihilus_colossal_deathray"
+      ],
+      "in": [
+        "00-MOC-Gameplay-Graph",
+        "boss_x0_nihilus_abyssal_apocalypse",
+        "decisions-log"
+      ]
+    },
     "vfx_nihilus_colossal_deathray": {
       "id": "vfx_nihilus_colossal_deathray",
       "name": "Đại Pháo Tử Quang Nhật Thực & Nhãn Cầu Kỳ Dị (X0 Nihilus)",
@@ -12516,7 +12555,8 @@
         "decisions-log",
         "item_sigil_nihilus",
         "scepter_nihilus_apocalypse",
-        "sys_combat_and_physics"
+        "sys_combat_and_physics",
+        "vfx_nihilus_apocalypse_cinematic"
       ]
     },
     "vfx_slash_arc": {
@@ -13361,6 +13401,7 @@
         "vfx_boss_s7_vulcan_magma_meteor",
         "vfx_boss_s8_chrono_gear_lance",
         "vfx_boss_s9_sylvanus_thorn_lotus",
+        "vfx_nihilus_apocalypse_cinematic",
         "vfx_nihilus_colossal_deathray",
         "vfx_slash_arc",
         "vfx_star_bolt",
@@ -14150,6 +14191,7 @@
         "sys_polygonal_world_blocks",
         "sys_sandbox_dev",
         "vfx_boss_defeat_nova",
+        "vfx_nihilus_apocalypse_cinematic",
         "vfx_nihilus_colossal_deathray",
         "vfx_transform_burst"
       ],

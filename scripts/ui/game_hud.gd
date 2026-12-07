@@ -93,6 +93,11 @@ var _toast_timer: float = 0.0
 var _dread_edges: Array[ColorRect] = []
 var _dread_alpha: float = 0.0
 var _dread_pulse_t: float = 0.0
+var _cinematic_flash_rect: ColorRect = null
+var _cinematic_flash_timer: float = 0.0
+var _cinematic_flash_dur: float = 0.45
+var _cinematic_flash_peak: float = 0.0
+var _cinematic_flash_col: Color = Color.WHITE
 
 var _cc_panel: PanelContainer
 var _cc_label: Label
@@ -752,6 +757,20 @@ void fragment() {
 		r.visible = false
 		add_child(r)
 		_dread_edges.append(r)
+
+	_cinematic_flash_rect = ColorRect.new()
+	_cinematic_flash_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_cinematic_flash_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_cinematic_flash_rect.color = Color(1.0, 1.0, 1.0, 0.0)
+	_cinematic_flash_rect.visible = false
+	add_child(_cinematic_flash_rect)
+
+
+func trigger_cinematic_flash(col: Color, peak_alpha: float = 0.28, duration: float = 0.45) -> void:
+	_cinematic_flash_col = col
+	_cinematic_flash_peak = clampf(peak_alpha, 0.0, 0.38)
+	_cinematic_flash_dur = maxf(0.08, duration)
+	_cinematic_flash_timer = _cinematic_flash_dur
 
 
 func _build_crafting_and_inventory_drawer() -> void:
@@ -2706,7 +2725,7 @@ func _refresh_dread_and_cc_hud(player: Player2D3D, boss: BossBase, turnaround_mo
 	var cc_info: Dictionary = {}
 
 	if not turnaround_mode and not in_title:
-		if boss != null and is_instance_valid(boss) and not boss.is_defeated and boss.hp > 0 and boss.has_method("get_dread_intensity"):
+		if boss != null and is_instance_valid(boss) and (boss.hp > 0 or boss.is_defeated) and boss.has_method("get_dread_intensity"):
 			dread_raw = maxf(dread_raw, clampf(float(boss.call("get_dread_intensity")), 0.0, 1.0))
 		if player != null and is_instance_valid(player) and player.has_method("get_active_cc_hud_info"):
 			var raw_cc: Variant = player.call("get_active_cc_hud_info")
@@ -2748,3 +2767,14 @@ func _refresh_dread_and_cc_hud(player: Player2D3D, boss: BossBase, turnaround_mo
 		if r != null and is_instance_valid(r):
 			r.visible = show_vig
 			r.color = edge_col
+
+	if _cinematic_flash_rect != null and is_instance_valid(_cinematic_flash_rect):
+		if _cinematic_flash_timer > 0.0 and not turnaround_mode and not in_title:
+			_cinematic_flash_timer = maxf(0.0, _cinematic_flash_timer - delta)
+			var f_u: float = clampf(_cinematic_flash_timer / maxf(0.05, _cinematic_flash_dur), 0.0, 1.0)
+			var f_a: float = pow(f_u, 1.65) * _cinematic_flash_peak
+			_cinematic_flash_rect.visible = f_a > 0.004
+			_cinematic_flash_rect.color = Color(_cinematic_flash_col.r, _cinematic_flash_col.g, _cinematic_flash_col.b, f_a)
+		else:
+			_cinematic_flash_timer = 0.0
+			_cinematic_flash_rect.visible = false

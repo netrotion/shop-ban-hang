@@ -1,6 +1,8 @@
 class_name VfxManager
 extends Node3D
 
+signal cinematic_flash_requested(col: Color, peak_alpha: float, duration: float)
+
 ## 100% Pixel Low-Poly 3D Combat & Harvesting Game-Feel Manager:
 ## - Wall-clock safe Hitstop (never locks Engine.time_scale!)
 ## - Camera Trauma Shake
@@ -31,6 +33,11 @@ var _deathrays: Array[Dictionary] = []
 var _shackle_chains: Array[Dictionary] = []
 var _nihilus_doom_spheres: Array[Dictionary] = []
 var _nihilus_supernovas: Array[Dictionary] = []
+var _nihilus_portals: Array[Dictionary] = []
+var _nihilus_godrays: Array[Dictionary] = []
+var _nihilus_hypernovas: Array[Dictionary] = []
+var _nihilus_sky_pillars: Array[Dictionary] = []
+var _nihilus_debris: Array[Dictionary] = []
 var last_erupted_hazards: Array[Dictionary] = []
 var active_beam_hazards: Array[Dictionary] = []
 
@@ -66,6 +73,15 @@ var _nihilus_doom_alb: Texture2D
 var _nihilus_doom_nrm: Texture2D
 var _nihilus_doom_emi: Texture2D
 var _nihilus_sigil_tex: Texture2D
+var _nihilus_cata_alb: Texture2D
+var _nihilus_cata_nrm: Texture2D
+var _nihilus_cata_emi: Texture2D
+var _nihilus_pillar_alb: Texture2D
+var _nihilus_pillar_nrm: Texture2D
+var _nihilus_pillar_emi: Texture2D
+var _nihilus_debris_alb: Texture2D
+var _nihilus_debris_nrm: Texture2D
+var _nihilus_debris_emi: Texture2D
 var _pixel_font: Font
 
 var _dash_lane: MeshInstance3D
@@ -123,6 +139,10 @@ func trigger_hitstop(duration_ms: int = 38) -> void:
 
 func add_trauma(amount: float) -> void:
 	trauma = clampf(trauma + amount, 0.0, 1.0)
+
+
+func emit_cinematic_flash(col: Color, peak_alpha: float = 0.28, duration: float = 0.45) -> void:
+	cinematic_flash_requested.emit(col, clampf(peak_alpha, 0.0, 0.38), maxf(0.08, duration))
 
 
 func get_shake_offset(time_acc: float) -> Vector3:
@@ -946,6 +966,7 @@ func sync_camera_vfx(cam: Camera3D) -> void:
 			var sc_n: float = float(sn.get("current_scale", 1.0))
 			sn_mi.global_basis = cam.global_basis
 			sn_mi.scale = Vector3.ONE * sc_n
+	_sync_nihilus_apocalypse_billboards(cam)
 
 
 func _place_defeat_nova_quad(dn: Dictionary, cam: Camera3D) -> void:
@@ -1626,6 +1647,7 @@ func clear_transient_vfx() -> void:
 	_clear_deathrays()
 	_clear_shackle_chains()
 	_clear_nihilus_doom_fx()
+	_clear_nihilus_apocalypse_fx()
 	last_erupted_hazards.clear()
 	active_beam_hazards.clear()
 
@@ -2274,6 +2296,24 @@ void fragment() {
 		_nihilus_doom_emi = AssetLoader.load_png("res://assets/vfx/boss_skills/vfx_boss_x0_nihilus_doom_sphere_emissive.png")
 	if _nihilus_sigil_tex == null:
 		_nihilus_sigil_tex = AssetLoader.load_png("res://assets/vfx/boss_skills/sigil_x0.png")
+	if _nihilus_cata_alb == null:
+		_nihilus_cata_alb = AssetLoader.load_png("res://assets/vfx/boss_skills/vfx_nihilus_cataclysm_nova_albedo.png")
+	if _nihilus_cata_nrm == null:
+		_nihilus_cata_nrm = AssetLoader.load_png("res://assets/vfx/boss_skills/vfx_nihilus_cataclysm_nova_normal.png")
+	if _nihilus_cata_emi == null:
+		_nihilus_cata_emi = AssetLoader.load_png("res://assets/vfx/boss_skills/vfx_nihilus_cataclysm_nova_emissive.png")
+	if _nihilus_pillar_alb == null:
+		_nihilus_pillar_alb = AssetLoader.load_png("res://assets/vfx/boss_skills/vfx_nihilus_apocalypse_pillar_albedo.png")
+	if _nihilus_pillar_nrm == null:
+		_nihilus_pillar_nrm = AssetLoader.load_png("res://assets/vfx/boss_skills/vfx_nihilus_apocalypse_pillar_normal.png")
+	if _nihilus_pillar_emi == null:
+		_nihilus_pillar_emi = AssetLoader.load_png("res://assets/vfx/boss_skills/vfx_nihilus_apocalypse_pillar_emissive.png")
+	if _nihilus_debris_alb == null:
+		_nihilus_debris_alb = AssetLoader.load_png("res://assets/vfx/boss_skills/vfx_nihilus_debris_feathers_albedo.png")
+	if _nihilus_debris_nrm == null:
+		_nihilus_debris_nrm = AssetLoader.load_png("res://assets/vfx/boss_skills/vfx_nihilus_debris_feathers_normal.png")
+	if _nihilus_debris_emi == null:
+		_nihilus_debris_emi = AssetLoader.load_png("res://assets/vfx/boss_skills/vfx_nihilus_debris_feathers_emissive.png")
 
 
 func _make_vfx_sprite_mat(
@@ -3107,8 +3147,8 @@ func spawn_nihilus_pixel_supernova(
 	_nihilus_supernovas.append({
 		"node": sn_mi,
 		"mat": sn_mat,
-		"life": 0.42,
-		"max_life": 0.42,
+		"life": 0.72,
+		"max_life": 0.72,
 		"current_scale": 0.85,
 	})
 
@@ -3188,3 +3228,722 @@ func _tick_nihilus_doom_fx(delta: float, cam: Camera3D = null) -> void:
 				sn_mi.global_basis = eff_cam.global_basis
 			sn_mi.scale = Vector3.ONE * sn_sc
 		sni -= 1
+
+	_tick_nihilus_apocalypse_fx(delta, eff_cam)
+
+
+func _clear_nihilus_apocalypse_fx() -> void:
+	for pt in _nihilus_portals:
+		for k in ["portal_mi", "sig_out", "sig_in", "light"]:
+			var n: Node = pt.get(k, null) as Node
+			if n != null and is_instance_valid(n):
+				n.queue_free()
+	_nihilus_portals.clear()
+	for gr in _nihilus_godrays:
+		for k in ["front_mi", "back_mi"]:
+			var n: Node = gr.get(k, null) as Node
+			if n != null and is_instance_valid(n):
+				n.queue_free()
+	_nihilus_godrays.clear()
+	for hn in _nihilus_hypernovas:
+		for k in ["outer_mi", "inner_mi"]:
+			var n: Node = hn.get(k, null) as Node
+			if n != null and is_instance_valid(n):
+				n.queue_free()
+	_nihilus_hypernovas.clear()
+	for sp in _nihilus_sky_pillars:
+		for k in ["root", "cap_mi", "sig_mi"]:
+			var n: Node = sp.get(k, null) as Node
+			if n != null and is_instance_valid(n):
+				n.queue_free()
+	_nihilus_sky_pillars.clear()
+	for db in _nihilus_debris:
+		var n: Node = db.get("node", null) as Node
+		if n != null and is_instance_valid(n):
+			n.queue_free()
+	_nihilus_debris.clear()
+
+
+func _sync_nihilus_apocalypse_billboards(cam: Camera3D) -> void:
+	if cam == null or not is_instance_valid(cam):
+		return
+	var cb: Basis = cam.global_basis.orthonormalized()
+	var cf: Vector3 = cb.z.normalized()
+	for pt in _nihilus_portals:
+		var pmi: MeshInstance3D = pt.get("portal_mi", null) as MeshInstance3D
+		if pmi != null and is_instance_valid(pmi):
+			pmi.global_basis = Basis(cf, float(pt.get("roll", 0.0))) * cb
+			pmi.scale = Vector3.ONE * float(pt.get("current_scale", 1.0))
+	for gr in _nihilus_godrays:
+		var fmi: MeshInstance3D = gr.get("front_mi", null) as MeshInstance3D
+		var bmi: MeshInstance3D = gr.get("back_mi", null) as MeshInstance3D
+		var sc_g: float = float(gr.get("current_scale", 1.0))
+		var rl_g: float = float(gr.get("roll", 0.0))
+		if fmi != null and is_instance_valid(fmi):
+			fmi.global_basis = Basis(cf, rl_g) * cb
+			fmi.scale = Vector3.ONE * sc_g
+		if bmi != null and is_instance_valid(bmi):
+			bmi.global_basis = Basis(cf, -rl_g * 0.82 + 0.26) * cb
+			bmi.scale = Vector3.ONE * (sc_g * 0.84)
+	for hn in _nihilus_hypernovas:
+		var omi: MeshInstance3D = hn.get("outer_mi", null) as MeshInstance3D
+		var imi: MeshInstance3D = hn.get("inner_mi", null) as MeshInstance3D
+		var sc_h: float = float(hn.get("current_scale", 1.0))
+		var rl_h: float = float(hn.get("roll", 0.0))
+		var base_p: Vector3 = hn.get("center", Vector3.ZERO)
+		if omi != null and is_instance_valid(omi):
+			omi.position = base_p
+			omi.global_basis = Basis(cf, rl_h) * cb
+			omi.scale = Vector3.ONE * sc_h
+		if imi != null and is_instance_valid(imi):
+			imi.position = base_p + cf * 0.24
+			imi.global_basis = Basis(cf, -rl_h * 1.15 + 0.35) * cb
+			imi.scale = Vector3.ONE * (sc_h * 0.62)
+	for sp in _nihilus_sky_pillars:
+		var cmi: MeshInstance3D = sp.get("cap_mi", null) as MeshInstance3D
+		if cmi != null and is_instance_valid(cmi):
+			cmi.global_basis = cb
+			cmi.scale = Vector3.ONE * float(sp.get("cap_scale", 1.0))
+	for db in _nihilus_debris:
+		var dmi: MeshInstance3D = db.get("node", null) as MeshInstance3D
+		if dmi != null and is_instance_valid(dmi):
+			dmi.global_basis = Basis(cf, float(db.get("roll", 0.0))) * cb
+			dmi.scale = Vector3.ONE * float(db.get("current_scale", 1.0))
+
+
+func spawn_tilted_3d_shock_halo(
+	center: Vector3,
+	max_radius: float = 28.0,
+	col: Color = Color("#ffd466"),
+	speed: float = 24.0,
+	tilt_rot: Vector3 = Vector3(0.48, 0.0, 0.32)
+) -> Dictionary:
+	var sw: Dictionary = spawn_shockwave_ring(center, max_radius, col, speed, true)
+	var mi: MeshInstance3D = sw.get("node", null) as MeshInstance3D
+	if mi != null and is_instance_valid(mi):
+		mi.position = center
+		mi.rotation = tilt_rot
+	return sw
+
+
+func spawn_nihilus_rift_portal(
+	center_3d: Vector3,
+	radius: float = 8.0,
+	duration: float = 2.6,
+	is_implosion: bool = false,
+	ground_y: float = 0.0
+) -> Dictionary:
+	_ensure_nihilus_pixel_vfx_assets()
+	var rad: float = maxf(2.0, radius)
+	var dur: float = maxf(0.25, duration)
+
+	var pqm := QuadMesh.new()
+	pqm.size = Vector2(rad * 2.35, rad * 2.35)
+	var pmat: ShaderMaterial = _make_vfx_sprite_mat(
+		_nihilus_cata_alb,
+		_nihilus_cata_nrm,
+		_nihilus_cata_emi,
+		8.0,
+		3.0,
+		0.0,
+		0.0,
+		Color(1.02, 0.90, 1.05, 1.0),
+		Color(0.95, 0.72, 1.0, 1.0),
+		1.48
+	)
+	var pmi := MeshInstance3D.new()
+	pmi.layers = 2
+	pmi.mesh = pqm
+	pmi.material_override = pmat
+	pmi.position = center_3d
+	pmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(pmi)
+
+	var sig_out: MeshInstance3D = null
+	var sig_in: MeshInstance3D = null
+	var sig_out_mat: StandardMaterial3D = null
+	var sig_in_mat: StandardMaterial3D = null
+	if _nihilus_sigil_tex != null:
+		for si_k in range(2):
+			var sqm := QuadMesh.new()
+			var s_sz: float = rad * (2.25 if si_k == 0 else 1.38)
+			sqm.size = Vector2(s_sz, s_sz)
+			var smat := StandardMaterial3D.new()
+			smat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+			smat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+			smat.cull_mode = BaseMaterial3D.CULL_DISABLED
+			smat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+			smat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+			smat.albedo_texture = _nihilus_sigil_tex
+			smat.albedo_color = Color(1.0, 1.0, 1.0, 0.94 if si_k == 0 else 0.88)
+			smat.emission_enabled = true
+			smat.emission_texture = _nihilus_sigil_tex
+			smat.emission = Color("#ff2a68") if si_k == 0 else Color("#ffd466")
+			smat.emission_energy_multiplier = 1.42 if si_k == 0 else 1.60
+			var smi := MeshInstance3D.new()
+			smi.mesh = sqm
+			smi.material_override = smat
+			smi.position = Vector3(center_3d.x, ground_y + (0.07 if si_k == 0 else 0.11), center_3d.z)
+			smi.rotation = Vector3(-PI * 0.5, 0.0, 0.0)
+			smi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			add_child(smi)
+			if si_k == 0:
+				sig_out = smi
+				sig_out_mat = smat
+			else:
+				sig_in = smi
+				sig_in_mat = smat
+
+	var pl := OmniLight3D.new()
+	pl.light_cull_mask = 1
+	pl.light_color = Color("#b84cff") if is_implosion else Color("#ff2a68")
+	pl.light_energy = 3.2
+	pl.omni_range = rad * 2.8
+	pl.omni_attenuation = 1.35
+	pl.shadow_enabled = false
+	pl.position = Vector3(center_3d.x, ground_y + 2.4, center_3d.z)
+	add_child(pl)
+
+	var rec: Dictionary = {
+		"portal_mi": pmi,
+		"portal_mat": pmat,
+		"sig_out": sig_out,
+		"sig_in": sig_in,
+		"sig_out_mat": sig_out_mat,
+		"sig_in_mat": sig_in_mat,
+		"light": pl,
+		"is_implosion": is_implosion,
+		"life": dur,
+		"max_life": dur,
+		"elapsed": 0.0,
+		"roll": 0.0,
+		"current_scale": 1.15 if is_implosion else 0.22,
+	}
+	_nihilus_portals.append(rec)
+	var cam0: Camera3D = get_viewport().get_camera_3d() if get_viewport() != null else null
+	if cam0 != null:
+		_sync_nihilus_apocalypse_billboards(cam0)
+	return rec
+
+
+func spawn_nihilus_godray_crown(
+	center_3d: Vector3,
+	radius: float = 8.0,
+	duration: float = 1.5,
+	primary_col: Color = Color("#ff2a68"),
+	secondary_col: Color = Color("#ffd466")
+) -> Dictionary:
+	_ensure_nihilus_pixel_vfx_assets()
+	var rad: float = maxf(2.0, radius)
+	var dur: float = maxf(0.25, duration)
+
+	var qm := QuadMesh.new()
+	qm.size = Vector2(rad * 2.50, rad * 2.50)
+	var fmat: ShaderMaterial = _make_vfx_sprite_mat(
+		_nihilus_cata_alb,
+		_nihilus_cata_nrm,
+		_nihilus_cata_emi,
+		8.0,
+		3.0,
+		0.0,
+		1.0,
+		Color.WHITE.lerp(primary_col, 0.36),
+		Color.WHITE.lerp(secondary_col, 0.48),
+		1.42
+	)
+	var fmi := MeshInstance3D.new()
+	fmi.layers = 2
+	fmi.mesh = qm
+	fmi.material_override = fmat
+	fmi.position = center_3d
+	fmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(fmi)
+
+	var bmat: ShaderMaterial = _make_vfx_sprite_mat(
+		_nihilus_cata_alb,
+		_nihilus_cata_nrm,
+		_nihilus_cata_emi,
+		8.0,
+		3.0,
+		3.0,
+		1.0,
+		Color.WHITE.lerp(secondary_col, 0.42),
+		Color.WHITE.lerp(primary_col, 0.44),
+		1.24
+	)
+	var bmi := MeshInstance3D.new()
+	bmi.layers = 2
+	bmi.mesh = qm
+	bmi.material_override = bmat
+	bmi.position = center_3d
+	bmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(bmi)
+
+	var rec: Dictionary = {
+		"front_mi": fmi,
+		"back_mi": bmi,
+		"front_mat": fmat,
+		"back_mat": bmat,
+		"life": dur,
+		"max_life": dur,
+		"elapsed": 0.0,
+		"roll": randf_range(0.0, TAU),
+		"current_scale": 0.35,
+	}
+	_nihilus_godrays.append(rec)
+	var cam0: Camera3D = get_viewport().get_camera_3d() if get_viewport() != null else null
+	if cam0 != null:
+		_sync_nihilus_apocalypse_billboards(cam0)
+	return rec
+
+
+func spawn_nihilus_hypernova(
+	center_3d: Vector3,
+	radius: float = 6.5,
+	duration: float = 1.25,
+	primary_col: Color = Color("#ff2a68"),
+	secondary_col: Color = Color("#ffd466"),
+	with_tilted_rings: bool = false
+) -> void:
+	_ensure_nihilus_pixel_vfx_assets()
+	var rad: float = maxf(1.8, radius)
+	var dur: float = maxf(0.35, duration)
+
+	var oqm := QuadMesh.new()
+	oqm.size = Vector2(rad * 2.75, rad * 2.75)
+	var omat: ShaderMaterial = _make_vfx_sprite_mat(
+		_nihilus_cata_alb,
+		_nihilus_cata_nrm,
+		_nihilus_cata_emi,
+		8.0,
+		3.0,
+		0.0,
+		2.0,
+		Color.WHITE.lerp(primary_col, 0.38),
+		Color.WHITE.lerp(primary_col, 0.56),
+		1.42
+	)
+	var omi := MeshInstance3D.new()
+	omi.layers = 2
+	omi.mesh = oqm
+	omi.material_override = omat
+	omi.position = center_3d
+	omi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(omi)
+
+	var imat: ShaderMaterial = _make_vfx_sprite_mat(
+		_nihilus_cata_alb,
+		_nihilus_cata_nrm,
+		_nihilus_cata_emi,
+		8.0,
+		3.0,
+		0.0,
+		2.0,
+		Color.WHITE.lerp(secondary_col, 0.44),
+		Color.WHITE.lerp(secondary_col, 0.58),
+		1.52
+	)
+	var imi := MeshInstance3D.new()
+	imi.layers = 2
+	imi.mesh = oqm
+	imi.material_override = imat
+	imi.position = center_3d
+	imi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(imi)
+
+	spawn_burst(center_3d, primary_col, 14, 9.5, true)
+	spawn_burst(center_3d, secondary_col, 10, 7.8, true)
+	if with_tilted_rings:
+		spawn_tilted_3d_shock_halo(center_3d, rad * 2.8, primary_col, rad * 3.4, Vector3(deg_to_rad(28.0), 0.0, deg_to_rad(18.0)))
+		spawn_tilted_3d_shock_halo(center_3d, rad * 2.4, secondary_col, rad * 2.9, Vector3(deg_to_rad(-26.0), deg_to_rad(35.0), deg_to_rad(-22.0)))
+
+	_nihilus_hypernovas.append({
+		"center": center_3d,
+		"outer_mi": omi,
+		"inner_mi": imi,
+		"outer_mat": omat,
+		"inner_mat": imat,
+		"life": dur,
+		"max_life": dur,
+		"roll": randf_range(0.0, TAU),
+		"current_scale": 0.55,
+	})
+	var cam0: Camera3D = get_viewport().get_camera_3d() if get_viewport() != null else null
+	if cam0 != null:
+		_sync_nihilus_apocalypse_billboards(cam0)
+
+
+func spawn_nihilus_sky_pillar(
+	base_pos: Vector3,
+	width: float = 3.6,
+	height: float = 28.0,
+	duration: float = 1.65,
+	col: Color = Color("#ff2a68"),
+	scroll_up: bool = true
+) -> Dictionary:
+	_ensure_nihilus_pixel_vfx_assets()
+	var eff_w: float = maxf(1.0, width)
+	var eff_h: float = maxf(6.0, height)
+	var dur: float = maxf(0.25, duration)
+
+	var root := Node3D.new()
+	root.position = base_pos
+	add_child(root)
+
+	var pqm := QuadMesh.new()
+	pqm.size = Vector2(eff_w, eff_h)
+	var pmat := ShaderMaterial.new()
+	pmat.shader = _deathray_pixel_sh
+	if _nihilus_pillar_alb != null:
+		pmat.set_shader_parameter("alb_tex", _nihilus_pillar_alb)
+	if _nihilus_pillar_nrm != null:
+		pmat.set_shader_parameter("nrm_tex", _nihilus_pillar_nrm)
+	if _nihilus_pillar_emi != null:
+		pmat.set_shader_parameter("emi_tex", _nihilus_pillar_emi)
+	var ptint: Color = Color.WHITE.lerp(col, 0.42)
+	pmat.set_shader_parameter("tint_color", Color(ptint.r, ptint.g, ptint.b, 1.0))
+	pmat.set_shader_parameter("tile_v", maxf(2.0, eff_h / 6.2))
+	pmat.set_shader_parameter("scroll_speed", 7.2 if scroll_up else -8.4)
+	pmat.set_shader_parameter("energy", 1.52)
+
+	for deg_y in [0.0, 60.0, 120.0]:
+		var mi := MeshInstance3D.new()
+		mi.layers = 2
+		mi.mesh = pqm
+		mi.material_override = pmat
+		mi.position = Vector3(0.0, eff_h * 0.5, 0.0)
+		mi.rotation.y = deg_to_rad(deg_y)
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		root.add_child(mi)
+
+	var cap_mi: MeshInstance3D = null
+	var cap_mat: ShaderMaterial = null
+	if _nihilus_cap_alb != null:
+		var cqm := QuadMesh.new()
+		cqm.size = Vector2(eff_w * 1.95, eff_w * 1.95)
+		cap_mat = _make_vfx_sprite_mat(
+			_nihilus_cap_alb,
+			_nihilus_cap_nrm,
+			_nihilus_cap_emi,
+			4.0,
+			2.0,
+			0.0,
+			1.0,
+			Color.WHITE.lerp(col, 0.24),
+			Color.WHITE.lerp(col, 0.44),
+			1.85
+		)
+		cap_mi = MeshInstance3D.new()
+		cap_mi.layers = 2
+		cap_mi.mesh = cqm
+		cap_mi.material_override = cap_mat
+		cap_mi.position = base_pos + Vector3(0.0, 0.95, 0.0)
+		cap_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(cap_mi)
+
+	var sig_mi: MeshInstance3D = null
+	var sig_mat: StandardMaterial3D = null
+	if _nihilus_sigil_tex != null:
+		var sqm := QuadMesh.new()
+		sqm.size = Vector2(eff_w * 2.15, eff_w * 2.15)
+		sig_mat = StandardMaterial3D.new()
+		sig_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		sig_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		sig_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+		sig_mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+		sig_mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+		sig_mat.albedo_texture = _nihilus_sigil_tex
+		sig_mat.albedo_color = Color(1.0, 1.0, 1.0, 0.92)
+		sig_mat.emission_enabled = true
+		sig_mat.emission_texture = _nihilus_sigil_tex
+		sig_mat.emission = col
+		sig_mat.emission_energy_multiplier = 1.48
+		sig_mi = MeshInstance3D.new()
+		sig_mi.mesh = sqm
+		sig_mi.material_override = sig_mat
+		sig_mi.position = base_pos + Vector3(0.0, 0.08, 0.0)
+		sig_mi.rotation = Vector3(-PI * 0.5, 0.0, 0.0)
+		sig_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(sig_mi)
+
+	var rec: Dictionary = {
+		"root": root,
+		"pmat": pmat,
+		"ptint": ptint,
+		"cap_mi": cap_mi,
+		"cap_mat": cap_mat,
+		"sig_mi": sig_mi,
+		"sig_mat": sig_mat,
+		"life": dur,
+		"max_life": dur,
+		"elapsed": 0.0,
+		"cap_scale": 0.45,
+	}
+	_nihilus_sky_pillars.append(rec)
+	var cam0: Camera3D = get_viewport().get_camera_3d() if get_viewport() != null else null
+	if cam0 != null:
+		_sync_nihilus_apocalypse_billboards(cam0)
+	return rec
+
+
+func spawn_nihilus_debris_storm(
+	origin_3d: Vector3,
+	count: int = 24,
+	speed: float = 11.5,
+	ground_y: float = 0.0,
+	mode: String = "mixed"
+) -> void:
+	_ensure_nihilus_pixel_vfx_assets()
+	if _nihilus_debris_alb == null:
+		return
+	var cam0: Camera3D = get_viewport().get_camera_3d() if get_viewport() != null else null
+	for i in range(maxi(1, count)):
+		var is_feather: bool = true
+		if mode == "bones":
+			is_feather = false
+		elif mode == "mixed":
+			is_feather = (i % 2 == 0)
+		var row_i: float = 0.0 if is_feather else 1.0
+		var col0: int = randi() % 8
+		var sz_d: float = randf_range(1.45, 2.35) if is_feather else randf_range(1.25, 2.05)
+		var qm := QuadMesh.new()
+		qm.size = Vector2(sz_d, sz_d)
+		var dmat: ShaderMaterial = _make_vfx_sprite_mat(
+			_nihilus_debris_alb,
+			_nihilus_debris_nrm,
+			_nihilus_debris_emi,
+			8.0,
+			2.0,
+			float(col0),
+			row_i,
+			Color.WHITE,
+			Color.WHITE,
+			1.42 if is_feather else 1.58
+		)
+		var mi := MeshInstance3D.new()
+		mi.layers = 2
+		mi.mesh = qm
+		mi.material_override = dmat
+		var ang: float = (float(i) / float(maxi(1, count))) * TAU + randf_range(-0.22, 0.22)
+		var r0_d: float = randf_range(2.2, 6.2)
+		mi.position = origin_3d + Vector3(cos(ang) * r0_d, randf_range(-1.2, 3.8), sin(ang) * r0_d)
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(mi)
+
+		var h_spd: float = speed * randf_range(0.55, 1.25)
+		var v_spd: float = speed * (randf_range(0.35, 0.95) if is_feather else randf_range(0.42, 1.05))
+		var life_d: float = randf_range(1.75, 2.55) if is_feather else randf_range(1.45, 2.20)
+		var rec: Dictionary = {
+			"node": mi,
+			"mat": dmat,
+			"vel": Vector3(cos(ang) * h_spd, v_spd, sin(ang) * h_spd),
+			"is_feather": is_feather,
+			"ground_y": ground_y,
+			"life": life_d,
+			"max_life": life_d,
+			"elapsed": 0.0,
+			"phase": randf_range(0.0, TAU),
+			"col0": col0,
+			"roll": randf_range(0.0, TAU),
+			"roll_spd": randf_range(-4.5, 4.5),
+			"current_scale": 1.0,
+		}
+		_nihilus_debris.append(rec)
+	if cam0 != null:
+		_sync_nihilus_apocalypse_billboards(cam0)
+
+
+func _tick_nihilus_apocalypse_fx(delta: float, cam: Camera3D = null) -> void:
+	# 1. Abyssal Rift Portals & Singularity Horizons
+	var pti: int = _nihilus_portals.size() - 1
+	while pti >= 0:
+		var pt: Dictionary = _nihilus_portals[pti]
+		var life: float = float(pt["life"]) - delta
+		pt["life"] = life
+		var el: float = float(pt["elapsed"]) + delta
+		pt["elapsed"] = el
+		if life <= 0.0:
+			for k in ["portal_mi", "sig_out", "sig_in", "light"]:
+				var n: Node = pt.get(k, null) as Node
+				if n != null and is_instance_valid(n):
+					n.queue_free()
+			_nihilus_portals.remove_at(pti)
+		else:
+			var prog: float = clampf(1.0 - (life / float(pt["max_life"])), 0.0, 1.0)
+			var is_imp: bool = bool(pt["is_implosion"])
+			var sc_p: float
+			if is_imp:
+				sc_p = lerpf(0.45, 1.18, minf(1.0, prog * 3.5)) * (1.0 if prog < 0.72 else lerpf(1.0, 0.14, (prog - 0.72) / 0.28))
+			else:
+				var open_u: float = minf(1.0, prog / 0.18)
+				var close_u: float = 1.0 if prog < 0.80 else clampf((1.0 - prog) / 0.20, 0.0, 1.0)
+				sc_p = lerpf(0.18, 1.08, open_u * open_u * (3.0 - 2.0 * open_u)) * close_u
+			pt["current_scale"] = maxf(0.06, sc_p)
+			pt["roll"] = float(pt["roll"]) + delta * (2.6 if is_imp else 0.75)
+			var pmat: ShaderMaterial = pt.get("portal_mat", null) as ShaderMaterial
+			if pmat != null:
+				pmat.set_shader_parameter("col_idx", floor(fmod(el * (16.0 if is_imp else 11.0), 8.0)))
+				pmat.set_shader_parameter("emissive_energy", (1.58 + prog * 0.45) if is_imp else (1.48 * clampf(life / 0.35, 0.0, 1.0)))
+			var so: MeshInstance3D = pt.get("sig_out", null) as MeshInstance3D
+			var si: MeshInstance3D = pt.get("sig_in", null) as MeshInstance3D
+			if so != null and is_instance_valid(so):
+				so.rotation.y += delta * (1.8 if is_imp else 0.85)
+				var s_sc: float = lerpf(1.05, 0.28, prog) if is_imp else clampf(sc_p, 0.15, 1.08)
+				so.scale = Vector3(s_sc, s_sc, s_sc)
+			if si != null and is_instance_valid(si):
+				si.rotation.y -= delta * (2.8 if is_imp else 1.45)
+				var s_sc2: float = lerpf(1.0, 0.18, prog) if is_imp else clampf(sc_p * 1.04, 0.15, 1.12)
+				si.scale = Vector3(s_sc2, s_sc2, s_sc2)
+			var pl: OmniLight3D = pt.get("light", null) as OmniLight3D
+			if pl != null and is_instance_valid(pl):
+				pl.light_energy = 3.2 * clampf(sc_p, 0.0, 1.2)
+		pti -= 1
+
+	# 2. Piercing 12-Spear God-Ray Crowns
+	var gri: int = _nihilus_godrays.size() - 1
+	while gri >= 0:
+		var gr: Dictionary = _nihilus_godrays[gri]
+		var life: float = float(gr["life"]) - delta
+		gr["life"] = life
+		var el: float = float(gr["elapsed"]) + delta
+		gr["elapsed"] = el
+		if life <= 0.0:
+			for k in ["front_mi", "back_mi"]:
+				var n: Node = gr.get(k, null) as Node
+				if n != null and is_instance_valid(n):
+					n.queue_free()
+			_nihilus_godrays.remove_at(gri)
+		else:
+			var prog: float = clampf(1.0 - (life / float(gr["max_life"])), 0.0, 1.0)
+			var env: float = minf(1.0, prog / 0.16) * (1.0 if prog < 0.72 else clampf((1.0 - prog) / 0.28, 0.0, 1.0))
+			gr["current_scale"] = lerpf(0.35, 1.22, minf(1.0, prog * 1.45)) * (0.45 + 0.55 * env)
+			gr["roll"] = float(gr["roll"]) + delta * 1.25
+			var cf_idx: float = floor(fmod(el * 12.0, 8.0))
+			var fmat: ShaderMaterial = gr.get("front_mat", null) as ShaderMaterial
+			var bmat: ShaderMaterial = gr.get("back_mat", null) as ShaderMaterial
+			if fmat != null:
+				fmat.set_shader_parameter("col_idx", cf_idx)
+				fmat.set_shader_parameter("emissive_energy", 1.44 * env)
+			if bmat != null:
+				bmat.set_shader_parameter("col_idx", fmod(cf_idx + 4.0, 8.0))
+				bmat.set_shader_parameter("emissive_energy", 1.24 * env)
+		gri -= 1
+
+	# 3. Colossal Multi-Wave Apocalypse Hypernovas
+	var hni: int = _nihilus_hypernovas.size() - 1
+	while hni >= 0:
+		var hn: Dictionary = _nihilus_hypernovas[hni]
+		var life: float = float(hn["life"]) - delta
+		hn["life"] = life
+		if life <= 0.0:
+			for k in ["outer_mi", "inner_mi"]:
+				var n: Node = hn.get(k, null) as Node
+				if n != null and is_instance_valid(n):
+					n.queue_free()
+			_nihilus_hypernovas.remove_at(hni)
+		else:
+			var prog: float = clampf(1.0 - (life / float(hn["max_life"])), 0.0, 0.999)
+			hn["current_scale"] = lerpf(0.58, 1.32, sin(prog * PI * 0.62))
+			hn["roll"] = float(hn["roll"]) + delta * 0.55
+			var col_f: float = floor(clampf(prog * 8.0, 0.0, 7.0))
+			var emi_e: float = 1.44 * (1.0 - prog * 0.38)
+			var omat: ShaderMaterial = hn.get("outer_mat", null) as ShaderMaterial
+			var imat: ShaderMaterial = hn.get("inner_mat", null) as ShaderMaterial
+			if omat != null:
+				omat.set_shader_parameter("col_idx", col_f)
+				omat.set_shader_parameter("emissive_energy", emi_e)
+			if imat != null:
+				imat.set_shader_parameter("col_idx", clampf(col_f - 1.0, 0.0, 7.0))
+				imat.set_shader_parameter("emissive_energy", emi_e * 1.08)
+		hni -= 1
+
+	# 4. 3-Plane Sky-Piercing Apocalypse Pillars
+	var spi: int = _nihilus_sky_pillars.size() - 1
+	while spi >= 0:
+		var sp: Dictionary = _nihilus_sky_pillars[spi]
+		var life: float = float(sp["life"]) - delta
+		sp["life"] = life
+		var el: float = float(sp["elapsed"]) + delta
+		sp["elapsed"] = el
+		if life <= 0.0:
+			for k in ["root", "cap_mi", "sig_mi"]:
+				var n: Node = sp.get(k, null) as Node
+				if n != null and is_instance_valid(n):
+					n.queue_free()
+			_nihilus_sky_pillars.remove_at(spi)
+		else:
+			var prog: float = clampf(1.0 - (life / float(sp["max_life"])), 0.0, 1.0)
+			var w_in: float = minf(1.0, prog / 0.12)
+			var fade_out: float = 1.0 if prog < 0.70 else clampf((1.0 - prog) / 0.30, 0.0, 1.0)
+			var w_sc: float = lerpf(0.18, 1.08, w_in) * (0.25 + 0.75 * fade_out)
+			var root: Node3D = sp.get("root", null) as Node3D
+			if root != null and is_instance_valid(root):
+				root.scale = Vector3(w_sc, minf(1.0, prog / 0.09), w_sc)
+				root.rotation.y += delta * 1.45
+			var pmat: ShaderMaterial = sp.get("pmat", null) as ShaderMaterial
+			if pmat != null:
+				var ptint: Color = sp["ptint"]
+				pmat.set_shader_parameter("tint_color", Color(ptint.r, ptint.g, ptint.b, fade_out))
+				pmat.set_shader_parameter("energy", 1.54 * fade_out)
+			sp["cap_scale"] = (0.55 + 0.65 * w_in) * fade_out
+			var cmat: ShaderMaterial = sp.get("cap_mat", null) as ShaderMaterial
+			if cmat != null:
+				cmat.set_shader_parameter("col_idx", floor(fmod(el * 12.0, 4.0)))
+				cmat.set_shader_parameter("emissive_energy", 1.85 * fade_out)
+			var smi: MeshInstance3D = sp.get("sig_mi", null) as MeshInstance3D
+			var smat: StandardMaterial3D = sp.get("sig_mat", null) as StandardMaterial3D
+			if smi != null and is_instance_valid(smi):
+				smi.rotation.y += delta * 1.9
+			if smat != null:
+				smat.albedo_color.a = 0.92 * fade_out
+				smat.emission_energy_multiplier = 1.48 * fade_out
+		spi -= 1
+
+	# 5. Ballistic Dark-Seraph Feathers & X-Ray Bone / Gold Rib Shards
+	var dbi: int = _nihilus_debris.size() - 1
+	while dbi >= 0:
+		var db: Dictionary = _nihilus_debris[dbi]
+		var life: float = float(db["life"]) - delta
+		db["life"] = life
+		var el: float = float(db["elapsed"]) + delta
+		db["elapsed"] = el
+		var dmi: MeshInstance3D = db.get("node", null) as MeshInstance3D
+		if life <= 0.0 or dmi == null or not is_instance_valid(dmi):
+			if dmi != null and is_instance_valid(dmi):
+				dmi.queue_free()
+			_nihilus_debris.remove_at(dbi)
+		else:
+			var is_f: bool = bool(db["is_feather"])
+			var vel: Vector3 = db["vel"]
+			var gy_d: float = float(db["ground_y"])
+			var ph_d: float = float(db["phase"])
+			if is_f:
+				vel.y = maxf(-3.6, vel.y - 6.5 * delta)
+				vel.x *= maxf(0.0, 1.0 - delta * 1.25)
+				vel.z *= maxf(0.0, 1.0 - delta * 1.25)
+				var flutter := Vector3(cos(el * 6.5 + ph_d) * 2.2, 0.0, sin(el * 5.8 + ph_d) * 2.2)
+				dmi.position += (vel + flutter) * delta
+				if dmi.position.y < gy_d + 0.18:
+					dmi.position.y = gy_d + 0.18
+					vel.y = 0.0
+					vel.x *= 0.65
+					vel.z *= 0.65
+			else:
+				vel.y -= 21.0 * delta
+				dmi.position += vel * delta
+				if dmi.position.y < gy_d + 0.28:
+					dmi.position.y = gy_d + 0.28
+					vel.y = absf(vel.y) * 0.36 if absf(vel.y) > 1.8 else 0.0
+					vel.x *= 0.72
+					vel.z *= 0.72
+			db["vel"] = vel
+			db["roll"] = float(db["roll"]) + float(db["roll_spd"]) * delta
+			var fade_d: float = clampf(life / 0.45, 0.0, 1.0)
+			db["current_scale"] = 0.35 + 0.65 * fade_d
+			var dmat: ShaderMaterial = db.get("mat", null) as ShaderMaterial
+			if dmat != null:
+				dmat.set_shader_parameter("col_idx", float((int(db["col0"]) + int(floor(el * (6.5 if is_f else 10.5)))) % 8))
+				dmat.set_shader_parameter("emissive_energy", (1.55 if is_f else 1.75) * fade_d)
+		dbi -= 1
+
+	_sync_nihilus_apocalypse_billboards(cam)

@@ -157,6 +157,7 @@ func _ready() -> void:
 	hud.craft_requested.connect(_on_craft_requested)
 	hud.slot_clicked.connect(func(i: int) -> void: player.select_slot(i))
 	hud.chat_message_submitted.connect(_on_chat_message_submitted)
+	vfx.cinematic_flash_requested.connect(hud.trigger_cinematic_flash)
 	hud.bag_item_clicked.connect(_on_bag_item_clicked)
 	hud.camera_mode_clicked.connect(cycle_camera_mode)
 	hud.equip_requested.connect(_on_equip_requested)
@@ -1869,12 +1870,15 @@ func _finalize_boss_defeat() -> void:
 	var loot_list: Array[Dictionary] = boss.get_loot_drops()
 	var party_n: int = maxi(1, boss.mp_player_count)
 
+	var slain_bid: String = boss.boss_id
+	var is_nihilus_slain: bool = (slain_bid == "boss_x0_nihilus_abyssal_apocalypse")
+
 	# 360-degree Parabolic Treasure Fountain eruption!
 	for li in range(loot_list.size()):
 		var ld: Dictionary = loot_list[li]
 		var lang: float = float(li) * (TAU / float(maxi(1, loot_list.size()))) + randf_range(-0.18, 0.18)
-		var spd_h: float = randf_range(3.6, 5.4)
-		var f_vel := Vector3(cos(lang) * spd_h, randf_range(5.2, 6.6), sin(lang) * spd_h)
+		var spd_h: float = randf_range(4.8, 7.2) if is_nihilus_slain else randf_range(3.6, 5.4)
+		var f_vel := Vector3(cos(lang) * spd_h, randf_range(6.8, 8.6) if is_nihilus_slain else randf_range(5.2, 6.6), sin(lang) * spd_h)
 		var base_cnt: int = int(ld["count"])
 		var scaled_cnt: int = base_cnt * party_n
 		var dr_f := DroppedItem.new()
@@ -1883,8 +1887,7 @@ func _finalize_boss_defeat() -> void:
 		dr_f.pickup_delay = 0.45
 		drops.append(dr_f)
 
-	# Leave lingering 3D After-Defeated Soul Trophy Remnant on the arena floor (7.5s)!
-	var slain_bid: String = boss.boss_id
+	# Leave lingering 3D After-Defeated Soul Trophy Remnant on the arena floor (14s Grand Shrine for Nihilus, 7.5s standard)!
 	player.bestiary_kills[slain_bid] = int(player.bestiary_kills.get(slain_bid, 0)) + 1
 	var boss_xp: int = int(round(float(boss.max_hp) * 0.12))
 	var boss_gold: int = int(round(float(boss.max_hp) * 0.14))
@@ -1899,7 +1902,12 @@ func _finalize_boss_defeat() -> void:
 			break
 	if b_lv_up > 0:
 		vfx.spawn_floating_text(player.pos3 + Vector3(0.0, 2.3, 0.0), "★ TĂNG CẤP TINH HỒN Lv." + str(player.soul_level) + "!", Color("#ffe875"), 1.25)
-	vfx.spawn_boss_defeat_remnant(bp, p_col_d, s_col_d, slain_tag, 7.5, 0.0)
+	if is_nihilus_slain:
+		vfx.spawn_boss_defeat_nova(bp + Vector3(0.0, 2.2, 0.0), Color("#ffd466"), p_col_d, 2.25, main_cam)
+		vfx.spawn_nihilus_debris_storm(bp + Vector3(0.0, 2.6, 0.0), 24, 11.0, bp.y, "feathers")
+		vfx.spawn_boss_defeat_remnant(bp, p_col_d, s_col_d, slain_tag, 14.0, 0.0)
+	else:
+		vfx.spawn_boss_defeat_remnant(bp, p_col_d, s_col_d, slain_tag, 7.5, 0.0)
 	bosses_slain += 1
 	boss.queue_free()
 	boss = null
@@ -5448,6 +5456,73 @@ func _tick_qa_capture() -> void:
 			if is_instance_valid(old_r59):
 				old_r59.queue_free()
 		qa_showcase_held.clear()
+		clear_all_enemies(true)
+		vfx.clear_transient_vfx()
+		set_npcs_visible(false)
+
+		# QA 60: Nihilus Extended 5.40s 5-Stage Apocalypse Summoning Ritual Showcase!
+		player.visible = true
+		player.set_hero_skin("hero_vanguard")
+		player.set_hotbar_slot(0, "sword_zenith_aetherfall", 1)
+		player.select_slot(0)
+		player.pos3 = Vector3(0.0, 0.0, 10.5)
+		player.position = player.pos3
+		player.vel3 = Vector3.ZERO
+		player.visual.facing_yaw = PI
+		var nih60 := BossFinalExperimental.new()
+		add_child(nih60)
+		nih60.setup_nihilus(Vector3(0.0, 0.0, -6.5))
+		boss = nih60
+		sky.snap_boss_atmosphere("boss_x0_nihilus_abyssal_apocalypse", 0.98, false)
+		cam_orbit_yaw = deg_to_rad(10.0)
+		cam_zoom_mult = 1.38
+		set_camera_mode(CamMode.TPS_CENTER, false)
+		_cam_snap_next = true
+		nih60.begin_spawn_intro(vfx, audio)
+		var sun_60 := Vector3(0.3, -0.7, 0.5).normalized()
+		for _s60 in range(57):
+			nih60.step_boss(0.05, world_map, player.pos3, main_cam, sun_60, vfx, audio)
+			vfx.update_vfx(0.05, main_cam, sun_60)
+		vfx._hitstop_end_ms = 0
+		Engine.time_scale = 1.0
+		freeze_enemies = false
+		hud.show_toast("NGHI THỨC TRIỆU HỒI NIHILUS (5.40s · 5 GIAI ĐOẠN) — CỔNG NHẬT THỰC · 6+1 TRỤ QUANG · BUNG 10 CÁNH & MƯA LÔNG VŨ!", 4.8)
+		qa_step = 59
+		qa_wait = 0
+	elif qa_step == 59 and qa_wait == 4:
+		_save_qa("qa_60_nihilus_apocalypse_summon_ritual_showcase.png")
+		clear_all_enemies(true)
+		vfx.clear_transient_vfx()
+
+		# QA 61: Nihilus Extended 8.60s 5-Act Cataclysmic Defeat Explosion (Act V Apocalypse Big Bang)!
+		player.pos3 = Vector3(0.0, 0.0, 11.5)
+		player.position = player.pos3
+		player.vel3 = Vector3.ZERO
+		player.visual.facing_yaw = PI
+		var nih61 := BossFinalExperimental.new()
+		add_child(nih61)
+		nih61.setup_nihilus(Vector3(0.0, 0.0, -6.5))
+		boss = nih61
+		sky.snap_boss_atmosphere("boss_x0_nihilus_abyssal_apocalypse", 1.0, false)
+		cam_orbit_yaw = deg_to_rad(-12.0)
+		cam_zoom_mult = 1.44
+		set_camera_mode(CamMode.TPS_CENTER, false)
+		_cam_snap_next = true
+		nih61.qa_shatter_parts_for_phase4(vfx)
+		vfx.clear_transient_vfx()
+		nih61.begin_defeat_sequence(vfx, audio)
+		var sun_61 := Vector3(0.3, -0.7, 0.5).normalized()
+		for _s61 in range(147):
+			nih61.step_boss(0.05, world_map, player.pos3, main_cam, sun_61, vfx, audio)
+			vfx.update_vfx(0.05, main_cam, sun_61)
+		vfx._hitstop_end_ms = 0
+		Engine.time_scale = 1.0
+		freeze_enemies = false
+		hud.show_toast("ĐẠI VỤ NỔ KHẢI HUYỀN NIHILUS (8.60s · 5 HỒI) — TRỤ QUANG XUYÊN TRỜI 36M · 7 HYPERNOVA · HÀO QUANG 12 TIA & 60 LÔNG VŨ!", 4.8)
+		qa_step = 60
+		qa_wait = 0
+	elif qa_step == 60 and qa_wait == 4:
+		_save_qa("qa_61_nihilus_cataclysm_defeat_hypernova_showcase.png")
 		_local_respawn_timer = 0.0
 		freeze_enemies = false
 		hud.toggle_chat(0)
@@ -5457,9 +5532,10 @@ func _tick_qa_capture() -> void:
 		set_npcs_visible(true)
 		player.visible = true
 		cam_zoom_mult = 1.0
+		vfx._hitstop_end_ms = 0
 		Engine.time_scale = 1.0
 		get_viewport().debug_draw = Viewport.DEBUG_DRAW_DISABLED
-		print("[Terraria3D QA] All 59 Dev Sandbox + 10-Class Expansion, Nihilus Overdrive Buff, Propeller Hamster & 120 Items QA shots captured successfully!")
+		print("[Terraria3D QA] All 61 Dev Sandbox + Nihilus Apocalypse Summon & Cataclysm Defeat Cinematics + 120 Items QA shots captured successfully!")
 		get_tree().quit()
 
 
@@ -5742,19 +5818,37 @@ func _run_experimental_final_boss_audit() -> void:
 				if bool(ab.get("is_deathray", false)):
 					deathray_active_ok = true
 
-	# 6. Verify Cinematic Spawn Intro + Defeat Body Collapse & Invincible Wraith Vanish on Boss Defeat
+	# 6. Verify Extended 5.40s 5-Stage Summoning Ritual + 8.60s 5-Act Cataclysm Defeat & Wraith Vanish!
+	vfx.clear_transient_vfx()
 	nih.begin_spawn_intro(vfx, audio)
-	var intro_ok: bool = (nih.state == BossFinalExperimental.State.SPAWN_INTRO) and nih.air_height >= 15.0
+	var intro_ok: bool = (nih.state == BossFinalExperimental.State.SPAWN_INTRO) and nih.air_height >= 18.0
+	var intro_had_vfx: bool = (vfx._nihilus_portals.size() > 0)
+	for _si_a in range(46):
+		nih.step_boss(0.12, world_map, target_p, main_cam, sun_d, vfx, audio)
+		vfx.update_vfx(0.12, main_cam, sun_d)
+		if vfx._nihilus_sky_pillars.size() > 0:
+			intro_had_vfx = true
+	intro_ok = intro_ok and intro_had_vfx and (nih.state == BossFinalExperimental.State.STALK) and (not nih.invulnerable)
+
+	var dread_ok: bool = nih.get_dread_intensity() >= 0.30
+	vfx.clear_transient_vfx()
 	nih.begin_defeat_sequence(vfx, audio)
-	var collapse_ok: bool = nih.is_defeated and nih.defeat_duration >= 4.0
+	var collapse_ok: bool = nih.is_defeated and nih.defeat_duration >= 8.0
 	for wr_d in nih.get_spawned_wraiths():
 		if not wr_d.is_collapsing:
 			collapse_ok = false
-	for _dc in range(10):
+	var defeat_had_cataclysm: bool = false
+	for _dc in range(74):
 		nih.step_boss(0.12, world_map, target_p, main_cam, sun_d, vfx, audio)
+		vfx.update_vfx(0.12, main_cam, sun_d)
+		if vfx._nihilus_hypernovas.size() > 0 and vfx._nihilus_sky_pillars.size() > 0:
+			defeat_had_cataclysm = true
+	collapse_ok = collapse_ok and defeat_had_cataclysm and nih._defeat_final_nova_done and nih.defeat_finished
+	vfx._hitstop_end_ms = 0
+	Engine.time_scale = 1.0
 
 	var zoom_ok: bool = nih.get_camera_zoom_override() >= 1.50
-	var dread_ok: bool = nih.get_dread_intensity() >= 0.30
+	dread_ok = dread_ok and (nih.get_dread_intensity() <= 0.01)
 	nih.queue_free()
 	vfx.clear_transient_vfx()
 

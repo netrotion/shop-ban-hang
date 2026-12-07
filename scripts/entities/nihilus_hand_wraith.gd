@@ -37,6 +37,8 @@ var _orbit_angle: float = 0.0
 var _collapse_start_pos: Vector3 = Vector3.ZERO
 var _collapse_start_radius: float = 5.6
 var _collapse_start_angle: float = 0.0
+var _collapse_duration_cur: float = COLLAPSE_DURATION
+var _collapse_spark_cd: float = 0.0
 var _last_aim_pos: Vector3 = Vector3.ZERO
 
 
@@ -143,6 +145,8 @@ func begin_collapse_toward(core_world_pos: Vector3) -> void:
 	collapse_finished = false
 	collapse_target = core_world_pos
 	_collapse_start_pos = pos3
+	_collapse_duration_cur = 0.92 + float(role_idx) * 0.20
+	_collapse_spark_cd = 0.0
 	var d_xz := Vector2(pos3.x - core_world_pos.x, pos3.z - core_world_pos.z)
 	_collapse_start_radius = maxf(0.85, d_xz.length())
 	_collapse_start_angle = atan2(d_xz.y, d_xz.x)
@@ -268,9 +272,9 @@ func _step_collapse(
 		badge_label.visible = false
 
 	collapse_timer += dt
-	var u: float = clampf(collapse_timer / COLLAPSE_DURATION, 0.0, 1.0)
+	var u: float = clampf(collapse_timer / maxf(0.15, _collapse_duration_cur), 0.0, 1.0)
 	var rad_c: float = lerpf(_collapse_start_radius, 0.22, u * u)
-	var ang_c: float = _collapse_start_angle + orbit_dir * (TAU * 1.9 * u * (0.40 + 0.60 * u))
+	var ang_c: float = _collapse_start_angle + orbit_dir * (TAU * 2.35 * u * (0.40 + 0.60 * u))
 	var y_c: float = lerpf(_collapse_start_pos.y, collapse_target.y, u)
 	pos3 = Vector3(
 		collapse_target.x + cos(ang_c) * rad_c,
@@ -278,6 +282,10 @@ func _step_collapse(
 		collapse_target.z + sin(ang_c) * rad_c
 	)
 	position = pos3
+	_collapse_spark_cd -= dt
+	if _collapse_spark_cd <= 0.0 and vfx != null:
+		_collapse_spark_cd = 0.11
+		vfx.spawn_burst(pos3, primary_color, 5, 5.2, true)
 
 	if visual != null and is_instance_valid(visual):
 		visual.forced_row = -1
@@ -294,14 +302,17 @@ func _step_collapse(
 			visual.aura_light.light_energy = lerpf(2.2, 0.0, u)
 		visual.update_billboard(cam, sun_dir, int(floor(anim_time * 14.0)) % 8, u * 0.85, 2.4 * (1.0 - u * 0.5), 1.1)
 
-	if collapse_timer >= COLLAPSE_DURATION:
+	if collapse_timer >= _collapse_duration_cur:
 		if vfx != null:
-			if vfx.has_method("spawn_nihilus_pixel_supernova"):
-				vfx.call("spawn_nihilus_pixel_supernova", pos3, 2.6, primary_color)
+			if vfx.has_method("spawn_nihilus_hypernova"):
+				vfx.call("spawn_nihilus_hypernova", pos3, 4.2, 0.92, primary_color, Color("#ffd466"), false)
+			elif vfx.has_method("spawn_nihilus_pixel_supernova"):
+				vfx.call("spawn_nihilus_pixel_supernova", pos3, 2.8, primary_color)
 			else:
 				vfx.spawn_burst(pos3, primary_color, 18, 8.2, true)
+			vfx.add_trauma(0.28)
 		if audio != null:
-			audio.play_sfx("boss_explode", 0.12, -5.0)
+			audio.play_sfx("boss_explode", 0.12, -4.0)
 		collapse_finished = true
 		visible = false
 

@@ -12,7 +12,7 @@ extends BossBase
 ##       5) 4 Invincible Pursuing Hand Wraiths (NihilusHandWraith, 8x24) spawned when each Hand breaks
 ##   - Strict 4-Hand Core Lock: Main Chest Core CANNOT take damage until ALL 4 Sub-Core Hands fall!
 ##   - High-Speed Full 3D Flight (19.5..32.0 m/s) + Supersonic AERIAL_BLITZ (42.0 m/s)
-##   - Cinematic 3-Stage SPAWN_INTRO (2.25s) & Cataclysmic 4-Act Body-Collapse Defeat (4.20s)
+##   - Cinematic 5-Stage SPAWN_INTRO (5.40s) & Cataclysmic 5-Act Apocalypse Collapse Defeat (8.60s)
 ##   - Dispatches 22 Unique Handcrafted Multi-Part Skills via BossSkillsNihilus.
 
 const WraithType := preload("res://scripts/entities/nihilus_hand_wraith.gd")
@@ -65,7 +65,7 @@ const SPINE_LINK_SPECS: Array[Dictionary] = [
 ]
 
 const HEAD_HOME_OFFSET: Vector3 = Vector3(0.0, 14.2, 1.20)
-const HAND_DROP_TIMES: Array[float] = [1.15, 1.45, 1.75, 2.05]
+const HAND_DROP_TIMES: Array[float] = [1.85, 2.25, 2.65, 3.05]
 
 enum State {
 	SPAWN_INTRO,
@@ -140,9 +140,11 @@ var cur_world_map: World3DMap = null
 var _crack_fx_cd: float = 0.0
 var _sealed_msg_cd: float = 0.0
 
-# Cinematic Spawn Intro State
+# Cinematic 5-Stage Spawn Intro State (5.40s)
 var _intro_timer: float = 0.0
 var _intro_stage: int = 0
+var _intro_pillars_spawned: int = 0
+var _intro_hands_emerged: int = 0
 
 # Supersonic Aerial Blitz State
 var _stalk_cycles_since_blitz: int = 0
@@ -151,7 +153,7 @@ var _blitz_dir: Vector3 = Vector3.FORWARD
 var _blitz_duration: float = 0.44
 var _blitz_elapsed: float = 0.0
 
-# Cataclysmic 4-Act Defeat Body-Collapse State
+# Cataclysmic 5-Act Apocalypse Defeat Body-Collapse State (8.60s)
 var _defeat_hand_fallen: Dictionary = {}
 var _defeat_hand_vel_y: Dictionary = {}
 var _defeat_hand_crashed: Dictionary = {}
@@ -161,6 +163,8 @@ var _defeat_body_vy: float = 0.0
 var _defeat_head_vy: float = 0.0
 var _defeat_act: int = 0
 var _defeat_final_nova_done: bool = false
+var _defeat_pillars_spawned: int = 0
+var _defeat_portal_spawned: bool = false
 
 
 func _exit_tree() -> void:
@@ -188,7 +192,7 @@ func setup_nihilus(start_pos: Vector3) -> void:
 	forced_action_col = -1
 	is_defeated = false
 	defeat_finished = false
-	defeat_duration = 4.20
+	defeat_duration = 8.60
 
 	state = State.STALK
 	skill_id = 1
@@ -216,6 +220,8 @@ func setup_nihilus(start_pos: Vector3) -> void:
 	_sealed_msg_cd = 0.0
 	_intro_timer = 0.0
 	_intro_stage = 0
+	_intro_pillars_spawned = 0
+	_intro_hands_emerged = 0
 	_stalk_cycles_since_blitz = 0
 	_blitz_elapsed = 0.0
 	_defeat_hand_fallen.clear()
@@ -227,6 +233,8 @@ func setup_nihilus(start_pos: Vector3) -> void:
 	_defeat_head_vy = 0.0
 	_defeat_act = 0
 	_defeat_final_nova_done = false
+	_defeat_pillars_spawned = 0
+	_defeat_portal_spawned = false
 
 	clear_all_wraiths()
 
@@ -881,15 +889,41 @@ func get_multi_part_hud_states() -> Array[Dictionary]:
 	return out
 
 
+func keep_eclipse_sky_during_defeat() -> bool:
+	return is_defeated and defeat_timer < 7.85
+
+
 func get_camera_zoom_override() -> float:
+	if state == State.SPAWN_INTRO:
+		if _intro_timer >= 4.50:
+			var u_z: float = clampf((_intro_timer - 4.50) / 0.90, 0.0, 1.0)
+			return lerpf(1.78, 1.62, u_z)
+		return 1.78
+	if is_defeated:
+		if defeat_timer < 5.85:
+			return 1.74
+		if defeat_timer < 7.00:
+			var u_imp: float = clampf((defeat_timer - 5.85) / 1.15, 0.0, 1.0)
+			return lerpf(1.74, 1.56, u_imp)
+		return 1.86
 	return 1.62
 
 
 func get_camera_focus_offset() -> Vector3:
+	if is_defeated and defeat_timer >= 5.85:
+		return Vector3(0.0, 6.2, 0.0)
 	return Vector3(0.0, 8.2 + air_height * 0.65, 0.0)
 
 
 func get_dread_intensity() -> float:
+	if is_defeated:
+		if defeat_timer < 7.00:
+			return lerpf(0.55, 0.96, clampf(defeat_timer / 7.00, 0.0, 1.0))
+		if defeat_timer < 7.85:
+			return lerpf(0.72, 0.0, clampf((defeat_timer - 7.00) / 0.85, 0.0, 1.0))
+		return 0.0
+	if state == State.SPAWN_INTRO:
+		return 0.78
 	return clampf(
 		0.32 + float(phase - 1) * 0.16 + (0.28 if active_deathray_flag else 0.0) + (0.12 if core_overheat_timer > 0.0 else 0.0),
 		0.0,
@@ -1241,23 +1275,25 @@ func begin_spawn_intro(vfx: VfxManager, audio: AudioManager) -> void:
 	invulnerable = true
 	active_deathray_flag = false
 	custom_air_override = false
-	air_height = 17.5
+	air_height = 21.5
 	vel3 = Vector3.ZERO
 	_intro_timer = 0.0
 	_intro_stage = 0
-	state_timer = 2.25
+	_intro_pillars_spawned = 0
+	_intro_hands_emerged = 0
+	state_timer = 5.40
 	skill_col = 6
-	active_skill_label = "GIÁNG LÂM NHẬT THỰC"
-	desired_scale = Vector3(0.80, 1.22, 1.0)
-	_cur_scale = Vector3(0.80, 1.22, 1.0)
+	active_skill_label = "NGHI THỨC KHAI MỞ VỰC THẲM NHẬT THỰC"
+	desired_scale = Vector3(0.28, 0.42, 1.0)
+	_cur_scale = Vector3(0.28, 0.42, 1.0)
 	afterimage_cd = 0.0
 
-	# Cross all 4 Skeletal Hands tightly over chest during cocoon descent
+	# Cross all 4 Skeletal Hands tightly inside the dimensional rift cocoon
 	var cocoon_locals: Dictionary = {
-		"claw_left_shackle": Vector3(-2.4, 7.6, 2.4),
-		"claw_right_reaper": Vector3(2.4, 7.6, 2.4),
-		"wing_censer_left": Vector3(-2.4, 8.8, 2.2),
-		"wing_censer_right": Vector3(2.4, 8.8, 2.2),
+		"claw_left_shackle": Vector3(-2.0, 7.6, 2.2),
+		"claw_right_reaper": Vector3(2.0, 7.6, 2.2),
+		"wing_censer_left": Vector3(-2.2, 9.2, 2.0),
+		"wing_censer_right": Vector3(2.2, 9.2, 2.0),
 	}
 	for pid in HAND_PART_IDS:
 		if parts.has(pid):
@@ -1271,7 +1307,7 @@ func begin_spawn_intro(vfx: VfxManager, audio: AudioManager) -> void:
 			p["pose_time"] = 0.0
 
 	_head_use_world_target = false
-	_head_target_local = HEAD_HOME_OFFSET + Vector3(0.0, -0.8, 0.35)
+	_head_target_local = HEAD_HOME_OFFSET + Vector3(0.0, -1.0, 0.35)
 	_head_lerp_rate = 10.0
 	_head_override_col_min = 6
 	_head_override_col_max = 7
@@ -1282,98 +1318,205 @@ func begin_spawn_intro(vfx: VfxManager, audio: AudioManager) -> void:
 
 	if vfx != null:
 		var gy_i: float = cur_world_map.get_ground_y(pos3.x, pos3.z) if cur_world_map != null else pos3.y
+		vfx.spawn_nihilus_rift_portal(
+			Vector3(pos3.x, gy_i + 15.8, pos3.z - 1.4),
+			8.4,
+			4.10,
+			false,
+			gy_i
+		)
 		vfx.spawn_ground_telegraph(
 			Vector3(pos3.x, gy_i, pos3.z),
-			11.0,
-			1.65,
+			18.5,
+			4.10,
 			primary_color,
 			0,
 			false,
 			get_sigil_tex(),
-			10.0
+			12.0
 		)
-		vfx.add_trauma(0.45)
+		vfx.spawn_shockwave_ring(Vector3(pos3.x, gy_i, pos3.z), 28.0, secondary_color, 18.0, true)
+		vfx.emit_cinematic_flash(Color("#b84cff"), 0.22, 0.42)
+		vfx.add_trauma(0.55)
 	if audio != null:
-		audio.play_sfx("magic", -0.10, -2.0)
+		audio.play_sfx("magic", -0.14, -1.5)
 
 
 func _step_spawn_intro(delta: float, dir_p: Vector3, vfx: VfxManager, audio: AudioManager) -> void:
 	_intro_timer += delta
 	vel3 = Vector3.ZERO
 	face_toward(dir_p)
+	var gy_s: float = cur_world_map.get_ground_y(pos3.x, pos3.z) if cur_world_map != null else pos3.y
 
-	if _intro_timer < 0.80:
-		# Stage 0: Rapid sky descent 17.5m -> 2.6m in coiled wing cocoon
-		var u0: float = clampf(_intro_timer / 0.80, 0.0, 1.0)
+	if _intro_timer < 1.25:
+		# STAGE 0 (0.00..1.25s): Grand Eclipse Ritual — 6 Hexagonal Cathedral Sky-Pillars Strike Down!
+		var u0: float = clampf(_intro_timer / 1.25, 0.0, 1.0)
 		var su0: float = u0 * u0 * (3.0 - 2.0 * u0)
-		air_height = lerpf(17.5, 2.6, su0)
-		skill_col = 6 if u0 < 0.55 else 7
-		desired_scale = Vector3(0.80, 1.22, 1.0)
-		_head_override_col_min = 6
-		_head_override_col_max = 7
-		_head_override_col = 6 if u0 < 0.5 else 7
-		if afterimage_cd <= 0.0:
-			afterimage_cd = 0.10
-			spawn_afterimage(vfx, primary_color, 0.28)
-	elif _intro_timer < 1.55:
-		# Stage 1: Explosive 10-wing unfurl + Supernova + Head Roar + 4 Hands rocket outward!
+		air_height = lerpf(21.5, 18.5, su0)
+		desired_scale = Vector3(lerpf(0.28, 0.68, su0), lerpf(0.42, 0.88, su0), 1.0)
+		skill_col = 6
+		_head_override_col = 6
+		while _intro_pillars_spawned < 6 and _intro_timer >= 0.14 + float(_intro_pillars_spawned) * 0.17:
+			var ang_p: float = float(_intro_pillars_spawned) * (TAU / 6.0) + deg_to_rad(15.0)
+			var p_spot := Vector3(pos3.x + cos(ang_p) * 12.6, gy_s, pos3.z + sin(ang_p) * 11.2)
+			var p_col: Color = primary_color if _intro_pillars_spawned % 2 == 0 else secondary_color
+			if vfx != null:
+				vfx.spawn_nihilus_sky_pillar(p_spot, 2.5, 28.0, 3.65, p_col, false)
+				vfx.spawn_shockwave_ring(p_spot, 12.0, p_col, 15.0, true)
+				vfx.spawn_nihilus_debris_storm(p_spot + Vector3(0.0, 3.0, 0.0), 5, 8.2, gy_s, "feathers")
+				vfx.add_trauma(0.22)
+			if audio != null:
+				audio.play_sfx("enemy_hit", -0.10 + float(_intro_pillars_spawned) * 0.04, -4.5)
+			_intro_pillars_spawned += 1
+
+	elif _intro_timer < 2.45:
+		# STAGE 1 (1.25..2.45s): Central Heaven-to-Earth Eclipse Pillar + 4 X-Ray Hands Rip Open the Rift!
 		if _intro_stage < 1:
 			_intro_stage = 1
-			air_height = 2.6
+			active_skill_label = "TỨ ĐẠI CỐT THỦ XÉ TOẠC KHÔNG GIAN"
 			if vfx != null:
-				vfx.spawn_shockwave_ring(pos3, 26.0, primary_color, 18.0, true)
-				if vfx.has_method("spawn_nihilus_pixel_supernova"):
-					vfx.call("spawn_nihilus_pixel_supernova", get_combat_center_3d(), 4.8, primary_color)
-				else:
-					vfx.spawn_aerial_nova_burst(get_combat_center_3d(), 4.8, primary_color)
-				vfx.add_trauma(0.85)
-				vfx.trigger_hitstop(55)
+				vfx.spawn_nihilus_sky_pillar(Vector3(pos3.x, gy_s, pos3.z - 1.5), 5.6, 30.0, 2.45, primary_color, false)
+				vfx.spawn_shockwave_ring(Vector3(pos3.x, gy_s, pos3.z), 26.0, primary_color, 20.0, true)
+				vfx.emit_cinematic_flash(Color("#ff2a68"), 0.24, 0.38)
+				vfx.add_trauma(0.68)
 			if audio != null:
-				audio.play_sfx("boss_roar", 0.02, -1.0)
+				audio.play_sfx("boss_roar", -0.12, -1.5)
 
-			var flare_offs: Dictionary = {
-				"claw_left_shackle": Vector3(-1.8, 0.8, 1.4),
-				"claw_right_reaper": Vector3(1.8, 0.8, 1.4),
-				"wing_censer_left": Vector3(-2.0, 1.2, 1.0),
-				"wing_censer_right": Vector3(2.0, 1.2, 1.0),
-			}
-			for pid in HAND_PART_IDS:
-				if parts.has(pid):
-					set_part_pose(pid, flare_offs[pid], 2, 0, 13.0)
-			set_part_pose("head_crown_eye", Vector3(0.0, 1.1, 0.5), 2, 0, 12.0)
+		var u1: float = clampf((_intro_timer - 1.25) / 1.20, 0.0, 1.0)
+		var su1: float = u1 * u1 * (3.0 - 2.0 * u1)
+		air_height = lerpf(18.5, 8.8, su1)
+		desired_scale = Vector3(lerpf(0.68, 0.92, su1), lerpf(0.88, 1.18, su1), 1.0)
+		skill_col = 7
+		_head_override_col = 7
 
-		var u1: float = clampf((_intro_timer - 0.80) / 0.75, 0.0, 1.0)
-		skill_col = 9 + mini(3, int(floor(u1 * 4.0)))
-		desired_scale = Vector3(1.14, 0.94, 1.0)
+		var rip_offsets: Array[Vector3] = [
+			Vector3(-4.2, 1.6, 2.8),
+			Vector3(4.2, 1.6, 2.8),
+			Vector3(-4.8, 2.4, 2.2),
+			Vector3(4.8, 2.4, 2.2),
+		]
+		while _intro_hands_emerged < 4 and _intro_timer >= 1.30 + float(_intro_hands_emerged) * 0.24:
+			var hid_e: String = HAND_PART_IDS[_intro_hands_emerged]
+			set_part_pose(hid_e, rip_offsets[_intro_hands_emerged], 2, 12, 14.0)
+			if vfx != null:
+				var hwp_e: Vector3 = get_part_world_pos(hid_e)
+				var hcol_e: Color = primary_color if _intro_hands_emerged % 2 == 0 else secondary_color
+				vfx.spawn_nihilus_hypernova(hwp_e, 3.8, 0.85, hcol_e, Color("#ffd466"), false)
+				vfx.spawn_nihilus_debris_storm(hwp_e, 7, 9.5, gy_s, "feathers")
+				vfx.add_trauma(0.32)
+			if audio != null:
+				audio.play_sfx("boss_explode", 0.14, -4.0)
+			_intro_hands_emerged += 1
+
 		if afterimage_cd <= 0.0:
-			afterimage_cd = 0.14
-			spawn_afterimage(vfx, secondary_color, 0.28)
-	else:
-		# Stage 2: 4 Harmless Violet-Gold Seal Beams connect 4 Hands into Chest Core
-		if _intro_stage < 2:
-			_intro_stage = 2
+			afterimage_cd = 0.09
+			spawn_afterimage(vfx, primary_color, 0.30)
+
+	elif _intro_timer < 3.60:
+		# STAGE 2 (2.45..3.60s): Meteor Plunge -> COLOSSAL 10-WING APOCALYPSE UNFURL!
+		if _intro_timer < 2.72:
+			var up: float = clampf((_intro_timer - 2.45) / 0.27, 0.0, 1.0)
+			air_height = lerpf(8.8, 2.6, up * up)
+			desired_scale = Vector3(0.84, 1.24, 1.0)
+			skill_col = 7
+			if afterimage_cd <= 0.0:
+				afterimage_cd = 0.05
+				spawn_afterimage(vfx, primary_color, 0.26)
+		else:
+			if _intro_stage < 2:
+				_intro_stage = 2
+				air_height = 2.6
+				active_skill_label = "GIÁNG LÂM THẬP DỰC THIÊN THẦN SA NGÃ!"
+				var cc2: Vector3 = get_combat_center_3d()
+				if vfx != null:
+					vfx.emit_cinematic_flash(Color("#ff3870"), 0.30, 0.52)
+					vfx.trigger_hitstop(68)
+					vfx.add_trauma(0.96)
+					vfx.spawn_nihilus_godray_crown(cc2 + Vector3(0.0, 0.4, -1.5), 11.2, 1.65, primary_color, Color("#ffd466"))
+					vfx.spawn_nihilus_hypernova(cc2 + Vector3(0.0, -1.0, -1.1), 5.4, 1.30, primary_color, Color("#ffd466"), true)
+					vfx.spawn_shockwave_ring(Vector3(pos3.x, gy_s, pos3.z), 34.0, primary_color, 22.0, true)
+					vfx.spawn_shockwave_ring(Vector3(pos3.x, gy_s, pos3.z), 25.0, Color("#ffd466"), 17.5, true)
+					vfx.spawn_shockwave_ring(Vector3(pos3.x, gy_s, pos3.z), 17.0, secondary_color, 13.5, true)
+					vfx.spawn_nihilus_debris_storm(cc2 + Vector3(0.0, 1.2, 0.0), 42, 14.0, gy_s, "feathers")
+				if audio != null:
+					audio.play_sfx("boss_roar", 0.02, -0.5)
+					audio.play_sfx("boss_explode", 0.06, -2.0)
+
+				var flare_offs: Dictionary = {
+					"claw_left_shackle": Vector3(-2.6, 1.2, 1.6),
+					"claw_right_reaper": Vector3(2.6, 1.2, 1.6),
+					"wing_censer_left": Vector3(-3.0, 1.8, 1.2),
+					"wing_censer_right": Vector3(3.0, 1.8, 1.2),
+				}
+				for pid in HAND_PART_IDS:
+					if parts.has(pid):
+						set_part_pose(pid, flare_offs[pid], 2, 0, 14.0)
+				set_part_pose("head_crown_eye", Vector3(0.0, 1.25, 0.65), 2, 0, 12.0)
+
+			var u2: float = clampf((_intro_timer - 2.72) / 0.88, 0.0, 1.0)
+			skill_col = 9 + mini(3, int(floor(u2 * 4.0)))
+			desired_scale = Vector3(lerpf(1.18, 1.04, u2), lerpf(0.92, 1.04, u2), 1.0)
+			if afterimage_cd <= 0.0:
+				afterimage_cd = 0.14
+				spawn_afterimage(vfx, secondary_color, 0.28)
+
+	elif _intro_timer < 4.65:
+		# STAGE 3 (3.60..4.65s): Forging the 4-Hand Chest Seal with Harmless Pixel-2D3D Seal Rays!
+		if _intro_stage < 3:
+			_intro_stage = 3
+			active_skill_label = "TỨ ẤN XIỀNG XÍCH KHÓA TÂM NGỰC"
 			var core_p_i: Vector3 = get_part_world_pos("heart_singularity_core")
 			if vfx != null:
 				for h_idx in range(HAND_PART_IDS.size()):
 					var hp_i: Vector3 = get_part_world_pos(HAND_PART_IDS[h_idx])
 					var beam_c: Color = Color("#b84cff") if h_idx % 2 == 0 else Color("#ffd466")
-					vfx.spawn_hazard_lane(hp_i, core_p_i, 1.25, 0.72, beam_c, 0)
-				vfx.spawn_burst(core_p_i, Color("#ffd466"), 18, 7.5, true)
+					vfx.spawn_colossal_deathray(
+						"intro_seal_" + str(h_idx),
+						hp_i,
+						core_p_i,
+						1.35,
+						0.96,
+						0.0,
+						beam_c,
+						Color("#fff6dc"),
+						0
+					)
+				vfx.spawn_nihilus_godray_crown(core_p_i, 4.8, 1.05, Color("#ffd466"), secondary_color)
+				vfx.spawn_burst(core_p_i, Color("#ffd466"), 22, 8.2, true)
 				vfx.spawn_floating_text(
-					pos3 + Vector3(0.0, 15.8 + air_height, 0.0),
+					pos3 + Vector3(0.0, 16.4 + air_height, 0.0),
 					"★ PHÁ HỦY 4 TAY ĐỂ MỞ PHONG ẤN LÕI CHÍNH! ★",
 					Color("#ffe066"),
-					1.42
+					1.46
 				)
 			if audio != null:
-				audio.play_sfx("magic", 0.04, -2.0)
+				audio.play_sfx("magic", 0.04, -1.5)
 			for pid in HAND_PART_IDS:
 				set_part_pose(pid, Vector3.ZERO, 2, 0, 8.5)
-			set_part_pose("head_crown_eye", Vector3(0.0, 0.4, 0.2), 2, 0, 8.5)
+			set_part_pose("head_crown_eye", Vector3(0.0, 0.45, 0.25), 2, 0, 8.5)
+		else:
+			var core_p_live: Vector3 = get_part_world_pos("heart_singularity_core")
+			if vfx != null:
+				for h_idx2 in range(HAND_PART_IDS.size()):
+					vfx.update_colossal_deathray_pose("intro_seal_" + str(h_idx2), get_part_world_pos(HAND_PART_IDS[h_idx2]), core_p_live)
 
 		skill_col = 11
 		desired_scale = Vector3.ONE
-		if _intro_timer >= 2.25:
+
+	else:
+		# STAGE 4 (4.65..5.40s): Final Apocalypse Battle Roar -> Combat Start!
+		if _intro_stage < 4:
+			_intro_stage = 4
+			active_skill_label = "TUYÊN ÁN HƯ VÔ — KHAI CHIẾN!"
+			if vfx != null:
+				vfx.spawn_shockwave_ring(Vector3(pos3.x, gy_s, pos3.z), 30.0, Color("#ffd466"), 24.0, true)
+				vfx.spawn_nihilus_debris_storm(get_combat_center_3d(), 14, 10.5, gy_s, "feathers")
+				vfx.add_trauma(0.55)
+			if audio != null:
+				audio.play_sfx("boss_roar", 0.06, -1.5)
+		skill_col = 12
+		desired_scale = Vector3.ONE
+		if _intro_timer >= 5.40:
 			invulnerable = false
 			skill_col = -1
 			desired_scale = Vector3.ONE
@@ -1866,6 +2009,8 @@ func begin_defeat_sequence(vfx: VfxManager, audio: AudioManager) -> void:
 	_defeat_head_vy = 0.0
 	_defeat_act = 0
 	_defeat_final_nova_done = false
+	_defeat_pillars_spawned = 0
+	_defeat_portal_spawned = false
 
 	for pid in PART_ORDER:
 		if parts.has(pid):
@@ -1889,14 +2034,29 @@ func begin_defeat_sequence(vfx: VfxManager, audio: AudioManager) -> void:
 			})
 		_defeat_spine_scatter.append(seg_states)
 
-	# Collapse ALL Invincible Hand Wraiths inward toward the Chest Core!
+	# Collapse ALL Invincible Hand Wraiths inward toward the Chest Core in 4 rhythmic beats!
 	var core_c3: Vector3 = get_combat_center_3d()
 	for w in spawned_wraiths:
 		if w != null and is_instance_valid(w):
 			w.begin_collapse_toward(core_c3)
 
-	defeat_duration = 4.20
+	defeat_duration = 8.60
 	super.begin_defeat_sequence(vfx, audio)
+
+	if vfx != null:
+		var gy_0: float = cur_world_map.get_ground_y(pos3.x, pos3.z) if cur_world_map != null else pos3.y
+		vfx.trigger_hitstop(85)
+		vfx.add_trauma(0.92)
+		vfx.emit_cinematic_flash(Color("#ff4478"), 0.30, 0.48)
+		vfx.spawn_nihilus_godray_crown(core_c3, 8.6, 1.85, primary_color, Color("#ffd466"))
+		vfx.spawn_nihilus_hypernova(core_c3, 6.2, 1.15, primary_color, Color("#ffd466"), true)
+		vfx.spawn_nihilus_debris_storm(core_c3, 20, 11.5, gy_0, "feathers")
+		vfx.spawn_floating_text(
+			pos3 + Vector3(0.0, 16.8 + air_height, 0.0),
+			"★ LÕI CHÍNH ĐÃ VỠ — KHẢI HUYỀN HƯ VÔ SỤP ĐỔ! ★",
+			Color("#ffe878"),
+			1.52
+		)
 
 
 func _step_nihilus_collapse_defeat(
@@ -1929,66 +2089,73 @@ func _step_nihilus_collapse_defeat(
 	var core_sc_mult: float = 1.0
 	var core_flash: float = hit_flash
 
-	if defeat_timer < 1.10:
-		# ACT I (0.00..1.10s): Chest Core violently pulsates (1.38x, white-hot), torso convulses,
-		# and all Invincible Hand Wraiths spiral into the chest & shatter in supernovas!
-		var u1: float = clampf(defeat_timer / 1.10, 0.0, 1.0)
-		var jx: float = round(sin(defeat_timer * 48.0) * 6.0) / 32.0
-		var jz: float = round(cos(defeat_timer * 40.0) * 3.5) / 32.0
+	if defeat_timer < 1.75:
+		# ACT I (0.00..1.75s): Chest Core violently pulsates with 17m God-Ray Crown, chain hypernovas
+		# rip across ribcage & wings, and 4 Invincible Hand Wraiths spiral inward in 4-beat impacts!
+		var u1: float = clampf(defeat_timer / 1.75, 0.0, 1.0)
+		var jx: float = round(sin(defeat_timer * 50.0) * 6.5) / 32.0
+		var jz: float = round(cos(defeat_timer * 42.0) * 4.0) / 32.0
 		pos3 = Vector3(defeat_origin.x + jx, lerpf(pos3.y, gy, minf(1.0, dt * 8.0)), defeat_origin.z + jz)
-		defeat_roll_z = sin(defeat_timer * 24.0) * 0.07
-		body_sc = Vector3(1.0 + sin(defeat_timer * 34.0) * 0.06, 1.0 - sin(defeat_timer * 34.0) * 0.06, 1.0)
+		defeat_roll_z = sin(defeat_timer * 24.0) * 0.08
+		body_sc = Vector3(1.0 + sin(defeat_timer * 34.0) * 0.07, 1.0 - sin(defeat_timer * 34.0) * 0.07, 1.0)
 		hit_flash = 0.45 + 0.50 * absf(sin(defeat_timer * 26.0))
-		core_sc_mult = lerpf(1.08, 1.38, absf(sin(defeat_timer * 18.0)))
-		core_flash = 0.72 + 0.28 * u1
-		body_emi = 2.8 + u1 * 0.9
+		core_sc_mult = lerpf(1.12, 1.48, absf(sin(defeat_timer * 18.0)))
+		core_flash = 0.78 + 0.22 * u1
+		body_emi = 3.0 + u1 * 1.1
 
 		defeat_fx_cd -= dt
 		if defeat_fx_cd <= 0.0:
 			defeat_fx_cd = 0.14
 			if vfx != null:
-				var off_e := Vector3(randf_range(-3.6, 3.6), randf_range(4.0, 12.0), randf_range(-1.5, 1.8))
-				vfx.spawn_burst(pos3 + off_e, secondary_color if int(floor(defeat_timer * 12.0)) % 2 == 0 else primary_color, 10, 7.2, true)
+				var off_e := Vector3(randf_range(-5.2, 5.2), randf_range(4.2, 13.8), randf_range(-1.8, 2.2))
+				var c_e: Color = Color("#ffd466") if int(floor(defeat_timer * 9.0)) % 3 == 0 else (secondary_color if int(floor(defeat_timer * 9.0)) % 2 == 0 else primary_color)
+				vfx.spawn_nihilus_hypernova(pos3 + off_e, randf_range(2.8, 4.2), 0.78, c_e, Color("#ffd466"), false)
+				vfx.add_trauma(0.18)
 			if audio != null:
-				audio.play_sfx("enemy_hit", 0.18, -6.0)
+				audio.play_sfx("enemy_hit", 0.18, -5.5)
 
 		_update_spine_chains(cam)
 
-	elif defeat_timer < 2.35:
-		# ACT II (1.10..2.35s): Sequential collapse of the 4 Skeletal Hands & Spine Chains
-		# + 30m Winged Body & Head buckle and crash down into the arena floor!
+	elif defeat_timer < 3.85:
+		# ACT II (1.75..3.85s): Sequential 4-Hand Severing + Bone/Gold Rib Debris + 36-Vertebrae Scatter
+		# + Colossal 30m Winged Body & Hooded Skull CRASH thunderously into the arena floor!
 		if _defeat_act < 1:
 			_defeat_act = 1
-			_defeat_body_vy = -2.2
+			_defeat_body_vy = -1.2
 			if vfx != null:
-				vfx.add_trauma(0.65)
+				vfx.add_trauma(0.70)
 			if audio != null:
-				audio.play_sfx("boss_roar", -0.22, -2.5)
+				audio.play_sfx("boss_roar", -0.22, -2.0)
 
-		var u2: float = clampf((defeat_timer - 1.10) / 1.25, 0.0, 1.0)
-		var j2: float = round(sin(defeat_timer * 36.0) * 3.5 * (1.0 - u2 * 0.4)) / 32.0
+		var u2: float = clampf((defeat_timer - 1.75) / 2.10, 0.0, 1.0)
+		var j2: float = round(sin(defeat_timer * 36.0) * 3.8 * (1.0 - u2 * 0.35)) / 32.0
 		pos3 = Vector3(defeat_origin.x + j2, gy, defeat_origin.z)
 
-		# Body loses lift, buckles (1.18, 0.68, 1.0), tilts +14 deg, and crashes to air_height = -1.6m
-		_defeat_body_vy -= 18.5 * dt
-		air_height = maxf(-1.6, air_height + _defeat_body_vy * dt)
-		body_sc = Vector3(lerpf(1.02, 1.18, u2), lerpf(0.96, 0.68, u2), 1.0)
-		defeat_roll_z = lerpf(defeat_roll_z, deg_to_rad(14.0), minf(1.0, dt * 4.5))
+		# Body holds trembling lift briefly until 2.35s, then buckles and slams into the ground!
+		if defeat_timer >= 2.35:
+			_defeat_body_vy -= 17.5 * dt
+			air_height = maxf(-1.6, air_height + _defeat_body_vy * dt)
+		var u_fall: float = clampf((defeat_timer - 2.35) / 1.10, 0.0, 1.0)
+		body_sc = Vector3(lerpf(1.02, 1.20, u_fall), lerpf(0.96, 0.66, u_fall), 1.0)
+		defeat_roll_z = lerpf(defeat_roll_z, deg_to_rad(15.0), minf(1.0, dt * 3.8))
 		diss = lerpf(0.0, 0.08, u2)
-		hit_flash = 0.25 + 0.35 * u2
-		body_emi = 2.4
+		hit_flash = 0.28 + 0.38 * u2
+		body_emi = 2.6
 
 		if air_height <= -1.55 and not _defeat_body_crashed:
 			_defeat_body_crashed = true
 			if vfx != null:
-				vfx.add_trauma(0.95)
-				vfx.spawn_shockwave_ring(pos3, 28.0, primary_color, 18.5, true)
-				vfx.spawn_shockwave_ring(pos3, 22.0, secondary_color, 14.5, true)
-				vfx.spawn_burst(pos3 + Vector3(0.0, 2.2, 0.0), primary_color, 28, 10.5, true)
+				vfx.emit_cinematic_flash(Color("#ff2a68"), 0.26, 0.42)
+				vfx.add_trauma(1.0)
+				vfx.spawn_nihilus_hypernova(pos3 + Vector3(0.0, 3.2, 0.0), 7.2, 1.15, primary_color, Color("#ffd466"), true)
+				vfx.spawn_shockwave_ring(pos3, 36.0, primary_color, 22.0, true)
+				vfx.spawn_shockwave_ring(pos3, 28.0, Color("#ffd466"), 17.0, true)
+				vfx.spawn_shockwave_ring(pos3, 20.0, secondary_color, 13.5, true)
+				vfx.spawn_nihilus_debris_storm(pos3 + Vector3(0.0, 3.5, 0.0), 28, 13.5, gy, "mixed")
 			if audio != null:
-				audio.play_sfx("boss_explode", 0.02, -1.0)
+				audio.play_sfx("boss_explode", 0.0, -0.8)
 
-		# Sequential 4-Hand & 9-Vertebrae Spine-Chain Collapse at 1.15s, 1.45s, 1.75s, 2.05s
+		# Sequential 4-Hand & 36-Vertebrae Spine-Chain Collapse at 1.85s, 2.25s, 2.65s, 3.05s
 		for hi in range(HAND_PART_IDS.size()):
 			var h_pid: String = HAND_PART_IDS[hi]
 			if not parts.has(h_pid):
@@ -1998,19 +2165,20 @@ func _step_nihilus_collapse_defeat(
 				_defeat_hand_vel_y[h_pid] = -2.4
 				var h_wp: Vector3 = Vector3(parts[h_pid]["world_pos"])
 				if vfx != null:
-					vfx.spawn_burst(h_wp, primary_color, 14, 7.6, true)
+					vfx.spawn_nihilus_hypernova(h_wp, 4.8, 0.95, primary_color if hi % 2 == 0 else secondary_color, Color("#ffd466"), false)
+					vfx.spawn_nihilus_debris_storm(h_wp, 12, 11.0, gy, "bones")
+					vfx.add_trauma(0.36)
 				if audio != null:
-					audio.play_sfx("enemy_hit", -0.14, -3.5)
-				# Detach all 9 vertebrae of this hand's spine chain with scatter velocity!
+					audio.play_sfx("boss_explode", 0.14, -3.5)
 				if hi < _defeat_spine_scatter.size():
 					var seg_list: Array = _defeat_spine_scatter[hi]
 					for si in range(seg_list.size()):
 						var sd: Dictionary = seg_list[si]
 						sd["detached"] = true
 						sd["vel"] = Vector3(
-							randf_range(-5.2, 5.2),
-							randf_range(2.2, 6.4),
-							randf_range(-4.2, 4.2)
+							randf_range(-6.2, 6.2),
+							randf_range(3.0, 7.6),
+							randf_range(-5.0, 5.0)
 						)
 
 			if bool(_defeat_hand_fallen.get(h_pid, false)):
@@ -2026,107 +2194,143 @@ func _step_nihilus_collapse_defeat(
 					if not bool(_defeat_hand_crashed.get(h_pid, false)):
 						_defeat_hand_crashed[h_pid] = true
 						if vfx != null:
-							vfx.spawn_burst(wp_h, primary_color, 16, 8.2, true)
-							vfx.spawn_shockwave_ring(Vector3(wp_h.x, gy, wp_h.z), 12.5, primary_color, 16.0, true)
-							vfx.add_trauma(0.32)
+							vfx.spawn_burst(wp_h, primary_color, 18, 9.0, true)
+							vfx.spawn_shockwave_ring(Vector3(wp_h.x, gy, wp_h.z), 16.0, primary_color, 18.0, true)
+							vfx.spawn_nihilus_sky_pillar(Vector3(wp_h.x, gy, wp_h.z), 2.2, 16.5, 1.15, primary_color if hi % 2 == 0 else secondary_color, true)
+							vfx.add_trauma(0.36)
 						if audio != null:
-							audio.play_sfx("boss_explode", 0.08, -3.5)
+							audio.play_sfx("boss_explode", 0.08, -3.0)
 				p_h["world_pos"] = wp_h
 
 		_step_defeat_spine_scatter(dt, gy, cam, 1.0)
 
-	elif defeat_timer < 3.45:
-		# ACT III (2.35..3.45s): Collapsed body & fallen hands shudder on the ground
-		# as dissolve rises 0.08 -> 0.68, erupting golden-crimson pixel supernova fissures!
+	elif defeat_timer < 5.85:
+		# ACT III (3.85..5.85s): Agonizing Ground Meltdown + 8 Octagonal 28m Apocalypse Sky-Pillars!
 		if _defeat_act < 2:
 			_defeat_act = 2
 			air_height = -1.6
-			defeat_fx_cd = 0.05
-			# Ensure any remaining hand has crashed onto floor
+			defeat_fx_cd = 0.06
 			for h_pid2 in HAND_PART_IDS:
 				if parts.has(h_pid2):
 					var wp2: Vector3 = Vector3(parts[h_pid2]["world_pos"])
 					wp2.y = gy + 1.0
 					parts[h_pid2]["world_pos"] = wp2
-		var u3: float = clampf((defeat_timer - 2.35) / 1.10, 0.0, 1.0)
-		var sh3: float = round(sin(defeat_timer * 42.0) * 3.0) / 32.0
+		var u3: float = clampf((defeat_timer - 3.85) / 2.00, 0.0, 1.0)
+		var sh3: float = round(sin(defeat_timer * 44.0) * 3.4) / 32.0
 		pos3 = Vector3(defeat_origin.x + sh3, gy, defeat_origin.z)
 		air_height = -1.6
-		body_sc = Vector3(1.18, 0.68, 1.0)
-		defeat_roll_z = deg_to_rad(14.0) + sin(defeat_timer * 18.0) * 0.04
-		diss = lerpf(0.08, 0.68, u3)
-		hit_flash = lerpf(0.35, 0.85, u3)
-		body_emi = 2.8 + u3 * 1.4
+		body_sc = Vector3(1.20, 0.66, 1.0)
+		defeat_roll_z = deg_to_rad(15.0) + sin(defeat_timer * 20.0) * 0.05
+		diss = lerpf(0.08, 0.62, u3)
+		hit_flash = lerpf(0.36, 0.88, u3)
+		body_emi = 2.9 + u3 * 1.6
+
+		# Erupt 8 Octagonal 28m Sky-Piercing Apocalypse Pillars sequentially around fallen body!
+		while _defeat_pillars_spawned < 8 and defeat_timer >= 3.92 + float(_defeat_pillars_spawned) * 0.22:
+			var p_ang: float = float(_defeat_pillars_spawned) * (TAU / 8.0) + deg_to_rad(22.5)
+			var p_pos := Vector3(defeat_origin.x + cos(p_ang) * 10.8, gy, defeat_origin.z + sin(p_ang) * 10.8)
+			var p_col3: Color = Color("#ffd466") if _defeat_pillars_spawned % 3 == 0 else (primary_color if _defeat_pillars_spawned % 2 == 0 else secondary_color)
+			if vfx != null:
+				vfx.spawn_nihilus_sky_pillar(p_pos, 2.6, 28.0, 1.55, p_col3, true)
+				vfx.spawn_shockwave_ring(p_pos, 14.0, p_col3, 18.0, true)
+				vfx.add_trauma(0.24)
+			if audio != null:
+				audio.play_sfx("magic", -0.06 + float(_defeat_pillars_spawned) * 0.03, -3.5)
+			_defeat_pillars_spawned += 1
 
 		defeat_fx_cd -= dt
 		if defeat_fx_cd <= 0.0:
-			defeat_fx_cd = 0.22
-			var fis_col: Color = Color("#ffd466") if int(floor(defeat_timer * 7.0)) % 2 == 0 else Color("#ff2a68")
-			var fis_p: Vector3 = pos3 + Vector3(randf_range(-6.5, 6.5), randf_range(1.2, 7.2), randf_range(-2.0, 2.5))
+			defeat_fx_cd = 0.18
+			var fis_col: Color = Color("#ffd466") if int(floor(defeat_timer * 8.0)) % 2 == 0 else primary_color
+			var fis_p: Vector3 = pos3 + Vector3(randf_range(-7.5, 7.5), randf_range(1.2, 7.6), randf_range(-2.4, 2.8))
 			if vfx != null:
-				if vfx.has_method("spawn_nihilus_pixel_supernova"):
-					vfx.call("spawn_nihilus_pixel_supernova", fis_p, 2.8, fis_col)
-				else:
-					vfx.spawn_burst(fis_p, fis_col, 16, 8.5, true)
-				vfx.add_trauma(0.24)
+				vfx.spawn_nihilus_hypernova(fis_p, 3.6, 0.85, fis_col, secondary_color, false)
+				vfx.spawn_nihilus_debris_storm(fis_p, 5, 9.5, gy, "mixed")
+				vfx.add_trauma(0.22)
 			if audio != null:
-				audio.play_sfx("enemy_hit", 0.14, -4.5)
+				audio.play_sfx("enemy_hit", 0.16, -4.5)
 
-		_step_defeat_spine_scatter(dt, gy, cam, maxf(0.15, 1.0 - diss))
+		_step_defeat_spine_scatter(dt, gy, cam, maxf(0.18, 1.0 - diss))
 
-	else:
-		# ACT IV (3.45..4.20s): Final 0.25s implosion pull (scale -> 0.25) ->
-		# Apocalyptic triple spawn_nihilus_pixel_supernova + defeat_finished = true!
+	elif defeat_timer < 7.00:
+		# ACT IV (5.85..7.00s): BLACK-HOLE SINGULARITY IMPLOSION — The Breathless Silence Before Big Bang!
 		pos3 = Vector3(defeat_origin.x, gy, defeat_origin.z)
 		air_height = -1.6
-		var impl_c: Vector3 = pos3 + Vector3(0.0, 4.8, 0.0)
-		if defeat_timer < 3.70:
-			var ui: float = clampf((defeat_timer - 3.45) / 0.25, 0.0, 1.0)
-			body_sc = Vector3(lerpf(1.18, 0.25, ui), lerpf(0.68, 0.25, ui), 1.0)
-			defeat_roll_z = lerpf(deg_to_rad(14.0), 0.0, ui)
-			diss = lerpf(0.68, 0.85, ui)
-			hit_flash = 0.92
-			body_emi = 4.2
-			for pid_in in PART_ORDER:
-				if parts.has(pid_in):
-					parts[pid_in]["world_pos"] = Vector3(parts[pid_in]["world_pos"]).lerp(impl_c, minf(1.0, dt * 10.0))
-		else:
-			if not _defeat_final_nova_done:
-				_defeat_final_nova_done = true
-				if vfx != null:
-					var nova_pts: Array[Vector3] = [
-						impl_c,
-						impl_c + Vector3(-5.8, 1.6, 1.2),
-						impl_c + Vector3(5.8, 1.6, 1.2),
-					]
-					var nova_cols: Array[Color] = [Color("#ff2a68"), Color("#ffd466"), Color("#b84cff")]
-					for ni in range(3):
-						if vfx.has_method("spawn_nihilus_pixel_supernova"):
-							vfx.call("spawn_nihilus_pixel_supernova", nova_pts[ni], 5.6 if ni == 0 else 4.2, nova_cols[ni])
-						else:
-							vfx.spawn_burst(nova_pts[ni], nova_cols[ni], 24, 11.0, true)
-					vfx.spawn_shockwave_ring(pos3, 30.0, Color("#ffd466"), 22.0, true)
-					vfx.spawn_shockwave_ring(pos3, 24.0, primary_color, 18.0, true)
-					vfx.trigger_hitstop(80)
-					vfx.add_trauma(1.0)
-				if audio != null:
-					audio.play_sfx("boss_explode", 0.0, -0.5)
+		var impl_c: Vector3 = pos3 + Vector3(0.0, 5.4, 0.0)
+		if not _defeat_portal_spawned:
+			_defeat_portal_spawned = true
+			if vfx != null:
+				vfx.spawn_nihilus_rift_portal(impl_c, 9.6, 1.18, true, gy)
+				vfx.spawn_nihilus_godray_crown(impl_c, 7.2, 1.16, secondary_color, Color("#ffd466"))
+				vfx.add_trauma(0.45)
+			if audio != null:
+				audio.play_sfx("magic", -0.22, -1.5)
 
-			var uf: float = clampf((defeat_timer - 3.70) / maxf(0.1, defeat_duration - 3.70), 0.0, 1.0)
-			body_sc = Vector3(lerpf(0.25, 0.05, uf), lerpf(0.25, 0.05, uf), 1.0)
-			defeat_roll_z = 0.0
-			diss = lerpf(0.85, 1.0, uf)
-			hit_flash = 1.0
-			body_emi = 4.4 * (1.0 - uf)
-			if visual != null and visual.aura_light != null:
-				visual.aura_light.light_energy = lerpf(4.8, 0.0, uf)
-			if visual != null and visual.contact_shadow != null:
-				var cs_d: float = lerpf(0.95, 0.10, uf)
-				visual.contact_shadow.scale = Vector3(cs_d, cs_d, 1.0)
-			if _spine_root != null:
-				_spine_root.visible = false
-			if defeat_timer >= defeat_duration:
-				defeat_finished = true
+		var ui: float = clampf((defeat_timer - 5.85) / 1.15, 0.0, 1.0)
+		var sui: float = ui * ui
+		body_sc = Vector3(lerpf(1.20, 0.14, sui), lerpf(0.66, 0.14, sui), 1.0)
+		defeat_roll_z = lerpf(deg_to_rad(15.0), 0.0, ui)
+		diss = lerpf(0.62, 0.88, ui)
+		hit_flash = lerpf(0.85, 1.0, ui)
+		body_emi = lerpf(4.2, 5.2, ui)
+		for pid_in in PART_ORDER:
+			if parts.has(pid_in):
+				parts[pid_in]["world_pos"] = Vector3(parts[pid_in]["world_pos"]).lerp(impl_c, minf(1.0, dt * 6.5))
+		_step_defeat_spine_scatter(dt, gy, cam, lerpf(0.38, 0.05, ui))
+
+	else:
+		# ACT V (7.00..8.60s): THE COLOSSAL APOCALYPSE BIG BANG & SKY-CLEARING HYPERNOVA!
+		pos3 = Vector3(defeat_origin.x, gy, defeat_origin.z)
+		air_height = -1.6
+		var bang_c: Vector3 = pos3 + Vector3(0.0, 5.4, 0.0)
+		if not _defeat_final_nova_done:
+			_defeat_final_nova_done = true
+			if vfx != null:
+				vfx.emit_cinematic_flash(Color("#fff4d8"), 0.36, 0.68)
+				vfx.trigger_hitstop(95)
+				vfx.add_trauma(1.0)
+				# 1. Colossal 36m Central Sky-Piercing Apocalypse Column + 4 Flanking 26m Cathedral Pillars!
+				vfx.spawn_nihilus_sky_pillar(pos3, 7.2, 36.0, 1.65, Color("#ffd466"), true)
+				vfx.spawn_nihilus_sky_pillar(pos3 + Vector3(-10.5, 0.0, -3.2), 3.1, 26.0, 1.48, primary_color, true)
+				vfx.spawn_nihilus_sky_pillar(pos3 + Vector3(10.5, 0.0, -3.2), 3.1, 26.0, 1.48, secondary_color, true)
+				vfx.spawn_nihilus_sky_pillar(pos3 + Vector3(-16.2, 0.0, 2.2), 2.5, 24.0, 1.38, secondary_color, true)
+				vfx.spawn_nihilus_sky_pillar(pos3 + Vector3(16.2, 0.0, 2.2), 2.5, 24.0, 1.38, primary_color, true)
+				# 2. Central Colossal Hypernova + Huge 25.6m 12-Spear Piercing God-Ray Crown!
+				vfx.spawn_nihilus_godray_crown(bang_c + Vector3(0.0, 0.8, -1.2), 12.8, 1.55, Color("#ffd466"), primary_color)
+				vfx.spawn_nihilus_hypernova(bang_c, 7.6, 1.55, primary_color, Color("#ffd466"), true)
+				# 3. Six Spaced 3D Halo Hypernovas forming a Wide Cosmic Apocalypse Crown!
+				var crown_cols: Array[Color] = [primary_color, Color("#ffd466"), secondary_color]
+				for ci in range(6):
+					var c_ang: float = float(ci) * (TAU / 6.0) + 0.30
+					var c_off := Vector3(cos(c_ang) * 13.5, 2.2 + sin(c_ang * 2.0) * 3.4, sin(c_ang) * 7.2 - 1.5)
+					vfx.spawn_nihilus_hypernova(bang_c + c_off, 4.2, 1.35, crown_cols[ci % 3], Color("#ffd466"), false)
+				# 4. Five Concentric Ground + Tilted 3D Celestial Orbital Shockwave Rings!
+				vfx.spawn_shockwave_ring(pos3, 44.0, Color("#ffd466"), 28.0, true)
+				vfx.spawn_shockwave_ring(pos3, 34.0, primary_color, 22.0, true)
+				vfx.spawn_shockwave_ring(pos3, 24.0, secondary_color, 17.5, true)
+				vfx.spawn_tilted_3d_shock_halo(bang_c, 32.0, Color("#ffd466"), 24.0, Vector3(deg_to_rad(32.0), 0.0, deg_to_rad(-24.0)))
+				vfx.spawn_tilted_3d_shock_halo(bang_c, 30.0, secondary_color, 21.0, Vector3(deg_to_rad(-30.0), deg_to_rad(42.0), deg_to_rad(26.0)))
+				# 5. Grand 60-Piece Seraph Feather & Golden Cathedral Shard Celebration Storm!
+				vfx.spawn_nihilus_debris_storm(bang_c, 60, 15.5, gy, "mixed")
+			if audio != null:
+				audio.play_sfx("boss_explode", -0.06, 0.0)
+				audio.play_sfx("boss_roar", 0.08, -1.0)
+
+		var uf: float = clampf((defeat_timer - 7.00) / maxf(0.1, defeat_duration - 7.00), 0.0, 1.0)
+		body_sc = Vector3(lerpf(0.14, 0.02, uf), lerpf(0.14, 0.02, uf), 1.0)
+		defeat_roll_z = 0.0
+		diss = lerpf(0.88, 1.0, uf)
+		hit_flash = 1.0
+		body_emi = 4.6 * (1.0 - uf)
+		if visual != null and visual.aura_light != null:
+			visual.aura_light.light_energy = lerpf(5.2, 0.0, uf)
+		if visual != null and visual.contact_shadow != null:
+			var cs_d: float = lerpf(0.85, 0.05, uf)
+			visual.contact_shadow.scale = Vector3(cs_d, cs_d, 1.0)
+		if _spine_root != null:
+			_spine_root.visible = false
+		if defeat_timer >= defeat_duration:
+			defeat_finished = true
 
 	position = pos3
 
