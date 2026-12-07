@@ -2313,30 +2313,10 @@ def render_qa_showcase(
 
 
 def main() -> None:
-    t0 = time.perf_counter()
-    p = build_palettes()
-    icon_map, ext_alb, ext_nrm, ext_emi = bake_66_items_and_held_atlas(p)
-    wing_alb, wing_nrm, wing_emi = bake_prop_wings_2d3d(p)
-    ui_icons = bake_ui_icons(p)
-    render_qa_showcase(icon_map, ext_alb, ext_nrm, ext_emi, wing_alb, wing_nrm, wing_emi, ui_icons)
+    """Delegate to the unified 5-module high-detail Pixel-PBR item overhaul baker."""
+    from bake_all_items_overhaul import run_overhaul_bake
 
-    # Strict Verification Checks (71 saved 32x32 icons + 1 internal character-exclusive held slot #71 = 72 ext cells)
-    assert len(icon_map) == 71, f"Expected 71 icons, got {len(icon_map)}"
-    assert ext_alb.size == (576, 1152) and ext_nrm.size == (576, 1152) and ext_emi.size == (576, 1152)
-    assert wing_alb.size == (512, 512) and wing_nrm.size == (512, 512) and wing_emi.size == (512, 512)
-    assert len(ui_icons) == 12
-    for fname, im in ui_icons.items():
-        assert im.size == (24, 24), f"Bad UI icon size for {fname}: {im.size}"
-    for item_id, im in icon_map.items():
-        assert im.size == (32, 32), f"Bad item icon size for {item_id}: {im.size}"
-
-    dt = time.perf_counter() - t0
-    print(f"[Agent2] SUCCESS in {dt:.2f}s! Baked:")
-    print(f"  - 66 item icons (32x32) in {ASSETS / 'items'}")
-    print(f"  - held_items_ext_2d3d_{{albedo,normal,emissive}}.png: {ext_alb.size}")
-    print(f"  - prop_wings_2d3d_{{albedo,normal,emissive}}.png: {wing_alb.size}")
-    print(f"  - 12 UI icons (24x24) in {ASSETS / 'ui'}")
-    print(f"  - QA sheet: {EXPORTS / 'showcase_66_new_items_and_wings_sheet.png'}")
+    run_overhaul_bake()
 
 
 if __name__ == "__main__":
