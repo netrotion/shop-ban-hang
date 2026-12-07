@@ -128,7 +128,7 @@ static func step_choreo(
 					"damage": b.dmg(0.95),
 					"color": pc,
 					"scale": 1.15,
-					"sheet": b.proj_sheet,
+					"vfx_sheet": b.proj_sheet,
 					"kin": {"mode": kin_mode, "spherical_3d": true, "climb_vel": 1.8},
 				})
 				actions.append({
@@ -159,7 +159,7 @@ static func step_choreo(
 						"damage": b.dmg(0.88),
 						"color": sc if vi % 2 == 0 else pc,
 						"scale": 1.12,
-						"sheet": b.proj_sheet,
+						"vfx_sheet": b.proj_sheet,
 						"kin": {"mode": kin_mode, "spherical_3d": true},
 					})
 				b.spiral_angle += 0.42
@@ -178,7 +178,7 @@ static func step_choreo(
 					"damage": b.dmg(0.95),
 					"color": pc,
 					"scale": 1.24,
-					"sheet": b.proj_sheet,
+					"vfx_sheet": b.proj_sheet,
 					"kin": {"mode": "accel_lance", "spherical_3d": true},
 				})
 				b.sub_step += 1
@@ -203,7 +203,7 @@ static func step_choreo(
 						"damage": b.dmg(0.90 if sk < 9 else 1.04),
 						"color": pc if wi % 2 == 0 else sc,
 						"scale": 1.18 if sk >= 9 else 1.05,
-						"sheet": b.proj_sheet,
+						"vfx_sheet": b.proj_sheet,
 						"kin": {
 							"mode": kin_mode,
 							"origin": muz4,

@@ -903,7 +903,7 @@ func recalculate_equipment_stats(heal_delta: bool = false) -> void:
 						equip_dmg_reduction += float(reg_set.get("dmg_reduction", 0.0))
 						equip_mine_bonus += float(reg_set.get("mine_bonus", 0.0))
 
-	# Active Elixir Buffs
+	# Active Elixir Buffs (all 11 elixir buff_ids synced 100% with main_game.gd ELIXIR_BUFF_META!)
 	if float(active_elixirs.get("fury", 0.0)) > 0.0:
 		equip_dmg_bonus += 0.25
 		equip_crit_bonus += 0.12
@@ -918,6 +918,7 @@ func recalculate_equipment_stats(heal_delta: bool = false) -> void:
 		new_def += 14
 		equip_dmg_reduction += 0.12
 	if float(active_elixirs.get("starlight_focus", 0.0)) > 0.0:
+		equip_crit_bonus += 0.16
 		equip_mp_regen_bonus += 14.0
 		equip_mana_discount += 0.16
 	if float(active_elixirs.get("hyper_haste", 0.0)) > 0.0:
@@ -932,6 +933,13 @@ func recalculate_equipment_stats(heal_delta: bool = false) -> void:
 	if float(active_elixirs.get("solar_surge", 0.0)) > 0.0:
 		equip_dmg_bonus += 0.28
 		equip_lifesteal += 5
+		equip_hp_regen += 6.0
+	if float(active_elixirs.get("aether_flow", 0.0)) > 0.0:
+		equip_mp_regen_bonus += 8.0
+		equip_mana_discount += 0.20
+	if float(active_elixirs.get("void_instinct", 0.0)) > 0.0:
+		equip_crit_bonus += 0.20
+		equip_speed_bonus += 0.15
 
 	# Active Bard Melody Buff (when not already using full Bard set which grants all 3!)
 	if active_armor_set != "bard" and bard_melody_timer > 0.0 and bard_melody_idx >= 0:

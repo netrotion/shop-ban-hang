@@ -1079,15 +1079,17 @@ func _quick_place_torch() -> void:
 
 
 const ELIXIR_BUFF_META: Dictionary = {
-	"fury": {"label": "CUỒNG NỘ (+25% DMG, +12% CRIT · 180s)!", "col": Color("#ff6838")},
-	"ironskin": {"label": "THIẾT GIÁP (+10 DEF, +4 HP/s · 180s)!", "col": Color("#ffd85c")},
-	"engineer_overdrive": {"label": "ÉP XUNG KỸ SƯ (+22% DMG, +18% HASTE, +1 THÁP PHÁO · 180s)!", "col": Color("#ffaa38")},
-	"titan_ward": {"label": "HỘ THUẪN KHỔNG LỒ (+14 DEF, +8% KHÁNG · 180s)!", "col": Color("#86d4ff")},
-	"starlight_focus": {"label": "TẬP TRUNG ÁNH SAO (+16% CRIT, -15% MANA · 180s)!", "col": Color("#c888ff")},
-	"hyper_haste": {"label": "SIÊU TỐC CƠ KHÍ (+22% TỐC ĐỘ, +18% HASTE · 180s)!", "col": Color("#56f2ff")},
-	"solar_surge": {"label": "BÙNG NỔ THÁI DƯƠNG (+24% DMG, +6 HP/s · 180s)!", "col": Color("#ffbe42")},
-	"aether_flow": {"label": "DÒNG CHẢY AETHER (+8 MP/s, -20% MANA · 180s)!", "col": Color("#4ef2ff")},
-	"void_instinct": {"label": "BẢN NĂNG HƯ KHÔNG (+20% CRIT, +15% TỐC CHẠY · 180s)!", "col": Color("#d866ff")},
+	"fury": {"label": "CUỒNG NỘ (+25% Sát thương, +12% Chí mạng)", "col": Color("#ff6838")},
+	"ironskin": {"label": "THIẾT GIÁP (+10 Giáp, +4 HP/s)", "col": Color("#ffd85c")},
+	"engineer_overdrive": {"label": "ÉP XUNG KỸ SƯ (+22% Sát thương, +18% Tốc đánh, +1 Tháp pháo)", "col": Color("#ffaa38")},
+	"titan_ward": {"label": "HỘ THUẪN KHỔNG LỒ (+14 Giáp, -12% Sát thương nhận)", "col": Color("#86d4ff")},
+	"starlight_focus": {"label": "TẬP TRUNG ÁNH SAO (+16% Chí mạng, +14 MP/s, -16% MP)", "col": Color("#c888ff")},
+	"hyper_haste": {"label": "SIÊU TỐC CƠ KHÍ (+22% Tốc chạy, +20% Tốc đánh)", "col": Color("#56f2ff")},
+	"void_hunter": {"label": "THỢ SĂN HƯ KHÔNG (+30% Sát thương, +18% Chí mạng)", "col": Color("#b464ff")},
+	"cryo_shield": {"label": "KHIÊN BĂNG GIÁ (+12 Giáp, +50% Phản sát thương)", "col": Color("#68e8ff")},
+	"solar_surge": {"label": "BÙNG NỔ THÁI DƯƠNG (+28% Sát thương, +5 Hút máu, +6 HP/s)", "col": Color("#ffbe42")},
+	"aether_flow": {"label": "DÒNG CHẢY AETHER (+8 MP/s, -20% MP)", "col": Color("#4ef2ff")},
+	"void_instinct": {"label": "BẢN NĂNG HƯ KHÔNG (+20% Chí mạng, +15% Tốc chạy)", "col": Color("#d866ff")},
 }
 
 
@@ -1190,9 +1192,9 @@ func _consume_special_or_potion(item_id: String) -> bool:
 				var b_id: String = String(info["buff_id"])
 				var dur_s: float = float(info.get("buff_duration", 180.0))
 				player.apply_elixir(b_id, dur_s)
-				var bmeta: Dictionary = ELIXIR_BUFF_META.get(b_id, {"label": b_id.to_upper() + " (180s)!", "col": Color("#ffd85c")})
+				var bmeta: Dictionary = ELIXIR_BUFF_META.get(b_id, {"label": b_id.to_upper(), "col": Color("#ffd85c")})
 				burst_col = bmeta["col"]
-				var btxt: String = String(bmeta["label"])
+				var btxt: String = "%s · %ds!" % [String(bmeta["label"]), int(round(dur_s))]
 				parts.append(btxt)
 				vfx.spawn_floating_text(player.pos3 + Vector3(0.0, 2.25 if (heal_amt > 0.0 or mana_amt > 0.0) else 1.95, 0.0), "🧪 " + btxt, burst_col, 1.1)
 			audio.play_sfx("heal", 0.12 if has_buff else (0.18 if mana_amt > 0.0 and heal_amt <= 0.0 else 0.05), -4.5)

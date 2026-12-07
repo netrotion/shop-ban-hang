@@ -1,7 +1,7 @@
 class_name BossSkillsExp1
 extends RefCounted
 
-## Expansion Boss Skills Pack 1 (Batches 01-02): S13 Automat, S14 Ignis-Rail, S15 Voltaris, E8 Kestrel (48 unique skills).
+## Expansion Boss Skills Pack 1 (Batches 01-02): S13 Automat, S14 Ignis-Rail, S15 Voltaris, E8 Neon-Mantis (48 unique skills).
 
 const BOSS_CONFIGS: Dictionary = {
 	"boss_s13_clockwork_colossus_automat": [
@@ -37,6 +37,40 @@ const BOSS_CONFIGS: Dictionary = {
 		{"label": "LIÊN PHÁO CAO XẠ CHÙM NỔ", "template": "aerial_sphere_barrage", "kin": "split_cluster", "spheres": 5, "count": 12, "speed": 20.5, "windup": 0.42, "active_dur": 1.40},
 		{"label": "TRẬN ĐỊA CỘT KHÓI DUNG XỈ", "template": "tall_pillar_grid", "kin": "homing", "pillars": 7, "count": 12, "speed": 20.0, "windup": 0.44, "active_dur": 1.42},
 		{"label": "HỎA XA ĐỊA NGỤC IGNIS-RAIL TẬN THẾ", "template": "ultimate_cataclysm", "kin": "split_cluster", "count": 14, "speed": 22.5, "windup": 0.48, "active_dur": 1.65},
+	],
+	"boss_s15_tesla_archon_voltaris": [
+		# Phase 1 (Skills 1..4)
+		{"label": "HỒ QUANG CUỘN CẢM TESLA", "template": "radial_3d", "kin": "zigzag_bolt", "count": 8, "speed": 18.5, "windup": 0.35, "active_dur": 1.12},
+		{"label": "TỤ ĐIỆN CAO ÁP ĐỊNH HƯỚNG", "template": "aerial_sphere_barrage", "kin": "homing", "spheres": 4, "count": 8, "speed": 18.0, "windup": 0.38, "active_dur": 1.18},
+		{"label": "CỘT THU LÔI FARADAY GIÁNG SÉT", "template": "tall_pillar_grid", "kin": "lingering_mine", "pillars": 5, "count": 8, "speed": 16.0, "windup": 0.40, "active_dur": 1.18},
+		{"label": "SÓNG ĐIỆN TỪ HỒI QUY LƯỠNG CỰC", "template": "radial_3d", "kin": "boomerang", "count": 8, "speed": 17.5, "windup": 0.36, "active_dur": 1.15},
+		# Phase 2 (Skills 5..8)
+		{"label": "QUANG TIA PLASMA PHÓNG ĐIỆN 3D", "template": "laser_sweep_3d", "kin": "accel_lance", "count": 8, "speed": 22.0, "windup": 0.38, "active_dur": 1.28},
+		{"label": "TỪ TRƯỜNG HÚT XOÁY CỰC ÂM", "template": "vortex_pull_3d", "kin": "spiral_expand", "pull_strength": 12.0, "count": 10, "speed": 18.0, "windup": 0.38, "active_dur": 1.26},
+		{"label": "LÔI CẦU CHỚP GIẬT PHÂN NHÁNH", "template": "aerial_sphere_barrage", "kin": "split_cluster", "spheres": 4, "count": 10, "speed": 19.0, "windup": 0.40, "active_dur": 1.25},
+		{"label": "ĐỘT KÍCH CHỚP SÉT SIÊU DẪN", "template": "aerial_blitz_dive", "kin": "halt_and_snipe", "count": 8, "speed": 21.5, "windup": 0.35, "active_dur": 1.20},
+		# Phase 3 Ultimates (Skills 9..12)
+		{"label": "MẠNG LƯỚI LỒNG FARADAY KHÓA TRỜI", "template": "tall_pillar_grid", "kin": "time_freeze_resume", "pillars": 7, "count": 12, "speed": 20.5, "windup": 0.42, "active_dur": 1.38},
+		{"label": "PHÁO HỒ QUANG KÉP QUÉT TINH KHÔNG", "template": "laser_sweep_3d", "kin": "zigzag_bolt", "count": 10, "speed": 23.0, "windup": 0.38, "active_dur": 1.35},
+		{"label": "CƠN BÃO TỤ ĐIỆN NGÀN VÔN", "template": "aerial_sphere_barrage", "kin": "pendulum_arc", "spheres": 5, "count": 12, "speed": 20.0, "windup": 0.42, "active_dur": 1.38},
+		{"label": "THẨM PHÁN ĐIỆN TỪ VOLTARIS ĐẠI BÃO", "template": "ultimate_cataclysm", "kin": "zigzag_bolt", "count": 14, "speed": 22.5, "windup": 0.46, "active_dur": 1.62},
+	],
+	"boss_e8_neon_cyber_mantis": [
+		# Phase 1 (Skills 1..4)
+		{"label": "SONG LIỀM NEON CHÉM CHÉO", "template": "aerial_blitz_dive", "kin": "accel_lance", "count": 8, "speed": 21.5, "windup": 0.36, "active_dur": 1.12},
+		{"label": "LƯỠI CẮT PLASMA XOÁY HỒI", "template": "radial_3d", "kin": "boomerang", "count": 8, "speed": 19.5, "windup": 0.34, "active_dur": 1.14},
+		{"label": "CÁNH LĂNG KÍNH PHÁT XẠ RĂNG CƯA", "template": "radial_3d", "kin": "sine_slither", "count": 9, "speed": 18.5, "windup": 0.34, "active_dur": 1.15},
+		{"label": "LƯỚI BẪY QUANG ẢNH CYBER", "template": "tall_pillar_grid", "kin": "lingering_mine", "pillars": 5, "count": 8, "speed": 17.0, "windup": 0.38, "active_dur": 1.18},
+		# Phase 2 (Skills 5..8)
+		{"label": "QUANG TRẢM HỒNG NGOẠI QUÉT KHÔNG", "template": "laser_sweep_3d", "kin": "accel_lance", "count": 8, "speed": 23.0, "windup": 0.35, "active_dur": 1.25},
+		{"label": "NHÃN PHỨC HỢP KHÓA MỤC TIÊU BẮN TỈA", "template": "aerial_sphere_barrage", "kin": "halt_and_snipe", "spheres": 4, "count": 10, "speed": 21.0, "windup": 0.36, "active_dur": 1.24},
+		{"label": "XOÁY LỰC TỪ BẠC HÀ KÉO SĂN", "template": "vortex_pull_3d", "kin": "spiral_expand", "pull_strength": 11.5, "count": 10, "speed": 19.0, "windup": 0.36, "active_dur": 1.24},
+		{"label": "BƯỚC NHẢY ÉP XUNG HỒNG TÍM", "template": "aerial_blitz_dive", "kin": "zigzag_bolt", "count": 10, "speed": 22.5, "windup": 0.36, "active_dur": 1.22},
+		# Phase 3 Ultimates (Skills 9..12)
+		{"label": "NGƯNG ĐỌNG GIAO THỨC TỬ THẦN", "template": "radial_3d", "kin": "time_freeze_resume", "count": 12, "speed": 22.0, "windup": 0.38, "active_dur": 1.35},
+		{"label": "CHÙM CẦU PLASMA HỒNG QUANG PHÂN TÁCH", "template": "aerial_sphere_barrage", "kin": "split_cluster", "spheres": 5, "count": 12, "speed": 21.5, "windup": 0.40, "active_dur": 1.38},
+		{"label": "TRẬN PHÁP CỘT LASER PHÒNG KHÔNG", "template": "tall_pillar_grid", "kin": "homing", "pillars": 7, "count": 12, "speed": 21.0, "windup": 0.40, "active_dur": 1.38},
+		{"label": "GIAO THỨC TÀN SÁT NEON-MANTIS TỐI THƯỢNG", "template": "ultimate_cataclysm", "kin": "split_cluster", "count": 14, "speed": 23.5, "windup": 0.44, "active_dur": 1.62},
 	],
 }
 

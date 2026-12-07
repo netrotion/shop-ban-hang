@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "item_count": 320,
-  "recipe_count": 283,
+  "item_count": 520,
+  "recipe_count": 471,
   "items": {
     "pickaxe_copper": {
       "name": "Cúp Đồng",
@@ -4808,6 +4808,3206 @@
       ],
       "desc": "Huân chương hoàng kim vinh danh người khuất phục Thiết Giáp Hỏa Xa Ignis-Rail trên tuyến đường sắt cổ.",
       "icon": "res://assets/items/batches/icons_batch_01.png#idx=199"
+    },
+    "tesla_prism_arc_coil": {
+      "name": "Cuộn Hồ Quang Lăng Kính",
+      "kind": "engineer_tesla",
+      "weapon_class": "engineer",
+      "damage": 38,
+      "range": 22.0,
+      "proj_speed": 29.0,
+      "knockback": 5.2,
+      "cooldown": 0.36,
+      "mana_cost": 9,
+      "proj_count": 2,
+      "spread_deg": 11.0,
+      "kin_mode": "zigzag_bolt",
+      "glow": [
+        0.34,
+        0.96,
+        1.0
+      ],
+      "desc": "38 Sát thương Hồ Quang (9 MP · 2 Tia) — Ba vòng cuộn từ khuếch đại qua thấu kính lăng kính phóng song tia sét xuyên phá 22m.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=0"
+    },
+    "tesla_voltaic_inductor": {
+      "name": "Súng Cảm Ứng Điện Từ",
+      "kind": "engineer_tesla",
+      "weapon_class": "engineer",
+      "damage": 32,
+      "range": 23.0,
+      "proj_speed": 30.0,
+      "knockback": 5.5,
+      "cooldown": 0.36,
+      "mana_cost": 10,
+      "proj_count": 3,
+      "spread_deg": 13.0,
+      "kin_mode": "zigzag_bolt",
+      "glow": [
+        1.0,
+        0.88,
+        0.36
+      ],
+      "desc": "32 Sát thương Hồ Quang (10 MP · 3 Tia) — Bốn vòng cảm ứng vàng kim xả ba tia điện cao áp ziczac càn quét bầy quái tầm 23m.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=1"
+    },
+    "tesla_neon_chain_caster": {
+      "name": "Máy Phóng Sét Chuỗi Neon",
+      "kind": "engineer_tesla",
+      "weapon_class": "engineer",
+      "damage": 34,
+      "range": 24.0,
+      "proj_speed": 32.0,
+      "knockback": 5.8,
+      "cooldown": 0.35,
+      "mana_cost": 11,
+      "proj_count": 3,
+      "spread_deg": 14.0,
+      "kin_mode": "zigzag_bolt",
+      "glow": [
+        1.0,
+        0.42,
+        0.86
+      ],
+      "desc": "34 Sát thương Hồ Quang (11 MP · 3 Tia) — Bộ phóng lăng kính ba tiêu điểm bắn chùm tia neon hồng tím xuyên tuyến đầu.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=2"
+    },
+    "tesla_harmonic_resonator": {
+      "name": "Bộ Cộng Hưởng Xung Quang",
+      "kind": "engineer_tesla",
+      "weapon_class": "engineer",
+      "damage": 34,
+      "range": 24.0,
+      "proj_speed": 31.0,
+      "knockback": 6.0,
+      "cooldown": 0.36,
+      "mana_cost": 12,
+      "proj_count": 4,
+      "spread_deg": 16.0,
+      "kin_mode": "zigzag_bolt",
+      "glow": [
+        0.46,
+        1.0,
+        0.52
+      ],
+      "desc": "34 Sát thương Hồ Quang (12 MP · 4 Tia) — Hai vòng tụ ngọc lục bảo cộng hưởng tần số cao trút lưới 4 tia xung quang.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=3"
+    },
+    "tesla_mag_storm_cannon": {
+      "name": "Pháo Bão Từ Trường Lõi Kép",
+      "kind": "engineer_tesla",
+      "weapon_class": "engineer",
+      "damage": 36,
+      "range": 25.0,
+      "proj_speed": 33.0,
+      "knockback": 6.6,
+      "cooldown": 0.36,
+      "mana_cost": 13,
+      "proj_count": 4,
+      "spread_deg": 15.0,
+      "kin_mode": "zigzag_bolt",
+      "glow": [
+        0.38,
+        0.84,
+        1.0
+      ],
+      "desc": "36 Sát thương Hồ Quang (13 MP · 4 Tia) — Gọng kìm từ trường kép nén dòng điện cao thế phóng bão sét 4 tia rực sáng.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=4"
+    },
+    "tesla_cyber_mantis_shocker": {
+      "name": "Pháo Xung Bọ Ngựa Quang Học",
+      "kind": "engineer_tesla",
+      "weapon_class": "engineer",
+      "damage": 42,
+      "range": 26.0,
+      "proj_speed": 35.0,
+      "knockback": 7.0,
+      "cooldown": 0.38,
+      "mana_cost": 14,
+      "proj_count": 4,
+      "spread_deg": 14.0,
+      "kin_mode": "zigzag_bolt",
+      "glow": [
+        0.54,
+        1.0,
+        0.34
+      ],
+      "desc": "42 Sát thương Hồ Quang (14 MP · 4 Tia) — Càng bọ ngựa quang điện kẹp chặt cầu sét cao tần xả 4 luồng điện hủy diệt giáp Boss!",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=5"
+    },
+    "tesla_spectrum_arc_projector": {
+      "name": "Máy Chiếu Hồ Quang Đa Sắc",
+      "kind": "engineer_tesla",
+      "weapon_class": "engineer",
+      "damage": 38,
+      "range": 27.0,
+      "proj_speed": 36.0,
+      "knockback": 7.2,
+      "cooldown": 0.4,
+      "mana_cost": 15,
+      "proj_count": 5,
+      "spread_deg": 18.0,
+      "kin_mode": "zigzag_bolt",
+      "glow": [
+        0.92,
+        0.56,
+        1.0
+      ],
+      "desc": "38 Sát thương Hồ Quang (15 MP · 5 Tia) — Tán sắc dòng điện qua lăng kính tử anh tỏa quạt 5 tia hồ quang đa sắc tầm 27m.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=6"
+    },
+    "tesla_hyperion_prism_spire": {
+      "name": "Tháp Phóng Sét Lăng Kính Tối Thượng",
+      "kind": "engineer_tesla",
+      "weapon_class": "engineer",
+      "damage": 43,
+      "range": 28.0,
+      "proj_speed": 38.0,
+      "knockback": 7.8,
+      "cooldown": 0.42,
+      "mana_cost": 16,
+      "proj_count": 5,
+      "spread_deg": 17.0,
+      "kin_mode": "zigzag_bolt",
+      "glow": [
+        0.46,
+        0.98,
+        1.0
+      ],
+      "desc": "43 Sát thương Hồ Quang (16 MP · 5 Tia) — Tuyệt tác cuộn từ bạch kim khảm lăng kính hoàng kim giải phóng 5 luồng thiên lôi siêu dẫn!",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=7"
+    },
+    "railgun_optic_carbine": {
+      "name": "Súng Trường Quang Học Từ Tính",
+      "kind": "engineer_railgun",
+      "weapon_class": "engineer",
+      "damage": 45,
+      "range": 24.0,
+      "beam_range": 24.0,
+      "proj_speed": 38.0,
+      "knockback": 7.6,
+      "cooldown": 0.52,
+      "mana_cost": 10,
+      "crit_bonus": 0.1,
+      "kin_mode": "accel_lance",
+      "glow": [
+        0.36,
+        0.94,
+        1.0
+      ],
+      "desc": "45 Sát thương Điện Từ (10 MP · +10% Chí mạng) — Nòng ngắn cơ động dẫn tia quang học xuyên thẳng 24m kèm mũi lao gia tốc.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=8"
+    },
+    "railgun_neon_gauss": {
+      "name": "Súng Gia Tốc Điện Từ Neon",
+      "kind": "engineer_railgun",
+      "weapon_class": "engineer",
+      "damage": 48,
+      "range": 25.0,
+      "beam_range": 25.0,
+      "proj_speed": 40.0,
+      "knockback": 8.4,
+      "cooldown": 0.5,
+      "mana_cost": 11,
+      "crit_bonus": 0.12,
+      "kin_mode": "accel_lance",
+      "glow": [
+        1.0,
+        0.44,
+        0.88
+      ],
+      "desc": "48 Sát thương Điện Từ (11 MP · +12% Chí mạng) — Ba cầu từ trường bọc vỏ neon hồng phóng tia Gauss xuyên thủng đội hình 25m.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=9"
+    },
+    "railgun_prism_sniper": {
+      "name": "Súng Bắn Tỉa Lăng Kính Quang Phổ",
+      "kind": "engineer_railgun",
+      "weapon_class": "engineer",
+      "damage": 55,
+      "range": 28.0,
+      "beam_range": 28.0,
+      "proj_speed": 44.0,
+      "knockback": 8.8,
+      "cooldown": 0.52,
+      "mana_cost": 13,
+      "crit_bonus": 0.18,
+      "kin_mode": "accel_lance",
+      "glow": [
+        0.34,
+        0.98,
+        0.96
+      ],
+      "desc": "55 Sát thương Điện Từ (13 MP · +18% Chí mạng) — Ống ngắm lăng kính tụ quang khóa điểm yếu Boss từ cự ly 28m cực chuẩn.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=10"
+    },
+    "railgun_mag_lance": {
+      "name": "Pháo Thương Xung Từ Cao Áp",
+      "kind": "engineer_railgun",
+      "weapon_class": "engineer",
+      "damage": 58,
+      "range": 26.0,
+      "beam_range": 26.0,
+      "proj_speed": 43.0,
+      "knockback": 9.8,
+      "cooldown": 0.5,
+      "mana_cost": 14,
+      "crit_bonus": 0.14,
+      "kin_mode": "accel_lance",
+      "glow": [
+        1.0,
+        0.34,
+        0.44
+      ],
+      "desc": "58 Sát thương Điện Từ (14 MP · +14% Chí mạng) — Đầu nòng gắn tinh thể hồng quang phóng luồng từ trường hất văng mục tiêu xa 26m.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=11"
+    },
+    "railgun_cyber_pulse_rifle": {
+      "name": "Đại Pháo Xung Mạch Quang Học",
+      "kind": "engineer_railgun",
+      "weapon_class": "engineer",
+      "damage": 64,
+      "range": 28.0,
+      "beam_range": 28.0,
+      "proj_speed": 46.0,
+      "knockback": 9.6,
+      "cooldown": 0.5,
+      "mana_cost": 15,
+      "crit_bonus": 0.16,
+      "kin_mode": "accel_lance",
+      "glow": [
+        0.46,
+        1.0,
+        0.56
+      ],
+      "desc": "64 Sát thương Điện Từ (15 MP · +16% Chí mạng) — Vi mạch quang học đồng bộ bốn thanh ray siêu dẫn xả tia xung lục bảo 28m.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=12"
+    },
+    "railgun_tachyon_sniper": {
+      "name": "Pháo Bắn Tỉa Bức Xạ Siêu Thanh",
+      "kind": "engineer_railgun",
+      "weapon_class": "engineer",
+      "damage": 72,
+      "range": 31.0,
+      "beam_range": 31.0,
+      "proj_speed": 49.0,
+      "knockback": 10.2,
+      "cooldown": 0.52,
+      "mana_cost": 16,
+      "crit_bonus": 0.22,
+      "kin_mode": "accel_lance",
+      "glow": [
+        0.76,
+        0.48,
+        1.0
+      ],
+      "desc": "72 Sát thương Điện Từ (16 MP · +22% Chí mạng) — Ống ngắm siêu dẫn tử anh gia tốc tia xạ xuyên không gian tới tận 31m!",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=13"
+    },
+    "railgun_superprism_lance": {
+      "name": "Đại Pháo Lăng Kính Xuyên Giáp",
+      "kind": "engineer_railgun",
+      "weapon_class": "engineer",
+      "damage": 75,
+      "range": 32.0,
+      "beam_range": 32.0,
+      "proj_speed": 52.0,
+      "knockback": 11.0,
+      "cooldown": 0.5,
+      "mana_cost": 18,
+      "crit_bonus": 0.2,
+      "kin_mode": "accel_lance",
+      "glow": [
+        1.0,
+        0.54,
+        0.96
+      ],
+      "desc": "75 Sát thương Điện Từ (18 MP · +20% Chí mạng) — Đỉnh cao công nghệ quang điện bạch kim phóng mũi lao Laser xuyên giáp xa 32m!",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=14"
+    },
+    "turret_tesla_arc_node": {
+      "name": "Trạm Pháo Hồ Quang Tesla",
+      "kind": "engineer_turret",
+      "weapon_class": "engineer",
+      "damage": 46,
+      "range": 24.0,
+      "proj_speed": 32.0,
+      "knockback": 5.0,
+      "cooldown": 0.52,
+      "mana_cost": 12,
+      "glow": [
+        0.34,
+        0.96,
+        1.0
+      ],
+      "desc": "46 Sát thương Tháp Pháo (12 MP) — Dựng trạm phát hồ quang tự động phóng tia điện cao áp chốt giữ chiến tuyến tầm 24m.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=15"
+    },
+    "turret_prism_laser_sentry": {
+      "name": "Tháp Canh Tia Laser Lăng Kính",
+      "kind": "engineer_turret",
+      "weapon_class": "engineer",
+      "damage": 49,
+      "range": 25.0,
+      "proj_speed": 35.0,
+      "knockback": 5.2,
+      "cooldown": 0.52,
+      "mana_cost": 13,
+      "glow": [
+        1.0,
+        0.52,
+        0.92
+      ],
+      "desc": "49 Sát thương Tháp Pháo (13 MP) — Tháp pháo nòng đôi khảm lăng kính tử anh tự động quét và bắn tia Laser hội tụ tầm 25m.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=16"
+    },
+    "turret_mag_gatling_pod": {
+      "name": "Tháp Liên Thanh Từ Trường",
+      "kind": "engineer_turret",
+      "weapon_class": "engineer",
+      "damage": 53,
+      "range": 25.0,
+      "proj_speed": 36.0,
+      "knockback": 5.6,
+      "cooldown": 0.5,
+      "mana_cost": 14,
+      "glow": [
+        0.46,
+        0.86,
+        1.0
+      ],
+      "desc": "53 Sát thương Tháp Pháo (14 MP) — Cụm 3 nòng xoay từ trường bắn mưa đạn quang năng dày đặc áp đảo đám đông.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=17"
+    },
+    "turret_plasma_flamer_pod": {
+      "name": "Tháp Phun Quang Nhiệt Cao Áp",
+      "kind": "engineer_turret",
+      "weapon_class": "engineer",
+      "damage": 56,
+      "range": 23.0,
+      "proj_speed": 31.0,
+      "knockback": 6.4,
+      "cooldown": 0.5,
+      "mana_cost": 14,
+      "glow": [
+        1.0,
+        0.56,
+        0.22
+      ],
+      "desc": "56 Sát thương Tháp Pháo (14 MP) — Bình tích nhiệt hoàng kim đẩy luồng quang hỏa áp suất cao thiêu rụi kẻ địch tiếp cận.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=18"
+    },
+    "turret_shock_mortar_pod": {
+      "name": "Pháo Cối Chấn Động Điện Từ",
+      "kind": "engineer_turret",
+      "weapon_class": "engineer",
+      "damage": 60,
+      "range": 27.0,
+      "proj_speed": 30.0,
+      "knockback": 8.4,
+      "cooldown": 0.48,
+      "mana_cost": 16,
+      "glow": [
+        0.76,
+        0.48,
+        1.0
+      ],
+      "desc": "60 Sát thương Tháp Pháo (16 MP) — Nòng cối hạng nặng phóng cầu xung chấn tử anh nện mạnh đẩy lùi Boss từ xa 27m.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=19"
+    },
+    "turret_neon_quad_prism": {
+      "name": "Pháo Đài Bốn Nòng Quang Phổ",
+      "kind": "engineer_turret",
+      "weapon_class": "engineer",
+      "damage": 64,
+      "range": 28.0,
+      "proj_speed": 38.0,
+      "knockback": 6.8,
+      "cooldown": 0.46,
+      "mana_cost": 17,
+      "glow": [
+        0.46,
+        1.0,
+        0.52
+      ],
+      "desc": "64 Sát thương Tháp Pháo (17 MP) — Bốn nòng tụ quang ngọc lục bảo tự động hiệu chỉnh tầm bắn 28m không bỏ sót mục tiêu!",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=20"
+    },
+    "turret_cyber_storm_spire": {
+      "name": "Tháp Bão Sét Lăng Kính Tối Tân",
+      "kind": "engineer_turret",
+      "weapon_class": "engineer",
+      "damage": 68,
+      "range": 29.0,
+      "proj_speed": 40.0,
+      "knockback": 7.2,
+      "cooldown": 0.44,
+      "mana_cost": 18,
+      "glow": [
+        0.42,
+        0.96,
+        1.0
+      ],
+      "desc": "68 Sát thương Tháp Pháo (18 MP) — Đỉnh cao phòng tuyến Kỹ Sư với cuộn siêu dẫn bạch kim giật sét liên hoàn tầm 29m!",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=21"
+    },
+    "drone_voltaic_gyro": {
+      "name": "Drone Con Quay Tĩnh Điện",
+      "kind": "engineer_drone",
+      "weapon_class": "engineer",
+      "damage": 44,
+      "range": 23.0,
+      "proj_speed": 33.0,
+      "knockback": 4.8,
+      "cooldown": 0.42,
+      "mana_cost": 12,
+      "glow": [
+        0.36,
+        0.96,
+        1.0
+      ],
+      "desc": "44 Sát thương Drone (12 MP) — Vòng con quay 3 cánh tích tĩnh điện bay quanh Kỹ Sư và tự động bắn tỉa tầm 23m.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=22"
+    },
+    "drone_prism_wasp": {
+      "name": "Drone Ong Lăng Kính Cao Áp",
+      "kind": "engineer_drone",
+      "weapon_class": "engineer",
+      "damage": 48,
+      "range": 24.0,
+      "proj_speed": 35.0,
+      "knockback": 5.2,
+      "cooldown": 0.42,
+      "mana_cost": 13,
+      "glow": [
+        1.0,
+        0.88,
+        0.34
+      ],
+      "desc": "48 Sát thương Drone (13 MP) — Bốn động cơ cánh quạt vàng kim gắn mũi chích lăng kính bắn xung cao áp siêu chính xác.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=23"
+    },
+    "drone_neon_interceptor": {
+      "name": "Drone Đánh Chặn Tia Neon",
+      "kind": "engineer_drone",
+      "weapon_class": "engineer",
+      "damage": 52,
+      "range": 25.0,
+      "proj_speed": 37.0,
+      "knockback": 5.6,
+      "cooldown": 0.4,
+      "mana_cost": 14,
+      "glow": [
+        1.0,
+        0.44,
+        0.88
+      ],
+      "desc": "52 Sát thương Drone (14 MP) — Hai khẩu pháo quang học gắn cánh hộ tống áp sát và đánh chặn kẻ địch di động tốc độ cao.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=24"
+    },
+    "drone_optic_sentinel": {
+      "name": "Drone Vệ Binh Thấu Kính Quang",
+      "kind": "engineer_drone",
+      "weapon_class": "engineer",
+      "damage": 56,
+      "range": 26.0,
+      "proj_speed": 38.0,
+      "knockback": 5.8,
+      "cooldown": 0.4,
+      "mana_cost": 15,
+      "glow": [
+        0.46,
+        1.0,
+        0.54
+      ],
+      "desc": "56 Sát thương Drone (15 MP) — Thấu kính lục bảo quét toàn cảnh 360 độ khóa mục tiêu và phóng tia xung xuyên giáp.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=25"
+    },
+    "drone_cyber_hornet_wing": {
+      "name": "Drone Ong Điện Tử Cánh Quang",
+      "kind": "engineer_drone",
+      "weapon_class": "engineer",
+      "damage": 60,
+      "range": 27.0,
+      "proj_speed": 40.0,
+      "knockback": 6.2,
+      "cooldown": 0.38,
+      "mana_cost": 16,
+      "glow": [
+        0.44,
+        0.9,
+        1.0
+      ],
+      "desc": "60 Sát thương Drone (16 MP) — Bộ cánh lướt siêu dẫn xanh lam truy đuổi mục tiêu không ngừng nghỉ trên mọi địa hình.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=26"
+    },
+    "drone_prism_overlord_orb": {
+      "name": "Drone Thiên Cầu Lăng Kính Chủ Lực",
+      "kind": "engineer_drone",
+      "weapon_class": "engineer",
+      "damage": 64,
+      "range": 29.0,
+      "proj_speed": 42.0,
+      "knockback": 6.6,
+      "cooldown": 0.38,
+      "mana_cost": 18,
+      "glow": [
+        0.96,
+        0.56,
+        1.0
+      ],
+      "desc": "64 Sát thương Drone (18 MP) — Thiên cầu lăng kính chủ lực bốn vòng đẩy phản lực hộ tống và xả chùm Laser đa sắc tầm 29m!",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=27"
+    },
+    "wrench_magneto_spanner": {
+      "name": "Cờ Lê Từ Trường Cảm Ứng",
+      "kind": "engineer_wrench",
+      "weapon_class": "engineer",
+      "damage": 52,
+      "range": 3.8,
+      "knockback": 7.8,
+      "cooldown": 0.32,
+      "mana_cost": 4,
+      "glow": [
+        0.36,
+        0.96,
+        1.0
+      ],
+      "desc": "52 Sát thương Kỹ Sư (4 MP) — Ngàm hợp kim từ trường nện mạnh kẻ địch và lập tức ép xung toàn bộ Tháp Pháo lân cận (+55% tốc bắn 6 giây).",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=28"
+    },
+    "wrench_neon_calibrator": {
+      "name": "Cờ Lê Hiệu Chỉnh Mạch Neon",
+      "kind": "engineer_wrench",
+      "weapon_class": "engineer",
+      "damage": 58,
+      "range": 4.0,
+      "knockback": 8.4,
+      "cooldown": 0.3,
+      "mana_cost": 5,
+      "glow": [
+        1.0,
+        0.44,
+        0.88
+      ],
+      "desc": "58 Sát thương Kỹ Sư (5 MP) — Cờ lê hai đầu gắn mạch neon hiệu chỉnh nhịp vung siêu nhanh và đồng bộ quá tải Tháp Pháo.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=29"
+    },
+    "wrench_voltaic_torque": {
+      "name": "Cờ Lê Mô-Men Xung Điện",
+      "kind": "engineer_wrench",
+      "weapon_class": "engineer",
+      "damage": 64,
+      "range": 4.1,
+      "knockback": 9.2,
+      "cooldown": 0.29,
+      "mana_cost": 6,
+      "glow": [
+        1.0,
+        0.88,
+        0.36
+      ],
+      "desc": "64 Sát thương Kỹ Sư (6 MP) — Ngàm hoàng kim tích điện cao áp đập bật lùi kẻ địch và nạp xung trực tiếp vào Tháp Pháo.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=30"
+    },
+    "wrench_prism_arc_key": {
+      "name": "Cờ Lê Hồ Quang Lăng Kính",
+      "kind": "engineer_wrench",
+      "weapon_class": "engineer",
+      "damage": 68,
+      "range": 4.3,
+      "knockback": 9.6,
+      "cooldown": 0.27,
+      "mana_cost": 7,
+      "glow": [
+        0.76,
+        0.48,
+        1.0
+      ],
+      "desc": "68 Sát thương Kỹ Sư (7 MP) — Cờ lê hai đầu nạm tinh thể tử anh phát sóng hồ quang mạnh mẽ khi vung đòn và ép xung Tháp Pháo.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=31"
+    },
+    "wrench_cyber_overdrive": {
+      "name": "Cờ Lê Ép Xung Siêu Dẫn Quang Học",
+      "kind": "engineer_wrench",
+      "weapon_class": "engineer",
+      "damage": 76,
+      "range": 4.5,
+      "knockback": 10.4,
+      "cooldown": 0.27,
+      "mana_cost": 8,
+      "glow": [
+        0.46,
+        1.0,
+        0.54
+      ],
+      "desc": "76 Sát thương Kỹ Sư (8 MP) — Dụng cụ siêu dẫn hạng nặng mang lõi lục bảo đập tan phòng tuyến và khuếch đại cực đại Tháp Pháo!",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=32"
+    },
+    "mine_arc_snare_orb": {
+      "name": "Mìn Bẫy Hồ Quang Điện Từ",
+      "kind": "engineer_mine",
+      "weapon_class": "engineer",
+      "damage": 50,
+      "range": 17.0,
+      "proj_speed": 18.0,
+      "knockback": 8.2,
+      "cooldown": 0.48,
+      "mana_cost": 8,
+      "proj_count": 2,
+      "kin_mode": "lingering_mine",
+      "glow": [
+        0.36,
+        0.96,
+        1.0
+      ],
+      "desc": "50 Sát thương Mìn Nổ (8 MP · 2 Quả) — Rải đôi cầu mìn 6 gai phát lưới hồ quang giật tung kẻ địch vừa chạm vùng cảm biến.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=33"
+    },
+    "mine_prism_flash_bomb": {
+      "name": "Mìn Chớp Quang Phổ Lăng Kính",
+      "kind": "engineer_mine",
+      "weapon_class": "engineer",
+      "damage": 55,
+      "range": 18.0,
+      "proj_speed": 19.0,
+      "knockback": 8.8,
+      "cooldown": 0.46,
+      "mana_cost": 9,
+      "proj_count": 2,
+      "kin_mode": "lingering_mine",
+      "glow": [
+        1.0,
+        0.52,
+        0.92
+      ],
+      "desc": "55 Sát thương Mìn Nổ (9 MP · 2 Quả) — Ném cặp mìn lăng kính 5 gai bùng nổ chớp sáng đa sắc quét sạch quái áp sát.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=34"
+    },
+    "mine_mag_pulse_cluster": {
+      "name": "Mìn Chùm Xung Điện Từ",
+      "kind": "engineer_mine",
+      "weapon_class": "engineer",
+      "damage": 58,
+      "range": 19.0,
+      "proj_speed": 20.0,
+      "knockback": 9.6,
+      "cooldown": 0.52,
+      "mana_cost": 11,
+      "proj_count": 3,
+      "kin_mode": "lingering_mine",
+      "glow": [
+        1.0,
+        0.86,
+        0.34
+      ],
+      "desc": "58 Sát thương Mìn Nổ (11 MP · 3 Quả) — Rải chùm 3 quả mìn 8 gai phóng sóng xung điện từ phong tỏa hoàn toàn đường tiến của Boss.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=35"
+    },
+    "mine_neon_overcharge_pod": {
+      "name": "Mìn Quá Tải Sợi Quang Neon",
+      "kind": "engineer_mine",
+      "weapon_class": "engineer",
+      "damage": 66,
+      "range": 20.0,
+      "proj_speed": 21.0,
+      "knockback": 10.2,
+      "cooldown": 0.5,
+      "mana_cost": 13,
+      "proj_count": 3,
+      "kin_mode": "lingering_mine",
+      "glow": [
+        0.48,
+        1.0,
+        0.44
+      ],
+      "desc": "66 Sát thương Mìn Nổ (13 MP · 3 Quả) — Ba khối cầu 7 gai nhồi sợi neon quá tải tạo vụ nổ quang điện diện rộng cực mạnh.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=36"
+    },
+    "mine_hyper_tesla_sea_mine": {
+      "name": "Thủy Lôi Bão Sét Lõi Từ",
+      "kind": "engineer_mine",
+      "weapon_class": "engineer",
+      "damage": 72,
+      "range": 21.0,
+      "proj_speed": 22.0,
+      "knockback": 11.4,
+      "cooldown": 0.5,
+      "mana_cost": 15,
+      "proj_count": 3,
+      "kin_mode": "lingering_mine",
+      "glow": [
+        1.0,
+        0.34,
+        0.46
+      ],
+      "desc": "72 Sát thương Mìn Nổ (15 MP · 3 Quả) — Bộ ba thủy lôi 10 gai bọc giáp đỏ rực kích nổ sóng điện từ rung chuyển mặt đất!",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=37"
+    },
+    "drill_voltaic_auger": {
+      "name": "Mũi Khoan Xoắn Cao Áp Tesla",
+      "kind": "pickaxe",
+      "weapon_class": "engineer",
+      "power": 105,
+      "mine_dps": 140.0,
+      "damage": 26,
+      "range": 3.5,
+      "knockback": 5.6,
+      "cooldown": 0.18,
+      "glow": [
+        0.36,
+        0.96,
+        1.0
+      ],
+      "desc": "Sức đào 105 (Tốc phá đá 140/giây) — Mũi khoan 4 rãnh truyền động tua-bin điện từ cắt xuyên đá cứng và mạch quặng sâu nhanh gọn.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=38"
+    },
+    "pickaxe_prism_cleaver": {
+      "name": "Cúp Quang Phổ Tách Mạch Đá",
+      "kind": "pickaxe",
+      "weapon_class": "engineer",
+      "power": 118,
+      "mine_dps": 158.0,
+      "damage": 30,
+      "range": 3.7,
+      "knockback": 6.2,
+      "cooldown": 0.19,
+      "glow": [
+        1.0,
+        0.44,
+        0.88
+      ],
+      "desc": "Sức đào 118 (Tốc phá đá 158/giây) — Lưỡi cúp đôi viền quang phổ neon bổ vỡ tinh thể cứng và địa tầng hầm ngục dễ dàng.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=39"
+    },
+    "drill_plasma_excavator": {
+      "name": "Máy Khoan Khai Quật Quang Nhiệt",
+      "kind": "pickaxe",
+      "weapon_class": "engineer",
+      "power": 134,
+      "mine_dps": 180.0,
+      "damage": 33,
+      "range": 3.8,
+      "knockback": 6.6,
+      "cooldown": 0.19,
+      "glow": [
+        0.46,
+        1.0,
+        0.54
+      ],
+      "desc": "Sức đào 134 (Tốc phá đá 180/giây) — Đầu khoan 6 rãnh nạp quang nhiệt lục bảo nghiền nát quặng hiếm cùng tường đá cổ đại.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=40"
+    },
+    "drill_prism_bore_cutter": {
+      "name": "Mũi Cắt Laser Lăng Kính Siêu Tốc",
+      "kind": "pickaxe",
+      "weapon_class": "engineer",
+      "power": 148,
+      "mine_dps": 202.0,
+      "damage": 36,
+      "range": 4.0,
+      "knockback": 7.0,
+      "cooldown": 0.2,
+      "glow": [
+        0.54,
+        0.98,
+        1.0
+      ],
+      "desc": "Sức đào 148 (Tốc phá đá 202/giây) — Mũi cắt 7 rãnh bạch kim hội tụ tia Laser lăng kính xẻ ngọt mọi tầng khoáng thạch cứng nhất!",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=41"
+    },
+    "sword_tesla_plasma_sabre": {
+      "name": "Quân Đao Hồ Quang Tesla",
+      "kind": "melee_wave",
+      "weapon_class": "melee",
+      "damage": 36,
+      "range": 3.6,
+      "proj_speed": 28.0,
+      "knockback": 7.8,
+      "cooldown": 0.32,
+      "proj_count": 1,
+      "kin_mode": "zigzag_bolt",
+      "glow": [
+        0.36,
+        0.96,
+        1.0
+      ],
+      "desc": "36 Sát thương Cận Chiến — Lưỡi cong dẫn điện cao áp chém nhanh và phóng luồng sóng sét ziczac xuyên mục tiêu.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=42"
+    },
+    "sword_voltaic_claymore": {
+      "name": "Đại Kiếm Lõi Từ Cao Áp",
+      "kind": "melee_wave",
+      "weapon_class": "melee",
+      "damage": 36,
+      "range": 4.0,
+      "proj_speed": 26.0,
+      "knockback": 10.4,
+      "cooldown": 0.4,
+      "proj_count": 2,
+      "spread_deg": 13.0,
+      "kin_mode": "straight",
+      "glow": [
+        1.0,
+        0.86,
+        0.34
+      ],
+      "desc": "36 Sát thương Cận Chiến (2 Sóng Kiếm) — Trọng kiếm bản rộng gắn chắn tay bánh răng từ trường quét đôi sóng kiếm vàng rực.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=43"
+    },
+    "sword_neon_cyber_katana": {
+      "name": "Thái Đao Quang Mạch Neon",
+      "kind": "melee_wave",
+      "weapon_class": "melee",
+      "damage": 38,
+      "range": 3.8,
+      "proj_speed": 31.0,
+      "knockback": 8.4,
+      "cooldown": 0.35,
+      "proj_count": 2,
+      "spread_deg": 10.0,
+      "kin_mode": "accel_lance",
+      "glow": [
+        1.0,
+        0.44,
+        0.88
+      ],
+      "desc": "38 Sát thương Cận Chiến (2 Tia Kiếm) — Lưỡi thái đao uốn ngược khảm mạch neon hồng chém xé gió, bắn song quang kiếm gia tốc!",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=44"
+    },
+    "sword_prism_edge_greatsword": {
+      "name": "Trọng Kiếm Lưỡi Lăng Kính",
+      "kind": "melee_wave",
+      "weapon_class": "melee",
+      "damage": 42,
+      "range": 4.2,
+      "proj_speed": 30.0,
+      "knockback": 10.8,
+      "cooldown": 0.36,
+      "proj_count": 2,
+      "spread_deg": 12.0,
+      "kin_mode": "sine_slither",
+      "glow": [
+        0.46,
+        0.98,
+        1.0
+      ],
+      "desc": "42 Sát thương Cận Chiến (2 Sóng Lăng Kính) — Đại kiếm bạch kim mài lưỡi tinh thể quang phổ phóng cặp sóng năng lượng uốn lượn xé giáp Boss!",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=45"
+    },
+    "bow_tesla_compound_arc": {
+      "name": "Cung Ròng Rọc Hồ Quang Tesla",
+      "kind": "ranger",
+      "weapon_class": "ranger",
+      "damage": 38,
+      "range": 22.0,
+      "proj_speed": 31.0,
+      "knockback": 5.4,
+      "cooldown": 0.32,
+      "proj_count": 2,
+      "spread_deg": 8.0,
+      "crit_bonus": 0.12,
+      "kin_mode": "zigzag_bolt",
+      "glow": [
+        0.36,
+        0.96,
+        1.0
+      ],
+      "desc": "38 Sát thương Xạ Thủ (2 Tên · +12% Chí mạng) — Ròng rọc từ trường tăng lực căng dây bắn đôi mũi tên sét xuyên thấu tầm 22m.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=46"
+    },
+    "crossbow_neon_repeater": {
+      "name": "Nỏ Liên Thanh Sợi Quang Neon",
+      "kind": "ranger",
+      "weapon_class": "ranger",
+      "damage": 42,
+      "range": 23.0,
+      "proj_speed": 34.0,
+      "knockback": 6.0,
+      "cooldown": 0.3,
+      "proj_count": 2,
+      "spread_deg": 7.0,
+      "crit_bonus": 0.14,
+      "kin_mode": "accel_lance",
+      "glow": [
+        1.0,
+        0.44,
+        0.88
+      ],
+      "desc": "42 Sát thương Xạ Thủ (2 Tiễn · +14% Chí mạng) — Nỏ tự nạp dây quang neon phóng cặp mũi tên gia tốc tốc độ cực cao.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=47"
+    },
+    "carbine_prism_photon": {
+      "name": "Súng Trường Quang Tử Lăng Kính",
+      "kind": "ranger",
+      "weapon_class": "ranger",
+      "damage": 36,
+      "range": 25.0,
+      "proj_speed": 38.0,
+      "knockback": 6.2,
+      "cooldown": 0.32,
+      "proj_count": 3,
+      "spread_deg": 9.0,
+      "crit_bonus": 0.16,
+      "kin_mode": "straight",
+      "glow": [
+        0.38,
+        0.94,
+        1.0
+      ],
+      "desc": "36 Sát thương Xạ Thủ (3 Tia Quang · +16% Chí mạng) — Súng trường ngắm tinh quang khảm vàng kim xả loạt ba tia quang tử chuẩn xác.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=48"
+    },
+    "bow_prism_spectrum_compound": {
+      "name": "Thần Cung Ròng Rọc Đa Sắc",
+      "kind": "ranger",
+      "weapon_class": "ranger",
+      "damage": 40,
+      "range": 27.0,
+      "proj_speed": 39.0,
+      "knockback": 6.6,
+      "cooldown": 0.33,
+      "proj_count": 3,
+      "spread_deg": 10.0,
+      "crit_bonus": 0.18,
+      "kin_mode": "accel_lance",
+      "glow": [
+        0.54,
+        0.96,
+        1.0
+      ],
+      "desc": "40 Sát thương Xạ Thủ (3 Tên · +18% Chí mạng) — Bộ ròng rọc hoàng kim nén luồng ánh sáng tách thành ba mũi tiễn lăng kính siêu tốc!",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=49"
+    },
+    "tome_electromagnetic_codex": {
+      "name": "Cổ Thư Mạch Điện Từ",
+      "kind": "mage",
+      "weapon_class": "mage",
+      "damage": 42,
+      "range": 21.0,
+      "proj_speed": 26.0,
+      "knockback": 5.6,
+      "cooldown": 0.34,
+      "mana_cost": 10,
+      "proj_count": 2,
+      "spread_deg": 12.0,
+      "kin_mode": "homing",
+      "glow": [
+        0.38,
+        0.88,
+        1.0
+      ],
+      "desc": "42 Sát thương Phép (10 MP · 2 Cầu Truy Kích) — Khắc họa nguyên lý điện từ cổ đại phóng đôi cầu sét tự tìm mục tiêu.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=50"
+    },
+    "staff_prism_condenser": {
+      "name": "Trượng Tụ Quang Lăng Kính",
+      "kind": "mage",
+      "weapon_class": "mage",
+      "damage": 34,
+      "range": 23.0,
+      "proj_speed": 29.0,
+      "knockback": 6.0,
+      "cooldown": 0.36,
+      "mana_cost": 12,
+      "proj_count": 3,
+      "spread_deg": 13.0,
+      "kin_mode": "zigzag_bolt",
+      "glow": [
+        1.0,
+        0.46,
+        0.9
+      ],
+      "desc": "34 Sát thương Phép (12 MP · 3 Tia) — Đỉnh trượng song trụ tụ điện tử anh phóng chùm ba tia hồ quang sắc lẹm tầm 23m.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=51"
+    },
+    "staff_neon_prism_astrolabe": {
+      "name": "Quyền Trượng Tinh Bàn Quang Phổ",
+      "kind": "mage",
+      "weapon_class": "mage",
+      "damage": 43,
+      "range": 25.0,
+      "proj_speed": 31.0,
+      "knockback": 6.8,
+      "cooldown": 0.36,
+      "mana_cost": 15,
+      "proj_count": 3,
+      "spread_deg": 11.0,
+      "kin_mode": "sine_slither",
+      "glow": [
+        0.46,
+        0.98,
+        1.0
+      ],
+      "desc": "43 Sát thương Phép (15 MP · 3 Tia) — Tinh bàn bạch kim xoay chuyển hội tụ ba luồng sóng ánh sáng xuyên thủng mọi lớp giáp!",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=52"
+    },
+    "whip_voltaic_arc_lash": {
+      "name": "Roi Sét Hồ Quang Cao Áp",
+      "kind": "summoner_whip",
+      "weapon_class": "summoner",
+      "damage": 38,
+      "range": 5.2,
+      "proj_speed": 28.0,
+      "knockback": 6.0,
+      "cooldown": 0.32,
+      "glow": [
+        0.36,
+        0.96,
+        1.0
+      ],
+      "desc": "38 Sát thương Triệu Hồi — Quất đôi nhánh dây hồ quang vàng lam khắc Ấn Tập Trung (+20% sát thương Triệu Hồi 5 giây) và bắn tia dẫn đường.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=53"
+    },
+    "whip_neon_prism_tendril": {
+      "name": "Roi Quang Sợi Lăng Kính Neon",
+      "kind": "summoner_whip",
+      "weapon_class": "summoner",
+      "damage": 48,
+      "range": 5.6,
+      "proj_speed": 31.0,
+      "knockback": 6.8,
+      "cooldown": 0.3,
+      "glow": [
+        1.0,
+        0.44,
+        0.88
+      ],
+      "desc": "48 Sát thương Triệu Hồi — Dây quang sợi hồng bạc siêu bền quất phạm vi rộng 5.6m, điều hướng toàn bộ đàn ong và drone dồn hỏa lực vào Boss!",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=54"
+    },
+    "staff_cyber_hornet_swarm": {
+      "name": "Gậy Triệu Hồi Ong Điện Tử Neon",
+      "kind": "summoner_bee",
+      "weapon_class": "summoner",
+      "damage": 48,
+      "range": 22.0,
+      "proj_speed": 29.0,
+      "knockback": 5.2,
+      "cooldown": 0.21,
+      "mana_cost": 12,
+      "max_summons": 6,
+      "glow": [
+        0.54,
+        1.0,
+        0.36
+      ],
+      "desc": "48 Sát thương Triệu Hồi (12 MP · Tối đa 6 Ong) — Triệu hồi đàn ong bắp cày quang điện neon bay bám sát và châm chích liên tục!",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=55"
+    },
+    "dagger_neon_cyber_fang": {
+      "name": "Đoản Kiếm Nanh Điện Tử Neon",
+      "kind": "rogue",
+      "weapon_class": "rogue",
+      "damage": 36,
+      "range": 19.0,
+      "proj_speed": 34.0,
+      "knockback": 5.0,
+      "cooldown": 0.27,
+      "proj_count": 2,
+      "spread_deg": 8.0,
+      "crit_bonus": 0.16,
+      "kin_mode": "straight",
+      "glow": [
+        0.36,
+        0.96,
+        1.0
+      ],
+      "desc": "36 Sát thương Sát Thủ (2 Phi Đao · +16% Chí mạng) — Cặp chủy thủ nanh điện phóng tốc độ cao, kích hoạt Đòn Ẩn Thân nhân đôi sát thương.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=56"
+    },
+    "chakram_prism_serrated": {
+      "name": "Luân Đao Răng Cưa Lăng Kính",
+      "kind": "rogue",
+      "weapon_class": "rogue",
+      "damage": 42,
+      "range": 21.0,
+      "proj_speed": 32.0,
+      "knockback": 6.2,
+      "cooldown": 0.28,
+      "proj_count": 2,
+      "spread_deg": 11.0,
+      "crit_bonus": 0.18,
+      "kin_mode": "boomerang",
+      "glow": [
+        1.0,
+        0.44,
+        0.88
+      ],
+      "desc": "42 Sát thương Sát Thủ (2 Luân Đao · +18% Chí mạng) — Vành răng cưa lăng kính xoáy boomerang chém xuyên qua hàng ngũ địch cả lượt đi lẫn về.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=57"
+    },
+    "dagger_prism_tri_stiletto": {
+      "name": "Tam Chủy Thủ Quang Phổ Siêu Tốc",
+      "kind": "rogue",
+      "weapon_class": "rogue",
+      "damage": 42,
+      "range": 22.0,
+      "proj_speed": 37.0,
+      "knockback": 5.8,
+      "cooldown": 0.28,
+      "proj_count": 3,
+      "spread_deg": 9.0,
+      "crit_bonus": 0.22,
+      "kin_mode": "zigzag_bolt",
+      "glow": [
+        0.46,
+        1.0,
+        0.54
+      ],
+      "desc": "42 Sát thương Sát Thủ (3 Phi Đao · +22% Chí mạng) — Bộ ba chủy thủ quang phổ phóng đường sét ziczac đánh úp chí mạng cực nhanh!",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=58"
+    },
+    "hammer_tesla_thunder_maul": {
+      "name": "Lôi Chùy Điện Từ Tesla",
+      "kind": "paladin",
+      "weapon_class": "paladin",
+      "damage": 42,
+      "range": 16.0,
+      "proj_speed": 25.0,
+      "knockback": 10.6,
+      "cooldown": 0.38,
+      "mana_cost": 8,
+      "glow": [
+        0.38,
+        0.88,
+        1.0
+      ],
+      "desc": "42 Sát thương Thánh Kỵ Sĩ (8 MP) — Đầu búa từ trường giáng sấm mở Vòng Thánh Địa hồi máu và bắn mũi quang thương xuyên địch.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=59"
+    },
+    "lance_prism_shock_spear": {
+      "name": "Quang Thương Xung Kích Lăng Kính",
+      "kind": "paladin",
+      "weapon_class": "paladin",
+      "damage": 46,
+      "range": 4.8,
+      "proj_speed": 29.0,
+      "knockback": 11.4,
+      "cooldown": 0.37,
+      "mana_cost": 10,
+      "glow": [
+        1.0,
+        0.46,
+        0.9
+      ],
+      "desc": "46 Sát thương Thánh Kỵ Sĩ (10 MP) — Mũi thương lăng kính bạch kim đâm xung kích hất văng kẻ địch và trải Thánh Địa quang minh.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=60"
+    },
+    "hammer_prism_arc_judgement": {
+      "name": "Thánh Chùy Phán Quyết Hồ Quang",
+      "kind": "paladin",
+      "weapon_class": "paladin",
+      "damage": 56,
+      "range": 18.0,
+      "proj_speed": 28.0,
+      "knockback": 12.2,
+      "cooldown": 0.36,
+      "mana_cost": 12,
+      "glow": [
+        1.0,
+        0.88,
+        0.36
+      ],
+      "desc": "56 Sát thương Thánh Kỵ Sĩ (12 MP) — Đại chùy hoàng kim bọc cuộn siêu dẫn giáng đòn phán quyết và triệu hồi Thánh Địa bảo hộ!",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=61"
+    },
+    "lute_electric_synth": {
+      "name": "Đàn Độc Huyền Tổng Hợp Điện Tử",
+      "kind": "bard",
+      "weapon_class": "bard",
+      "damage": 40,
+      "range": 20.0,
+      "proj_speed": 25.0,
+      "knockback": 5.4,
+      "cooldown": 0.31,
+      "mana_cost": 8,
+      "proj_count": 2,
+      "spread_deg": 11.0,
+      "glow": [
+        1.0,
+        0.48,
+        0.88
+      ],
+      "desc": "40 Sát thương Nhạc Sư (8 MP · 2 Nốt) — Bộ khuếch đại sóng điện tử ngân vang hai nốt nhạc xuyên giáp và luân chuyển 3 hào quang cổ vũ.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=62"
+    },
+    "harp_prism_laser_chord": {
+      "name": "Đàn Hạc Dây Laser Lăng Kính",
+      "kind": "bard",
+      "weapon_class": "bard",
+      "damage": 42,
+      "range": 22.0,
+      "proj_speed": 27.0,
+      "knockback": 6.2,
+      "cooldown": 0.36,
+      "mana_cost": 11,
+      "proj_count": 3,
+      "spread_deg": 13.0,
+      "glow": [
+        0.46,
+        0.98,
+        1.0
+      ],
+      "desc": "42 Sát thương Nhạc Sư (11 MP · 3 Nốt) — Khung đàn tử anh căng dây Laser tinh khiết tấu khúc giao hưởng đa sắc buff toàn đội!",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=63"
+    },
+    "flask_voltaic_electrolyte": {
+      "name": "Bình Điện Giải Cao Áp Nổ Lan",
+      "kind": "alchemist",
+      "weapon_class": "alchemist",
+      "damage": 42,
+      "range": 18.0,
+      "proj_speed": 21.0,
+      "knockback": 6.6,
+      "cooldown": 0.32,
+      "proj_count": 2,
+      "glow": [
+        0.36,
+        0.96,
+        1.0
+      ],
+      "desc": "42 Sát thương Giả Kim (2 Bình) — Bình lồng hợp kim chứa dung dịch điện giải nảy bật hai lần phóng tia phóng điện thiêu đốt diện rộng.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=64"
+    },
+    "flask_prism_plasma_alembic": {
+      "name": "Bình Chưng Cất Quang Huyết Lăng Kính",
+      "kind": "alchemist",
+      "weapon_class": "alchemist",
+      "damage": 46,
+      "range": 19.0,
+      "proj_speed": 22.5,
+      "knockback": 7.4,
+      "cooldown": 0.34,
+      "proj_count": 3,
+      "glow": [
+        0.48,
+        1.0,
+        0.42
+      ],
+      "desc": "46 Sát thương Giả Kim (3 Bình) — Bộ ba bình chưng cất hình thoi tích tụ dung dịch quang huyết nổ nảy dây chuyền phá hủy giáp cơ giới!",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=65"
+    },
+    "scythe_neon_cyber_mantis": {
+      "name": "Lưỡi Hái Bọ Ngựa Quang Mạch",
+      "kind": "reaper",
+      "weapon_class": "reaper",
+      "damage": 44,
+      "range": 4.4,
+      "proj_speed": 25.0,
+      "knockback": 8.6,
+      "cooldown": 0.36,
+      "glow": [
+        0.34,
+        0.98,
+        1.0
+      ],
+      "desc": "44 Sát thương Tử Thần — Lưỡi liềm kép bọ ngựa mạ vàng kim viền lam quang quét vòng 360 độ và phóng lưỡi hái hồ quang boomerang trở về tay.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=66"
+    },
+    "scythe_prism_arc_harvester": {
+      "name": "Tử Liêm Hồ Quang Lăng Kính",
+      "kind": "reaper",
+      "weapon_class": "reaper",
+      "damage": 55,
+      "range": 4.6,
+      "proj_speed": 27.0,
+      "knockback": 9.4,
+      "cooldown": 0.35,
+      "glow": [
+        1.0,
+        0.44,
+        0.9
+      ],
+      "desc": "55 Sát thương Tử Thần — Đại liêm hồng neon viền bạc sáng loáng gặt linh hồn xung quanh và ném vầng trăng quang phổ hồi chuyển!",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=67"
+    },
+    "orb_tachyon_prism_astrolabe": {
+      "name": "Tinh Bàn Lăng Kính Siêu Quang",
+      "kind": "chronomancer",
+      "weapon_class": "chronomancer",
+      "damage": 44,
+      "range": 21.0,
+      "proj_speed": 27.0,
+      "knockback": 6.2,
+      "cooldown": 0.32,
+      "mana_cost": 10,
+      "proj_count": 2,
+      "spread_deg": 10.0,
+      "glow": [
+        0.38,
+        0.96,
+        1.0
+      ],
+      "desc": "44 Sát thương Thời Không (10 MP · 2 Tia Truy Kích) — Tinh bàn lăng kính làm chậm kẻ địch diện rộng 3 giây và rút ngắn hồi chiêu Lướt.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=68"
+    },
+    "orb_neon_quantum_astrolabe": {
+      "name": "Thiên Cầu Lượng Tử Đa Sắc",
+      "kind": "chronomancer",
+      "weapon_class": "chronomancer",
+      "damage": 50,
+      "range": 23.0,
+      "proj_speed": 30.0,
+      "knockback": 7.2,
+      "cooldown": 0.34,
+      "mana_cost": 13,
+      "proj_count": 3,
+      "spread_deg": 12.0,
+      "glow": [
+        1.0,
+        0.5,
+        0.94
+      ],
+      "desc": "50 Sát thương Thời Không (13 MP · 3 Tia Truy Kích) — Vòng con quay lượng tử tử anh bẻ cong thời gian và phóng 3 lưỡi quang truy sát Boss!",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=69"
+    },
+    "helm_engineer_tesla": {
+      "name": "Mũ Kính Hồ Quang Tesla",
+      "kind": "armor",
+      "slot": "head",
+      "armor_set": "engineer_tesla",
+      "glow": [
+        0.34,
+        0.94,
+        1.0
+      ],
+      "desc": "+22 HP, +15 MP, +5 Giáp, +5% Tốc đánh · Mũ kính lọc tia hồ quang cao áp (Trọn bộ: +16% Sát thương, +1 Ô Tháp Pháo & +12% Tốc đánh).",
+      "bonus_hp": 22,
+      "bonus_mana": 15,
+      "defense": 5,
+      "haste_bonus": 0.05,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=70"
+    },
+    "chest_engineer_tesla": {
+      "name": "Khung Giáp Cuộn Hồ Quang Tesla",
+      "kind": "armor",
+      "slot": "body",
+      "armor_set": "engineer_tesla",
+      "glow": [
+        0.34,
+        0.94,
+        1.0
+      ],
+      "desc": "+34 HP, +25 MP, +7 Giáp, +7% Sát thương · Khung giáp tích hợp cuộn cảm phát điện Tesla (Trọn bộ: +16% Sát thương & +1 Ô Tháp Pháo).",
+      "bonus_hp": 34,
+      "bonus_mana": 25,
+      "defense": 7,
+      "dmg_bonus": 0.07,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=71"
+    },
+    "greaves_engineer_tesla": {
+      "name": "Giáp Chân Khớp Hồ Quang Tesla",
+      "kind": "armor",
+      "slot": "legs",
+      "armor_set": "engineer_tesla",
+      "glow": [
+        0.34,
+        0.94,
+        1.0
+      ],
+      "desc": "+18 HP, +4 Giáp, +10% Tốc chạy, +4% Tốc đánh · Giáp chân cách điện gắn trục truyền động từ tính (Trọn bộ: +16% Sát thương & +4.0 MP/s).",
+      "bonus_hp": 18,
+      "defense": 4,
+      "move_bonus": 0.1,
+      "haste_bonus": 0.04,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=72"
+    },
+    "helm_engineer_prism": {
+      "name": "Vương Miện Quang Học Lăng Kính",
+      "kind": "armor",
+      "slot": "head",
+      "armor_set": "engineer_prism",
+      "glow": [
+        1.0,
+        0.48,
+        0.96
+      ],
+      "desc": "+24 HP, +20 MP, +5 Giáp, +6% Chí mạng · Vương miện tinh thể hội tụ chùm tia quang học (Trọn bộ: +18% Sát thương, +1 Ô Tháp Pháo & +10% Chí mạng).",
+      "bonus_hp": 24,
+      "bonus_mana": 20,
+      "defense": 5,
+      "crit_bonus": 0.06,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=73"
+    },
+    "chest_engineer_prism": {
+      "name": "Áo Giáp Khúc Xạ Lăng Kính",
+      "kind": "armor",
+      "slot": "body",
+      "armor_set": "engineer_prism",
+      "glow": [
+        1.0,
+        0.48,
+        0.96
+      ],
+      "desc": "+36 HP, +30 MP, +8 Giáp, +8% Sát thương, +5% Chí mạng · Giáp choàng phủ lớp kính phản xạ đa sắc (Trọn bộ: +18% Sát thương & +1 Ô Tháp Pháo).",
+      "bonus_hp": 36,
+      "bonus_mana": 30,
+      "defense": 8,
+      "dmg_bonus": 0.08,
+      "crit_bonus": 0.05,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=74"
+    },
+    "greaves_engineer_prism": {
+      "name": "Ủng Giáp Khúc Xạ Lăng Kính",
+      "kind": "armor",
+      "slot": "legs",
+      "armor_set": "engineer_prism",
+      "glow": [
+        1.0,
+        0.48,
+        0.96
+      ],
+      "desc": "+20 HP, +5 Giáp, +12% Tốc chạy, +4% Chí mạng · Ủng cánh quang học lướt nhẹ như tia sáng (Trọn bộ: +18% Sát thương & +10% Tốc đánh).",
+      "bonus_hp": 20,
+      "defense": 5,
+      "move_bonus": 0.12,
+      "crit_bonus": 0.04,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=75"
+    },
+    "helm_engineer_voltaic": {
+      "name": "Mũ Kính Siêu Tụ Voltaic",
+      "kind": "armor",
+      "slot": "head",
+      "armor_set": "engineer_voltaic",
+      "glow": [
+        0.36,
+        0.96,
+        1.0
+      ],
+      "desc": "+28 HP, +25 MP, +6 Giáp, +6% Tốc đánh, -6% Hao Mana · Mũ kính mạ vàng gắn bộ tích điện cao thế (Trọn bộ: +21% Sát thương & +2 Ô Tháp Pháo).",
+      "bonus_hp": 28,
+      "bonus_mana": 25,
+      "defense": 6,
+      "haste_bonus": 0.06,
+      "mana_discount": 0.06,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=76"
+    },
+    "chest_engineer_voltaic": {
+      "name": "Lò Giáp Siêu Tụ Voltaic",
+      "kind": "armor",
+      "slot": "body",
+      "armor_set": "engineer_voltaic",
+      "glow": [
+        0.36,
+        0.96,
+        1.0
+      ],
+      "desc": "+42 HP, +35 MP, +9 Giáp, +9% Sát thương, +5% Tốc đánh · Thân giáp đôi ống xả siêu tụ điện áp (Trọn bộ: +21% Sát thương & +2 Ô Tháp Pháo).",
+      "bonus_hp": 42,
+      "bonus_mana": 35,
+      "defense": 9,
+      "dmg_bonus": 0.09,
+      "haste_bonus": 0.05,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=77"
+    },
+    "greaves_engineer_voltaic": {
+      "name": "Chân Khung Pít-Tông Voltaic",
+      "kind": "armor",
+      "slot": "legs",
+      "armor_set": "engineer_voltaic",
+      "glow": [
+        0.36,
+        0.96,
+        1.0
+      ],
+      "desc": "+24 HP, +6 Giáp, +12% Tốc chạy, +5% Tốc đánh · Giáp chân Pít-Tông phóng điện tăng tốc độ (Trọn bộ: +21% Sát thương & +6.0 MP/s).",
+      "bonus_hp": 24,
+      "defense": 6,
+      "move_bonus": 0.12,
+      "haste_bonus": 0.05,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=78"
+    },
+    "helm_engineer_cyber": {
+      "name": "Mũ Hộ Đầu Điện Từ Neon-Cyber",
+      "kind": "armor",
+      "slot": "head",
+      "armor_set": "engineer_cyber",
+      "glow": [
+        1.0,
+        0.4,
+        0.94
+      ],
+      "desc": "+34 HP, +30 MP, +7 Giáp, +7% Chí mạng, +5% Tốc đánh · Mũ chiến thuật tích hợp Ra-Đa điện từ (Trọn bộ: +24% Sát thương, +2 Ô Tháp Pháo & Giảm 7% Sát thương nhận).",
+      "bonus_hp": 34,
+      "bonus_mana": 30,
+      "defense": 7,
+      "crit_bonus": 0.07,
+      "haste_bonus": 0.05,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=79"
+    },
+    "chest_engineer_cyber": {
+      "name": "Ngoại Khung Lõi Điện Từ Cyber",
+      "kind": "armor",
+      "slot": "body",
+      "armor_set": "engineer_cyber",
+      "glow": [
+        1.0,
+        0.4,
+        0.94
+      ],
+      "desc": "+50 HP, +40 MP, +10 Giáp, +10% Sát thương, +5% Chí mạng · Ngoại khung hợp kim bạc khảm lõi Neon (Trọn bộ: +24% Sát thương & +2 Ô Tháp Pháo).",
+      "bonus_hp": 50,
+      "bonus_mana": 40,
+      "defense": 10,
+      "dmg_bonus": 0.1,
+      "crit_bonus": 0.05,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=80"
+    },
+    "greaves_engineer_cyber": {
+      "name": "Giáp Chân Ngoại Khung Cyber",
+      "kind": "armor",
+      "slot": "legs",
+      "armor_set": "engineer_cyber",
+      "glow": [
+        1.0,
+        0.4,
+        0.94
+      ],
+      "desc": "+28 HP, +6 Giáp, +14% Tốc chạy, +6% Tốc đánh · Giáp chân bọc thép tấm gắn bộ đẩy từ trường (Trọn bộ: +24% Sát thương & +15% Tốc đánh).",
+      "bonus_hp": 28,
+      "defense": 6,
+      "move_bonus": 0.14,
+      "haste_bonus": 0.06,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=81"
+    },
+    "helm_voltaic_striker": {
+      "name": "Mũ Sừng Xung Điện Voltaic",
+      "kind": "armor",
+      "slot": "head",
+      "armor_set": "voltaic_striker",
+      "glow": [
+        1.0,
+        0.88,
+        0.36
+      ],
+      "desc": "+30 HP, +6 Giáp, +5% Sát thương, +4% Tốc đánh · Mũ sừng tích sét cho Chiến Binh xung kích (Trọn bộ: +16% Sát thương Cận Chiến & +3 HP Hút máu).",
+      "bonus_hp": 30,
+      "defense": 6,
+      "dmg_bonus": 0.05,
+      "haste_bonus": 0.04,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=82"
+    },
+    "chest_voltaic_striker": {
+      "name": "Chiến Giáp Lôi Kích Voltaic",
+      "kind": "armor",
+      "slot": "body",
+      "armor_set": "voltaic_striker",
+      "glow": [
+        1.0,
+        0.88,
+        0.36
+      ],
+      "desc": "+46 HP, +8 Giáp, +8% Sát thương, +1 HP Hút máu · Chiến giáp tấm dày dẫn điện cực mạnh (Trọn bộ: +16% Sát thương & +3 HP Hút máu).",
+      "bonus_hp": 46,
+      "defense": 8,
+      "dmg_bonus": 0.08,
+      "lifesteal": 1,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=83"
+    },
+    "greaves_voltaic_striker": {
+      "name": "Ủng Giáp Xung Kích Voltaic",
+      "kind": "armor",
+      "slot": "legs",
+      "armor_set": "voltaic_striker",
+      "glow": [
+        1.0,
+        0.88,
+        0.36
+      ],
+      "desc": "+24 HP, +6 Giáp, +11% Tốc chạy, +4% Sát thương · Ủng giáp truyền lực lôi điện khi áp sát (Trọn bộ: +16% Sát thương & +10% Tốc đánh).",
+      "bonus_hp": 24,
+      "defense": 6,
+      "move_bonus": 0.11,
+      "dmg_bonus": 0.04,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=84"
+    },
+    "helm_prism_sniper": {
+      "name": "Mũ Trùm Ống Ngắm Lăng Kính",
+      "kind": "armor",
+      "slot": "head",
+      "armor_set": "prism_sniper",
+      "glow": [
+        0.52,
+        1.0,
+        0.44
+      ],
+      "desc": "+22 HP, +5 Giáp, +8% Chí mạng, +5% Sát thương · Mũ trùm quang học khóa mục tiêu siêu chuẩn (Trọn bộ: +18% Sát thương Tầm Xa & +14% Chí mạng).",
+      "bonus_hp": 22,
+      "defense": 5,
+      "crit_bonus": 0.08,
+      "dmg_bonus": 0.05,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=85"
+    },
+    "chest_prism_sniper": {
+      "name": "Áo Choàng Quang Ảnh Xạ Thủ",
+      "kind": "armor",
+      "slot": "body",
+      "armor_set": "prism_sniper",
+      "glow": [
+        0.52,
+        1.0,
+        0.44
+      ],
+      "desc": "+34 HP, +7 Giáp, +8% Sát thương, +6% Chí mạng · Áo choàng tán sắc ánh sáng hỗ trợ bắn tỉa (Trọn bộ: +18% Sát thương & +13% Tốc chạy).",
+      "bonus_hp": 34,
+      "defense": 7,
+      "dmg_bonus": 0.08,
+      "crit_bonus": 0.06,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=86"
+    },
+    "greaves_prism_sniper": {
+      "name": "Ủng Khúc Xạ Tầm Xa",
+      "kind": "armor",
+      "slot": "legs",
+      "armor_set": "prism_sniper",
+      "glow": [
+        0.52,
+        1.0,
+        0.44
+      ],
+      "desc": "+20 HP, +5 Giáp, +15% Tốc chạy, +5% Chí mạng · Ủng cánh gió quang học giữ thăng bằng cực tốt (Trọn bộ: +18% Sát thương & +14% Chí mạng).",
+      "bonus_hp": 20,
+      "defense": 5,
+      "move_bonus": 0.15,
+      "crit_bonus": 0.05,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=87"
+    },
+    "helm_arc_conductor": {
+      "name": "Vương Miện Dẫn Điện Hồ Quang",
+      "kind": "armor",
+      "slot": "head",
+      "armor_set": "arc_conductor",
+      "glow": [
+        0.34,
+        0.78,
+        1.0
+      ],
+      "desc": "+24 HP, +50 MP, +6 Giáp, -8% Hao Mana · Vương miện tụ điện khuếch tán ma lực xanh lam (Trọn bộ: +22% Sát thương Phép & +11.0 MP/s).",
+      "bonus_hp": 24,
+      "bonus_mana": 50,
+      "defense": 6,
+      "mana_discount": 0.08,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=88"
+    },
+    "chest_arc_conductor": {
+      "name": "Pháp Bào Tụ Điện Hồ Quang",
+      "kind": "armor",
+      "slot": "body",
+      "armor_set": "arc_conductor",
+      "glow": [
+        0.34,
+        0.78,
+        1.0
+      ],
+      "desc": "+38 HP, +70 MP, +9 Giáp, +10% Sát thương, +5.0 MP/s · Pháp bào đan mạch bạc dẫn dòng ma pháp (Trọn bộ: +22% Sát thương & -17% Hao Mana).",
+      "bonus_hp": 38,
+      "bonus_mana": 70,
+      "defense": 9,
+      "dmg_bonus": 0.1,
+      "mp_regen": 5.0,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=89"
+    },
+    "greaves_arc_conductor": {
+      "name": "Giáp Chân Truyền Dẫn Hồ Quang",
+      "kind": "armor",
+      "slot": "legs",
+      "armor_set": "arc_conductor",
+      "glow": [
+        0.34,
+        0.78,
+        1.0
+      ],
+      "desc": "+22 HP, +40 MP, +6 Giáp, +12% Tốc chạy, -6% Hao Mana · Giáp chân hồi lưu ma lực liên tục (Trọn bộ: +22% Sát thương & +11.0 MP/s).",
+      "bonus_hp": 22,
+      "bonus_mana": 40,
+      "defense": 6,
+      "move_bonus": 0.12,
+      "mana_discount": 0.06,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=90"
+    },
+    "helm_cyber_swarm": {
+      "name": "Mũ Ăng-Ten Bầy Ong Cyber",
+      "kind": "armor",
+      "slot": "head",
+      "armor_set": "cyber_swarm",
+      "glow": [
+        0.48,
+        0.98,
+        0.44
+      ],
+      "desc": "+24 HP, +40 MP, +6 Giáp, +1 Ô Linh Thú, +7% Sát thương · Mũ sừng Ăng-Ten điều phối bầy linh thú mạng (Trọn bộ: +22% Sát thương, +2 Ô Linh Thú & +1 Ô Tháp Pháo).",
+      "bonus_hp": 24,
+      "bonus_mana": 40,
+      "defense": 6,
+      "summon_slots": 1,
+      "dmg_bonus": 0.07,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=91"
+    },
+    "chest_cyber_swarm": {
+      "name": "Giáp Tổ Ong Mạng Điện Từ",
+      "kind": "armor",
+      "slot": "body",
+      "armor_set": "cyber_swarm",
+      "glow": [
+        0.48,
+        0.98,
+        0.44
+      ],
+      "desc": "+36 HP, +55 MP, +8 Giáp, +2 Ô Linh Thú, +10% Sát thương · Giáp lõi tụ sóng chỉ huy bầy cơ thú (Trọn bộ: +2 Ô Linh Thú & +9.0 MP/s).",
+      "bonus_hp": 36,
+      "bonus_mana": 55,
+      "defense": 8,
+      "summon_slots": 2,
+      "dmg_bonus": 0.1,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=92"
+    },
+    "greaves_cyber_swarm": {
+      "name": "Ủng Chỉ Huy Bầy Ong Cyber",
+      "kind": "armor",
+      "slot": "legs",
+      "armor_set": "cyber_swarm",
+      "glow": [
+        0.48,
+        0.98,
+        0.44
+      ],
+      "desc": "+20 HP, +35 MP, +6 Giáp, +1 Ô Linh Thú, +11% Tốc chạy · Ủng trợ lực phát xung dẫn đường bầy đàn (Trọn bộ: +22% Sát thương & +2 Ô Linh Thú).",
+      "bonus_hp": 20,
+      "bonus_mana": 35,
+      "defense": 6,
+      "summon_slots": 1,
+      "move_bonus": 0.11,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=93"
+    },
+    "helm_neon_mantis_rogue": {
+      "name": "Mũ Trùm Bọ Ngựa Quang Neon",
+      "kind": "armor",
+      "slot": "head",
+      "armor_set": "neon_mantis_rogue",
+      "glow": [
+        0.54,
+        1.0,
+        0.36
+      ],
+      "desc": "+22 HP, +5 Giáp, +8% Chí mạng, -10% Hồi lướt · Mũ trùm quang phổ Neon cắt xé bóng đêm (Trọn bộ: +19% Sát thương Ám Sát & +14% Chí mạng).",
+      "bonus_hp": 22,
+      "defense": 5,
+      "crit_bonus": 0.08,
+      "dash_cdr": 0.1,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=94"
+    },
+    "chest_neon_mantis_rogue": {
+      "name": "Giáp Lưỡi Hái Bọ Ngựa Neon",
+      "kind": "armor",
+      "slot": "body",
+      "armor_set": "neon_mantis_rogue",
+      "glow": [
+        1.0,
+        0.42,
+        0.92
+      ],
+      "desc": "+34 HP, +7 Giáp, +8% Sát thương, +7% Chí mạng · Chiến giáp siêu nhẹ viền sắc tím Neon (Trọn bộ: +19% Sát thương, +15% Tốc chạy & +12% Tốc đánh).",
+      "bonus_hp": 34,
+      "defense": 7,
+      "dmg_bonus": 0.08,
+      "crit_bonus": 0.07,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=95"
+    },
+    "greaves_neon_mantis_rogue": {
+      "name": "Ủng Lướt Bóng Bọ Ngựa Neon",
+      "kind": "armor",
+      "slot": "legs",
+      "armor_set": "neon_mantis_rogue",
+      "glow": [
+        1.0,
+        0.42,
+        0.92
+      ],
+      "desc": "+20 HP, +5 Giáp, +16% Tốc chạy, -13% Hồi lướt · Ủng phản lực quang ảnh nhảy vọt tức thì (Trọn bộ: +19% Sát thương & +14% Chí mạng).",
+      "bonus_hp": 20,
+      "defense": 5,
+      "move_bonus": 0.16,
+      "dash_cdr": 0.13,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=96"
+    },
+    "helm_mag_aegis_paladin": {
+      "name": "Mũ Chiến Giáp Từ Trường Aegis",
+      "kind": "armor",
+      "slot": "head",
+      "armor_set": "mag_aegis_paladin",
+      "glow": [
+        1.0,
+        0.9,
+        0.44
+      ],
+      "desc": "+34 HP, +8 Giáp, +1.5 HP/s · Mũ thép bạch kim phát trường lực bảo hộ Thánh Kỵ (Trọn bộ: +6 Giáp, Giảm 7% Sát thương nhận & Phản đòn 40%).",
+      "bonus_hp": 34,
+      "defense": 8,
+      "hp_regen": 1.5,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=97"
+    },
+    "chest_mag_aegis_paladin": {
+      "name": "Đại Giáp Trường Từ Thánh Kỵ",
+      "kind": "armor",
+      "slot": "body",
+      "armor_set": "mag_aegis_paladin",
+      "glow": [
+        1.0,
+        0.9,
+        0.44
+      ],
+      "desc": "+52 HP, +10 Giáp, Phản đòn 18%, Giảm 4% Sát thương nhận · Đại giáp tấm bọc từ trường bất khả xâm phạm (Trọn bộ: +6 Giáp & +3.0 HP/s).",
+      "bonus_hp": 52,
+      "defense": 10,
+      "thorns_pct": 0.18,
+      "dmg_reduction": 0.04,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=98"
+    },
+    "greaves_mag_aegis_paladin": {
+      "name": "Ủng Giáp Pháo Đài Từ Trường",
+      "kind": "armor",
+      "slot": "legs",
+      "armor_set": "mag_aegis_paladin",
+      "glow": [
+        1.0,
+        0.9,
+        0.44
+      ],
+      "desc": "+32 HP, +7 Giáp, +8% Tốc chạy, Phản đòn 12% · Ủng giáp bám chặt mặt đất chống đánh bật (Trọn bộ: +6 Giáp & Phản đòn 40%).",
+      "bonus_hp": 32,
+      "defense": 7,
+      "move_bonus": 0.08,
+      "thorns_pct": 0.12,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=99"
+    },
+    "helm_synth_wave_bard": {
+      "name": "Vương Miện Tần Số Sóng Điện Tử",
+      "kind": "armor",
+      "slot": "head",
+      "armor_set": "synth_wave_bard",
+      "glow": [
+        1.0,
+        0.46,
+        0.88
+      ],
+      "desc": "+20 HP, +30 MP, +4 Giáp, +6% Tốc đánh · Vương miện phát sóng âm điện tử đa tầng (Trọn bộ: +16% Sát thương, +14% Tốc đánh & +14% Tốc chạy).",
+      "bonus_hp": 20,
+      "bonus_mana": 30,
+      "defense": 4,
+      "haste_bonus": 0.06,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=100"
+    },
+    "chest_synth_wave_bard": {
+      "name": "Lễ Phục Khuếch Âm Sóng Điện Tử",
+      "kind": "armor",
+      "slot": "body",
+      "armor_set": "synth_wave_bard",
+      "glow": [
+        0.36,
+        0.94,
+        1.0
+      ],
+      "desc": "+30 HP, +45 MP, +6 Giáp, +7% Sát thương, +7% Tốc đánh · Lễ phục phát sáng nhịp sóng giao hưởng điện tử (Trọn bộ: +3.5 HP/s & +6.0 MP/s).",
+      "bonus_hp": 30,
+      "bonus_mana": 45,
+      "defense": 6,
+      "dmg_bonus": 0.07,
+      "haste_bonus": 0.07,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=101"
+    },
+    "greaves_synth_wave_bard": {
+      "name": "Ủng Nhịp Điệu Sóng Điện Tử",
+      "kind": "armor",
+      "slot": "legs",
+      "armor_set": "synth_wave_bard",
+      "glow": [
+        1.0,
+        0.46,
+        0.88
+      ],
+      "desc": "+18 HP, +25 MP, +5 Giáp, +13% Tốc chạy, +5% Tốc đánh · Ủng phát quang theo nhịp bước di chuyển (Trọn bộ: +16% Sát thương & +14% Tốc đánh).",
+      "bonus_hp": 18,
+      "bonus_mana": 25,
+      "defense": 5,
+      "move_bonus": 0.13,
+      "haste_bonus": 0.05,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=102"
+    },
+    "helm_tachyon_reaper": {
+      "name": "Mũ Trùm Siêu Quang Tachyon",
+      "kind": "armor",
+      "slot": "head",
+      "armor_set": "tachyon_reaper",
+      "glow": [
+        1.0,
+        0.3,
+        0.44
+      ],
+      "desc": "+28 HP, +6 Giáp, +7% Chí mạng, +6% Sát thương · Mũ trùm hồng ngọc cắt xuyên hạt siêu quang (Trọn bộ: +22% Sát thương, +12% Chí mạng & +3 HP Hút máu).",
+      "bonus_hp": 28,
+      "defense": 6,
+      "crit_bonus": 0.07,
+      "dmg_bonus": 0.06,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=103"
+    },
+    "chest_tachyon_reaper": {
+      "name": "Áo Choàng Đoạt Hồn Tachyon",
+      "kind": "armor",
+      "slot": "body",
+      "armor_set": "tachyon_reaper",
+      "glow": [
+        1.0,
+        0.3,
+        0.44
+      ],
+      "desc": "+42 HP, +9 Giáp, +9% Sát thương, +2 HP Hút máu · Áo choàng viền bạc hấp thụ sinh lực siêu tốc (Trọn bộ: +22% Sát thương & +3 HP Hút máu).",
+      "bonus_hp": 42,
+      "defense": 9,
+      "dmg_bonus": 0.09,
+      "lifesteal": 2,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=104"
+    },
+    "greaves_tachyon_reaper": {
+      "name": "Giáp Chân Siêu Quang Tachyon",
+      "kind": "armor",
+      "slot": "legs",
+      "armor_set": "tachyon_reaper",
+      "glow": [
+        1.0,
+        0.3,
+        0.44
+      ],
+      "desc": "+24 HP, +6 Giáp, +14% Tốc chạy, +6% Chí mạng · Giáp chân dịch chuyển chớp nhoáng đoạt hồn (Trọn bộ: +22% Sát thương & +11% Tốc đánh).",
+      "bonus_hp": 24,
+      "defense": 6,
+      "move_bonus": 0.14,
+      "crit_bonus": 0.06,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=105"
+    },
+    "acc_tesla_arc_emblem": {
+      "name": "Ấn Hồ Quang Tesla",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.34,
+        0.94,
+        1.0
+      ],
+      "desc": "Phụ kiện Kỹ Sư (Biểu tượng): +1 Ô Tháp Pháo, +15% Sát thương & +8% Tốc đánh bằng xung điện Tesla!",
+      "turret_slots": 1,
+      "dmg_bonus": 0.15,
+      "haste_bonus": 0.08,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=106"
+    },
+    "acc_cyber_relay_chip": {
+      "name": "Vi Mạch Tiếp Sóng Điện Từ",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        1.0,
+        0.44,
+        0.94
+      ],
+      "desc": "Phụ kiện Kỹ Sư: +1 Ô Tháp Pháo, +11% Sát thương & +9% Chí mạng đồng bộ hóa mạng hỏa lực!",
+      "turret_slots": 1,
+      "dmg_bonus": 0.11,
+      "crit_bonus": 0.09,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=107"
+    },
+    "acc_voltaic_overclock_core": {
+      "name": "Lõi Ép Xung Siêu Tụ",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.36,
+        0.96,
+        1.0
+      ],
+      "desc": "Phụ kiện Kỹ Sư: +1 Ô Tháp Pháo, +14% Tốc đánh & +10% Sát thương khi nạp dòng siêu tụ cực đại!",
+      "turret_slots": 1,
+      "haste_bonus": 0.14,
+      "dmg_bonus": 0.1,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=108"
+    },
+    "acc_tesla_arc_jetpack": {
+      "name": "Ba Lô Phản Lực Hồ Quang Tesla",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.34,
+        0.94,
+        1.0
+      ],
+      "desc": "Phụ kiện Bay Kỹ Sư (Bậc 1): Động cơ Tua-Bin điện từ bay lượn linh hoạt, Nhảy Đôi, +19% Tốc chạy, +8% Tốc đánh & +3 Giáp!",
+      "wing_tier": 1,
+      "double_jump": 1,
+      "move_bonus": 0.19,
+      "haste_bonus": 0.08,
+      "defense": 3,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=109"
+    },
+    "acc_prism_ion_jetpack": {
+      "name": "Động Cơ Phản Lực Ion Lăng Kính",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        1.0,
+        0.46,
+        0.96
+      ],
+      "desc": "Phụ kiện Bay Kỹ Sư (Bậc 2 Tế Đàn Cổ): Tua-Bin Ion quang học bay tốc độ cao, Nhảy Đôi, +26% Tốc chạy, +10% Tốc đánh & +10% Sát thương!",
+      "wing_tier": 2,
+      "double_jump": 1,
+      "move_bonus": 0.26,
+      "haste_bonus": 0.1,
+      "dmg_bonus": 0.1,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=110"
+    },
+    "acc_prism_rangefinder_monocle": {
+      "name": "Kính Đơn Quang Học Lăng Kính",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.34,
+        0.94,
+        1.0
+      ],
+      "desc": "Phụ kiện Kỹ Sư: +15% Chí mạng, +10% Sát thương & +6% Tốc đánh nhờ lăng kính đo khoảng cách!",
+      "crit_bonus": 0.15,
+      "dmg_bonus": 0.1,
+      "haste_bonus": 0.06,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=111"
+    },
+    "acc_maglev_stride_boots": {
+      "name": "Ủng Đệm Từ Trường Siêu Tốc",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.36,
+        0.94,
+        1.0
+      ],
+      "desc": "Phụ kiện Kỹ Sư: +22% Tốc chạy, Mở khóa Nhảy Đôi bằng đệm từ tính, -16% Hồi lướt & +3 Giáp!",
+      "move_bonus": 0.22,
+      "double_jump": 1,
+      "dash_cdr": 0.16,
+      "defense": 3,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=112"
+    },
+    "acc_neon_repulsor_buckler": {
+      "name": "Khiên Đẩy Từ Trường Neon",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        1.0,
+        0.42,
+        0.94
+      ],
+      "desc": "Phụ kiện Kỹ Sư: +5 Giáp, -20% Hồi lướt, Giảm 4% Sát thương nhận & húc văng kẻ địch gây 36 Sát thương!",
+      "defense": 5,
+      "dash_bash": 36,
+      "dash_cdr": 0.2,
+      "dmg_reduction": 0.04,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=113"
+    },
+    "acc_mag_barrier_aegis": {
+      "name": "Đại Khiên Trường Từ Bảo Hộ",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.34,
+        0.88,
+        1.0
+      ],
+      "desc": "Phụ kiện Phòng Thủ Kỹ Sư: +7 Giáp, +45 HP, Giảm 7% Sát thương nhận & hồi +2.5 HP/s bền bỉ!",
+      "defense": 7,
+      "bonus_hp": 45,
+      "dmg_reduction": 0.07,
+      "hp_regen": 2.5,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=114"
+    },
+    "acc_voltaic_capacitance_ring": {
+      "name": "Nhẫn Siêu Tụ Điện Áp",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        1.0,
+        0.88,
+        0.36
+      ],
+      "desc": "Phụ kiện Kỹ Sư: +55 MP tối đa, +7.5 MP/s hồi Mana, -16% Hao Mana & +6% Tốc đánh!",
+      "bonus_mana": 55,
+      "mp_regen": 7.5,
+      "mana_discount": 0.16,
+      "haste_bonus": 0.06,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=115"
+    },
+    "acc_laser_survey_circuit": {
+      "name": "Bo Mạch Quét Khoáng Tia Laser",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.52,
+        1.0,
+        0.42
+      ],
+      "desc": "Phụ kiện Kỹ Sư: +34% Sức đào khoáng sản, +11% Tốc đánh, +10% Tốc chạy & +6% Chí mạng!",
+      "mine_bonus": 0.34,
+      "haste_bonus": 0.11,
+      "move_bonus": 0.1,
+      "crit_bonus": 0.06,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=116"
+    },
+    "acc_arc_coil_oscillator": {
+      "name": "Cuộn Dao Động Hồ Quang",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.34,
+        0.9,
+        1.0
+      ],
+      "desc": "Phụ kiện Kỹ Sư: +17% Tốc đánh, +9% Chí mạng & -10% Hao Mana bằng cộng hưởng điện từ!",
+      "haste_bonus": 0.17,
+      "crit_bonus": 0.09,
+      "mana_discount": 0.1,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=117"
+    },
+    "acc_optic_servo_stabilizer": {
+      "name": "Bộ Ổn Định Quang-Cơ Chính Xác",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        1.0,
+        0.5,
+        0.94
+      ],
+      "desc": "Phụ kiện Kỹ Sư: +13% Chí mạng, +12% Tốc chạy, +4 Giáp & -14% Hồi lướt chống giật mọi vũ khí!",
+      "crit_bonus": 0.13,
+      "move_bonus": 0.12,
+      "defense": 4,
+      "dash_cdr": 0.14,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=118"
+    },
+    "acc_tesla_grounding_plate": {
+      "name": "Tấm Tiếp Địa Chống Xung Điện",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        1.0,
+        0.84,
+        0.36
+      ],
+      "desc": "Phụ kiện Kỹ Sư: +6 Giáp, +50 HP, hồi +2.8 HP/s & Giảm 5% Sát thương nhận trước mọi đợt sốc điện!",
+      "defense": 6,
+      "bonus_hp": 50,
+      "hp_regen": 2.8,
+      "dmg_reduction": 0.05,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=119"
+    },
+    "acc_cyber_holo_blueprint": {
+      "name": "Cuộn Bản Đồ Quang Ảnh Cyber",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.38,
+        0.86,
+        1.0
+      ],
+      "desc": "Phụ kiện Kỹ Sư: +26% Sức đào khoáng sản, +11% Sát thương, +10% Tốc đánh & +4.5 MP/s hồi Mana!",
+      "mine_bonus": 0.26,
+      "dmg_bonus": 0.11,
+      "haste_bonus": 0.1,
+      "mp_regen": 4.5,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=120"
+    },
+    "acc_voltaic_striker_emblem": {
+      "name": "Huy Hiệu Xung Điện Tiên Phong",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        1.0,
+        0.86,
+        0.36
+      ],
+      "desc": "Phụ kiện Chiến Binh: +15% Sát thương, +2 HP Hút máu cận chiến, +8% Tốc đánh & +3 Giáp!",
+      "dmg_bonus": 0.15,
+      "lifesteal": 2,
+      "haste_bonus": 0.08,
+      "defense": 3,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=121"
+    },
+    "acc_prism_sniper_monocle": {
+      "name": "Ống Ngắm Lăng Kính Xạ Thủ",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.52,
+        1.0,
+        0.44
+      ],
+      "desc": "Phụ kiện Xạ Thủ: +16% Chí mạng, +12% Sát thương tầm xa & +8% Tốc chạy khóa mục tiêu!",
+      "crit_bonus": 0.16,
+      "dmg_bonus": 0.12,
+      "move_bonus": 0.08,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=122"
+    },
+    "acc_arc_conductor_ring": {
+      "name": "Nhẫn Dẫn Điện Hồ Quang",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.34,
+        0.78,
+        1.0
+      ],
+      "desc": "Phụ kiện Pháp Sư: +55 MP tối đa, -17% Hao Mana, +7.5 MP/s hồi Mana & +10% Sát thương phép!",
+      "bonus_mana": 55,
+      "mana_discount": 0.17,
+      "mp_regen": 7.5,
+      "dmg_bonus": 0.1,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=123"
+    },
+    "acc_cyber_hive_relay": {
+      "name": "Ấn Mạng Lưới Bầy Ong Cyber",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.48,
+        0.98,
+        0.44
+      ],
+      "desc": "Phụ kiện Triệu Hồi Sư: +2 Ô Linh Thú, +14% Sát thương triệu hồi & +5.5 MP/s hồi Mana!",
+      "summon_slots": 2,
+      "dmg_bonus": 0.14,
+      "mp_regen": 5.5,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=124"
+    },
+    "acc_neon_mantis_watch": {
+      "name": "Đồng Hồ Phản Xạ Bọ Ngựa Neon",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        1.0,
+        0.42,
+        0.92
+      ],
+      "desc": "Phụ kiện Sát Thủ: +14% Chí mạng, -24% Hồi lướt [Shift] & +14% Tốc chạy chớp nhoáng!",
+      "crit_bonus": 0.14,
+      "dash_cdr": 0.24,
+      "move_bonus": 0.14,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=125"
+    },
+    "acc_mag_aegis_buckler": {
+      "name": "Khiên Từ Trường Thánh Kỵ",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        1.0,
+        0.78,
+        0.28
+      ],
+      "desc": "Phụ kiện Thánh Kỵ Sĩ: +7 Giáp, +45 HP, Phản đòn 30% & Giảm 7% Sát thương nhận!",
+      "defense": 7,
+      "bonus_hp": 45,
+      "thorns_pct": 0.3,
+      "dmg_reduction": 0.07,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=126"
+    },
+    "acc_synth_wave_medallion": {
+      "name": "Mặt Dây Sóng Âm Điện Tử",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        1.0,
+        0.46,
+        0.88
+      ],
+      "desc": "Phụ kiện Nhạc Sư: +15% Tốc đánh, +12% Sát thương, +11% Tốc chạy & hồi +2.0 HP/s!",
+      "haste_bonus": 0.15,
+      "dmg_bonus": 0.12,
+      "move_bonus": 0.11,
+      "hp_regen": 2.0,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=127"
+    },
+    "acc_electro_catalysis_flask": {
+      "name": "Bình Điện Phân Xúc Tác Đeo Hông",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.44,
+        0.98,
+        0.62
+      ],
+      "desc": "Phụ kiện Giả Kim Sư: +32% Hiệu lực Bình Thuốc, +3.2 HP/s, +11% Sát thương & +6% Tốc đánh!",
+      "potion_boost": 0.32,
+      "hp_regen": 3.2,
+      "dmg_bonus": 0.11,
+      "haste_bonus": 0.06,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=128"
+    },
+    "acc_tachyon_reaper_ring": {
+      "name": "Nhẫn Hạt Siêu Quang Tử Thần",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        1.0,
+        0.3,
+        0.44
+      ],
+      "desc": "Phụ kiện Tử Thần: +15% Sát thương, +11% Chí mạng, +2 HP Hút máu & +7% Tốc đánh!",
+      "dmg_bonus": 0.15,
+      "crit_bonus": 0.11,
+      "lifesteal": 2,
+      "haste_bonus": 0.07,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=129"
+    },
+    "acc_tachyon_chrono_watch": {
+      "name": "Thời Khắc Kế Siêu Quang",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.38,
+        0.94,
+        1.0
+      ],
+      "desc": "Phụ kiện Thời Không: +14% Tốc đánh, -14% Hao Mana, -20% Hồi lướt & +40 MP tối đa!",
+      "haste_bonus": 0.14,
+      "mana_discount": 0.14,
+      "dash_cdr": 0.2,
+      "bonus_mana": 40,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=130"
+    },
+    "acc_voltaic_flash_boots": {
+      "name": "Ủng Tia Chớp Xung Điện",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        1.0,
+        0.86,
+        0.36
+      ],
+      "desc": "Phụ kiện Cơ Động: +20% Tốc chạy, -22% Hồi lướt, +3 Giáp & húc văng kẻ địch gây 30 Sát thương!",
+      "move_bonus": 0.2,
+      "dash_cdr": 0.22,
+      "dash_bash": 30,
+      "defense": 3,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=131"
+    },
+    "acc_prism_refraction_ward": {
+      "name": "Tấm Chắn Khúc Xạ Lăng Kính",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.74,
+        0.56,
+        1.0
+      ],
+      "desc": "Phụ kiện Hộ Vệ: +6 Giáp, +35 HP, Phản đòn 28% & hồi +2.5 HP/s nhờ lá chắn ánh sáng!",
+      "defense": 6,
+      "bonus_hp": 35,
+      "thorns_pct": 0.28,
+      "hp_regen": 2.5,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=132"
+    },
+    "acc_optic_mana_condenser": {
+      "name": "Bình Ngưng Quang Năng Tự Động",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.36,
+        0.82,
+        1.0
+      ],
+      "desc": "Phụ kiện Pháp Lực: +55 MP, -16% Hao Mana, +6.0 MP/s & Tự động uống Bình Mana khi cạn MP!",
+      "bonus_mana": 55,
+      "auto_mana": 1,
+      "mana_discount": 0.16,
+      "mp_regen": 6.0,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=133"
+    },
+    "acc_prism_refraction_wings": {
+      "name": "Đôi Cánh Khúc Xạ Lăng Kính",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.42,
+        0.92,
+        1.0
+      ],
+      "desc": "Phụ kiện Bay Đa Hệ (Bậc 1): Đôi cánh tinh thể khúc xạ quang phổ, Nhảy Đôi, +20% Tốc chạy, +10% Chí mạng & -12% Hồi lướt!",
+      "wing_tier": 1,
+      "double_jump": 1,
+      "move_bonus": 0.2,
+      "crit_bonus": 0.1,
+      "dash_cdr": 0.12,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=134"
+    },
+    "acc_neon_mantis_wings": {
+      "name": "Đôi Cánh Bọ Ngựa Quang Neon",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.54,
+        1.0,
+        0.42
+      ],
+      "desc": "Phụ kiện Bay Đa Hệ (Bậc 2 Tế Đàn Cổ): Đôi cánh quang Neon sắc bén, Nhảy Đôi, +26% Tốc chạy, +11% Sát thương, +10% Chí mạng & -16% Hồi lướt!",
+      "wing_tier": 2,
+      "double_jump": 1,
+      "move_bonus": 0.26,
+      "dmg_bonus": 0.11,
+      "crit_bonus": 0.1,
+      "dash_cdr": 0.16,
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=135"
+    },
+    "mat_tesla_ingot": {
+      "name": "Thỏi Hợp Kim Tesla",
+      "kind": "material",
+      "glow": [
+        0.38,
+        0.92,
+        1.0
+      ],
+      "desc": "Thỏi hợp kim bạc-lam dẫn điện siêu hạng — Nền tảng rèn vũ khí điện từ, giáp quang học và cuộn cao thế.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=136"
+    },
+    "mat_prism_lens": {
+      "name": "Thấu Kính Lăng Kính Quang Học",
+      "kind": "material",
+      "glow": [
+        0.46,
+        0.94,
+        1.0
+      ],
+      "desc": "Thấu kính đa diện mài chuẩn quang học hội tụ chùm tia năng lượng thành luồng laser xuyên thấu.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=137"
+    },
+    "mat_arc_coil": {
+      "name": "Cuộn Dây Hồ Quang Cao Thế",
+      "kind": "material",
+      "glow": [
+        0.32,
+        0.92,
+        1.0
+      ],
+      "desc": "Cuộn dây đồng-bạc tích phóng hồ quang hàng vạn vôn cung cấp nguồn xung cho tháp Tesla và súng sét.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=138"
+    },
+    "mat_voltaic_cell": {
+      "name": "Pin Năng Lượng Voltaic",
+      "kind": "material",
+      "glow": [
+        1.0,
+        0.84,
+        0.36
+      ],
+      "desc": "Ống pin điện hóa vỏ hoàng kim nạp lõi hồ quang lam cấp điện liên tục cho thiết bị và thuốc kích xung.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=139"
+    },
+    "mat_neon_filament": {
+      "name": "Sợi Đốt Neon Quang Điện",
+      "kind": "material",
+      "glow": [
+        1.0,
+        0.36,
+        0.86
+      ],
+      "desc": "Sợi xoắn ốc nạp khí neon rực tím hồng phát bức xạ tần số cao cho vũ khí và ống phóng điện Cyber.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=140"
+    },
+    "mat_mag_core": {
+      "name": "Lõi Nam Châm Siêu Dẫn",
+      "kind": "material",
+      "glow": [
+        0.38,
+        0.86,
+        1.0
+      ],
+      "desc": "Lõi từ trường hồi chuyển không điện trở tạo lực đẩy gia tốc cực đại cho pháo ray và khiên từ.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=141"
+    },
+    "mat_optic_crystal": {
+      "name": "Tinh Thể Quang Phổ Hội Tụ",
+      "kind": "material",
+      "glow": [
+        0.56,
+        0.96,
+        1.0
+      ],
+      "desc": "Cụm tinh thể tán sắc ánh sáng thất sắc thành tia quang năng tinh khiết cường hóa pháp trượng và lăng kính.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=142"
+    },
+    "mat_cyber_circuit": {
+      "name": "Vi Mạch Điện Quang Cấp II",
+      "kind": "material",
+      "glow": [
+        0.42,
+        1.0,
+        0.56
+      ],
+      "desc": "Bo mạch xử lý quang học phủ lục bảo đồng bộ hệ thống ngắm bắn tự động cho drone và công trình Cyber.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=143"
+    },
+    "mat_fulgurite_ore": {
+      "name": "Quặng Sét Kết Tinh Fulgurite",
+      "kind": "material",
+      "glow": [
+        0.42,
+        0.92,
+        1.0
+      ],
+      "desc": "Quặng sét hóa thạch rớt từ Đại Pháp Sư Điện Từ Voltaris (S15) — Cụm pha lê thủy tinh sét lấp lánh cho lò hồ quang và dược tề cao thế.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=144"
+    },
+    "mat_prism_dust": {
+      "name": "Bụi Lăng Kính Khúc Xạ",
+      "kind": "material",
+      "glow": [
+        0.84,
+        0.58,
+        1.0
+      ],
+      "desc": "Bụi pha lê quang phổ rớt từ Đại Pháp Sư Điện Từ Voltaris (S15) — Dùng chế tạo tinh dầu tụ quang và bàn lăng kính.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=145"
+    },
+    "mat_cyber_alloy_scrap": {
+      "name": "Mảnh Hợp Kim Cơ Khí Neon",
+      "kind": "material",
+      "glow": [
+        0.42,
+        1.0,
+        0.68
+      ],
+      "desc": "Mảnh giáp hợp kim bạc-tím siêu bền rớt từ Bọ Ngựa Cơ Khí Neon-Mantis (E8) — Rèn vách chắn hồ quang và ống tiêm thiết giáp.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=146"
+    },
+    "mat_neon_plasma_gel": {
+      "name": "Gel Huyết Tương Neon Sôi",
+      "kind": "material",
+      "glow": [
+        1.0,
+        0.36,
+        0.84
+      ],
+      "desc": "Khối gel huyết tương tím hồng rực sáng rớt từ Bọ Ngựa Cơ Khí Neon-Mantis (E8) — Tinh luyện huyết thanh hư không và máy toàn ảnh.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=147"
+    },
+    "mat_hv_capacitor": {
+      "name": "Tụ Điện Cao Thế Đôi",
+      "kind": "material",
+      "glow": [
+        0.36,
+        0.9,
+        1.0
+      ],
+      "desc": "Cặp trụ tụ điện đấu song song trên thanh đồng dẫn, tích trữ xung phóng tức thời cho máy biến áp và bình mana cao thế.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=148"
+    },
+    "mat_fiber_waveguide": {
+      "name": "Cuộn Cáp Quang Dẫn Sóng",
+      "kind": "material",
+      "glow": [
+        0.34,
+        0.94,
+        1.0
+      ],
+      "desc": "Cuộn sợi quang học truyền dẫn chùm tia cường độ cao không suy hao cho diode laser và đèn lăng kính.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=149"
+    },
+    "mat_neon_tube": {
+      "name": "Ống Phóng Điện Khí Neon",
+      "kind": "material",
+      "glow": [
+        1.0,
+        0.34,
+        0.86
+      ],
+      "desc": "Cụm ba ống thủy tinh nạp khí neon phát sáng rực rỡ dùng cho cảm biến Cyber, đèn đường và ống kép huyết tương.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=150"
+    },
+    "mat_laser_diode": {
+      "name": "Diode Phát Tia Laser Hội Tụ",
+      "kind": "material",
+      "glow": [
+        1.0,
+        0.28,
+        0.38
+      ],
+      "desc": "Đầu phát bán dẫn gắn cánh tản nhiệt phát chùm tia hồng ngọc siêu sắc cho bàn hiệu chuẩn và bộ phát Neon-Mantis.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=151"
+    },
+    "mat_superconductor_ring": {
+      "name": "Vòng Siêu Dẫn Hàn Băng",
+      "kind": "material",
+      "glow": [
+        0.32,
+        0.94,
+        1.0
+      ],
+      "desc": "Vòng thép siêu dẫn bọc ngàm đồng giữ dòng điện luân chuyển vĩnh viễn cho rơ-le lượng tử và cột thu lôi Voltaris.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=152"
+    },
+    "mat_tesla_transformer": {
+      "name": "Biến Áp Tăng Thế Tesla",
+      "kind": "material",
+      "glow": [
+        1.0,
+        0.84,
+        0.34
+      ],
+      "desc": "Khối biến áp lõi thép hai cuộn dây đồng nâng điện áp lên ngưỡng lôi đình để vận hành lò hồ quang và cột triệu hồi Voltaris.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=153"
+    },
+    "mat_prism_mirror": {
+      "name": "Gương Phản Xạ Đa Diện",
+      "kind": "material",
+      "glow": [
+        0.76,
+        0.52,
+        1.0
+      ],
+      "desc": "Gương lục giác mạ vàng xoay trên trục cân bằng phản xạ tia quang năng sang thấu kính toàn ảnh và đài quan sát.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=154"
+    },
+    "mat_cyber_sensor": {
+      "name": "Cảm Biến Quang Điện Cyber",
+      "kind": "material",
+      "glow": [
+        0.42,
+        1.0,
+        0.56
+      ],
+      "desc": "Khối mắt quang điện quét hồng ngoại tốc độ cao dùng cho ống tiêm ép xung và tín hiệu triệu hồi Neon-Mantis.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=155"
+    },
+    "mat_electrolyte_salt": {
+      "name": "Tinh Thể Muối Điện Phân",
+      "kind": "material",
+      "glow": [
+        1.0,
+        0.8,
+        0.32
+      ],
+      "desc": "Cụm muối khoáng vàng óng hòa tan nhanh tạo dung dịch dẫn điện sinh học cho mọi loại thuốc hồi phục điện quang.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=156"
+    },
+    "mat_plasma_condenser": {
+      "name": "Bộ Ngưng Tụ Huyết Tương",
+      "kind": "material",
+      "glow": [
+        1.0,
+        0.36,
+        0.86
+      ],
+      "desc": "Buồng nén từ tính ổn định huyết tương năng lượng cao cho ống tiêm phục hồi cấp cao và máy chế tạo toàn ảnh.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=157"
+    },
+    "mat_faraday_mesh": {
+      "name": "Tấm Lưới Chắn Faraday",
+      "kind": "material",
+      "glow": [
+        0.38,
+        0.9,
+        1.0
+      ],
+      "desc": "Tấm hợp kim bạc-đồng đan ô chống sốc điện áp cực cao, dùng dựng trụ tường Faraday và dược tề hộ thuẫn.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=158"
+    },
+    "mat_quantum_relay": {
+      "name": "Rơ-Le Chuyển Mạch Lượng Tử",
+      "kind": "material",
+      "glow": [
+        0.38,
+        0.94,
+        1.0
+      ],
+      "desc": "Bánh răng chuyển mạch 10 cực đồng bộ vi giây giúp ống tiêm gia tốc và bàn laser hoạt động không độ trễ.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=159"
+    },
+    "mat_holo_projector": {
+      "name": "Thấu Kính Chiếu Toàn Ảnh",
+      "kind": "material",
+      "glow": [
+        1.0,
+        0.38,
+        0.88
+      ],
+      "desc": "Quả cầu thấu kính xoay đa trục tái tạo hình chiếu 3D lập thể cho đèn lăng kính, máy chế tạo và máy phát Neon-Mantis.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=160"
+    },
+    "mat_blueprint_tesla_coil": {
+      "name": "Sơ Đồ Tháp Thu Lôi Tesla",
+      "kind": "material",
+      "glow": [
+        0.38,
+        0.92,
+        1.0
+      ],
+      "desc": "Bảng bản vẽ kỹ thuật căng trục đồng ghi chi tiết cách quấn cuộn hồ quang cho tháp đèn và cột triệu hồi Voltaris.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=161"
+    },
+    "mat_blueprint_prism_beam": {
+      "name": "Đồ Án Quang Học Lăng Kính",
+      "kind": "material",
+      "glow": [
+        0.76,
+        0.56,
+        1.0
+      ],
+      "desc": "Cuộn ống đồ án quang học bịt nắp hoàng kim tính góc khúc xạ hoàn hảo để lắp ráp bàn laser và đài lăng kính.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=162"
+    },
+    "mat_blueprint_cyber_mantis": {
+      "name": "Sơ Đồ Sinh Cơ Neon-Mantis",
+      "kind": "material",
+      "glow": [
+        1.0,
+        0.36,
+        0.86
+      ],
+      "desc": "Bảng dữ liệu toàn ảnh bạc-tím giải mã tần số cộng hưởng sinh cơ của Bọ Ngựa Cơ Khí Neon-Mantis và vách chắn Cyber.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=163"
+    },
+    "cons_voltaic_heal_tonic": {
+      "name": "Bình Huyết Thanh Điện Giải",
+      "kind": "consumable",
+      "heal": 105,
+      "glow": [
+        1.0,
+        0.32,
+        0.44
+      ],
+      "desc": "Hồi ngay 105 HP — Huyết thanh điện giải kích thích tái tạo tế bào tức thì trên chiến trường cao thế.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=164"
+    },
+    "cons_plasma_med_injector": {
+      "name": "Ống Tiêm Huyết Tương Quang Điện",
+      "kind": "consumable",
+      "heal": 165,
+      "glow": [
+        1.0,
+        0.28,
+        0.52
+      ],
+      "desc": "Hồi ngay 165 HP — Ống tiêm tự động công nghệ Cyber bơm huyết tương đậm đặc cứu nguy trong khoảnh khắc.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=165"
+    },
+    "cons_electrolyte_mana_flask": {
+      "name": "Bình Nạp Mana Điện Quang",
+      "kind": "consumable",
+      "mana": 95,
+      "glow": [
+        0.34,
+        0.86,
+        1.0
+      ],
+      "desc": "Hồi ngay 95 MP — Bình pha lê lục giác chứa dung dịch điện phân bổ sung dòng chảy ma năng tức thời.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=166"
+    },
+    "cons_tesla_mana_cell": {
+      "name": "Bình Nén Mana Cao Thế Tesla",
+      "kind": "consumable",
+      "mana": 150,
+      "glow": [
+        0.28,
+        0.94,
+        1.0
+      ],
+      "desc": "Hồi ngay 150 MP — Hộp năng lượng bọc giáp nạp đầy mạch tụ điện cho chuỗi kỹ năng xả liên thanh.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=167"
+    },
+    "cons_dual_neon_ampoule": {
+      "name": "Ống Kép Huyết Tương Neon",
+      "kind": "consumable",
+      "heal": 110,
+      "mana": 105,
+      "glow": [
+        1.0,
+        0.42,
+        0.88
+      ],
+      "desc": "Hồi ngay 110 HP & 105 MP — Ống nạp kép hòa trộn huyết thanh đỏ và dung dịch quang lam cân bằng hoàn hảo.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=168"
+    },
+    "cons_dual_prism_elixir": {
+      "name": "Chén Thánh Lăng Kính Song Năng",
+      "kind": "consumable",
+      "heal": 155,
+      "mana": 140,
+      "glow": [
+        0.82,
+        0.54,
+        1.0
+      ],
+      "desc": "Hồi ngay 155 HP & 140 MP — Tinh dược trái tim khúc xạ quang phổ hồi phục song toàn cả sinh lực lẫn ma năng.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=169"
+    },
+    "cons_stim_cyber_overclock": {
+      "name": "Ống Tiêm Ép Xung Cyber",
+      "kind": "consumable",
+      "buff_id": "engineer_overdrive",
+      "buff_duration": 210.0,
+      "mana": 45,
+      "glow": [
+        1.0,
+        0.72,
+        0.24
+      ],
+      "desc": "Hồi 45 MP và kích hoạt Ép Xung Kỹ Sư (+22% Sát thương, +18% Tốc đánh và +1 Ô Tháp Pháo tối đa trong 210 giây)!",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=170"
+    },
+    "cons_elixir_storm_overdrive": {
+      "name": "Dược Tề Lôi Đình Quá Tải",
+      "kind": "consumable",
+      "buff_id": "engineer_overdrive",
+      "buff_duration": 240.0,
+      "heal": 65,
+      "glow": [
+        0.38,
+        0.94,
+        1.0
+      ],
+      "desc": "Hồi 65 HP và kích hoạt Ép Xung Kỹ Sư (+22% Sát thương, +18% Tốc đánh và +1 Tháp Pháo trong 240 giây) — Tinh luyện từ Fulgurite S15!",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=171"
+    },
+    "cons_elixir_faraday_ward": {
+      "name": "Thuốc Khiên Từ Trường Faraday",
+      "kind": "consumable",
+      "buff_id": "titan_ward",
+      "buff_duration": 200.0,
+      "glow": [
+        0.56,
+        0.86,
+        1.0
+      ],
+      "desc": "Kích hoạt Hộ Thuẫn Khổng Lồ (+14 Giáp và giảm 12% sát thương nhận trong 200 giây) bằng màng chắn từ trường Faraday!",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=172"
+    },
+    "cons_elixir_prism_focus": {
+      "name": "Tinh Dầu Khúc Xạ Tinh Tú",
+      "kind": "consumable",
+      "buff_id": "starlight_focus",
+      "buff_duration": 210.0,
+      "glow": [
+        0.78,
+        0.56,
+        1.0
+      ],
+      "desc": "Kích hoạt Tập Trung Ánh Sao (+16% Chí mạng, +14 MP/s và giảm 16% tiêu hao MP trong 210 giây) — Pha từ Bụi Lăng Kính S15!",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=173"
+    },
+    "cons_stim_quantum_haste": {
+      "name": "Ống Tiêm Gia Tốc Lượng Tử",
+      "kind": "consumable",
+      "buff_id": "hyper_haste",
+      "buff_duration": 210.0,
+      "glow": [
+        0.42,
+        1.0,
+        0.62
+      ],
+      "desc": "Kích hoạt Siêu Tốc Cơ Khí (+22% Tốc chạy và +20% Tốc đánh trong 210 giây) nhờ xung kích chuyển mạch lượng tử!",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=174"
+    },
+    "cons_elixir_voltaic_surge": {
+      "name": "Tinh Chất Thái Dương Cao Thế",
+      "kind": "consumable",
+      "buff_id": "solar_surge",
+      "buff_duration": 220.0,
+      "glow": [
+        1.0,
+        0.72,
+        0.24
+      ],
+      "desc": "Kích hoạt Bùng Nổ Thái Dương (+28% Sát thương, +5 Hút máu và +6 HP/s trong 220 giây) bừng cháy năng lượng quang nhiệt!",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=175"
+    },
+    "cons_elixir_aether_prism": {
+      "name": "Dược Tề Dòng Chảy Quang Aether",
+      "kind": "consumable",
+      "buff_id": "aether_flow",
+      "buff_duration": 220.0,
+      "mana": 55,
+      "glow": [
+        0.32,
+        0.96,
+        1.0
+      ],
+      "desc": "Hồi 55 MP và kích hoạt Dòng Chảy Aether (+8 MP/s và giảm 20% tiêu hao MP trong 220 giây) khi tung chiêu liên tục!",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=176"
+    },
+    "cons_elixir_neon_void": {
+      "name": "Huyết Thanh Bản Năng Neon",
+      "kind": "consumable",
+      "buff_id": "void_instinct",
+      "buff_duration": 240.0,
+      "glow": [
+        0.92,
+        0.36,
+        1.0
+      ],
+      "desc": "Kích hoạt Bản Năng Hư Không (+20% Chí mạng và +15% Tốc chạy trong 240 giây) — Chiết xuất từ Gel Neon E8!",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=177"
+    },
+    "cons_elixir_laser_fury": {
+      "name": "Bình Nén Cuồng Nộ Laser",
+      "kind": "consumable",
+      "buff_id": "fury",
+      "buff_duration": 200.0,
+      "glow": [
+        1.0,
+        0.28,
+        0.38
+      ],
+      "desc": "Kích hoạt Cuồng Nộ (+25% Sát thương và +12% Chí mạng trong 200 giây) cường hóa mọi đòn laser và hồ quang!",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=178"
+    },
+    "cons_stim_mantis_reflex": {
+      "name": "Ống Tiêm Thiết Giáp Cyber-Mantis",
+      "kind": "consumable",
+      "buff_id": "ironskin",
+      "buff_duration": 240.0,
+      "heal": 60,
+      "glow": [
+        0.44,
+        1.0,
+        0.58
+      ],
+      "desc": "Hồi 60 HP và kích hoạt Thiết Giáp (+10 Giáp và +4 HP/s trong 240 giây) — Tổng hợp từ hợp kim Neon-Mantis E8!",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=179"
+    },
+    "struct_tesla_pylon_tower": {
+      "name": "Tháp Đèn Hồ Quang Tesla 3D",
+      "kind": "structure",
+      "struct_id": "torch_brazier",
+      "glow": [
+        0.34,
+        0.94,
+        1.0
+      ],
+      "desc": "Chuột phải đặt tháp thu lôi phát sáng hồ quang lam chiếu rọi toàn bộ đấu trường và căn cứ kỹ sư.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=180"
+    },
+    "struct_prism_beacon_lantern": {
+      "name": "Đèn Lăng Kính Hội Tụ 3D",
+      "kind": "structure",
+      "struct_id": "torch_brazier",
+      "glow": [
+        0.46,
+        0.96,
+        1.0
+      ],
+      "desc": "Chuột phải đặt đèn lồng 4 cánh gương vàng khuếch đại ánh sáng pha lê soi rõ mọi ngóc ngách hầm sâu.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=181"
+    },
+    "struct_neon_arc_lamp": {
+      "name": "Trụ Đèn Neon Quảng Trường 3D",
+      "kind": "structure",
+      "struct_id": "torch_brazier",
+      "glow": [
+        1.0,
+        0.34,
+        0.86
+      ],
+      "desc": "Chuột phải đặt trụ đèn đường Cyber tỏa ánh hồng neon rực rỡ thắp sáng đại lộ và xưởng quang điện.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=182"
+    },
+    "struct_laser_calibration_bench": {
+      "name": "Bàn Hiệu Chuẩn Laser Quang Học 3D",
+      "kind": "structure",
+      "struct_id": "workbench",
+      "glow": [
+        1.0,
+        0.32,
+        0.42
+      ],
+      "desc": "Chuột phải đặt bàn căn chỉnh tia laser chính xác — Hoạt động như Bàn Chế Tạo lắp ráp vũ khí quang điện.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=183"
+    },
+    "struct_prism_observatory_bench": {
+      "name": "Bàn Chế Tác Lăng Kính Tinh Quang 3D",
+      "kind": "structure",
+      "struct_id": "workbench",
+      "glow": [
+        0.44,
+        0.9,
+        1.0
+      ],
+      "desc": "Chuột phải đặt bàn quang học khảm Bụi Lăng Kính S15 — Trạm chế tạo thấu kính, gương đa diện và bản vẽ.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=184"
+    },
+    "struct_tesla_arc_smelter": {
+      "name": "Lò Hồ Quang Điện Từ Tesla 3D",
+      "kind": "structure",
+      "struct_id": "furnace",
+      "glow": [
+        0.36,
+        0.94,
+        1.0
+      ],
+      "desc": "Chuột phải đặt lò hồ quang cường hóa bằng Fulgurite S15 — Nung chảy kim loại bằng luồng sét siêu nhiệt.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=185"
+    },
+    "struct_prism_induction_furnace": {
+      "name": "Lò Cảm Ứng Quang Nhiệt 3D",
+      "kind": "structure",
+      "struct_id": "furnace",
+      "glow": [
+        1.0,
+        0.72,
+        0.24
+      ],
+      "desc": "Chuột phải đặt lò cảm ứng vòm bạc-vàng luyện Thỏi Hợp Kim Tesla và tinh thể siêu dẫn với hiệu suất tối đa.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=186"
+    },
+    "struct_faraday_shield_pillar": {
+      "name": "Trụ Tường Chắn Faraday 3D",
+      "kind": "structure",
+      "struct_id": "wall_pillar",
+      "glow": [
+        0.38,
+        0.92,
+        1.0
+      ],
+      "desc": "Chuột phải dựng cột tường bọc lưới đồng-bạc triệt tiêu xung sét bảo vệ đội hình tháp pháo tuyến sau.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=187"
+    },
+    "struct_cyber_arc_barrier": {
+      "name": "Vách Chắn Hồ Quang Cyber 3D",
+      "kind": "structure",
+      "struct_id": "wall_pillar",
+      "glow": [
+        1.0,
+        0.34,
+        0.86
+      ],
+      "desc": "Chuột phải dựng vách phòng ngự hợp kim Neon-Mantis E8 giăng ba tầng trường lực plasma hồng chắn đạn.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=188"
+    },
+    "struct_neon_holo_fabricator": {
+      "name": "Máy Chế Tạo Toàn Ảnh Cyber 3D",
+      "kind": "structure",
+      "struct_id": "workbench",
+      "glow": [
+        1.0,
+        0.36,
+        0.88
+      ],
+      "desc": "Chuột phải đặt máy in toàn ảnh vận hành bằng Gel Neon E8 — Bàn chế tạo tối tân của đại sư Điện Quang.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=189"
+    },
+    "summon_s15_voltaris_beacon": {
+      "name": "Cột Thu Lôi Triệu Hồi Voltaris",
+      "kind": "summon_boss",
+      "summon_boss_id": "boss_s15_tesla_archon_voltaris",
+      "glow": [
+        0.38,
+        0.94,
+        1.0
+      ],
+      "desc": "Chuột phải kích hoạt cột thu lôi cao thế triệu hồi Boss S15: Đại Pháp Sư Điện Từ Voltaris!",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=190"
+    },
+    "summon_e8_mantis_emitter": {
+      "name": "Bộ Phát Tín Hiệu Neon-Mantis",
+      "kind": "summon_boss",
+      "summon_boss_id": "boss_e8_neon_cyber_mantis",
+      "glow": [
+        1.0,
+        0.34,
+        0.86
+      ],
+      "desc": "Chuột phải phát xung toàn ảnh triệu hồi Boss Sự Kiện E8: Bọ Ngựa Cơ Khí Neon-Mantis!",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=191"
+    },
+    "relic_s15_voltaris_crown": {
+      "name": "Vương Miện Sấm Sét Voltaris",
+      "kind": "material",
+      "glow": [
+        0.42,
+        0.94,
+        1.0
+      ],
+      "desc": "Thánh tích Boss S15 Đại Pháp Sư Điện Từ Voltaris — Vương miện hoàng kim 5 đỉnh lôi đình tỏa ánh hồ quang bất tận.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=192"
+    },
+    "relic_s15_arc_dynamo": {
+      "name": "Máy Phát Hồ Quang Voltaris",
+      "kind": "material",
+      "glow": [
+        0.36,
+        0.94,
+        1.0
+      ],
+      "desc": "Chiến lợi phẩm Boss S15 Đại Pháp Sư Điện Từ Voltaris — Đài phát xung điện từ hoàng kim quay vĩnh cửu giữa tầng mây bão.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=193"
+    },
+    "relic_s15_storm_capacitor": {
+      "name": "Tụ Điện Bão Tố Voltaris",
+      "kind": "material",
+      "glow": [
+        0.38,
+        0.92,
+        1.0
+      ],
+      "desc": "Chiến lợi phẩm Boss S15 Đại Pháp Sư Điện Từ Voltaris — Bình tụ điện Leyden hoàng kim giam giữ cơn giông sét trong lõi hồ quang lam.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=194"
+    },
+    "relic_s15_tesla_codex": {
+      "name": "Mật Điển Điện Từ Voltaris",
+      "kind": "material",
+      "glow": [
+        0.4,
+        0.92,
+        1.0
+      ],
+      "desc": "Thánh thư rớt từ Đại Pháp Sư Điện Từ Voltaris (S15) — Bảng mật điển Faraday bọc đồng gắn đôi cuộn thu lôi khắc ấn tia sét thượng cổ.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=195"
+    },
+    "relic_e8_mantis_blade_shard": {
+      "name": "Mảnh Lưỡi Hái Neon-Mantis",
+      "kind": "material",
+      "glow": [
+        1.0,
+        0.34,
+        0.86
+      ],
+      "desc": "Chiến lợi phẩm Boss E8 Bọ Ngựa Cơ Khí Neon-Mantis — Mảnh lưỡi liềm hợp kim bạc ngọc trai và tím đêm viền lưỡi laser tím hồng sắc lẹm.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=196"
+    },
+    "relic_e8_neon_compound_eye": {
+      "name": "Mắt Kép Quang Học Neon-Mantis",
+      "kind": "material",
+      "glow": [
+        1.0,
+        0.38,
+        0.88
+      ],
+      "desc": "Thánh tích Boss E8 Bọ Ngựa Cơ Khí Neon-Mantis — Đơn tròng mắt kép bạc-tím phát ánh hồng quang khóa mục tiêu trong chớp mắt.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=197"
+    },
+    "relic_e8_cyber_carapace": {
+      "name": "Giáp Vỏ Sinh Cơ Neon-Mantis",
+      "kind": "material",
+      "glow": [
+        0.38,
+        0.94,
+        1.0
+      ],
+      "desc": "Chiến lợi phẩm Boss E8 Bọ Ngựa Cơ Khí Neon-Mantis — Tấm vỏ giáp bạc ngọc trai khảm mạch điện lam trên nền tím đêm chịu lực cực đại.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=198"
+    },
+    "relic_e8_prism_protocol": {
+      "name": "Giao Thức Lăng Kính Neon-Mantis",
+      "kind": "material",
+      "glow": [
+        1.0,
+        0.38,
+        0.88
+      ],
+      "desc": "Thánh tích Boss E8 Bọ Ngựa Cơ Khí Neon-Mantis — Sổ tay mật mã quang học bìa tím đêm nạm bạc điều khiển đàn lưỡi kiếm ảnh ảo.",
+      "icon": "res://assets/items/batches/icons_batch_02.png#idx=199"
     }
   },
   "recipes": [
@@ -8188,6 +11388,2362 @@
         "mat_pressure_gauge": 1,
         "mat_steam_valve": 2,
         "item_bar_aether": 2
+      }
+    },
+    {
+      "order": 1200,
+      "result": "tesla_prism_arc_coil",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_tesla_ingot": 6,
+        "mat_arc_coil": 4,
+        "mat_prism_lens": 2
+      }
+    },
+    {
+      "order": 1201,
+      "result": "tesla_voltaic_inductor",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_tesla_ingot": 6,
+        "mat_arc_coil": 5,
+        "mat_voltaic_cell": 3,
+        "mat_copper_coil": 4
+      }
+    },
+    {
+      "order": 1202,
+      "result": "tesla_neon_chain_caster",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_tesla_ingot": 6,
+        "mat_neon_filament": 5,
+        "mat_prism_lens": 3,
+        "mat_cyber_circuit": 2
+      }
+    },
+    {
+      "order": 1203,
+      "result": "tesla_harmonic_resonator",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_arc_coil": 5,
+        "mat_optic_crystal": 4,
+        "mat_voltaic_cell": 3,
+        "mat_aether_capacitor": 2
+      }
+    },
+    {
+      "order": 1204,
+      "result": "tesla_mag_storm_cannon",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_tesla_ingot": 8,
+        "mat_mag_core": 3,
+        "mat_arc_coil": 6,
+        "mat_voltaic_cell": 3
+      }
+    },
+    {
+      "order": 1205,
+      "result": "tesla_cyber_mantis_shocker",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_tesla_ingot": 8,
+        "mat_cyber_circuit": 5,
+        "mat_arc_coil": 6,
+        "mat_mag_core": 3,
+        "item_bar_aether": 6
+      }
+    },
+    {
+      "order": 1206,
+      "result": "tesla_spectrum_arc_projector",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_prism_lens": 6,
+        "mat_optic_crystal": 6,
+        "mat_neon_filament": 5,
+        "mat_voltaic_cell": 4,
+        "item_crystal_aether": 6
+      }
+    },
+    {
+      "order": 1207,
+      "result": "tesla_hyperion_prism_spire",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_tesla_ingot": 10,
+        "mat_prism_lens": 6,
+        "mat_arc_coil": 8,
+        "mat_mag_core": 4,
+        "item_bar_aether": 8
+      }
+    },
+    {
+      "order": 1208,
+      "result": "railgun_optic_carbine",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_tesla_ingot": 6,
+        "mat_prism_lens": 3,
+        "mat_voltaic_cell": 2,
+        "mat_copper_coil": 4
+      }
+    },
+    {
+      "order": 1209,
+      "result": "railgun_neon_gauss",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_tesla_ingot": 7,
+        "mat_neon_filament": 4,
+        "mat_arc_coil": 4,
+        "mat_cyber_circuit": 2
+      }
+    },
+    {
+      "order": 1210,
+      "result": "railgun_prism_sniper",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_tesla_ingot": 7,
+        "mat_prism_lens": 5,
+        "mat_optic_crystal": 4,
+        "item_lens": 3
+      }
+    },
+    {
+      "order": 1211,
+      "result": "railgun_mag_lance",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_tesla_ingot": 8,
+        "mat_mag_core": 3,
+        "mat_arc_coil": 5,
+        "mat_boiler_plate": 4
+      }
+    },
+    {
+      "order": 1212,
+      "result": "railgun_cyber_pulse_rifle",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_tesla_ingot": 8,
+        "mat_cyber_circuit": 5,
+        "mat_voltaic_cell": 4,
+        "mat_aether_capacitor": 3,
+        "item_bar_aether": 6
+      }
+    },
+    {
+      "order": 1213,
+      "result": "railgun_tachyon_sniper",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_prism_lens": 6,
+        "mat_optic_crystal": 6,
+        "mat_mag_core": 4,
+        "item_gear_chrono": 4,
+        "item_bar_aether": 6
+      }
+    },
+    {
+      "order": 1214,
+      "result": "railgun_superprism_lance",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_tesla_ingot": 10,
+        "mat_prism_lens": 7,
+        "mat_optic_crystal": 6,
+        "mat_cyber_circuit": 5,
+        "item_bar_aether": 8
+      }
+    },
+    {
+      "order": 1215,
+      "result": "turret_tesla_arc_node",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_tesla_ingot": 7,
+        "mat_arc_coil": 4,
+        "mat_voltaic_cell": 2,
+        "mat_servo_motor": 2
+      }
+    },
+    {
+      "order": 1216,
+      "result": "turret_prism_laser_sentry",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_tesla_ingot": 7,
+        "mat_prism_lens": 4,
+        "mat_optic_crystal": 3,
+        "mat_servo_motor": 2
+      }
+    },
+    {
+      "order": 1217,
+      "result": "turret_mag_gatling_pod",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_tesla_ingot": 8,
+        "mat_mag_core": 3,
+        "mat_brass_gear": 5,
+        "mat_cyber_circuit": 2
+      }
+    },
+    {
+      "order": 1218,
+      "result": "turret_plasma_flamer_pod",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_tesla_ingot": 8,
+        "mat_voltaic_cell": 4,
+        "mat_boiler_plate": 5,
+        "mat_steam_piston": 3
+      }
+    },
+    {
+      "order": 1219,
+      "result": "turret_shock_mortar_pod",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_tesla_ingot": 9,
+        "mat_mag_core": 4,
+        "mat_arc_coil": 5,
+        "mat_cyber_circuit": 4,
+        "item_bar_aether": 5
+      }
+    },
+    {
+      "order": 1220,
+      "result": "turret_neon_quad_prism",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_prism_lens": 6,
+        "mat_neon_filament": 6,
+        "mat_optic_crystal": 5,
+        "mat_servo_motor": 3,
+        "item_bar_aether": 6
+      }
+    },
+    {
+      "order": 1221,
+      "result": "turret_cyber_storm_spire",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_tesla_ingot": 10,
+        "mat_arc_coil": 7,
+        "mat_mag_core": 4,
+        "mat_cyber_circuit": 5,
+        "mat_aether_capacitor": 3
+      }
+    },
+    {
+      "order": 1222,
+      "result": "drone_voltaic_gyro",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_tesla_ingot": 5,
+        "mat_voltaic_cell": 3,
+        "mat_brass_gear": 4,
+        "mat_servo_motor": 2
+      }
+    },
+    {
+      "order": 1223,
+      "result": "drone_prism_wasp",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_tesla_ingot": 6,
+        "mat_prism_lens": 3,
+        "mat_arc_coil": 4,
+        "mat_clockwork_spring": 3
+      }
+    },
+    {
+      "order": 1224,
+      "result": "drone_neon_interceptor",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_tesla_ingot": 6,
+        "mat_neon_filament": 5,
+        "mat_cyber_circuit": 3,
+        "mat_servo_motor": 2
+      }
+    },
+    {
+      "order": 1225,
+      "result": "drone_optic_sentinel",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_tesla_ingot": 7,
+        "mat_optic_crystal": 5,
+        "mat_prism_lens": 4,
+        "mat_mag_core": 2
+      }
+    },
+    {
+      "order": 1226,
+      "result": "drone_cyber_hornet_wing",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_tesla_ingot": 8,
+        "mat_cyber_circuit": 5,
+        "mat_voltaic_cell": 4,
+        "mat_arc_coil": 5,
+        "item_bar_aether": 5
+      }
+    },
+    {
+      "order": 1227,
+      "result": "drone_prism_overlord_orb",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_prism_lens": 6,
+        "mat_optic_crystal": 6,
+        "mat_mag_core": 4,
+        "mat_cyber_circuit": 5,
+        "item_bar_aether": 7
+      }
+    },
+    {
+      "order": 1228,
+      "result": "wrench_magneto_spanner",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_tesla_ingot": 6,
+        "mat_mag_core": 2,
+        "mat_copper_coil": 3
+      }
+    },
+    {
+      "order": 1229,
+      "result": "wrench_neon_calibrator",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_tesla_ingot": 6,
+        "mat_neon_filament": 4,
+        "mat_cyber_circuit": 2,
+        "mat_brass_gear": 3
+      }
+    },
+    {
+      "order": 1230,
+      "result": "wrench_voltaic_torque",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_tesla_ingot": 7,
+        "mat_voltaic_cell": 4,
+        "mat_arc_coil": 4,
+        "mat_steam_piston": 2
+      }
+    },
+    {
+      "order": 1231,
+      "result": "wrench_prism_arc_key",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_tesla_ingot": 8,
+        "mat_prism_lens": 4,
+        "mat_optic_crystal": 4,
+        "mat_arc_coil": 4,
+        "item_bar_aether": 5
+      }
+    },
+    {
+      "order": 1232,
+      "result": "wrench_cyber_overdrive",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_tesla_ingot": 9,
+        "mat_cyber_circuit": 5,
+        "mat_mag_core": 4,
+        "mat_voltaic_cell": 4,
+        "item_bar_aether": 6
+      }
+    },
+    {
+      "order": 1233,
+      "result": "mine_arc_snare_orb",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_tesla_ingot": 5,
+        "mat_arc_coil": 4,
+        "mat_voltaic_cell": 2,
+        "item_gel": 6
+      }
+    },
+    {
+      "order": 1234,
+      "result": "mine_prism_flash_bomb",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_tesla_ingot": 5,
+        "mat_prism_lens": 3,
+        "mat_neon_filament": 4,
+        "item_gel": 6
+      }
+    },
+    {
+      "order": 1235,
+      "result": "mine_mag_pulse_cluster",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_tesla_ingot": 7,
+        "mat_mag_core": 3,
+        "mat_boiler_plate": 4,
+        "mat_voltaic_cell": 3
+      }
+    },
+    {
+      "order": 1236,
+      "result": "mine_neon_overcharge_pod",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_neon_filament": 6,
+        "mat_cyber_circuit": 4,
+        "mat_voltaic_cell": 4,
+        "mat_aether_capacitor": 2,
+        "item_bar_aether": 5
+      }
+    },
+    {
+      "order": 1237,
+      "result": "mine_hyper_tesla_sea_mine",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_tesla_ingot": 9,
+        "mat_arc_coil": 6,
+        "mat_mag_core": 4,
+        "mat_boiler_plate": 5,
+        "item_bar_aether": 6
+      }
+    },
+    {
+      "order": 1238,
+      "result": "drill_voltaic_auger",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_tesla_ingot": 7,
+        "mat_arc_coil": 4,
+        "mat_brass_gear": 4,
+        "mat_voltaic_cell": 2
+      }
+    },
+    {
+      "order": 1239,
+      "result": "pickaxe_prism_cleaver",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_tesla_ingot": 7,
+        "mat_prism_lens": 4,
+        "mat_neon_filament": 4,
+        "item_bar_iron": 6
+      }
+    },
+    {
+      "order": 1240,
+      "result": "drill_plasma_excavator",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_tesla_ingot": 8,
+        "mat_optic_crystal": 5,
+        "mat_mag_core": 3,
+        "mat_servo_motor": 3
+      }
+    },
+    {
+      "order": 1241,
+      "result": "drill_prism_bore_cutter",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_tesla_ingot": 9,
+        "mat_prism_lens": 6,
+        "mat_optic_crystal": 5,
+        "mat_cyber_circuit": 4,
+        "item_bar_aether": 6
+      }
+    },
+    {
+      "order": 1242,
+      "result": "sword_tesla_plasma_sabre",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_tesla_ingot": 7,
+        "mat_arc_coil": 4,
+        "mat_voltaic_cell": 2
+      }
+    },
+    {
+      "order": 1243,
+      "result": "sword_voltaic_claymore",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_tesla_ingot": 8,
+        "mat_mag_core": 3,
+        "mat_brass_gear": 4,
+        "mat_boiler_plate": 4
+      }
+    },
+    {
+      "order": 1244,
+      "result": "sword_neon_cyber_katana",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_tesla_ingot": 8,
+        "mat_neon_filament": 6,
+        "mat_cyber_circuit": 4,
+        "item_bar_aether": 5
+      }
+    },
+    {
+      "order": 1245,
+      "result": "sword_prism_edge_greatsword",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_tesla_ingot": 9,
+        "mat_prism_lens": 5,
+        "mat_optic_crystal": 6,
+        "mat_mag_core": 3,
+        "item_bar_aether": 6
+      }
+    },
+    {
+      "order": 1246,
+      "result": "bow_tesla_compound_arc",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_tesla_ingot": 6,
+        "mat_arc_coil": 4,
+        "mat_brass_gear": 3,
+        "mat_clockwork_spring": 3
+      }
+    },
+    {
+      "order": 1247,
+      "result": "crossbow_neon_repeater",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_tesla_ingot": 7,
+        "mat_neon_filament": 5,
+        "mat_cyber_circuit": 3,
+        "mat_clockwork_spring": 3
+      }
+    },
+    {
+      "order": 1248,
+      "result": "carbine_prism_photon",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_tesla_ingot": 8,
+        "mat_prism_lens": 5,
+        "mat_optic_crystal": 5,
+        "mat_voltaic_cell": 3,
+        "item_bar_aether": 5
+      }
+    },
+    {
+      "order": 1249,
+      "result": "bow_prism_spectrum_compound",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_prism_lens": 6,
+        "mat_optic_crystal": 6,
+        "mat_neon_filament": 5,
+        "mat_mag_core": 3,
+        "item_bar_aether": 6
+      }
+    },
+    {
+      "order": 1250,
+      "result": "tome_electromagnetic_codex",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_arc_coil": 4,
+        "mat_cyber_circuit": 3,
+        "mat_optic_crystal": 3,
+        "item_crystal_aether": 4
+      }
+    },
+    {
+      "order": 1251,
+      "result": "staff_prism_condenser",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_tesla_ingot": 7,
+        "mat_prism_lens": 4,
+        "mat_voltaic_cell": 4,
+        "mat_aether_capacitor": 2
+      }
+    },
+    {
+      "order": 1252,
+      "result": "staff_neon_prism_astrolabe",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_prism_lens": 6,
+        "mat_optic_crystal": 6,
+        "mat_neon_filament": 5,
+        "item_gear_chrono": 4,
+        "item_bar_aether": 6
+      }
+    },
+    {
+      "order": 1253,
+      "result": "whip_voltaic_arc_lash",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_tesla_ingot": 6,
+        "mat_arc_coil": 5,
+        "mat_voltaic_cell": 2,
+        "mat_copper_coil": 4
+      }
+    },
+    {
+      "order": 1254,
+      "result": "whip_neon_prism_tendril",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_neon_filament": 6,
+        "mat_prism_lens": 5,
+        "mat_cyber_circuit": 4,
+        "item_bar_aether": 5
+      }
+    },
+    {
+      "order": 1255,
+      "result": "staff_cyber_hornet_swarm",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_tesla_ingot": 7,
+        "mat_cyber_circuit": 5,
+        "mat_voltaic_cell": 4,
+        "mat_optic_crystal": 4,
+        "item_gel": 8
+      }
+    },
+    {
+      "order": 1256,
+      "result": "dagger_neon_cyber_fang",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_tesla_ingot": 5,
+        "mat_neon_filament": 4,
+        "mat_cyber_circuit": 2,
+        "mat_clockwork_spring": 2
+      }
+    },
+    {
+      "order": 1257,
+      "result": "chakram_prism_serrated",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_tesla_ingot": 7,
+        "mat_prism_lens": 4,
+        "mat_optic_crystal": 4,
+        "mat_brass_gear": 4
+      }
+    },
+    {
+      "order": 1258,
+      "result": "dagger_prism_tri_stiletto",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_tesla_ingot": 8,
+        "mat_prism_lens": 5,
+        "mat_neon_filament": 5,
+        "mat_cyber_circuit": 4,
+        "item_bar_aether": 5
+      }
+    },
+    {
+      "order": 1259,
+      "result": "hammer_tesla_thunder_maul",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_tesla_ingot": 7,
+        "mat_mag_core": 3,
+        "mat_arc_coil": 4,
+        "mat_steam_piston": 2
+      }
+    },
+    {
+      "order": 1260,
+      "result": "lance_prism_shock_spear",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_tesla_ingot": 8,
+        "mat_prism_lens": 5,
+        "mat_optic_crystal": 4,
+        "mat_boiler_plate": 4
+      }
+    },
+    {
+      "order": 1261,
+      "result": "hammer_prism_arc_judgement",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_tesla_ingot": 9,
+        "mat_mag_core": 4,
+        "mat_arc_coil": 6,
+        "mat_optic_crystal": 5,
+        "item_bar_aether": 6
+      }
+    },
+    {
+      "order": 1262,
+      "result": "lute_electric_synth",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_tesla_ingot": 6,
+        "mat_neon_filament": 4,
+        "mat_cyber_circuit": 3,
+        "mat_clockwork_spring": 3
+      }
+    },
+    {
+      "order": 1263,
+      "result": "harp_prism_laser_chord",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_prism_lens": 6,
+        "mat_optic_crystal": 5,
+        "mat_neon_filament": 6,
+        "mat_voltaic_cell": 3,
+        "item_bar_aether": 5
+      }
+    },
+    {
+      "order": 1264,
+      "result": "flask_voltaic_electrolyte",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_voltaic_cell": 4,
+        "mat_arc_coil": 3,
+        "item_gel": 8,
+        "item_lens": 3
+      }
+    },
+    {
+      "order": 1265,
+      "result": "flask_prism_plasma_alembic",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_prism_lens": 5,
+        "mat_optic_crystal": 5,
+        "mat_voltaic_cell": 4,
+        "mat_cyber_circuit": 3,
+        "item_bar_aether": 5
+      }
+    },
+    {
+      "order": 1266,
+      "result": "scythe_neon_cyber_mantis",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_tesla_ingot": 8,
+        "mat_neon_filament": 5,
+        "mat_cyber_circuit": 4,
+        "mat_arc_coil": 4
+      }
+    },
+    {
+      "order": 1267,
+      "result": "scythe_prism_arc_harvester",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_tesla_ingot": 9,
+        "mat_prism_lens": 6,
+        "mat_optic_crystal": 5,
+        "mat_mag_core": 4,
+        "item_bar_aether": 6
+      }
+    },
+    {
+      "order": 1268,
+      "result": "orb_tachyon_prism_astrolabe",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_prism_lens": 4,
+        "mat_optic_crystal": 4,
+        "mat_voltaic_cell": 3,
+        "item_gear_chrono": 3
+      }
+    },
+    {
+      "order": 1269,
+      "result": "orb_neon_quantum_astrolabe",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_prism_lens": 6,
+        "mat_optic_crystal": 6,
+        "mat_cyber_circuit": 4,
+        "item_gear_chrono": 5,
+        "item_bar_aether": 6
+      }
+    },
+    {
+      "order": 1270,
+      "result": "helm_engineer_tesla",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_tesla_ingot": 4,
+        "mat_arc_coil": 2,
+        "item_lens": 2
+      }
+    },
+    {
+      "order": 1271,
+      "result": "chest_engineer_tesla",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_tesla_ingot": 6,
+        "mat_arc_coil": 3,
+        "mat_voltaic_cell": 2
+      }
+    },
+    {
+      "order": 1272,
+      "result": "greaves_engineer_tesla",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_tesla_ingot": 5,
+        "mat_arc_coil": 2,
+        "mat_voltaic_cell": 1
+      }
+    },
+    {
+      "order": 1273,
+      "result": "helm_engineer_prism",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_prism_lens": 3,
+        "mat_tesla_ingot": 3,
+        "mat_neon_filament": 2
+      }
+    },
+    {
+      "order": 1274,
+      "result": "chest_engineer_prism",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_prism_lens": 5,
+        "mat_tesla_ingot": 5,
+        "mat_optic_crystal": 2
+      }
+    },
+    {
+      "order": 1275,
+      "result": "greaves_engineer_prism",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_prism_lens": 4,
+        "mat_tesla_ingot": 4,
+        "mat_neon_filament": 2
+      }
+    },
+    {
+      "order": 1276,
+      "result": "helm_engineer_voltaic",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_tesla_ingot": 5,
+        "mat_voltaic_cell": 3,
+        "mat_arc_coil": 2
+      }
+    },
+    {
+      "order": 1277,
+      "result": "chest_engineer_voltaic",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_tesla_ingot": 7,
+        "mat_voltaic_cell": 4,
+        "mat_mag_core": 2
+      }
+    },
+    {
+      "order": 1278,
+      "result": "greaves_engineer_voltaic",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_tesla_ingot": 6,
+        "mat_voltaic_cell": 3,
+        "mat_servo_motor": 2
+      }
+    },
+    {
+      "order": 1279,
+      "result": "helm_engineer_cyber",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_cyber_circuit": 3,
+        "mat_mag_core": 2,
+        "mat_neon_filament": 3
+      }
+    },
+    {
+      "order": 1280,
+      "result": "chest_engineer_cyber",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_cyber_circuit": 5,
+        "mat_mag_core": 3,
+        "mat_optic_crystal": 3
+      }
+    },
+    {
+      "order": 1281,
+      "result": "greaves_engineer_cyber",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_cyber_circuit": 4,
+        "mat_mag_core": 2,
+        "mat_tesla_ingot": 5
+      }
+    },
+    {
+      "order": 1282,
+      "result": "helm_voltaic_striker",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_tesla_ingot": 5,
+        "mat_voltaic_cell": 2,
+        "item_bar_iron": 4
+      }
+    },
+    {
+      "order": 1283,
+      "result": "chest_voltaic_striker",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_tesla_ingot": 7,
+        "mat_voltaic_cell": 4,
+        "mat_mag_core": 1
+      }
+    },
+    {
+      "order": 1284,
+      "result": "greaves_voltaic_striker",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_tesla_ingot": 6,
+        "mat_voltaic_cell": 2,
+        "mat_arc_coil": 2
+      }
+    },
+    {
+      "order": 1285,
+      "result": "helm_prism_sniper",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_prism_lens": 4,
+        "mat_neon_filament": 2,
+        "item_bar_iron": 3
+      }
+    },
+    {
+      "order": 1286,
+      "result": "chest_prism_sniper",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_prism_lens": 6,
+        "mat_neon_filament": 3,
+        "mat_optic_crystal": 1
+      }
+    },
+    {
+      "order": 1287,
+      "result": "greaves_prism_sniper",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_prism_lens": 5,
+        "mat_neon_filament": 2,
+        "mat_tesla_ingot": 3
+      }
+    },
+    {
+      "order": 1288,
+      "result": "helm_arc_conductor",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_arc_coil": 4,
+        "item_bar_aether": 3,
+        "mat_optic_crystal": 2
+      }
+    },
+    {
+      "order": 1289,
+      "result": "chest_arc_conductor",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_arc_coil": 5,
+        "item_bar_aether": 5,
+        "mat_mag_core": 2
+      }
+    },
+    {
+      "order": 1290,
+      "result": "greaves_arc_conductor",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_arc_coil": 4,
+        "item_bar_aether": 4,
+        "mat_voltaic_cell": 2
+      }
+    },
+    {
+      "order": 1291,
+      "result": "helm_cyber_swarm",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_cyber_circuit": 3,
+        "mat_neon_filament": 3,
+        "item_crystal_aether": 3
+      }
+    },
+    {
+      "order": 1292,
+      "result": "chest_cyber_swarm",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_cyber_circuit": 4,
+        "mat_mag_core": 2,
+        "mat_voltaic_cell": 3
+      }
+    },
+    {
+      "order": 1293,
+      "result": "greaves_cyber_swarm",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_cyber_circuit": 3,
+        "mat_neon_filament": 3,
+        "mat_tesla_ingot": 4
+      }
+    },
+    {
+      "order": 1294,
+      "result": "helm_neon_mantis_rogue",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_neon_filament": 4,
+        "mat_prism_lens": 2,
+        "mat_cyber_circuit": 1
+      }
+    },
+    {
+      "order": 1295,
+      "result": "chest_neon_mantis_rogue",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_neon_filament": 6,
+        "mat_prism_lens": 3,
+        "mat_cyber_circuit": 2
+      }
+    },
+    {
+      "order": 1296,
+      "result": "greaves_neon_mantis_rogue",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_neon_filament": 5,
+        "mat_tesla_ingot": 4,
+        "mat_voltaic_cell": 2
+      }
+    },
+    {
+      "order": 1297,
+      "result": "helm_mag_aegis_paladin",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_tesla_ingot": 6,
+        "mat_mag_core": 2,
+        "item_bar_aether": 4
+      }
+    },
+    {
+      "order": 1298,
+      "result": "chest_mag_aegis_paladin",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_tesla_ingot": 8,
+        "mat_mag_core": 4,
+        "mat_boiler_plate": 4
+      }
+    },
+    {
+      "order": 1299,
+      "result": "greaves_mag_aegis_paladin",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_tesla_ingot": 6,
+        "mat_mag_core": 3,
+        "item_bar_iron": 6
+      }
+    },
+    {
+      "order": 1300,
+      "result": "helm_synth_wave_bard",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_neon_filament": 3,
+        "mat_arc_coil": 2,
+        "mat_prism_lens": 2
+      }
+    },
+    {
+      "order": 1301,
+      "result": "chest_synth_wave_bard",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_neon_filament": 5,
+        "mat_arc_coil": 3,
+        "mat_voltaic_cell": 2
+      }
+    },
+    {
+      "order": 1302,
+      "result": "greaves_synth_wave_bard",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_neon_filament": 4,
+        "mat_arc_coil": 2,
+        "mat_tesla_ingot": 3
+      }
+    },
+    {
+      "order": 1303,
+      "result": "helm_tachyon_reaper",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_optic_crystal": 3,
+        "mat_cyber_circuit": 2,
+        "item_soul_ectoplasm": 3
+      }
+    },
+    {
+      "order": 1304,
+      "result": "chest_tachyon_reaper",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_optic_crystal": 4,
+        "mat_mag_core": 3,
+        "item_soul_ectoplasm": 5
+      }
+    },
+    {
+      "order": 1305,
+      "result": "greaves_tachyon_reaper",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_optic_crystal": 3,
+        "mat_neon_filament": 4,
+        "item_soul_ectoplasm": 3
+      }
+    },
+    {
+      "order": 1306,
+      "result": "acc_tesla_arc_emblem",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_tesla_ingot": 4,
+        "mat_arc_coil": 4,
+        "mat_voltaic_cell": 2
+      }
+    },
+    {
+      "order": 1307,
+      "result": "acc_cyber_relay_chip",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_cyber_circuit": 4,
+        "mat_mag_core": 2,
+        "mat_neon_filament": 3
+      }
+    },
+    {
+      "order": 1308,
+      "result": "acc_voltaic_overclock_core",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_voltaic_cell": 4,
+        "mat_mag_core": 2,
+        "mat_arc_coil": 3
+      }
+    },
+    {
+      "order": 1309,
+      "result": "acc_tesla_arc_jetpack",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_tesla_ingot": 5,
+        "mat_arc_coil": 4,
+        "mat_voltaic_cell": 3
+      }
+    },
+    {
+      "order": 1310,
+      "result": "acc_prism_ion_jetpack",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_mag_core": 4,
+        "mat_optic_crystal": 4,
+        "mat_cyber_circuit": 3,
+        "item_bar_aether": 5
+      }
+    },
+    {
+      "order": 1311,
+      "result": "acc_prism_rangefinder_monocle",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_prism_lens": 4,
+        "mat_optic_crystal": 2,
+        "mat_tesla_ingot": 3
+      }
+    },
+    {
+      "order": 1312,
+      "result": "acc_maglev_stride_boots",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_tesla_ingot": 5,
+        "mat_mag_core": 2,
+        "mat_voltaic_cell": 2
+      }
+    },
+    {
+      "order": 1313,
+      "result": "acc_neon_repulsor_buckler",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_tesla_ingot": 5,
+        "mat_neon_filament": 4,
+        "mat_arc_coil": 2
+      }
+    },
+    {
+      "order": 1314,
+      "result": "acc_mag_barrier_aegis",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_tesla_ingot": 6,
+        "mat_mag_core": 3,
+        "mat_boiler_plate": 3
+      }
+    },
+    {
+      "order": 1315,
+      "result": "acc_voltaic_capacitance_ring",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_voltaic_cell": 3,
+        "mat_arc_coil": 3,
+        "item_crystal_aether": 3
+      }
+    },
+    {
+      "order": 1316,
+      "result": "acc_laser_survey_circuit",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_cyber_circuit": 2,
+        "mat_prism_lens": 3,
+        "mat_neon_filament": 3
+      }
+    },
+    {
+      "order": 1317,
+      "result": "acc_arc_coil_oscillator",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_arc_coil": 4,
+        "mat_tesla_ingot": 3,
+        "mat_clockwork_spring": 2
+      }
+    },
+    {
+      "order": 1318,
+      "result": "acc_optic_servo_stabilizer",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_prism_lens": 3,
+        "mat_servo_motor": 2,
+        "mat_cyber_circuit": 2
+      }
+    },
+    {
+      "order": 1319,
+      "result": "acc_tesla_grounding_plate",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_tesla_ingot": 6,
+        "mat_arc_coil": 3,
+        "item_bar_copper": 4
+      }
+    },
+    {
+      "order": 1320,
+      "result": "acc_cyber_holo_blueprint",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_cyber_circuit": 3,
+        "mat_optic_crystal": 2,
+        "mat_neon_filament": 3
+      }
+    },
+    {
+      "order": 1321,
+      "result": "acc_voltaic_striker_emblem",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_tesla_ingot": 5,
+        "mat_voltaic_cell": 3,
+        "item_bar_iron": 4
+      }
+    },
+    {
+      "order": 1322,
+      "result": "acc_prism_sniper_monocle",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_prism_lens": 4,
+        "mat_neon_filament": 3,
+        "mat_optic_crystal": 1
+      }
+    },
+    {
+      "order": 1323,
+      "result": "acc_arc_conductor_ring",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_arc_coil": 4,
+        "item_bar_aether": 3,
+        "mat_voltaic_cell": 2
+      }
+    },
+    {
+      "order": 1324,
+      "result": "acc_cyber_hive_relay",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_cyber_circuit": 3,
+        "mat_neon_filament": 4,
+        "item_bar_aether": 3
+      }
+    },
+    {
+      "order": 1325,
+      "result": "acc_neon_mantis_watch",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_neon_filament": 4,
+        "mat_cyber_circuit": 2,
+        "item_gear_chrono": 1
+      }
+    },
+    {
+      "order": 1326,
+      "result": "acc_mag_aegis_buckler",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_tesla_ingot": 6,
+        "mat_mag_core": 3,
+        "item_bar_iron": 5
+      }
+    },
+    {
+      "order": 1327,
+      "result": "acc_synth_wave_medallion",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_neon_filament": 4,
+        "mat_prism_lens": 3,
+        "mat_arc_coil": 2
+      }
+    },
+    {
+      "order": 1328,
+      "result": "acc_electro_catalysis_flask",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_voltaic_cell": 3,
+        "mat_prism_lens": 2,
+        "item_gel": 6
+      }
+    },
+    {
+      "order": 1329,
+      "result": "acc_tachyon_reaper_ring",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_optic_crystal": 3,
+        "mat_cyber_circuit": 2,
+        "item_soul_ectoplasm": 4
+      }
+    },
+    {
+      "order": 1330,
+      "result": "acc_tachyon_chrono_watch",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_optic_crystal": 3,
+        "mat_cyber_circuit": 2,
+        "item_gear_chrono": 2
+      }
+    },
+    {
+      "order": 1331,
+      "result": "acc_voltaic_flash_boots",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_tesla_ingot": 5,
+        "mat_voltaic_cell": 3,
+        "mat_arc_coil": 2
+      }
+    },
+    {
+      "order": 1332,
+      "result": "acc_prism_refraction_ward",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_prism_lens": 4,
+        "mat_optic_crystal": 2,
+        "mat_tesla_ingot": 4
+      }
+    },
+    {
+      "order": 1333,
+      "result": "acc_optic_mana_condenser",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_optic_crystal": 3,
+        "mat_voltaic_cell": 3,
+        "item_crystal_aether": 4
+      }
+    },
+    {
+      "order": 1334,
+      "result": "acc_prism_refraction_wings",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_prism_lens": 5,
+        "mat_neon_filament": 4,
+        "item_bar_aether": 3
+      }
+    },
+    {
+      "order": 1335,
+      "result": "acc_neon_mantis_wings",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_mag_core": 4,
+        "mat_optic_crystal": 4,
+        "mat_cyber_circuit": 3,
+        "mat_neon_filament": 5
+      }
+    },
+    {
+      "order": 1336,
+      "result": "mat_tesla_ingot",
+      "count": 2,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "item_bar_iron": 2,
+        "item_bar_aether": 1,
+        "item_bar_copper": 1
+      }
+    },
+    {
+      "order": 1337,
+      "result": "mat_prism_lens",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "item_lens": 1,
+        "item_crystal_aether": 2,
+        "item_gel": 2
+      }
+    },
+    {
+      "order": 1338,
+      "result": "mat_arc_coil",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_copper_coil": 2,
+        "item_bar_aether": 1,
+        "item_bar_copper": 2
+      }
+    },
+    {
+      "order": 1339,
+      "result": "mat_voltaic_cell",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_brass_ingot": 2,
+        "item_crystal_aether": 2,
+        "item_gel": 3
+      }
+    },
+    {
+      "order": 1340,
+      "result": "mat_neon_filament",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_clockwork_spring": 1,
+        "item_crystal_aether": 2,
+        "item_gel": 2
+      }
+    },
+    {
+      "order": 1341,
+      "result": "mat_mag_core",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_aether_capacitor": 1,
+        "item_bar_iron": 3,
+        "item_crystal_aether": 2
+      }
+    },
+    {
+      "order": 1342,
+      "result": "mat_optic_crystal",
+      "count": 2,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "item_crystal_aether": 3,
+        "item_shard_solar": 1,
+        "item_gel": 2
+      }
+    },
+    {
+      "order": 1343,
+      "result": "mat_cyber_circuit",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_aether_capacitor": 1,
+        "mat_brass_gear": 2,
+        "item_bar_copper": 2
+      }
+    },
+    {
+      "order": 1344,
+      "result": "mat_hv_capacitor",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_arc_coil": 1,
+        "mat_voltaic_cell": 1,
+        "item_bar_copper": 2
+      }
+    },
+    {
+      "order": 1345,
+      "result": "mat_fiber_waveguide",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_prism_lens": 1,
+        "mat_optic_crystal": 1,
+        "item_bar_copper": 1
+      }
+    },
+    {
+      "order": 1346,
+      "result": "mat_neon_tube",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_neon_filament": 1,
+        "item_lens": 1,
+        "item_gel": 2
+      }
+    },
+    {
+      "order": 1347,
+      "result": "mat_laser_diode",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_prism_lens": 1,
+        "mat_fiber_waveguide": 1,
+        "mat_voltaic_cell": 1
+      }
+    },
+    {
+      "order": 1348,
+      "result": "mat_superconductor_ring",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_tesla_ingot": 2,
+        "mat_mag_core": 1
+      }
+    },
+    {
+      "order": 1349,
+      "result": "mat_tesla_transformer",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_arc_coil": 2,
+        "mat_hv_capacitor": 1,
+        "mat_tesla_ingot": 1
+      }
+    },
+    {
+      "order": 1350,
+      "result": "mat_prism_mirror",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_prism_lens": 1,
+        "mat_tesla_ingot": 1,
+        "item_shard_solar": 1
+      }
+    },
+    {
+      "order": 1351,
+      "result": "mat_cyber_sensor",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_cyber_circuit": 1,
+        "mat_neon_tube": 1,
+        "mat_prism_lens": 1
+      }
+    },
+    {
+      "order": 1352,
+      "result": "mat_electrolyte_salt",
+      "count": 3,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "item_gel": 3,
+        "item_ore_copper": 2,
+        "item_crystal_aether": 1
+      }
+    },
+    {
+      "order": 1353,
+      "result": "mat_plasma_condenser",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_voltaic_cell": 1,
+        "mat_neon_filament": 1,
+        "mat_optic_crystal": 1
+      }
+    },
+    {
+      "order": 1354,
+      "result": "mat_faraday_mesh",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_tesla_ingot": 1,
+        "mat_boiler_plate": 1,
+        "item_bar_copper": 2
+      }
+    },
+    {
+      "order": 1355,
+      "result": "mat_quantum_relay",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_superconductor_ring": 1,
+        "mat_cyber_circuit": 1,
+        "item_gear_chrono": 1
+      }
+    },
+    {
+      "order": 1356,
+      "result": "mat_holo_projector",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_prism_mirror": 1,
+        "mat_cyber_circuit": 1,
+        "mat_optic_crystal": 1
+      }
+    },
+    {
+      "order": 1357,
+      "result": "mat_blueprint_tesla_coil",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "item_wood": 4,
+        "mat_arc_coil": 1,
+        "mat_tesla_ingot": 1
+      }
+    },
+    {
+      "order": 1358,
+      "result": "mat_blueprint_prism_beam",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "item_wood": 4,
+        "mat_fiber_waveguide": 1,
+        "mat_prism_lens": 1
+      }
+    },
+    {
+      "order": 1359,
+      "result": "mat_blueprint_cyber_mantis",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "item_wood": 4,
+        "mat_cyber_sensor": 1,
+        "mat_neon_filament": 1
+      }
+    },
+    {
+      "order": 1360,
+      "result": "cons_voltaic_heal_tonic",
+      "count": 2,
+      "station": 0,
+      "station_id": "station_anywhere",
+      "ing": {
+        "mat_electrolyte_salt": 1,
+        "item_gel": 3,
+        "mat_voltaic_cell": 1
+      }
+    },
+    {
+      "order": 1361,
+      "result": "cons_plasma_med_injector",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "cons_voltaic_heal_tonic": 1,
+        "mat_plasma_condenser": 1,
+        "item_crystal_aether": 2
+      }
+    },
+    {
+      "order": 1362,
+      "result": "cons_electrolyte_mana_flask",
+      "count": 2,
+      "station": 0,
+      "station_id": "station_anywhere",
+      "ing": {
+        "mat_electrolyte_salt": 1,
+        "item_crystal_aether": 2,
+        "mat_arc_coil": 1
+      }
+    },
+    {
+      "order": 1363,
+      "result": "cons_tesla_mana_cell",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "cons_electrolyte_mana_flask": 1,
+        "mat_hv_capacitor": 1,
+        "mat_voltaic_cell": 1
+      }
+    },
+    {
+      "order": 1364,
+      "result": "cons_dual_neon_ampoule",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "cons_voltaic_heal_tonic": 1,
+        "mat_neon_tube": 1,
+        "mat_optic_crystal": 1
+      }
+    },
+    {
+      "order": 1365,
+      "result": "cons_dual_prism_elixir",
+      "count": 2,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_electrolyte_salt": 2,
+        "mat_plasma_condenser": 1,
+        "mat_prism_lens": 1,
+        "item_bar_aether": 1
+      }
+    },
+    {
+      "order": 1366,
+      "result": "cons_stim_cyber_overclock",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_cyber_sensor": 1,
+        "mat_voltaic_cell": 1,
+        "item_gel": 3
+      }
+    },
+    {
+      "order": 1367,
+      "result": "cons_elixir_storm_overdrive",
+      "count": 2,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_fulgurite_ore": 2,
+        "mat_arc_coil": 1,
+        "item_gel": 3
+      }
+    },
+    {
+      "order": 1368,
+      "result": "cons_elixir_faraday_ward",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_faraday_mesh": 1,
+        "mat_mag_core": 1,
+        "item_gel": 3
+      }
+    },
+    {
+      "order": 1369,
+      "result": "cons_elixir_prism_focus",
+      "count": 2,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_prism_dust": 2,
+        "mat_prism_lens": 1,
+        "item_crystal_aether": 2
+      }
+    },
+    {
+      "order": 1370,
+      "result": "cons_stim_quantum_haste",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_quantum_relay": 1,
+        "mat_neon_filament": 1,
+        "item_gel": 2
+      }
+    },
+    {
+      "order": 1371,
+      "result": "cons_elixir_voltaic_surge",
+      "count": 2,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_tesla_transformer": 1,
+        "item_shard_solar": 1,
+        "item_gel": 3
+      }
+    },
+    {
+      "order": 1372,
+      "result": "cons_elixir_aether_prism",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_prism_mirror": 1,
+        "mat_optic_crystal": 1,
+        "item_crystal_aether": 2
+      }
+    },
+    {
+      "order": 1373,
+      "result": "cons_elixir_neon_void",
+      "count": 2,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_neon_plasma_gel": 2,
+        "mat_cyber_circuit": 1,
+        "item_lens": 1
+      }
+    },
+    {
+      "order": 1374,
+      "result": "cons_elixir_laser_fury",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_laser_diode": 1,
+        "mat_voltaic_cell": 1,
+        "item_gel": 3
+      }
+    },
+    {
+      "order": 1375,
+      "result": "cons_stim_mantis_reflex",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_cyber_alloy_scrap": 2,
+        "mat_tesla_ingot": 1,
+        "item_gel": 3
+      }
+    },
+    {
+      "order": 1376,
+      "result": "struct_tesla_pylon_tower",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_superconductor_ring": 1,
+        "mat_blueprint_tesla_coil": 1,
+        "item_torch": 1
+      }
+    },
+    {
+      "order": 1377,
+      "result": "struct_prism_beacon_lantern",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_fiber_waveguide": 1,
+        "mat_holo_projector": 1,
+        "item_crystal_aether": 2
+      }
+    },
+    {
+      "order": 1378,
+      "result": "struct_neon_arc_lamp",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_neon_tube": 2,
+        "mat_tesla_ingot": 1,
+        "item_torch": 1
+      }
+    },
+    {
+      "order": 1379,
+      "result": "struct_laser_calibration_bench",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "item_workbench": 1,
+        "mat_laser_diode": 1,
+        "mat_quantum_relay": 1,
+        "mat_blueprint_prism_beam": 1
+      }
+    },
+    {
+      "order": 1380,
+      "result": "struct_prism_observatory_bench",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_prism_mirror": 2,
+        "mat_prism_dust": 2,
+        "mat_blueprint_prism_beam": 1
+      }
+    },
+    {
+      "order": 1381,
+      "result": "struct_tesla_arc_smelter",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "item_furnace": 1,
+        "mat_tesla_transformer": 1,
+        "mat_fulgurite_ore": 2
+      }
+    },
+    {
+      "order": 1382,
+      "result": "struct_prism_induction_furnace",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "item_furnace": 1,
+        "mat_arc_coil": 2,
+        "mat_mag_core": 1,
+        "mat_tesla_ingot": 2
+      }
+    },
+    {
+      "order": 1383,
+      "result": "struct_faraday_shield_pillar",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "item_brick": 2,
+        "mat_faraday_mesh": 2,
+        "mat_tesla_ingot": 1
+      }
+    },
+    {
+      "order": 1384,
+      "result": "struct_cyber_arc_barrier",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_faraday_mesh": 1,
+        "mat_cyber_alloy_scrap": 2,
+        "mat_blueprint_cyber_mantis": 1
+      }
+    },
+    {
+      "order": 1385,
+      "result": "struct_neon_holo_fabricator",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_holo_projector": 1,
+        "mat_plasma_condenser": 1,
+        "mat_neon_plasma_gel": 2
+      }
+    },
+    {
+      "order": 1386,
+      "result": "summon_s15_voltaris_beacon",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_tesla_transformer": 1,
+        "mat_superconductor_ring": 1,
+        "mat_hv_capacitor": 2,
+        "mat_blueprint_tesla_coil": 1
+      }
+    },
+    {
+      "order": 1387,
+      "result": "summon_e8_mantis_emitter",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_cyber_sensor": 1,
+        "mat_laser_diode": 1,
+        "mat_holo_projector": 1,
+        "mat_blueprint_cyber_mantis": 1
       }
     }
   ]

@@ -101,7 +101,7 @@ def bake_single_boss_trio(
             foot = frame_px * FOOT_FRAC_BY_BAND[band_i]
             for dir_i in (0, 2, 4, 6):
                 yaw_deg = float(TURNAROUND_DIRS[dir_i][2])
-                for c_probe in (0, 6, 10):
+                for c_probe in (0, 6, 8, 9, 10):
                     buf = SculptBuffer(frame_px, frame_px, pitch_deg=pitch_deg, foot_row_from_bottom=foot)
                     buf.set_camera_yaw(yaw_deg)
                     col_scenes[c_probe].render_transformed(buf, scale=eff_scale, min_capsule_r=0.0)
@@ -259,6 +259,26 @@ def bake_boss_sigil_png(
         r_burst = 26.0 + 18.0 * np.power(np.maximum(0.0, np.cos(ang * 4.0)), 4.0)
         m_burst = (np.abs(rr - r_burst) <= 2.1) & (rr >= 16.0) & (rr <= 45.0)
         m_motif = m_rails | m_ties | m_burst
+    elif sigil_style == "tesla_coil":
+        # Faraday cage octagonal inner ring + 6 jagged high-voltage lightning bolts radiating outward!
+        r_cage = 26.0 + 3.0 * np.cos(ang * 6.0)
+        m_cage = (np.abs(rr - r_cage) <= 2.0) & (rr >= 20.0) & (rr <= 32.0)
+        zigzag = np.sin(rr * 0.55) * 0.14
+        m_bolts = (np.abs(np.sin((ang + zigzag) * 3.0)) <= 0.065) & (rr >= 14.0) & (rr <= 45.0)
+        m_nodes = np.zeros((sz, sz), dtype=bool)
+        for ni in range(6):
+            na = ni * math.tau / 6.0
+            nx, ny = math.cos(na) * 38.0, math.sin(na) * 38.0
+            m_nodes |= ((dx - nx) ** 2 + (dy - ny) ** 2 <= 16.0)
+        m_motif = m_cage | m_bolts | m_nodes
+    elif sigil_style == "mantis_prism":
+        # Crossed neon cyber-scythe X-blades + sharp hexagonal prism lattice!
+        m_x1 = (np.abs(dx - dy) <= 2.4) & (rr >= 10.0) & (rr <= 44.0)
+        m_x2 = (np.abs(dx + dy) <= 2.4) & (rr >= 10.0) & (rr <= 44.0)
+        a_hex = ((ang + math.pi) % (math.tau / 6.0)) - (math.pi / 6.0)
+        r_hex = 38.0 * math.cos(math.pi / 6.0) / np.maximum(0.35, np.cos(a_hex))
+        m_hex = (np.abs(rr - r_hex) <= 2.1) & (rr <= 44.0)
+        m_motif = m_x1 | m_x2 | m_hex
     else:
         eff_pts = max(4, min(8, n_points))
         a_mod = ((ang + math.pi) % (math.tau / eff_pts)) - (math.pi / eff_pts)

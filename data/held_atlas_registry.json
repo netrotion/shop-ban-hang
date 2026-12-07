@@ -998,5 +998,1005 @@
     "atlas": "batch_01",
     "idx": 199,
     "style": "carry"
+  },
+  "tesla_prism_arc_coil": {
+    "atlas": "batch_02",
+    "idx": 0,
+    "style": "raised"
+  },
+  "tesla_voltaic_inductor": {
+    "atlas": "batch_02",
+    "idx": 1,
+    "style": "raised"
+  },
+  "tesla_neon_chain_caster": {
+    "atlas": "batch_02",
+    "idx": 2,
+    "style": "raised"
+  },
+  "tesla_harmonic_resonator": {
+    "atlas": "batch_02",
+    "idx": 3,
+    "style": "raised"
+  },
+  "tesla_mag_storm_cannon": {
+    "atlas": "batch_02",
+    "idx": 4,
+    "style": "raised"
+  },
+  "tesla_cyber_mantis_shocker": {
+    "atlas": "batch_02",
+    "idx": 5,
+    "style": "raised"
+  },
+  "tesla_spectrum_arc_projector": {
+    "atlas": "batch_02",
+    "idx": 6,
+    "style": "raised"
+  },
+  "tesla_hyperion_prism_spire": {
+    "atlas": "batch_02",
+    "idx": 7,
+    "style": "raised"
+  },
+  "railgun_optic_carbine": {
+    "atlas": "batch_02",
+    "idx": 8,
+    "style": "raised"
+  },
+  "railgun_neon_gauss": {
+    "atlas": "batch_02",
+    "idx": 9,
+    "style": "raised"
+  },
+  "railgun_prism_sniper": {
+    "atlas": "batch_02",
+    "idx": 10,
+    "style": "raised"
+  },
+  "railgun_mag_lance": {
+    "atlas": "batch_02",
+    "idx": 11,
+    "style": "raised"
+  },
+  "railgun_cyber_pulse_rifle": {
+    "atlas": "batch_02",
+    "idx": 12,
+    "style": "raised"
+  },
+  "railgun_tachyon_sniper": {
+    "atlas": "batch_02",
+    "idx": 13,
+    "style": "raised"
+  },
+  "railgun_superprism_lance": {
+    "atlas": "batch_02",
+    "idx": 14,
+    "style": "raised"
+  },
+  "turret_tesla_arc_node": {
+    "atlas": "batch_02",
+    "idx": 15,
+    "style": "heavy"
+  },
+  "turret_prism_laser_sentry": {
+    "atlas": "batch_02",
+    "idx": 16,
+    "style": "heavy"
+  },
+  "turret_mag_gatling_pod": {
+    "atlas": "batch_02",
+    "idx": 17,
+    "style": "heavy"
+  },
+  "turret_plasma_flamer_pod": {
+    "atlas": "batch_02",
+    "idx": 18,
+    "style": "heavy"
+  },
+  "turret_shock_mortar_pod": {
+    "atlas": "batch_02",
+    "idx": 19,
+    "style": "heavy"
+  },
+  "turret_neon_quad_prism": {
+    "atlas": "batch_02",
+    "idx": 20,
+    "style": "heavy"
+  },
+  "turret_cyber_storm_spire": {
+    "atlas": "batch_02",
+    "idx": 21,
+    "style": "heavy"
+  },
+  "drone_voltaic_gyro": {
+    "atlas": "batch_02",
+    "idx": 22,
+    "style": "heavy"
+  },
+  "drone_prism_wasp": {
+    "atlas": "batch_02",
+    "idx": 23,
+    "style": "heavy"
+  },
+  "drone_neon_interceptor": {
+    "atlas": "batch_02",
+    "idx": 24,
+    "style": "heavy"
+  },
+  "drone_optic_sentinel": {
+    "atlas": "batch_02",
+    "idx": 25,
+    "style": "heavy"
+  },
+  "drone_cyber_hornet_wing": {
+    "atlas": "batch_02",
+    "idx": 26,
+    "style": "heavy"
+  },
+  "drone_prism_overlord_orb": {
+    "atlas": "batch_02",
+    "idx": 27,
+    "style": "heavy"
+  },
+  "wrench_magneto_spanner": {
+    "atlas": "batch_02",
+    "idx": 28,
+    "style": "tool"
+  },
+  "wrench_neon_calibrator": {
+    "atlas": "batch_02",
+    "idx": 29,
+    "style": "tool"
+  },
+  "wrench_voltaic_torque": {
+    "atlas": "batch_02",
+    "idx": 30,
+    "style": "tool"
+  },
+  "wrench_prism_arc_key": {
+    "atlas": "batch_02",
+    "idx": 31,
+    "style": "tool"
+  },
+  "wrench_cyber_overdrive": {
+    "atlas": "batch_02",
+    "idx": 32,
+    "style": "tool"
+  },
+  "mine_arc_snare_orb": {
+    "atlas": "batch_02",
+    "idx": 33,
+    "style": "heavy"
+  },
+  "mine_prism_flash_bomb": {
+    "atlas": "batch_02",
+    "idx": 34,
+    "style": "heavy"
+  },
+  "mine_mag_pulse_cluster": {
+    "atlas": "batch_02",
+    "idx": 35,
+    "style": "heavy"
+  },
+  "mine_neon_overcharge_pod": {
+    "atlas": "batch_02",
+    "idx": 36,
+    "style": "heavy"
+  },
+  "mine_hyper_tesla_sea_mine": {
+    "atlas": "batch_02",
+    "idx": 37,
+    "style": "heavy"
+  },
+  "drill_voltaic_auger": {
+    "atlas": "batch_02",
+    "idx": 38,
+    "style": "tool"
+  },
+  "pickaxe_prism_cleaver": {
+    "atlas": "batch_02",
+    "idx": 39,
+    "style": "tool"
+  },
+  "drill_plasma_excavator": {
+    "atlas": "batch_02",
+    "idx": 40,
+    "style": "tool"
+  },
+  "drill_prism_bore_cutter": {
+    "atlas": "batch_02",
+    "idx": 41,
+    "style": "tool"
+  },
+  "sword_tesla_plasma_sabre": {
+    "atlas": "batch_02",
+    "idx": 42,
+    "style": "tool"
+  },
+  "sword_voltaic_claymore": {
+    "atlas": "batch_02",
+    "idx": 43,
+    "style": "tool"
+  },
+  "sword_neon_cyber_katana": {
+    "atlas": "batch_02",
+    "idx": 44,
+    "style": "tool"
+  },
+  "sword_prism_edge_greatsword": {
+    "atlas": "batch_02",
+    "idx": 45,
+    "style": "tool"
+  },
+  "bow_tesla_compound_arc": {
+    "atlas": "batch_02",
+    "idx": 46,
+    "style": "raised"
+  },
+  "crossbow_neon_repeater": {
+    "atlas": "batch_02",
+    "idx": 47,
+    "style": "raised"
+  },
+  "carbine_prism_photon": {
+    "atlas": "batch_02",
+    "idx": 48,
+    "style": "raised"
+  },
+  "bow_prism_spectrum_compound": {
+    "atlas": "batch_02",
+    "idx": 49,
+    "style": "raised"
+  },
+  "tome_electromagnetic_codex": {
+    "atlas": "batch_02",
+    "idx": 50,
+    "style": "heavy"
+  },
+  "staff_prism_condenser": {
+    "atlas": "batch_02",
+    "idx": 51,
+    "style": "raised"
+  },
+  "staff_neon_prism_astrolabe": {
+    "atlas": "batch_02",
+    "idx": 52,
+    "style": "raised"
+  },
+  "whip_voltaic_arc_lash": {
+    "atlas": "batch_02",
+    "idx": 53,
+    "style": "tool"
+  },
+  "whip_neon_prism_tendril": {
+    "atlas": "batch_02",
+    "idx": 54,
+    "style": "tool"
+  },
+  "staff_cyber_hornet_swarm": {
+    "atlas": "batch_02",
+    "idx": 55,
+    "style": "raised"
+  },
+  "dagger_neon_cyber_fang": {
+    "atlas": "batch_02",
+    "idx": 56,
+    "style": "tool"
+  },
+  "chakram_prism_serrated": {
+    "atlas": "batch_02",
+    "idx": 57,
+    "style": "heavy"
+  },
+  "dagger_prism_tri_stiletto": {
+    "atlas": "batch_02",
+    "idx": 58,
+    "style": "tool"
+  },
+  "hammer_tesla_thunder_maul": {
+    "atlas": "batch_02",
+    "idx": 59,
+    "style": "tool"
+  },
+  "lance_prism_shock_spear": {
+    "atlas": "batch_02",
+    "idx": 60,
+    "style": "tool"
+  },
+  "hammer_prism_arc_judgement": {
+    "atlas": "batch_02",
+    "idx": 61,
+    "style": "tool"
+  },
+  "lute_electric_synth": {
+    "atlas": "batch_02",
+    "idx": 62,
+    "style": "heavy"
+  },
+  "harp_prism_laser_chord": {
+    "atlas": "batch_02",
+    "idx": 63,
+    "style": "heavy"
+  },
+  "flask_voltaic_electrolyte": {
+    "atlas": "batch_02",
+    "idx": 64,
+    "style": "heavy"
+  },
+  "flask_prism_plasma_alembic": {
+    "atlas": "batch_02",
+    "idx": 65,
+    "style": "heavy"
+  },
+  "scythe_neon_cyber_mantis": {
+    "atlas": "batch_02",
+    "idx": 66,
+    "style": "tool"
+  },
+  "scythe_prism_arc_harvester": {
+    "atlas": "batch_02",
+    "idx": 67,
+    "style": "tool"
+  },
+  "orb_tachyon_prism_astrolabe": {
+    "atlas": "batch_02",
+    "idx": 68,
+    "style": "heavy"
+  },
+  "orb_neon_quantum_astrolabe": {
+    "atlas": "batch_02",
+    "idx": 69,
+    "style": "heavy"
+  },
+  "helm_engineer_tesla": {
+    "atlas": "batch_02",
+    "idx": 70,
+    "style": "carry"
+  },
+  "chest_engineer_tesla": {
+    "atlas": "batch_02",
+    "idx": 71,
+    "style": "heavy"
+  },
+  "greaves_engineer_tesla": {
+    "atlas": "batch_02",
+    "idx": 72,
+    "style": "carry"
+  },
+  "helm_engineer_prism": {
+    "atlas": "batch_02",
+    "idx": 73,
+    "style": "carry"
+  },
+  "chest_engineer_prism": {
+    "atlas": "batch_02",
+    "idx": 74,
+    "style": "heavy"
+  },
+  "greaves_engineer_prism": {
+    "atlas": "batch_02",
+    "idx": 75,
+    "style": "carry"
+  },
+  "helm_engineer_voltaic": {
+    "atlas": "batch_02",
+    "idx": 76,
+    "style": "carry"
+  },
+  "chest_engineer_voltaic": {
+    "atlas": "batch_02",
+    "idx": 77,
+    "style": "heavy"
+  },
+  "greaves_engineer_voltaic": {
+    "atlas": "batch_02",
+    "idx": 78,
+    "style": "carry"
+  },
+  "helm_engineer_cyber": {
+    "atlas": "batch_02",
+    "idx": 79,
+    "style": "heavy"
+  },
+  "chest_engineer_cyber": {
+    "atlas": "batch_02",
+    "idx": 80,
+    "style": "heavy"
+  },
+  "greaves_engineer_cyber": {
+    "atlas": "batch_02",
+    "idx": 81,
+    "style": "heavy"
+  },
+  "helm_voltaic_striker": {
+    "atlas": "batch_02",
+    "idx": 82,
+    "style": "carry"
+  },
+  "chest_voltaic_striker": {
+    "atlas": "batch_02",
+    "idx": 83,
+    "style": "heavy"
+  },
+  "greaves_voltaic_striker": {
+    "atlas": "batch_02",
+    "idx": 84,
+    "style": "carry"
+  },
+  "helm_prism_sniper": {
+    "atlas": "batch_02",
+    "idx": 85,
+    "style": "carry"
+  },
+  "chest_prism_sniper": {
+    "atlas": "batch_02",
+    "idx": 86,
+    "style": "carry"
+  },
+  "greaves_prism_sniper": {
+    "atlas": "batch_02",
+    "idx": 87,
+    "style": "carry"
+  },
+  "helm_arc_conductor": {
+    "atlas": "batch_02",
+    "idx": 88,
+    "style": "carry"
+  },
+  "chest_arc_conductor": {
+    "atlas": "batch_02",
+    "idx": 89,
+    "style": "heavy"
+  },
+  "greaves_arc_conductor": {
+    "atlas": "batch_02",
+    "idx": 90,
+    "style": "carry"
+  },
+  "helm_cyber_swarm": {
+    "atlas": "batch_02",
+    "idx": 91,
+    "style": "carry"
+  },
+  "chest_cyber_swarm": {
+    "atlas": "batch_02",
+    "idx": 92,
+    "style": "heavy"
+  },
+  "greaves_cyber_swarm": {
+    "atlas": "batch_02",
+    "idx": 93,
+    "style": "carry"
+  },
+  "helm_neon_mantis_rogue": {
+    "atlas": "batch_02",
+    "idx": 94,
+    "style": "carry"
+  },
+  "chest_neon_mantis_rogue": {
+    "atlas": "batch_02",
+    "idx": 95,
+    "style": "carry"
+  },
+  "greaves_neon_mantis_rogue": {
+    "atlas": "batch_02",
+    "idx": 96,
+    "style": "carry"
+  },
+  "helm_mag_aegis_paladin": {
+    "atlas": "batch_02",
+    "idx": 97,
+    "style": "heavy"
+  },
+  "chest_mag_aegis_paladin": {
+    "atlas": "batch_02",
+    "idx": 98,
+    "style": "heavy"
+  },
+  "greaves_mag_aegis_paladin": {
+    "atlas": "batch_02",
+    "idx": 99,
+    "style": "heavy"
+  },
+  "helm_synth_wave_bard": {
+    "atlas": "batch_02",
+    "idx": 100,
+    "style": "carry"
+  },
+  "chest_synth_wave_bard": {
+    "atlas": "batch_02",
+    "idx": 101,
+    "style": "carry"
+  },
+  "greaves_synth_wave_bard": {
+    "atlas": "batch_02",
+    "idx": 102,
+    "style": "carry"
+  },
+  "helm_tachyon_reaper": {
+    "atlas": "batch_02",
+    "idx": 103,
+    "style": "carry"
+  },
+  "chest_tachyon_reaper": {
+    "atlas": "batch_02",
+    "idx": 104,
+    "style": "heavy"
+  },
+  "greaves_tachyon_reaper": {
+    "atlas": "batch_02",
+    "idx": 105,
+    "style": "carry"
+  },
+  "acc_tesla_arc_emblem": {
+    "atlas": "batch_02",
+    "idx": 106,
+    "style": "carry"
+  },
+  "acc_cyber_relay_chip": {
+    "atlas": "batch_02",
+    "idx": 107,
+    "style": "carry"
+  },
+  "acc_voltaic_overclock_core": {
+    "atlas": "batch_02",
+    "idx": 108,
+    "style": "carry"
+  },
+  "acc_tesla_arc_jetpack": {
+    "atlas": "batch_02",
+    "idx": 109,
+    "style": "heavy"
+  },
+  "acc_prism_ion_jetpack": {
+    "atlas": "batch_02",
+    "idx": 110,
+    "style": "heavy"
+  },
+  "acc_prism_rangefinder_monocle": {
+    "atlas": "batch_02",
+    "idx": 111,
+    "style": "carry"
+  },
+  "acc_maglev_stride_boots": {
+    "atlas": "batch_02",
+    "idx": 112,
+    "style": "carry"
+  },
+  "acc_neon_repulsor_buckler": {
+    "atlas": "batch_02",
+    "idx": 113,
+    "style": "heavy"
+  },
+  "acc_mag_barrier_aegis": {
+    "atlas": "batch_02",
+    "idx": 114,
+    "style": "heavy"
+  },
+  "acc_voltaic_capacitance_ring": {
+    "atlas": "batch_02",
+    "idx": 115,
+    "style": "carry"
+  },
+  "acc_laser_survey_circuit": {
+    "atlas": "batch_02",
+    "idx": 116,
+    "style": "carry"
+  },
+  "acc_arc_coil_oscillator": {
+    "atlas": "batch_02",
+    "idx": 117,
+    "style": "carry"
+  },
+  "acc_optic_servo_stabilizer": {
+    "atlas": "batch_02",
+    "idx": 118,
+    "style": "carry"
+  },
+  "acc_tesla_grounding_plate": {
+    "atlas": "batch_02",
+    "idx": 119,
+    "style": "heavy"
+  },
+  "acc_cyber_holo_blueprint": {
+    "atlas": "batch_02",
+    "idx": 120,
+    "style": "carry"
+  },
+  "acc_voltaic_striker_emblem": {
+    "atlas": "batch_02",
+    "idx": 121,
+    "style": "carry"
+  },
+  "acc_prism_sniper_monocle": {
+    "atlas": "batch_02",
+    "idx": 122,
+    "style": "carry"
+  },
+  "acc_arc_conductor_ring": {
+    "atlas": "batch_02",
+    "idx": 123,
+    "style": "carry"
+  },
+  "acc_cyber_hive_relay": {
+    "atlas": "batch_02",
+    "idx": 124,
+    "style": "carry"
+  },
+  "acc_neon_mantis_watch": {
+    "atlas": "batch_02",
+    "idx": 125,
+    "style": "carry"
+  },
+  "acc_mag_aegis_buckler": {
+    "atlas": "batch_02",
+    "idx": 126,
+    "style": "heavy"
+  },
+  "acc_synth_wave_medallion": {
+    "atlas": "batch_02",
+    "idx": 127,
+    "style": "carry"
+  },
+  "acc_electro_catalysis_flask": {
+    "atlas": "batch_02",
+    "idx": 128,
+    "style": "carry"
+  },
+  "acc_tachyon_reaper_ring": {
+    "atlas": "batch_02",
+    "idx": 129,
+    "style": "carry"
+  },
+  "acc_tachyon_chrono_watch": {
+    "atlas": "batch_02",
+    "idx": 130,
+    "style": "carry"
+  },
+  "acc_voltaic_flash_boots": {
+    "atlas": "batch_02",
+    "idx": 131,
+    "style": "carry"
+  },
+  "acc_prism_refraction_ward": {
+    "atlas": "batch_02",
+    "idx": 132,
+    "style": "heavy"
+  },
+  "acc_optic_mana_condenser": {
+    "atlas": "batch_02",
+    "idx": 133,
+    "style": "carry"
+  },
+  "acc_prism_refraction_wings": {
+    "atlas": "batch_02",
+    "idx": 134,
+    "style": "heavy"
+  },
+  "acc_neon_mantis_wings": {
+    "atlas": "batch_02",
+    "idx": 135,
+    "style": "heavy"
+  },
+  "mat_tesla_ingot": {
+    "atlas": "batch_02",
+    "idx": 136,
+    "style": "carry"
+  },
+  "mat_prism_lens": {
+    "atlas": "batch_02",
+    "idx": 137,
+    "style": "carry"
+  },
+  "mat_arc_coil": {
+    "atlas": "batch_02",
+    "idx": 138,
+    "style": "carry"
+  },
+  "mat_voltaic_cell": {
+    "atlas": "batch_02",
+    "idx": 139,
+    "style": "carry"
+  },
+  "mat_neon_filament": {
+    "atlas": "batch_02",
+    "idx": 140,
+    "style": "carry"
+  },
+  "mat_mag_core": {
+    "atlas": "batch_02",
+    "idx": 141,
+    "style": "carry"
+  },
+  "mat_optic_crystal": {
+    "atlas": "batch_02",
+    "idx": 142,
+    "style": "carry"
+  },
+  "mat_cyber_circuit": {
+    "atlas": "batch_02",
+    "idx": 143,
+    "style": "carry"
+  },
+  "mat_fulgurite_ore": {
+    "atlas": "batch_02",
+    "idx": 144,
+    "style": "carry"
+  },
+  "mat_prism_dust": {
+    "atlas": "batch_02",
+    "idx": 145,
+    "style": "carry"
+  },
+  "mat_cyber_alloy_scrap": {
+    "atlas": "batch_02",
+    "idx": 146,
+    "style": "carry"
+  },
+  "mat_neon_plasma_gel": {
+    "atlas": "batch_02",
+    "idx": 147,
+    "style": "carry"
+  },
+  "mat_hv_capacitor": {
+    "atlas": "batch_02",
+    "idx": 148,
+    "style": "carry"
+  },
+  "mat_fiber_waveguide": {
+    "atlas": "batch_02",
+    "idx": 149,
+    "style": "carry"
+  },
+  "mat_neon_tube": {
+    "atlas": "batch_02",
+    "idx": 150,
+    "style": "carry"
+  },
+  "mat_laser_diode": {
+    "atlas": "batch_02",
+    "idx": 151,
+    "style": "carry"
+  },
+  "mat_superconductor_ring": {
+    "atlas": "batch_02",
+    "idx": 152,
+    "style": "carry"
+  },
+  "mat_tesla_transformer": {
+    "atlas": "batch_02",
+    "idx": 153,
+    "style": "heavy"
+  },
+  "mat_prism_mirror": {
+    "atlas": "batch_02",
+    "idx": 154,
+    "style": "carry"
+  },
+  "mat_cyber_sensor": {
+    "atlas": "batch_02",
+    "idx": 155,
+    "style": "carry"
+  },
+  "mat_electrolyte_salt": {
+    "atlas": "batch_02",
+    "idx": 156,
+    "style": "carry"
+  },
+  "mat_plasma_condenser": {
+    "atlas": "batch_02",
+    "idx": 157,
+    "style": "carry"
+  },
+  "mat_faraday_mesh": {
+    "atlas": "batch_02",
+    "idx": 158,
+    "style": "heavy"
+  },
+  "mat_quantum_relay": {
+    "atlas": "batch_02",
+    "idx": 159,
+    "style": "carry"
+  },
+  "mat_holo_projector": {
+    "atlas": "batch_02",
+    "idx": 160,
+    "style": "carry"
+  },
+  "mat_blueprint_tesla_coil": {
+    "atlas": "batch_02",
+    "idx": 161,
+    "style": "carry"
+  },
+  "mat_blueprint_prism_beam": {
+    "atlas": "batch_02",
+    "idx": 162,
+    "style": "carry"
+  },
+  "mat_blueprint_cyber_mantis": {
+    "atlas": "batch_02",
+    "idx": 163,
+    "style": "carry"
+  },
+  "cons_voltaic_heal_tonic": {
+    "atlas": "batch_02",
+    "idx": 164,
+    "style": "carry"
+  },
+  "cons_plasma_med_injector": {
+    "atlas": "batch_02",
+    "idx": 165,
+    "style": "carry"
+  },
+  "cons_electrolyte_mana_flask": {
+    "atlas": "batch_02",
+    "idx": 166,
+    "style": "carry"
+  },
+  "cons_tesla_mana_cell": {
+    "atlas": "batch_02",
+    "idx": 167,
+    "style": "carry"
+  },
+  "cons_dual_neon_ampoule": {
+    "atlas": "batch_02",
+    "idx": 168,
+    "style": "carry"
+  },
+  "cons_dual_prism_elixir": {
+    "atlas": "batch_02",
+    "idx": 169,
+    "style": "carry"
+  },
+  "cons_stim_cyber_overclock": {
+    "atlas": "batch_02",
+    "idx": 170,
+    "style": "carry"
+  },
+  "cons_elixir_storm_overdrive": {
+    "atlas": "batch_02",
+    "idx": 171,
+    "style": "carry"
+  },
+  "cons_elixir_faraday_ward": {
+    "atlas": "batch_02",
+    "idx": 172,
+    "style": "carry"
+  },
+  "cons_elixir_prism_focus": {
+    "atlas": "batch_02",
+    "idx": 173,
+    "style": "carry"
+  },
+  "cons_stim_quantum_haste": {
+    "atlas": "batch_02",
+    "idx": 174,
+    "style": "carry"
+  },
+  "cons_elixir_voltaic_surge": {
+    "atlas": "batch_02",
+    "idx": 175,
+    "style": "carry"
+  },
+  "cons_elixir_aether_prism": {
+    "atlas": "batch_02",
+    "idx": 176,
+    "style": "carry"
+  },
+  "cons_elixir_neon_void": {
+    "atlas": "batch_02",
+    "idx": 177,
+    "style": "carry"
+  },
+  "cons_elixir_laser_fury": {
+    "atlas": "batch_02",
+    "idx": 178,
+    "style": "carry"
+  },
+  "cons_stim_mantis_reflex": {
+    "atlas": "batch_02",
+    "idx": 179,
+    "style": "carry"
+  },
+  "struct_tesla_pylon_tower": {
+    "atlas": "batch_02",
+    "idx": 180,
+    "style": "heavy"
+  },
+  "struct_prism_beacon_lantern": {
+    "atlas": "batch_02",
+    "idx": 181,
+    "style": "carry"
+  },
+  "struct_neon_arc_lamp": {
+    "atlas": "batch_02",
+    "idx": 182,
+    "style": "carry"
+  },
+  "struct_laser_calibration_bench": {
+    "atlas": "batch_02",
+    "idx": 183,
+    "style": "heavy"
+  },
+  "struct_prism_observatory_bench": {
+    "atlas": "batch_02",
+    "idx": 184,
+    "style": "heavy"
+  },
+  "struct_tesla_arc_smelter": {
+    "atlas": "batch_02",
+    "idx": 185,
+    "style": "heavy"
+  },
+  "struct_prism_induction_furnace": {
+    "atlas": "batch_02",
+    "idx": 186,
+    "style": "heavy"
+  },
+  "struct_faraday_shield_pillar": {
+    "atlas": "batch_02",
+    "idx": 187,
+    "style": "heavy"
+  },
+  "struct_cyber_arc_barrier": {
+    "atlas": "batch_02",
+    "idx": 188,
+    "style": "heavy"
+  },
+  "struct_neon_holo_fabricator": {
+    "atlas": "batch_02",
+    "idx": 189,
+    "style": "heavy"
+  },
+  "summon_s15_voltaris_beacon": {
+    "atlas": "batch_02",
+    "idx": 190,
+    "style": "raised"
+  },
+  "summon_e8_mantis_emitter": {
+    "atlas": "batch_02",
+    "idx": 191,
+    "style": "raised"
+  },
+  "relic_s15_voltaris_crown": {
+    "atlas": "batch_02",
+    "idx": 192,
+    "style": "carry"
+  },
+  "relic_s15_arc_dynamo": {
+    "atlas": "batch_02",
+    "idx": 193,
+    "style": "carry"
+  },
+  "relic_s15_storm_capacitor": {
+    "atlas": "batch_02",
+    "idx": 194,
+    "style": "carry"
+  },
+  "relic_s15_tesla_codex": {
+    "atlas": "batch_02",
+    "idx": 195,
+    "style": "carry"
+  },
+  "relic_e8_mantis_blade_shard": {
+    "atlas": "batch_02",
+    "idx": 196,
+    "style": "carry"
+  },
+  "relic_e8_neon_compound_eye": {
+    "atlas": "batch_02",
+    "idx": 197,
+    "style": "carry"
+  },
+  "relic_e8_cyber_carapace": {
+    "atlas": "batch_02",
+    "idx": 198,
+    "style": "heavy"
+  },
+  "relic_e8_prism_protocol": {
+    "atlas": "batch_02",
+    "idx": 199,
+    "style": "carry"
   }
 }

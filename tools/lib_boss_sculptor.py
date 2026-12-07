@@ -1330,7 +1330,7 @@ class SculptBuffer(OrthoPixelBuffer):
                 [thickness * 0.55, thickness * 1.25, thickness * 0.55], None,
                 mat_id=mat_guard, part_id=part_id, n_rings=9, n_sides=8,
             )
-            self.sculpt_ellipsoid(tuple(p0 + d * 0.4), (thickness * 1.15, thickness * 1.15, thickness * 1.15), mat_fuller, part_id)
+            self.sculpt_ellipsoid(tuple(p0 + d * 0.4), (thickness * 1.48, thickness * 1.48, thickness * 1.48), mat_fuller, part_id)
 
         # Smooth-beveled double-edged blade loft (diamond cross-section with crisp central fuller spine!)
         n_s = 11
@@ -1361,13 +1361,13 @@ class SculptBuffer(OrthoPixelBuffer):
         vn = _compute_smooth_vertex_normals(verts, t_arr)
         self.add_smooth_mesh(verts, t_arr, vn, mat_blade, part_id, relief=RELIEF_FLUTED_ARMOR, v_uvw=v_uvw, double_sided=True)
 
-        # Glowing central rune fuller strip proud of blade surface along inner 78%
+        # Glowing central rune fuller strip proud of blade surface along inner 78% (N=Z depth > thickness, B=X width slim!)
         f_mid = p0 + d * (blen * 0.40) + w_dir * (math.sin(0.40 * math.pi) * curve_bow)
         f_end = p0 + d * (blen * 0.78) + w_dir * (math.sin(0.78 * math.pi) * curve_bow)
         self.add_spline_tube(
             [tuple(p0 + d * (blen * 0.06)), tuple(f_mid), tuple(f_end)],
-            [thickness * 0.68, thickness * 0.56, thickness * 0.22],
-            [thickness * 1.32, thickness * 1.18, thickness * 0.38],
+            [thickness * 1.24, thickness * 1.12, thickness * 0.48],
+            [thickness * 0.56, thickness * 0.48, thickness * 0.24],
             mat_id=mat_fuller, part_id=part_id, n_rings=8, n_sides=6,
         )
 
