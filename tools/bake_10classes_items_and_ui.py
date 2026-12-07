@@ -303,6 +303,17 @@ class XformBuf:
             mat_id, part_id, side_hint=self._dir(side_hint), mid_t=mid_t, flare_mid=flare_mid,
         )
 
+    def add_ellipsoid(
+        self,
+        center: tuple[float, float, float],
+        radii: tuple[float, float, float],
+        mat_id: int,
+        part_id: int,
+        local_rot: np.ndarray | None = None,
+    ) -> None:
+        rs = (self._r(radii[0]), self._r(radii[1]), self._r(radii[2]))
+        self.buf.add_ellipsoid(self._pt(center), rs, mat_id, part_id, local_rot=self._rot(local_rot))
+
     def add_obb(
         self,
         center: tuple[float, float, float],
@@ -1369,38 +1380,37 @@ def build_item_registry(p: dict[str, list[tuple[int, int, int]]]) -> list[dict]:
     r_tapi_ink = make_6tone_ramp("#26190f", "#3d291a", "#543925", "#6e4d34", "#8a6649", "#a88363")
 
     def _c66_tapi_potato(b: XformBuf) -> None:
-        # Extra-chubby cream lower belly peeking below pink chip bag
-        b.add_faceted_icosphere((0.0, 4.8, 0.2), (9.0, 5.8, 7.8), 1, 1, detail=2)
-        # Air-puffed fat pink 'TAPI POTATO' snack bag body (smooth rounded pillow top)
-        b.add_faceted_icosphere((0.0, 13.0, -0.2), (9.6, 7.8, 7.6), 2, 2, detail=2)
-        b.add_faceted_icosphere((-5.4, 17.6, -0.2), (4.6, 3.8, 5.4), 2, 2, detail=2)
-        b.add_faceted_icosphere((5.4, 17.6, -0.2), (4.6, 3.8, 5.4), 2, 2, detail=2)
-        b.add_faceted_icosphere((0.0, 18.6, -0.2), (7.4, 3.2, 5.6), 2, 2, detail=2)
-        # Soft pastel crimped top ridge
-        for ti in range(5):
-            tx_c = -6.4 + ti * 3.2
-            b.add_faceted_icosphere((tx_c, 21.4 if ti % 2 == 0 else 20.8, -0.1), (1.75, 1.55, 2.2), 3, 2, detail=1)
-        # Pastel lower chip window + golden potato chips + yellow starburst left
-        b.add_faceted_icosphere((0.0, 9.0, 2.8), (8.6, 3.5, 5.6), 3, 2, detail=2)
-        for cx_p, cy_p in ((-5.8, 8.6), (5.8, 8.6), (-4.2, 7.2), (4.2, 7.2)):
-            b.add_faceted_icosphere((cx_p, cy_p, 6.8), (2.2, 1.7, 1.6), 4, 4, detail=1)
-        b.add_faceted_icosphere((-6.8, 10.6, 7.2), (2.4, 2.4, 1.7), 4, 5, detail=0)
+        # Two cute visible stubby cream feet below a smooth round cream belly!
+        b.add_ellipsoid((-3.4, 1.8, 2.0), (2.2, 1.55, 2.4), 1, 13)
+        b.add_ellipsoid((3.4, 1.8, 2.0), (2.2, 1.55, 2.4), 1, 14)
+        # Smooth extra-chubby cream lower belly peeking below pink chip bag
+        b.add_ellipsoid((0.0, 5.8, 0.2), (8.8, 5.0, 7.4), 1, 1)
+        # Smooth unified pillowed pink 'TAPI POTATO' snack bag body (clean, non-wrinkled!)
+        b.add_obb((0.0, 14.0, -0.2), (8.6, 6.2, 5.4), 2, 2)
+        b.add_ellipsoid((0.0, 13.8, -0.2), (9.4, 7.2, 6.8), 2, 2)
+        # Flat neat pastel crimped top strip
+        b.add_obb((0.0, 20.6, -0.2), (8.2, 0.95, 1.6), 3, 2)
+        # Flush pastel lower chip window + smooth golden potato chips + yellow starburst left
+        b.add_ellipsoid((0.0, 9.6, 2.6), (8.4, 3.2, 5.2), 3, 2)
+        for cx_p, cy_p in ((-5.6, 9.0), (5.6, 9.0), (-4.0, 7.8), (4.0, 7.8)):
+            b.add_ellipsoid((cx_p, cy_p, 6.4), (2.1, 1.6, 1.3), 4, 4)
+        b.add_faceted_icosphere((-6.6, 10.8, 6.8), (2.3, 2.3, 1.4), 4, 5, detail=0)
         # Big cute peeking cream oval Tapioca face + dark bead eyes & dash mouth
-        b.add_faceted_icosphere((0.0, 10.2, 6.8), (5.0, 3.9, 2.6), 1, 6, detail=2)
-        b.add_faceted_icosphere((-2.1, 10.8, 9.0), (0.95, 0.95, 0.75), 5, 7, detail=0)
-        b.add_faceted_icosphere((2.1, 10.8, 9.0), (0.95, 0.95, 0.75), 5, 8, detail=0)
-        b.add_faceted_prism((-1.2, 9.4, 9.2), (1.2, 9.4, 9.2), 0.52, 0.52, 4, 5, 9)
+        b.add_ellipsoid((0.0, 10.4, 6.4), (5.0, 3.8, 2.4), 1, 6)
+        b.add_ellipsoid((-2.1, 11.0, 8.6), (0.95, 0.95, 0.75), 5, 7)
+        b.add_ellipsoid((2.1, 11.0, 8.6), (0.95, 0.95, 0.75), 5, 8)
+        b.add_faceted_prism((-1.2, 9.6, 8.8), (1.2, 9.6, 8.8), 0.52, 0.52, 4, 5, 9)
         # Crisp white 'TAPI' banner hint across upper pink bag
-        b.add_faceted_prism((-4.8, 16.4, 7.0), (4.8, 16.4, 7.0), 1.05, 1.05, 4, 3, 10)
+        b.add_faceted_prism((-4.8, 16.8, 6.4), (4.8, 16.8, 6.4), 1.05, 1.05, 4, 3, 10)
         # Tiny stubby cream arms poking out front
-        b.add_faceted_icosphere((-4.6, 7.0, 7.8), (1.55, 1.45, 1.5), 1, 11, detail=1)
-        b.add_faceted_icosphere((4.6, 7.0, 7.8), (1.55, 1.45, 1.5), 1, 12, detail=1)
+        b.add_ellipsoid((-4.6, 7.4, 7.5), (1.55, 1.45, 1.45), 1, 11)
+        b.add_ellipsoid((4.6, 7.4, 7.5), (1.55, 1.45, 1.45), 1, 12)
 
     items.append({
-        "id": "skin_tapi_potato", "upright": False, "icon_diag": 0.0, "icon_scale": 0.84, "icon_cy": 12.2,
+        "id": "skin_tapi_potato", "upright": False, "icon_diag": 0.0, "icon_scale": 0.84, "icon_cy": 11.8,
         "yaw": -12.0, "pitch": 10.0, "fn": _c66_tapi_potato,
         "ramps": {1: r_tapi_cream, 2: r_tapi_pink, 3: r_tapi_light, 4: r_tapi_gold, 5: r_tapi_ink},
-        "emi": {}, "spec": {2, 4},
+        "emi": {}, "spec": {4},
     })
 
     # Final Boss Nihilus Palette Ramps (67..68)

@@ -973,14 +973,17 @@ def _stamp_tapi_potato_face(
     """
     Stamp Extra-Chubby 'Bé Khoai Tây Tapi Potato' (Sumikko Gurashi Pink Chip-Bag Mascot):
       - Wide-set cute dark-cocoa bead eyes + tiny horizontal dash mouth (• — •) + rosy cheeks on the peeking cream face
-      - Crisp arched white 'TAPI' / 'POTATO' pixel lettering on the puffed pink snack bag front
+      - Crisp arched white 'TAPI' / 'POTATO' pixel lettering on the smooth pillowy pink snack bag front
       - Bright yellow 8-point starburst sticker on the front-left of the snack bag
-      - Signature curved 'ɔ' belly/leg crease on the fat exposed cream-yellow lower tummy
+      - Clean unblemished cream-yellow lower tummy (ZERO belly button!) + subtle warm-cocoa paw-cuff seams
+        where the two chubby stubby feet (part 10/12) meet the lower belly and where the stubby U-arms (part 40/44)
+        emerge over the snack bag
       - Cute pixel nutrition-facts label + barcode patch on the back of the pink snack bag!
     Strictly normalizes horizontal fwd vector so Top-Tilt (+28°) & Low-Tilt (-16°) stay 100% crisp!
     """
     h, w = buf.h, buf.w
     ink = (70, 48, 32, 255)
+    seam_ink = (104, 72, 46, 255)
     blush = (248, 166, 186, 255)
     txt_w = (255, 250, 253, 255)
     txt_shd = (168, 42, 102, 255)
@@ -1096,11 +1099,6 @@ def _stamp_tapi_potato_face(
         sx, sy = to_px(anchors["star"])
         if fwd_z > 0.40 or fwd_x <= 0.15:
             draw_starburst(sx, sy, r=3 if fwd_z > 0.72 else 2)
-
-        # 4. Signature cute curved 'ɔ' tummy/leg crease on the fat exposed cream lower belly!
-        bx, by = to_px(anchors["belly_curl"])
-        for ox, oy in ((0, -2), (1, -1), (1, 0), (1, 1), (0, 2), (-1, 2)):
-            put_mat(bx + ox, by + oy, ink, (MAT_SKIN,))
     elif fwd_z >= -0.16:
         # Pure SIDE profile: single visible bead eye peeking out the oval window + side starburst if facing left
         look_s = 1 if fwd_x >= 0 else -1
@@ -1126,15 +1124,156 @@ def _stamp_tapi_potato_face(
         for dx in range(-hw_l + 1, hw_l):
             put_mat(bkx + dx, bky - 2, lbl_ink, (MAT_TUNIC, MAT_BOOT_CUFF))
 
+    # 4. Crisp 1px warm-cocoa San-X seam framing the two chubby stubby feet (10/12) against the lower belly (20)
+    #    and the two cute stubby U-arms (40/44) where they overlap the snack bag (30)! Zero marks on center tummy!
+    part = buf.part
+    zbuf = buf.z
+    is_foot = (part == 10) | (part == 12)
+    is_arm = (part == 40) | (part == 44)
+    is_belly = part == 20
+    is_bag = part == 30
+    foot_seam = np.zeros((h, w), dtype=bool)
+    arm_seam = np.zeros((h, w), dtype=bool)
+    for dy_s, dx_s in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+        p_nb = np.roll(np.roll(part, dy_s, axis=0), dx_s, axis=1)
+        z_nb = np.roll(np.roll(zbuf, dy_s, axis=0), dx_s, axis=1)
+        foot_seam |= is_belly & ((p_nb == 10) | (p_nb == 12)) & ((z_nb - zbuf) > 0.45)
+        arm_seam |= (is_bag | (part == 36)) & ((p_nb == 40) | (p_nb == 44)) & ((z_nb - zbuf) > 0.45)
+    # Avoid wrapping borders at edges of buffer
+    foot_seam[0, :] = foot_seam[-1, :] = foot_seam[:, 0] = foot_seam[:, -1] = False
+    arm_seam[0, :] = arm_seam[-1, :] = arm_seam[:, 0] = arm_seam[:, -1] = False
+    albedo[foot_seam] = seam_ink
+    albedo[arm_seam] = seam_ink
+
+
+def _add_smooth_snack_pouch(
+    buf: OrthoPixelBuffer,
+    bag_origin: tuple[float, float, float],
+    R_bag: np.ndarray,
+    squash_x: float,
+    squash_y: float,
+) -> None:
+    """
+    Single continuous C2 analytic pillowed foil snack-pouch ray-solver for 'hero_tapi_potato'.
+    Replaces ~20 overlapping spheres with one silky-smooth rectangular-pillow pouch tapering cleanly
+    from a round open bottom (around the chubby potato tummy) to a thin flat crimped top foil seal,
+    eliminating horizontal sausage folds and lumpy bottom ruffles across all 24 camera angles!
+    """
+    c_cam = buf.to_cam(bag_origin)
+    R_tot = buf.char_to_cam @ R_bag
+    x0, x1, y0, y1 = buf._screen_bbox(
+        float(c_cam[0] - 22.0),
+        float(c_cam[0] + 22.0),
+        float(c_cam[1] - 18.0),
+        float(c_cam[1] + 24.0),
+    )
+    if x0 >= x1 or y0 >= y1:
+        return
+
+    dx = buf.gx[y0:y1, x0:x1] - c_cam[0]
+    dy = buf.gy[y0:y1, x0:x1] - c_cam[1]
+    u0x = R_tot[0, 0] * dx + R_tot[1, 0] * dy
+    u0y = R_tot[0, 1] * dx + R_tot[1, 1] * dy
+    u0z = R_tot[0, 2] * dx + R_tot[1, 2] * dy
+    dz_rx = float(R_tot[2, 0])
+    dz_ry = float(R_tot[2, 1])
+    dz_rz = float(R_tot[2, 2])
+    inv_sx = 1.0 / max(1e-4, squash_x)
+    inv_sy = 1.0 / max(1e-4, squash_y)
+
+    def eval_pouch(ox: np.ndarray, oy: np.ndarray, oz: np.ndarray, dz_s: np.ndarray):
+        lx = (ox + dz_rx * dz_s) * inv_sx
+        ly = (oy + dz_ry * dz_s) * inv_sy
+        lz = (oz + dz_rz * dz_s) * inv_sx
+        y_bot = -1.15 + 0.55 * np.clip(lz / 11.0, 0.0, 1.0)
+        y_top = 19.6 + 0.38 * np.cos(lx * (math.pi / 2.1))
+        t = np.clip((ly + 1.15) / 21.15, 0.0, 1.0)
+        hx = 14.2 - 0.50 * (t ** 2.4) - 0.80 * ((1.0 - t) ** 4.5)
+        hz = 2.05 + 9.15 * ((1.0 - (t ** 2.15)) ** 0.72)
+        f_val = (np.abs(lx) / hx) ** 3.2 + (np.abs(lz) / hz) ** 2.2 - 1.0
+        inside = (ly >= y_bot) & (ly <= y_top) & (f_val <= 0.0)
+        return inside, lx, ly, lz, y_bot, y_top, t, hx, hz
+
+    # Coarse 64-step orthographic scan along +Z_cam to bracket the frontmost hit
+    n_steps = 64
+    zs = np.linspace(-20.0, 20.0, n_steps, dtype=np.float32)
+    inside_3d, *_ = eval_pouch(u0x[None, :, :], u0y[None, :, :], u0z[None, :, :], zs[:, None, None])
+    hit = np.any(inside_3d, axis=0)
+    if not np.any(hit):
+        return
+
+    # Frontmost (largest index k) where inside_3d is True
+    idx_grid = np.where(inside_3d, np.arange(n_steps, dtype=np.int32)[:, None, None], -1)
+    best_k = np.max(idx_grid, axis=0)
+
+    # 10 vectorized bisection steps strictly on hit pixels for sub-pixel exact surface depth
+    u0x_h = u0x[hit]
+    u0y_h = u0y[hit]
+    u0z_h = u0z[hit]
+    bk_h = best_k[hit]
+    lo = zs[bk_h].copy()
+    hi = np.where(bk_h < n_steps - 1, zs[np.minimum(bk_h + 1, n_steps - 1)], zs[-1] + 0.8)
+    for _ in range(10):
+        mid = 0.5 * (lo + hi)
+        is_in, *_ = eval_pouch(u0x_h, u0y_h, u0z_h, mid)
+        lo = np.where(is_in, mid, lo)
+        hi = np.where(is_in, hi, mid)
+
+    _, lx, ly, lz, y_bot, y_top, t, hx, hz = eval_pouch(u0x_h, u0y_h, u0z_h, lo)
+    z_hit_h = c_cam[2] + lo
+
+    cur_z = buf.z[y0:y1, x0:x1]
+    win_h = z_hit_h > cur_z[hit]
+    if not np.any(win_h):
+        return
+
+    # Smooth analytic pouch gradient normal (gentle vertical gradient -> zero horizontal wrinkle bands!)
+    ax = np.maximum(1e-4, np.abs(lx) / hx)
+    az = np.maximum(1e-4, np.abs(lz) / hz)
+    nx_l = np.sign(lx) * 3.2 * (ax ** 2.2) / hx
+    nz_l = np.sign(lz) * 2.2 * (az ** 1.2) / hz
+    ny_l = (
+        0.16 * (t - 0.32)
+        + np.where(ly > y_top - 0.45, 0.65, 0.0)
+        - np.where(ly < y_bot + 0.40, 0.45, 0.0)
+    )
+    nx_c = R_tot[0, 0] * nx_l + R_tot[0, 1] * ny_l + R_tot[0, 2] * nz_l
+    ny_c = R_tot[1, 0] * nx_l + R_tot[1, 1] * ny_l + R_tot[1, 2] * nz_l
+    nz_c = R_tot[2, 0] * nx_l + R_tot[2, 1] * ny_l + R_tot[2, 2] * nz_l
+    nlen = np.maximum(1e-6, np.sqrt(nx_c * nx_c + ny_c * ny_c + nz_c * nz_c))
+    nx_c = (nx_c / nlen) * 0.75
+    ny_c = (ny_c / nlen) * 0.75 + 0.25 * 0.15
+    nz_c = (nz_c / nlen) * 0.75 + 0.25 * 0.98
+    nlen2 = np.maximum(1e-6, np.sqrt(nx_c * nx_c + ny_c * ny_c + nz_c * nz_c))
+    nx_c /= nlen2
+    ny_c /= nlen2
+    nz_c /= nlen2
+
+    # Flush pastel bands directly on the smooth pouch (top crimped seal + lower-front chip window!)
+    is_pastel = (ly >= 17.8) | ((lz > 3.2) & (ly <= 5.2) & (np.abs(lx) <= 12.6))
+    mat_h = np.where(is_pastel, MAT_BOOT_CUFF, MAT_TUNIC).astype(np.int32)
+
+    hit_ys, hit_xs = np.where(hit)
+    wy = hit_ys[win_h]
+    wx = hit_xs[win_h]
+    cur_z[wy, wx] = z_hit_h[win_h]
+    buf.mat[y0:y1, x0:x1][wy, wx] = mat_h[win_h]
+    buf.part[y0:y1, x0:x1][wy, wx] = 30
+    n_sub = buf.nrm[y0:y1, x0:x1]
+    n_sub[wy, wx, 0] = nx_c[win_h]
+    n_sub[wy, wx, 1] = ny_c[win_h]
+    n_sub[wy, wx, 2] = nz_c[win_h]
+
 
 def bake_hero_tapi_potato() -> dict[str, Image.Image]:
     """
     24-View Multi-Pitch True 2D3D Character: 'Bé Khoai Tây Tapi Potato' (hero_tapi_potato, 16x24 of 64x64).
-    Extra-Plump, Extra-Chubby Sumikko Gurashi Tapioca Mascot wearing an inflated pink 'TAPI POTATO' snack bag:
-      - Fat, roly-poly cream-yellow Tapioca lower belly bulging generously underneath the pink chip bag with curved 'ɔ' mark
-      - Air-puffed, extra-wide pillowy magenta-pink 'TAPI POTATO' snack bag with zigzag crimped top seal & ruffled skirt hem
-      - Pile of crispy golden potato chips & 8-point yellow starburst sticker framing the peeking cream oval face (• — •)
-      - Two tiny stubby cream-yellow mitten arms poking through the front lower bag cutouts + cute nutrition label on the back!
+    Extra-Plump, Extra-Chubby Sumikko Gurashi Tapioca Mascot wearing a smooth pillowy pink 'TAPI POTATO' snack bag:
+      - Smooth, clean, fat cream-yellow Tapioca lower belly (ZERO belly button!) standing on TWO unmistakable
+        chubby stubby waddling legs/feet with crisp paw-cuff seams
+      - Smooth continuous C2 pillowed magenta-pink 'TAPI POTATO' foil snack pouch with flat micro-scallop top seal
+      - Smooth golden potato chips & 8-point yellow starburst sticker framing the peeking cream oval face (• — •)
+      - Two tiny stubby cream-yellow U-mitten arms poking through the front lower bag + cute nutrition label on the back!
     """
     fw, fh = 64, 64
     anim_schedule = (
@@ -1172,7 +1311,7 @@ def bake_hero_tapi_potato() -> dict[str, Image.Image]:
                 bob = s_id * 0.55
                 squash_x = 1.0 - s_id * 0.03
                 squash_y = 1.0 + s_id * 0.03
-                bag_sway = 4.2 + s_id * 1.4
+                bag_sway = 2.6 + s_id * 1.1
             elif anim == "walk":
                 s = math.sin(ang)
                 c_w = abs(math.cos(ang))
@@ -1185,21 +1324,21 @@ def bake_hero_tapi_potato() -> dict[str, Image.Image]:
                 arm_swing_l, arm_swing_r = -s * 1.8, s * 1.8
                 torso_twist = -s * 8.5
                 torso_lean = 3.5
-                bag_sway = 4.2 + s * 4.6
+                bag_sway = 2.6 + s * 3.6
             elif anim == "attack":
                 wpn_sign = 1.0 if active_wpn_hand == "left" else -1.0
-                bag_sway = 4.2
+                bag_sway = 2.6
                 if phase < 0.25:
                     u = phase / 0.25
                     slash_swing = -0.85 * u
                     torso_twist = wpn_sign * 18.0 * u
-                    bag_sway = 4.2 + wpn_sign * 5.0 * u
+                    bag_sway = 2.6 + wpn_sign * 4.5 * u
                 elif phase < 0.58:
                     u = (phase - 0.25) / 0.33
                     slash_swing = -0.85 + 2.35 * (1.0 - (1.0 - u) ** 2)
                     torso_twist = wpn_sign * (18.0 - 42.0 * u)
                     torso_lean = 7.0 * u
-                    bag_sway = 4.2 - wpn_sign * 6.5 * u
+                    bag_sway = 2.6 - wpn_sign * 5.8 * u
                 else:
                     u = (phase - 0.58) / 0.42
                     slash_swing = 1.50 * (1.0 - u)
@@ -1208,90 +1347,82 @@ def bake_hero_tapi_potato() -> dict[str, Image.Image]:
 
             R_torso = rot_y(torso_twist) @ rot_x(torso_lean)
             R_bag = R_torso @ rot_z(bag_sway)
+            bag_origin = (0.0, 13.8 + bob, -0.1)
 
             def body_pt(lx: float, ly: float, lz: float) -> tuple[float, float, float]:
                 v = R_torso @ np.array([lx * squash_x, ly * squash_y, lz * squash_x], dtype=np.float32)
-                return (float(v[0]), float(12.2 + bob + v[1]), float(v[2]))
+                return (float(v[0]), float(12.6 + bob + v[1]), float(v[2]))
 
             def bag_pt(lx: float, ly: float, lz: float) -> tuple[float, float, float]:
                 v = R_bag @ np.array([lx * squash_x, ly * squash_y, lz * squash_x], dtype=np.float32)
-                return (float(v[0]), float(13.6 + bob + v[1]), float(v[2]))
+                return (float(bag_origin[0] + v[0]), float(bag_origin[1] + v[1]), float(bag_origin[2] + v[2]))
 
-            # 1. Tiny Plump Waddling Feet Nubs tucked cleanly beneath the fat cream belly!
-            for side_idx, (sx, stride, lift) in enumerate(((-5.0, stride_r, lift_r), (5.0, stride_l, lift_l))):
+            # 1. TWO UNMISTAKABLE CHUBBY STUBBY LEGS/FEET ('2 cái chân ngắn mũm mĩm') clearly protruding below belly!
+            for side_idx, (sx, stride, lift) in enumerate(((-5.6, stride_r, lift_r), (5.6, stride_l, lift_l))):
                 pb = 10 + side_idx * 2
-                buf.add_faceted_icosphere(
-                    (sx, 1.3 + lift, stride * 0.72), (2.45, 1.50, 2.75), MAT_SKIN, pb, detail=1, jitter=0.0,
+                leg_top = (sx * 0.90, 4.8 + bob * 0.4 + lift * 0.4, 0.9 + stride * 0.45)
+                ankle_p = (sx, 1.95 + lift, 2.1 + stride * 0.85)
+                buf.add_tapered_capsule(leg_top, ankle_p, 2.45, 2.25, MAT_SKIN, pb)
+                buf.add_ellipsoid(
+                    (sx, 1.85 + lift, 2.55 + stride * 0.85),
+                    (2.75, 1.85, 3.25),
+                    MAT_SKIN,
+                    pb,
+                    local_rot=rot_y(-14.0 if sx < 0 else 14.0),
                 )
 
-            # 2. EXTRA-CHUBBY ROUND CREAM-YELLOW TAPIOCA BELLY BOWL peeking out generously below the bag!
-            buf.add_faceted_icosphere(body_pt(0.0, -3.4, 0.2), (14.0 * squash_x, 8.6 * squash_y, 12.6 * squash_x), MAT_SKIN, 20, detail=2, jitter=0.0, local_rot=R_torso)
-            # Cute rounded lower side-hip bulges (matches the adorable squishy side-curves under the chip bag!)
-            buf.add_faceted_icosphere(body_pt(-11.8, -2.8, 0.4), (3.4, 2.9, 3.3), MAT_SKIN, 20, detail=1, jitter=0.0)
-            buf.add_faceted_icosphere(body_pt(11.8, -2.8, 0.4), (3.4, 2.9, 3.3), MAT_SKIN, 20, detail=1, jitter=0.0)
+            # 2. CLEAN, SMOOTH, EXTRA-CHUBBY CREAM-YELLOW TAPIOCA BELLY (bottom y ≈ 3.3 -> crisp arch above feet!)
+            buf.add_ellipsoid(
+                body_pt(0.0, -2.0, 0.15),
+                (13.3 * squash_x, 7.3 * squash_y, 11.4 * squash_x),
+                MAT_SKIN,
+                20,
+                local_rot=R_torso,
+            )
 
-            # 3. AIR-PUFFED EXTRA-FAT PINK 'TAPI POTATO' SNACK BAG COSTUME (pillowy & chubby in all 360°!)
-            # Main puffed center-upper pillow packet (shared part_id=30 for smooth seamless bag body!)
-            buf.add_faceted_icosphere(bag_pt(0.0, 7.6, -0.2), (15.0 * squash_x, 11.4 * squash_y, 12.0 * squash_x), MAT_TUNIC, 30, detail=2, jitter=0.0, local_rot=R_bag)
-            # Plump upper-left & upper-right packet shoulders (broad rectangular pillow look, never pinched in SIDE!)
-            buf.add_faceted_icosphere(bag_pt(-9.0, 14.8, -0.2), (6.8, 5.4, 9.2), MAT_TUNIC, 30, detail=2, jitter=0.0, local_rot=R_bag)
-            buf.add_faceted_icosphere(bag_pt(9.0, 14.8, -0.2), (6.8, 5.4, 9.2), MAT_TUNIC, 30, detail=2, jitter=0.0, local_rot=R_bag)
-            buf.add_faceted_icosphere(bag_pt(0.0, 16.0, -0.2), (11.2, 4.6, 9.6), MAT_TUNIC, 30, detail=2, jitter=0.0, local_rot=R_bag)
-            # Flared ruffled pink bottom bag skirt hem wrapping over the chubby cream belly!
-            for hi, hx in enumerate((-11.6, -7.0, -2.3, 2.3, 7.0, 11.6)):
-                hz_f = 6.2 if abs(hx) < 9.0 else 3.8
-                buf.add_faceted_icosphere(bag_pt(hx, -1.2 + (hi % 2) * 0.4, hz_f), (4.6, 2.6, 5.0), MAT_TUNIC, 30, detail=1, jitter=0.0)
-                buf.add_faceted_icosphere(bag_pt(hx, -1.4 + ((hi + 1) % 2) * 0.4, -hz_f), (4.6, 2.7, 5.0), MAT_TUNIC, 30, detail=1, jitter=0.0)
-            # Soft pastel-pink lower window band behind the chips (shared part_id=30 -> zero harsh seam!)
-            buf.add_faceted_icosphere(bag_pt(0.0, 1.4, 3.8), (13.4, 5.2, 9.0), MAT_BOOT_CUFF, 30, detail=2, jitter=0.0, local_rot=R_bag)
+            # 3. SMOOTH CONTINUOUS C2 PILLOWED PINK 'TAPI POTATO' SNACK POUCH (ZERO horizontal sausage wrinkles!)
+            _add_smooth_snack_pouch(buf, bag_origin, R_bag, squash_x, squash_y)
 
-            # 4. CRIMPED ZIGZAG TOP PACKET SEAL (7 plump pink-white scalloped teeth across broad pillow top!)
-            for ti in range(7):
-                tx_c = -12.0 + ti * 4.0
-                ty_c = 20.6 if (ti % 2 == 0) else 19.4
-                buf.add_faceted_icosphere(bag_pt(tx_c, ty_c, -0.2), (2.4, 2.1, 3.2), MAT_BOOT_CUFF, 32, detail=1, jitter=0.0, local_rot=R_bag)
-
-            # 5. GOLDEN CRISPY POTATO CHIPS clustered around the lower-front window!
+            # 4. SMOOTH GOLDEN CRISPY POTATO CHIPS tucked neatly around the lower-front window!
             for chip_x, chip_y, chip_z, ch_rx, ch_ry in (
-                (-9.8, 0.2, 9.0, 2.8, 2.2),
-                (-7.6, 2.2, 10.4, 2.6, 2.1),
-                (-6.2, -1.0, 10.6, 2.8, 2.0),
-                (7.6, 2.0, 10.4, 2.6, 2.1),
-                (9.8, 0.4, 9.0, 2.8, 2.2),
-                (6.4, -1.0, 10.6, 2.8, 2.0),
-                (0.0, -1.2, 11.4, 3.2, 1.9),
+                (-9.4, 0.5, 8.6, 2.55, 2.0),
+                (-7.2, 2.2, 9.7, 2.40, 1.9),
+                (-5.8, -0.7, 9.9, 2.55, 1.8),
+                (7.2, 2.0, 9.7, 2.40, 1.9),
+                (9.4, 0.6, 8.6, 2.55, 2.0),
+                (6.0, -0.7, 9.9, 2.55, 1.8),
+                (0.0, -0.9, 10.4, 2.95, 1.65),
             ):
-                buf.add_faceted_icosphere(
-                    bag_pt(chip_x, chip_y, chip_z), (ch_rx, ch_ry, 1.75), MAT_BUCKLE, 36, detail=1, jitter=0.0, local_rot=R_bag,
+                buf.add_ellipsoid(
+                    bag_pt(chip_x, chip_y, chip_z), (ch_rx, ch_ry, 1.25), MAT_BUCKLE, 36, local_rot=R_bag,
                 )
 
-            # 6. OVAL PINK FACE CUTOUT RIM & BIG WIDE PLUMP PEEKING CREAM-YELLOW TAPIOCA FACE!
-            buf.add_faceted_icosphere(bag_pt(0.0, 2.8, 10.0), (8.8, 6.6, 2.5), MAT_TUNIC, 34, detail=2, jitter=0.0, local_rot=R_bag)
-            buf.add_faceted_icosphere(bag_pt(0.0, 2.8, 10.7), (7.6, 5.7, 3.2), MAT_SKIN, 22, detail=2, jitter=0.0, local_rot=R_bag)
+            # 5. SMOOTH OVAL PINK FACE CUTOUT RIM & BIG PLUMP PEEKING CREAM-YELLOW TAPIOCA FACE!
+            buf.add_ellipsoid(bag_pt(0.0, 2.7, 9.6), (8.6, 6.3, 2.0), MAT_TUNIC, 34, local_rot=R_bag)
+            buf.add_ellipsoid(bag_pt(0.0, 2.7, 10.2), (7.5, 5.5, 2.8), MAT_SKIN, 22, local_rot=R_bag)
 
-            # 7. TINY ADORABLE STUBBY CREAM-YELLOW U-MITTEN ARMS poking through front/side bag cutouts!
+            # 6. TINY ADORABLE STUBBY CREAM-YELLOW U-MITTEN ARMS poking through front/side bag cutouts!
             for is_left_arm in (False, True):
                 side_s = 1.0 if is_left_arm else -1.0
                 arm_id = 44 if is_left_arm else 40
                 is_wpn_arm = (active_wpn_hand == "left" and is_left_arm) or (active_wpn_hand == "right" and not is_left_arm)
                 swing = arm_swing_l if is_left_arm else arm_swing_r
-                sh = bag_pt(side_s * 6.4, -1.2, 9.6)
+                sh = bag_pt(side_s * 6.2, -0.8, 9.0)
                 if is_wpn_arm and anim == "attack":
-                    paw = bag_pt(side_s * (9.6 - slash_swing * 3.8), -1.6 + slash_swing * 2.2, 12.6 + slash_swing * 3.2)
+                    paw = bag_pt(side_s * (9.2 - slash_swing * 3.8), -1.2 + slash_swing * 2.2, 11.8 + slash_swing * 3.2)
                 else:
-                    paw = bag_pt(side_s * 7.0, -2.8, 11.8 + swing * 0.55)
-                buf.add_faceted_prism(sh, paw, 1.85, 1.60, 8, MAT_SKIN, arm_id)
-                buf.add_faceted_icosphere(paw, (1.80, 1.65, 1.70), MAT_SKIN, arm_id, detail=1, jitter=0.0)
+                    paw = bag_pt(side_s * 6.8, -2.3, 11.1 + swing * 0.55)
+                buf.add_tapered_capsule(sh, paw, 1.75, 1.55, MAT_SKIN, arm_id)
+                buf.add_ellipsoid(paw, (1.75, 1.60, 1.65), MAT_SKIN, arm_id, local_rot=R_bag)
 
             anchors = {
-                "eye_l": buf.to_cam(bag_pt(3.5, 3.3, 13.5)),
-                "eye_r": buf.to_cam(bag_pt(-3.5, 3.3, 13.5)),
-                "mouth": buf.to_cam(bag_pt(0.0, 1.6, 13.8)),
-                "txt_tapi": buf.to_cam(bag_pt(0.0, 16.4, 10.6)),
-                "txt_potato": buf.to_cam(bag_pt(0.0, 11.4, 11.6)),
-                "star": buf.to_cam(bag_pt(-10.2, 2.2, 10.4)),
-                "belly_curl": buf.to_cam(body_pt(0.4, -6.2, 12.2)),
-                "back_label": buf.to_cam(bag_pt(0.0, 8.2, -12.0)),
+                "eye_l": buf.to_cam(bag_pt(3.4, 3.2, 12.9)),
+                "eye_r": buf.to_cam(bag_pt(-3.4, 3.2, 12.9)),
+                "mouth": buf.to_cam(bag_pt(0.0, 1.5, 13.1)),
+                "txt_tapi": buf.to_cam(bag_pt(0.0, 14.2, 7.6)),
+                "txt_potato": buf.to_cam(bag_pt(0.0, 9.9, 9.4)),
+                "star": buf.to_cam(bag_pt(-10.0, 2.2, 9.0)),
+                "back_label": buf.to_cam(bag_pt(0.0, 8.2, -10.05)),
                 "fwd_cam": buf.char_to_cam @ (R_bag @ np.array([0.0, 0.0, 1.0], dtype=np.float32)),
             }
 
@@ -1299,8 +1430,8 @@ def bake_hero_tapi_potato() -> dict[str, Image.Image]:
                 buf,
                 ramps,
                 emissive_mats={},
-                spec_mat_ids={MAT_TUNIC, MAT_BUCKLE},
-                skin_mat_ids={MAT_SKIN},
+                spec_mat_ids={MAT_BUCKLE},
+                skin_mat_ids={MAT_SKIN, MAT_TUNIC, MAT_BOOT_CUFF},
                 crown_y_min=26.0,
                 outline_ink=(68, 38, 46),
                 post_paint_fn=lambda a, _e, b, anc=anchors: _stamp_tapi_potato_face(a, b, anc),
