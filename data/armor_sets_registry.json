@@ -237,5 +237,126 @@
     "lifesteal": 3,
     "haste_bonus": 0.11,
     "defense": 6
+  },
+  "engineer_cryo": {
+    "title": "TRỌN BỘ KỸ SƯ ĐÔNG LẠNH",
+    "desc": "+18% Sát thương · +1 Ô Tháp Pháo · +12% Tốc đánh · +5.0 MP/s & +5 Giáp!",
+    "class_id": "engineer",
+    "dmg_bonus": 0.18,
+    "turret_slots": 1,
+    "haste_bonus": 0.12,
+    "mp_regen": 5.0,
+    "defense": 5
+  },
+  "engineer_permafrost": {
+    "title": "TRỌN BỘ KỸ SƯ BĂNG VĨNH CỬU",
+    "desc": "+20% Sát thương · +1 Ô Tháp Pháo · +11% Chí mạng · +12% Tốc đánh & +5 Giáp!",
+    "class_id": "engineer",
+    "dmg_bonus": 0.2,
+    "turret_slots": 1,
+    "crit_bonus": 0.11,
+    "haste_bonus": 0.12,
+    "defense": 5
+  },
+  "engineer_boreal": {
+    "title": "TRỌN BỘ KỸ SƯ CỰC QUANG BẮC CỰC",
+    "desc": "+22% Sát thương · +2 Ô Tháp Pháo · +14% Tốc đánh · +6.5 MP/s & +5 Giáp!",
+    "class_id": "engineer",
+    "dmg_bonus": 0.22,
+    "turret_slots": 2,
+    "haste_bonus": 0.14,
+    "mp_regen": 6.5,
+    "defense": 5
+  },
+  "engineer_glacier_exo": {
+    "title": "TRỌN BỘ KHUNG XƯƠNG BĂNG GIÁP ĐỈNH CAO",
+    "desc": "+25% Sát thương · +2 Ô Tháp Pháo · +15% Tốc đánh · +11% Chí mạng · +6 Giáp & Giảm 7% Sát thương nhận!",
+    "class_id": "engineer",
+    "dmg_bonus": 0.25,
+    "turret_slots": 2,
+    "haste_bonus": 0.15,
+    "crit_bonus": 0.11,
+    "defense": 6,
+    "dmg_reduction": 0.07
+  },
+  "frost_berserker": {
+    "title": "TRỌN BỘ CUỒNG CHIẾN SĨ HÀN BĂNG",
+    "desc": "+19% Sát thương Cận Chiến · +3 HP Hút máu · +12% Tốc đánh & +6 Giáp!",
+    "class_id": "melee",
+    "dmg_bonus": 0.19,
+    "lifesteal": 3,
+    "haste_bonus": 0.12,
+    "defense": 6
+  },
+  "blizzard_ranger": {
+    "title": "TRỌN BỘ XẠ THỦ BÃO TUYẾT BẮC CỰC",
+    "desc": "+20% Sát thương Tầm Xa · +15% Chí mạng · +14% Tốc chạy · +10% Tốc đánh & +5 Giáp!",
+    "class_id": "ranger",
+    "dmg_bonus": 0.2,
+    "crit_bonus": 0.15,
+    "move_bonus": 0.14,
+    "haste_bonus": 0.1,
+    "defense": 5
+  },
+  "aurora_archmage": {
+    "title": "TRỌN BỘ ĐẠI PHÁP SƯ CỰC QUANG",
+    "desc": "+23% Sát thương Phép · +12.0 MP/s Hồi Mana · -18% Hao Mana · +11% Tốc đánh & +5 Giáp!",
+    "class_id": "mage",
+    "dmg_bonus": 0.23,
+    "mp_regen": 12.0,
+    "mana_discount": 0.18,
+    "haste_bonus": 0.11,
+    "defense": 5
+  },
+  "rime_swarm_summoner": {
+    "title": "TRỌN BỘ TRIỆU HỒI BẦY SƯƠNG GIÁ",
+    "desc": "+23% Sát thương Triệu Hồi · +2 Ô Linh Thú · +10.0 MP/s Hồi Mana · +10% Tốc chạy & +5 Giáp!",
+    "class_id": "summoner",
+    "dmg_bonus": 0.23,
+    "summon_slots": 2,
+    "mp_regen": 10.0,
+    "move_bonus": 0.1,
+    "defense": 5
+  },
+  "icicle_assassin": {
+    "title": "TRỌN BỘ SÁT THỦ MŨI BĂNG",
+    "desc": "+21% Sát thương Ám Sát · +15% Chí mạng · +16% Tốc chạy · -18% Hồi lướt & +4 Giáp!",
+    "class_id": "rogue",
+    "dmg_bonus": 0.21,
+    "crit_bonus": 0.15,
+    "move_bonus": 0.16,
+    "dash_cdr": 0.18,
+    "defense": 4
+  },
+  "skadi_valkyrie_paladin": {
+    "title": "TRỌN BỘ NỮ THẦN CHIẾN GIÁP SKADI",
+    "desc": "+6 Giáp · Giảm 8% Sát thương nhận · +3.5 HP/s · Phản đòn 42% & +14% Sát thương!",
+    "class_id": "paladin",
+    "defense": 6,
+    "dmg_reduction": 0.08,
+    "hp_regen": 3.5,
+    "thorns_pct": 0.42,
+    "dmg_bonus": 0.14
+  },
+  "frost_carol_bard": {
+    "title": "TRỌN BỘ NHẠC SƯ KHÚC CA BĂNG GIÁ",
+    "desc": "+18% Sát thương · +15% Tốc đánh · +15% Tốc chạy · +4.0 HP/s · +7.0 MP/s & +4 Giáp!",
+    "class_id": "bard",
+    "dmg_bonus": 0.18,
+    "haste_bonus": 0.15,
+    "move_bonus": 0.15,
+    "hp_regen": 4.0,
+    "mp_regen": 7.0,
+    "defense": 4
+  },
+  "cryo_alchemist": {
+    "title": "TRỌN BỘ GIẢ KIM SƯ ĐÔNG LẠNH",
+    "desc": "+20% Sát thương · +36% Hiệu lực Bình Thuốc · +4.0 HP/s · +10% Tốc đánh & +5 Giáp!",
+    "class_id": "alchemist",
+    "dmg_bonus": 0.2,
+    "potion_boost": 0.36,
+    "hp_regen": 4.0,
+    "haste_bonus": 0.1,
+    "defense": 5
   }
 }

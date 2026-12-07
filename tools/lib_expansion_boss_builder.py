@@ -279,6 +279,44 @@ def bake_boss_sigil_png(
         r_hex = 38.0 * math.cos(math.pi / 6.0) / np.maximum(0.35, np.cos(a_hex))
         m_hex = (np.abs(rr - r_hex) <= 2.1) & (rr <= 44.0)
         m_motif = m_x1 | m_x2 | m_hex
+    elif sigil_style == "frost_snowflake":
+        # 6-point crystalline dendritic snowflake arms + barbed side branches + hexagonal crystal heart!
+        m_arms = (np.abs(np.sin(ang * 3.0)) <= 0.055) & (rr >= 10.0) & (rr <= 46.5)
+        m_barbs = np.zeros((sz, sz), dtype=bool)
+        for bi in range(6):
+            ba = bi * math.tau / 6.0
+            ca, sa = math.cos(ba), math.sin(ba)
+            px = dx * ca + dy * sa
+            py = np.abs(-dx * sa + dy * ca)
+            m_barbs |= ((px >= 18.0) & (px <= 42.0) & (np.abs(py - (px - 18.0) * 0.72) <= 1.8) & (py <= 13.0))
+            m_barbs |= ((px >= 28.0) & (px <= 44.0) & (np.abs(py - (px - 28.0) * 0.75) <= 1.6) & (py <= 9.5))
+        a_hex6 = ((ang + math.pi) % (math.tau / 6.0)) - (math.pi / 6.0)
+        r_hex6 = 25.0 * math.cos(math.pi / 6.0) / np.maximum(0.35, np.cos(a_hex6))
+        m_hex6 = (np.abs(rr - r_hex6) <= 1.9) & (rr <= 29.0)
+        m_motif = m_arms | m_barbs | m_hex6
+    elif sigil_style == "valkyrie_aegis_rune":
+        # Hexagonal Nordic Valkyrie shield lattice + vertical winged spear cross + diamond boss runes!
+        a_hex = ((ang + math.pi) % (math.tau / 6.0)) - (math.pi / 6.0)
+        r_hex = 41.0 * math.cos(math.pi / 6.0) / np.maximum(0.35, np.cos(a_hex))
+        m_hex = (np.abs(rr - r_hex) <= 2.3) & (rr <= 45.0)
+        m_spear = ((np.abs(dx) <= 2.2) & (np.abs(dy) <= 44.0)) | ((np.abs(dy + 12.0) <= 2.1) & (np.abs(dx) <= 32.0))
+        # Twin stylized wing chevrons flanking the spear
+        m_wings = (np.abs(dx) >= 12.0) & (np.abs(dx) <= 36.0) & (np.abs(dy - (np.abs(dx) * 0.45 - 10.0)) <= 2.2)
+        m_motif = m_hex | m_spear | m_wings
+    elif sigil_style == "magma_hydra_sigil":
+        # Triple serpentine hydra-fang triquetra + cracked volcanic caldera ring!
+        m_tri = (np.abs(np.sin(ang * 1.5)) <= 0.085) & (rr >= 12.0) & (rr <= 45.5)
+        r_fissure = 28.0 + 9.0 * np.sin(ang * 3.0) + 4.5 * np.cos(ang * 6.0)
+        m_fissure = (np.abs(rr - r_fissure) <= 2.3) & (rr >= 15.0) & (rr <= 45.0)
+        m_fangs = (rr >= 36.0) & (rr <= 43.0 + np.where(np.cos(ang * 9.0) > 0.4, 3.8, 0.0)) & (np.abs(np.cos(ang * 9.0)) > 0.35)
+        m_motif = m_tri | m_fissure | m_fangs
+    elif sigil_style == "phoenix_sun_sigil":
+        # 12-ray sweeping flame-feather solar corona + twin soaring phoenix wing arcs!
+        r_flame = 25.0 + 18.0 * np.power(np.maximum(0.0, np.cos(ang * 6.0 + np.sin(rr * 0.14) * 0.35)), 2.5)
+        m_flame = (np.abs(rr - r_flame) <= 2.2) & (rr >= 14.0) & (rr <= 45.5)
+        m_wings = (np.abs(dx) >= 10.0) & (np.abs(dx) <= 40.0) & (np.abs(dy + np.abs(dx) * 0.42 - 8.0) <= 2.3)
+        m_wings2 = (np.abs(dx) >= 14.0) & (np.abs(dx) <= 36.0) & (np.abs(dy + np.abs(dx) * 0.25 + 2.0) <= 2.0)
+        m_motif = m_flame | m_wings | m_wings2
     else:
         eff_pts = max(4, min(8, n_points))
         a_mod = ((ang + math.pi) % (math.tau / eff_pts)) - (math.pi / eff_pts)

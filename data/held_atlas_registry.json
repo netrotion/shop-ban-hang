@@ -1998,5 +1998,1005 @@
     "atlas": "batch_02",
     "idx": 199,
     "style": "carry"
+  },
+  "turret_cryo_nitrogen_sentry": {
+    "atlas": "batch_03",
+    "idx": 0,
+    "style": "heavy"
+  },
+  "turret_frost_gatling_pod": {
+    "atlas": "batch_03",
+    "idx": 1,
+    "style": "heavy"
+  },
+  "turret_glacial_twin_cannon": {
+    "atlas": "batch_03",
+    "idx": 2,
+    "style": "heavy"
+  },
+  "turret_permafrost_mortar": {
+    "atlas": "batch_03",
+    "idx": 3,
+    "style": "heavy"
+  },
+  "turret_subzero_arc_spire": {
+    "atlas": "batch_03",
+    "idx": 4,
+    "style": "heavy"
+  },
+  "turret_boreal_quad_lance": {
+    "atlas": "batch_03",
+    "idx": 5,
+    "style": "heavy"
+  },
+  "turret_aurora_beam_pylon": {
+    "atlas": "batch_03",
+    "idx": 6,
+    "style": "heavy"
+  },
+  "railgun_nitrogen_carbine": {
+    "atlas": "batch_03",
+    "idx": 7,
+    "style": "raised"
+  },
+  "railgun_frost_gauss": {
+    "atlas": "batch_03",
+    "idx": 8,
+    "style": "raised"
+  },
+  "railgun_glacier_sniper": {
+    "atlas": "batch_03",
+    "idx": 9,
+    "style": "raised"
+  },
+  "railgun_cryo_lance_mk3": {
+    "atlas": "batch_03",
+    "idx": 10,
+    "style": "raised"
+  },
+  "railgun_permafrost_carbine": {
+    "atlas": "batch_03",
+    "idx": 11,
+    "style": "raised"
+  },
+  "railgun_boreal_gauss_rifle": {
+    "atlas": "batch_03",
+    "idx": 12,
+    "style": "raised"
+  },
+  "railgun_aurora_prism_lance": {
+    "atlas": "batch_03",
+    "idx": 13,
+    "style": "raised"
+  },
+  "drone_frostbit_gyro": {
+    "atlas": "batch_03",
+    "idx": 14,
+    "style": "heavy"
+  },
+  "drone_glacier_wasp": {
+    "atlas": "batch_03",
+    "idx": 15,
+    "style": "heavy"
+  },
+  "drone_boreal_interceptor": {
+    "atlas": "batch_03",
+    "idx": 16,
+    "style": "heavy"
+  },
+  "drone_snowflake_sentinel": {
+    "atlas": "batch_03",
+    "idx": 17,
+    "style": "heavy"
+  },
+  "drone_valkyrie_cryo_wing": {
+    "atlas": "batch_03",
+    "idx": 18,
+    "style": "heavy"
+  },
+  "drone_aurora_sentinel_orb": {
+    "atlas": "batch_03",
+    "idx": 19,
+    "style": "heavy"
+  },
+  "tesla_subzero_coil": {
+    "atlas": "batch_03",
+    "idx": 20,
+    "style": "raised"
+  },
+  "tesla_cryo_inductor": {
+    "atlas": "batch_03",
+    "idx": 21,
+    "style": "raised"
+  },
+  "tesla_permafrost_arc": {
+    "atlas": "batch_03",
+    "idx": 22,
+    "style": "raised"
+  },
+  "tesla_nitrogen_storm_gun": {
+    "atlas": "batch_03",
+    "idx": 23,
+    "style": "raised"
+  },
+  "tesla_boreal_superconductor": {
+    "atlas": "batch_03",
+    "idx": 24,
+    "style": "raised"
+  },
+  "tesla_aurora_storm_projector": {
+    "atlas": "batch_03",
+    "idx": 25,
+    "style": "raised"
+  },
+  "wrench_cryo_torque_spanner": {
+    "atlas": "batch_03",
+    "idx": 26,
+    "style": "tool"
+  },
+  "wrench_frost_pipe_key": {
+    "atlas": "batch_03",
+    "idx": 27,
+    "style": "tool"
+  },
+  "wrench_permafrost_ratchet": {
+    "atlas": "batch_03",
+    "idx": 28,
+    "style": "tool"
+  },
+  "wrench_glacial_overclock": {
+    "atlas": "batch_03",
+    "idx": 29,
+    "style": "tool"
+  },
+  "wrench_boreal_calibrator": {
+    "atlas": "batch_03",
+    "idx": 30,
+    "style": "tool"
+  },
+  "wrench_aurora_cryo_spanner": {
+    "atlas": "batch_03",
+    "idx": 31,
+    "style": "tool"
+  },
+  "mine_cryo_freeze_orb": {
+    "atlas": "batch_03",
+    "idx": 32,
+    "style": "heavy"
+  },
+  "mine_nitrogen_shrapnel": {
+    "atlas": "batch_03",
+    "idx": 33,
+    "style": "heavy"
+  },
+  "mine_glacier_frost_snare": {
+    "atlas": "batch_03",
+    "idx": 34,
+    "style": "heavy"
+  },
+  "mine_permafrost_cluster": {
+    "atlas": "batch_03",
+    "idx": 35,
+    "style": "heavy"
+  },
+  "mine_boreal_cryo_charge": {
+    "atlas": "batch_03",
+    "idx": 36,
+    "style": "heavy"
+  },
+  "mine_aurora_zero_bomb": {
+    "atlas": "batch_03",
+    "idx": 37,
+    "style": "heavy"
+  },
+  "drill_cryo_ice_auger": {
+    "atlas": "batch_03",
+    "idx": 38,
+    "style": "tool"
+  },
+  "pickaxe_glacier_icebreaker": {
+    "atlas": "batch_03",
+    "idx": 39,
+    "style": "tool"
+  },
+  "drill_permafrost_twin_bore": {
+    "atlas": "batch_03",
+    "idx": 40,
+    "style": "tool"
+  },
+  "drill_aurora_thermal_cutter": {
+    "atlas": "batch_03",
+    "idx": 41,
+    "style": "tool"
+  },
+  "sword_boreal_frost_sabre": {
+    "atlas": "batch_03",
+    "idx": 42,
+    "style": "tool"
+  },
+  "sword_frostwyvern_claymore": {
+    "atlas": "batch_03",
+    "idx": 43,
+    "style": "tool"
+  },
+  "sword_glacial_valkyrie_blade": {
+    "atlas": "batch_03",
+    "idx": 44,
+    "style": "tool"
+  },
+  "sword_permafrost_greatsword": {
+    "atlas": "batch_03",
+    "idx": 45,
+    "style": "tool"
+  },
+  "bow_icicle_compound": {
+    "atlas": "batch_03",
+    "idx": 46,
+    "style": "raised"
+  },
+  "crossbow_frostbolt_repeater": {
+    "atlas": "batch_03",
+    "idx": 47,
+    "style": "raised"
+  },
+  "bow_boreal_snow_recurve": {
+    "atlas": "batch_03",
+    "idx": 48,
+    "style": "raised"
+  },
+  "carbine_aurora_sniper": {
+    "atlas": "batch_03",
+    "idx": 49,
+    "style": "raised"
+  },
+  "tome_permafrost_grimoire": {
+    "atlas": "batch_03",
+    "idx": 50,
+    "style": "heavy"
+  },
+  "staff_cryo_condenser": {
+    "atlas": "batch_03",
+    "idx": 51,
+    "style": "raised"
+  },
+  "staff_boreal_astrolabe": {
+    "atlas": "batch_03",
+    "idx": 52,
+    "style": "raised"
+  },
+  "whip_frostbite_lash": {
+    "atlas": "batch_03",
+    "idx": 53,
+    "style": "tool"
+  },
+  "whip_boreal_icicle_chain": {
+    "atlas": "batch_03",
+    "idx": 54,
+    "style": "tool"
+  },
+  "staff_frost_wasp_swarm": {
+    "atlas": "batch_03",
+    "idx": 55,
+    "style": "raised"
+  },
+  "dagger_glacial_fang": {
+    "atlas": "batch_03",
+    "idx": 56,
+    "style": "tool"
+  },
+  "chakram_snowflake_serrated": {
+    "atlas": "batch_03",
+    "idx": 57,
+    "style": "heavy"
+  },
+  "dagger_aurora_frost_sai": {
+    "atlas": "batch_03",
+    "idx": 58,
+    "style": "tool"
+  },
+  "hammer_frost_giant_warhammer": {
+    "atlas": "batch_03",
+    "idx": 59,
+    "style": "tool"
+  },
+  "lance_valkyrie_skadi_glacial": {
+    "atlas": "batch_03",
+    "idx": 60,
+    "style": "tool"
+  },
+  "hammer_aurora_paladin_maul": {
+    "atlas": "batch_03",
+    "idx": 61,
+    "style": "tool"
+  },
+  "lute_boreal_resonator": {
+    "atlas": "batch_03",
+    "idx": 62,
+    "style": "heavy"
+  },
+  "harp_crystal_icicle": {
+    "atlas": "batch_03",
+    "idx": 63,
+    "style": "heavy"
+  },
+  "flask_liquid_nitrogen_bomb": {
+    "atlas": "batch_03",
+    "idx": 64,
+    "style": "heavy"
+  },
+  "flask_aurora_cryo_alembic": {
+    "atlas": "batch_03",
+    "idx": 65,
+    "style": "heavy"
+  },
+  "scythe_glacial_frost_reaper": {
+    "atlas": "batch_03",
+    "idx": 66,
+    "style": "tool"
+  },
+  "scythe_aurora_frost_halberd": {
+    "atlas": "batch_03",
+    "idx": 67,
+    "style": "tool"
+  },
+  "orb_frozen_time_astrolabe": {
+    "atlas": "batch_03",
+    "idx": 68,
+    "style": "heavy"
+  },
+  "orb_boreal_frost_hourglass": {
+    "atlas": "batch_03",
+    "idx": 69,
+    "style": "heavy"
+  },
+  "helm_engineer_cryo": {
+    "atlas": "batch_03",
+    "idx": 70,
+    "style": "carry"
+  },
+  "chest_engineer_cryo": {
+    "atlas": "batch_03",
+    "idx": 71,
+    "style": "heavy"
+  },
+  "greaves_engineer_cryo": {
+    "atlas": "batch_03",
+    "idx": 72,
+    "style": "carry"
+  },
+  "helm_engineer_permafrost": {
+    "atlas": "batch_03",
+    "idx": 73,
+    "style": "heavy"
+  },
+  "chest_engineer_permafrost": {
+    "atlas": "batch_03",
+    "idx": 74,
+    "style": "heavy"
+  },
+  "greaves_engineer_permafrost": {
+    "atlas": "batch_03",
+    "idx": 75,
+    "style": "carry"
+  },
+  "helm_engineer_boreal": {
+    "atlas": "batch_03",
+    "idx": 76,
+    "style": "carry"
+  },
+  "chest_engineer_boreal": {
+    "atlas": "batch_03",
+    "idx": 77,
+    "style": "heavy"
+  },
+  "greaves_engineer_boreal": {
+    "atlas": "batch_03",
+    "idx": 78,
+    "style": "carry"
+  },
+  "helm_engineer_glacier_exo": {
+    "atlas": "batch_03",
+    "idx": 79,
+    "style": "heavy"
+  },
+  "chest_engineer_glacier_exo": {
+    "atlas": "batch_03",
+    "idx": 80,
+    "style": "heavy"
+  },
+  "greaves_engineer_glacier_exo": {
+    "atlas": "batch_03",
+    "idx": 81,
+    "style": "heavy"
+  },
+  "helm_frost_berserker": {
+    "atlas": "batch_03",
+    "idx": 82,
+    "style": "heavy"
+  },
+  "chest_frost_berserker": {
+    "atlas": "batch_03",
+    "idx": 83,
+    "style": "heavy"
+  },
+  "greaves_frost_berserker": {
+    "atlas": "batch_03",
+    "idx": 84,
+    "style": "heavy"
+  },
+  "helm_blizzard_ranger": {
+    "atlas": "batch_03",
+    "idx": 85,
+    "style": "carry"
+  },
+  "chest_blizzard_ranger": {
+    "atlas": "batch_03",
+    "idx": 86,
+    "style": "carry"
+  },
+  "greaves_blizzard_ranger": {
+    "atlas": "batch_03",
+    "idx": 87,
+    "style": "carry"
+  },
+  "helm_aurora_archmage": {
+    "atlas": "batch_03",
+    "idx": 88,
+    "style": "carry"
+  },
+  "chest_aurora_archmage": {
+    "atlas": "batch_03",
+    "idx": 89,
+    "style": "heavy"
+  },
+  "greaves_aurora_archmage": {
+    "atlas": "batch_03",
+    "idx": 90,
+    "style": "carry"
+  },
+  "helm_rime_swarm_summoner": {
+    "atlas": "batch_03",
+    "idx": 91,
+    "style": "carry"
+  },
+  "chest_rime_swarm_summoner": {
+    "atlas": "batch_03",
+    "idx": 92,
+    "style": "heavy"
+  },
+  "greaves_rime_swarm_summoner": {
+    "atlas": "batch_03",
+    "idx": 93,
+    "style": "carry"
+  },
+  "helm_icicle_assassin": {
+    "atlas": "batch_03",
+    "idx": 94,
+    "style": "carry"
+  },
+  "chest_icicle_assassin": {
+    "atlas": "batch_03",
+    "idx": 95,
+    "style": "carry"
+  },
+  "greaves_icicle_assassin": {
+    "atlas": "batch_03",
+    "idx": 96,
+    "style": "carry"
+  },
+  "helm_skadi_valkyrie_paladin": {
+    "atlas": "batch_03",
+    "idx": 97,
+    "style": "heavy"
+  },
+  "chest_skadi_valkyrie_paladin": {
+    "atlas": "batch_03",
+    "idx": 98,
+    "style": "heavy"
+  },
+  "greaves_skadi_valkyrie_paladin": {
+    "atlas": "batch_03",
+    "idx": 99,
+    "style": "heavy"
+  },
+  "helm_frost_carol_bard": {
+    "atlas": "batch_03",
+    "idx": 100,
+    "style": "carry"
+  },
+  "chest_frost_carol_bard": {
+    "atlas": "batch_03",
+    "idx": 101,
+    "style": "carry"
+  },
+  "greaves_frost_carol_bard": {
+    "atlas": "batch_03",
+    "idx": 102,
+    "style": "carry"
+  },
+  "helm_cryo_alchemist": {
+    "atlas": "batch_03",
+    "idx": 103,
+    "style": "carry"
+  },
+  "chest_cryo_alchemist": {
+    "atlas": "batch_03",
+    "idx": 104,
+    "style": "heavy"
+  },
+  "greaves_cryo_alchemist": {
+    "atlas": "batch_03",
+    "idx": 105,
+    "style": "carry"
+  },
+  "acc_cryo_core_emblem": {
+    "atlas": "batch_03",
+    "idx": 106,
+    "style": "carry"
+  },
+  "acc_boreal_relay_visor": {
+    "atlas": "batch_03",
+    "idx": 107,
+    "style": "carry"
+  },
+  "acc_glacier_overclock_belt": {
+    "atlas": "batch_03",
+    "idx": 108,
+    "style": "carry"
+  },
+  "acc_cryo_thruster_jetpack": {
+    "atlas": "batch_03",
+    "idx": 109,
+    "style": "heavy"
+  },
+  "acc_boreal_aurora_jetpack": {
+    "atlas": "batch_03",
+    "idx": 110,
+    "style": "heavy"
+  },
+  "acc_boreal_optics_monocle": {
+    "atlas": "batch_03",
+    "idx": 111,
+    "style": "carry"
+  },
+  "acc_cryo_coolant_harness": {
+    "atlas": "batch_03",
+    "idx": 112,
+    "style": "carry"
+  },
+  "acc_permafrost_bore_bracer": {
+    "atlas": "batch_03",
+    "idx": 113,
+    "style": "carry"
+  },
+  "acc_glacier_crampon_rig": {
+    "atlas": "batch_03",
+    "idx": 114,
+    "style": "carry"
+  },
+  "acc_cryo_skate_boots": {
+    "atlas": "batch_03",
+    "idx": 115,
+    "style": "carry"
+  },
+  "acc_permafrost_buckler": {
+    "atlas": "batch_03",
+    "idx": 116,
+    "style": "heavy"
+  },
+  "acc_glacier_bulwark_aegis": {
+    "atlas": "batch_03",
+    "idx": 117,
+    "style": "heavy"
+  },
+  "acc_cryo_pressure_pauldron": {
+    "atlas": "batch_03",
+    "idx": 118,
+    "style": "heavy"
+  },
+  "acc_aurora_prism_brooch": {
+    "atlas": "batch_03",
+    "idx": 119,
+    "style": "carry"
+  },
+  "acc_cryo_thermostat_ring": {
+    "atlas": "batch_03",
+    "idx": 120,
+    "style": "carry"
+  },
+  "acc_frost_berserker_emblem": {
+    "atlas": "batch_03",
+    "idx": 121,
+    "style": "carry"
+  },
+  "acc_blizzard_sniper_monocle": {
+    "atlas": "batch_03",
+    "idx": 122,
+    "style": "carry"
+  },
+  "acc_aurora_archmage_ring": {
+    "atlas": "batch_03",
+    "idx": 123,
+    "style": "carry"
+  },
+  "acc_rime_swarm_medallion": {
+    "atlas": "batch_03",
+    "idx": 124,
+    "style": "carry"
+  },
+  "acc_icicle_assassin_watch": {
+    "atlas": "batch_03",
+    "idx": 125,
+    "style": "carry"
+  },
+  "acc_skadi_valkyrie_kite": {
+    "atlas": "batch_03",
+    "idx": 126,
+    "style": "heavy"
+  },
+  "acc_frost_carol_chime": {
+    "atlas": "batch_03",
+    "idx": 127,
+    "style": "carry"
+  },
+  "acc_cryo_alchemist_bandolier": {
+    "atlas": "batch_03",
+    "idx": 128,
+    "style": "carry"
+  },
+  "acc_frostbite_reaper_ring": {
+    "atlas": "batch_03",
+    "idx": 129,
+    "style": "carry"
+  },
+  "acc_glacial_chrono_watch": {
+    "atlas": "batch_03",
+    "idx": 130,
+    "style": "carry"
+  },
+  "acc_boreal_gale_boots": {
+    "atlas": "batch_03",
+    "idx": 131,
+    "style": "carry"
+  },
+  "acc_rime_mirror_heater": {
+    "atlas": "batch_03",
+    "idx": 132,
+    "style": "heavy"
+  },
+  "acc_permafrost_mana_siphon": {
+    "atlas": "batch_03",
+    "idx": 133,
+    "style": "carry"
+  },
+  "acc_boreal_aurora_wings": {
+    "atlas": "batch_03",
+    "idx": 134,
+    "style": "heavy"
+  },
+  "acc_skadi_valkyrie_wings": {
+    "atlas": "batch_03",
+    "idx": 135,
+    "style": "heavy"
+  },
+  "mat_cryo_ingot": {
+    "atlas": "batch_03",
+    "idx": 136,
+    "style": "carry"
+  },
+  "mat_permafrost_crystal": {
+    "atlas": "batch_03",
+    "idx": 137,
+    "style": "carry"
+  },
+  "mat_coolant_valve": {
+    "atlas": "batch_03",
+    "idx": 138,
+    "style": "carry"
+  },
+  "mat_frost_capacitor": {
+    "atlas": "batch_03",
+    "idx": 139,
+    "style": "carry"
+  },
+  "mat_glacial_plate": {
+    "atlas": "batch_03",
+    "idx": 140,
+    "style": "heavy"
+  },
+  "mat_boreal_lens": {
+    "atlas": "batch_03",
+    "idx": 141,
+    "style": "carry"
+  },
+  "mat_cryo_servo": {
+    "atlas": "batch_03",
+    "idx": 142,
+    "style": "carry"
+  },
+  "mat_aurora_circuit": {
+    "atlas": "batch_03",
+    "idx": 143,
+    "style": "carry"
+  },
+  "mat_wyvern_frost_scale": {
+    "atlas": "batch_03",
+    "idx": 144,
+    "style": "carry"
+  },
+  "mat_glacier_ore": {
+    "atlas": "batch_03",
+    "idx": 145,
+    "style": "carry"
+  },
+  "mat_valkyrie_rime_feather": {
+    "atlas": "batch_03",
+    "idx": 146,
+    "style": "carry"
+  },
+  "mat_aurora_ice_shard": {
+    "atlas": "batch_03",
+    "idx": 147,
+    "style": "carry"
+  },
+  "mat_liquid_nitrogen_canister": {
+    "atlas": "batch_03",
+    "idx": 148,
+    "style": "carry"
+  },
+  "mat_cryo_coil": {
+    "atlas": "batch_03",
+    "idx": 149,
+    "style": "carry"
+  },
+  "mat_frost_piston": {
+    "atlas": "batch_03",
+    "idx": 150,
+    "style": "carry"
+  },
+  "mat_boreal_prism_core": {
+    "atlas": "batch_03",
+    "idx": 151,
+    "style": "carry"
+  },
+  "mat_cryo_turbine": {
+    "atlas": "batch_03",
+    "idx": 152,
+    "style": "carry"
+  },
+  "mat_cryo_radiator": {
+    "atlas": "batch_03",
+    "idx": 153,
+    "style": "carry"
+  },
+  "mat_frost_salt_crystal": {
+    "atlas": "batch_03",
+    "idx": 154,
+    "style": "carry"
+  },
+  "mat_aurora_fiber": {
+    "atlas": "batch_03",
+    "idx": 155,
+    "style": "carry"
+  },
+  "mat_cryo_condenser": {
+    "atlas": "batch_03",
+    "idx": 156,
+    "style": "carry"
+  },
+  "mat_permafrost_gear": {
+    "atlas": "batch_03",
+    "idx": 157,
+    "style": "carry"
+  },
+  "mat_polar_stabilizer": {
+    "atlas": "batch_03",
+    "idx": 158,
+    "style": "carry"
+  },
+  "mat_glacial_bulkhead": {
+    "atlas": "batch_03",
+    "idx": 159,
+    "style": "heavy"
+  },
+  "mat_cryo_spring": {
+    "atlas": "batch_03",
+    "idx": 160,
+    "style": "carry"
+  },
+  "mat_blueprint_borealis_horn": {
+    "atlas": "batch_03",
+    "idx": 161,
+    "style": "carry"
+  },
+  "mat_blueprint_cryo_forge": {
+    "atlas": "batch_03",
+    "idx": 162,
+    "style": "carry"
+  },
+  "mat_blueprint_skadi_aurora": {
+    "atlas": "batch_03",
+    "idx": 163,
+    "style": "carry"
+  },
+  "cons_cryo_heal_tonic": {
+    "atlas": "batch_03",
+    "idx": 164,
+    "style": "carry"
+  },
+  "cons_cryo_med_syringe": {
+    "atlas": "batch_03",
+    "idx": 165,
+    "style": "carry"
+  },
+  "cons_cryo_mana_flask": {
+    "atlas": "batch_03",
+    "idx": 166,
+    "style": "carry"
+  },
+  "cons_cryo_mana_cell": {
+    "atlas": "batch_03",
+    "idx": 167,
+    "style": "carry"
+  },
+  "cons_dual_frost_ampoule": {
+    "atlas": "batch_03",
+    "idx": 168,
+    "style": "carry"
+  },
+  "cons_dual_aurora_elixir": {
+    "atlas": "batch_03",
+    "idx": 169,
+    "style": "carry"
+  },
+  "cons_elixir_glacier_shield": {
+    "atlas": "batch_03",
+    "idx": 170,
+    "style": "carry"
+  },
+  "cons_stim_frost_overdrive": {
+    "atlas": "batch_03",
+    "idx": 171,
+    "style": "carry"
+  },
+  "cons_elixir_borealis_ward": {
+    "atlas": "batch_03",
+    "idx": 172,
+    "style": "carry"
+  },
+  "cons_elixir_skadi_focus": {
+    "atlas": "batch_03",
+    "idx": 173,
+    "style": "carry"
+  },
+  "cons_stim_valkyrie_haste": {
+    "atlas": "batch_03",
+    "idx": 174,
+    "style": "carry"
+  },
+  "cons_elixir_polar_surge": {
+    "atlas": "batch_03",
+    "idx": 175,
+    "style": "carry"
+  },
+  "cons_elixir_aurora_flow": {
+    "atlas": "batch_03",
+    "idx": 176,
+    "style": "carry"
+  },
+  "cons_elixir_polar_instinct": {
+    "atlas": "batch_03",
+    "idx": 177,
+    "style": "carry"
+  },
+  "cons_elixir_aurora_hunter": {
+    "atlas": "batch_03",
+    "idx": 178,
+    "style": "carry"
+  },
+  "cons_elixir_frost_fury": {
+    "atlas": "batch_03",
+    "idx": 179,
+    "style": "carry"
+  },
+  "struct_cryo_brazier_lantern": {
+    "atlas": "batch_03",
+    "idx": 180,
+    "style": "heavy"
+  },
+  "struct_boreal_starlight_lantern": {
+    "atlas": "batch_03",
+    "idx": 181,
+    "style": "carry"
+  },
+  "struct_skadi_aurora_beacon": {
+    "atlas": "batch_03",
+    "idx": 182,
+    "style": "heavy"
+  },
+  "struct_cryo_drafting_bench": {
+    "atlas": "batch_03",
+    "idx": 183,
+    "style": "heavy"
+  },
+  "struct_aurora_holo_workbench": {
+    "atlas": "batch_03",
+    "idx": 184,
+    "style": "heavy"
+  },
+  "struct_cryo_assembly_fabricator": {
+    "atlas": "batch_03",
+    "idx": 185,
+    "style": "heavy"
+  },
+  "struct_nitrogen_cryo_furnace": {
+    "atlas": "batch_03",
+    "idx": 186,
+    "style": "heavy"
+  },
+  "struct_glacier_cryo_forge": {
+    "atlas": "batch_03",
+    "idx": 187,
+    "style": "heavy"
+  },
+  "struct_permafrost_shield_pillar": {
+    "atlas": "batch_03",
+    "idx": 188,
+    "style": "heavy"
+  },
+  "struct_borealis_frost_barrier": {
+    "atlas": "batch_03",
+    "idx": 189,
+    "style": "heavy"
+  },
+  "summon_s16_borealis_horn": {
+    "atlas": "batch_03",
+    "idx": 190,
+    "style": "raised"
+  },
+  "summon_e9_skadi_spearhead": {
+    "atlas": "batch_03",
+    "idx": 191,
+    "style": "raised"
+  },
+  "relic_s16_borealis_fang": {
+    "atlas": "batch_03",
+    "idx": 192,
+    "style": "carry"
+  },
+  "relic_s16_cryo_heart": {
+    "atlas": "batch_03",
+    "idx": 193,
+    "style": "carry"
+  },
+  "relic_s16_frost_crown": {
+    "atlas": "batch_03",
+    "idx": 194,
+    "style": "carry"
+  },
+  "relic_s16_glacial_tablet": {
+    "atlas": "batch_03",
+    "idx": 195,
+    "style": "carry"
+  },
+  "relic_e9_skadi_diadem": {
+    "atlas": "batch_03",
+    "idx": 196,
+    "style": "carry"
+  },
+  "relic_e9_valkyrie_aegis": {
+    "atlas": "batch_03",
+    "idx": 197,
+    "style": "heavy"
+  },
+  "relic_e9_aurora_pinion": {
+    "atlas": "batch_03",
+    "idx": 198,
+    "style": "carry"
+  },
+  "relic_e9_frost_rune_seal": {
+    "atlas": "batch_03",
+    "idx": 199,
+    "style": "carry"
   }
 }

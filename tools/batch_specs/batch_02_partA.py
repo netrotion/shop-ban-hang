@@ -1963,7 +1963,7 @@ def get_pack() -> dict[str, Any]:
 
     return {
         "title": "Điện Từ Tesla & Quang Học Lăng Kính",
-        "boss_ids": [],
+        "boss_ids": ["boss_s15_tesla_archon_voltaris", "boss_e8_neon_cyber_mantis"],
         "items": items,
         "recipes": recipes,
         "armor_sets": {},

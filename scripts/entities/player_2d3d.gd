@@ -902,6 +902,8 @@ func recalculate_equipment_stats(heal_delta: bool = false) -> void:
 						equip_thorns_pct += float(reg_set.get("thorns_pct", 0.0))
 						equip_dmg_reduction += float(reg_set.get("dmg_reduction", 0.0))
 						equip_mine_bonus += float(reg_set.get("mine_bonus", 0.0))
+						equip_dash_cdr += float(reg_set.get("dash_cdr", 0.0))
+						equip_potion_boost += float(reg_set.get("potion_boost", 0.0))
 
 	# Active Elixir Buffs (all 11 elixir buff_ids synced 100% with main_game.gd ELIXIR_BUFF_META!)
 	if float(active_elixirs.get("fury", 0.0)) > 0.0:
