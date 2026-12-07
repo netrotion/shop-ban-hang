@@ -8,7 +8,7 @@ campaign_mode: mode_3_hardmode
 status: implemented
 max_hp: 22000
 touch_damage: 38
-move_speed: 4.2
+move_speed: 13.8
 summon_item: item_sigil_nihilus
 drops:
 - scepter_nihilus_apocalypse
@@ -24,11 +24,11 @@ tags:
 - boss
 - boss/event
 action_sheet_grid:
-- 4
-- 4
+- 16
+- 24
 quad_size:
-- 26.5
-- 21.2
+- 28.5
+- 22.8
 hit_radius: 4.2
 sheet: res://assets/creatures/boss_x0_nihilus_abyssal_apocalypse
 sigil_tex: res://assets/vfx/boss_skills/sigil_x0.png
@@ -37,6 +37,7 @@ arena_domain: Vực Thẳm Hư Vô Nhật Thực Tuyệt Vọng (Nihilus)
 code_refs:
 - tools/bake_final_boss_nihilus.py
 - tools/lib_boss_sculptor.py
+- scripts/entities/nihilus_hand_wraith.gd
 - scripts/entities/boss_final_experimental.gd
 - scripts/entities/boss_skills/boss_skills_nihilus.gd
 - scripts/core/campaign_roster.gd
@@ -56,14 +57,18 @@ code_refs:
 > **Vật phẩm triệu hồi**: [[item_sigil_nihilus]] (chế tạo qua [[recipe_sigil_nihilus]] tại [[station_altar]], hoặc gọi trực tiếp qua `[B]` / Bestiary / AI)  
 > **Lãnh địa bầu trời**: `Vực Thẳm Hư Vô Nhật Thực Tuyệt Vọng (Nihilus)` · **Nhạc nền**: `bgm_boss_nihilus_apocalypse.wav` ([[sys_adaptive_soundtrack_bgm]])
 
-## 1. Cấu Trúc Giải Phẫu 6 Bộ Phận Độc Lập Khổng Lồ 100% Pixel 2D3D (Colossal Multi-Part Boss)
-Nihilus là thực thể đồ sộ choán ngợp toàn màn hình (**thân chính `26.5m × 21.2m`**, `quad_y = 9.2m`, sải cánh & song trảo thực tế **`~30m × 21m`**, rộng gấp `~13×` người chơi `2.0m`, camera zoom `1.62×` + tiêu điểm `y = +6.1m`) với **100% thành phần đồ họa True Pixel 2D3D PBR** (`Albedo + 3D Normal + Selective HDR Emissive`, `FILTER_NEAREST`, tuyệt đối không dùng khối hộp/hình học 3D thô):
-1. **Thiên Nhãn Trán (`THIÊN NHÃN`, `9.2m × 9.2m`, sheet `192×192` px/frame)**: Con mắt trung tâm trên vương miện nhật thực — nguồn phát **Pháo Tử Quang Nhật Thực Hư Vô** 100% Pixel 2D3D ([[vfx_nihilus_colossal_deathray]]).
-2. **Tả Thủ (`TẢ THỦ`, `9.4m × 9.4m`, sheet `192×192` px/frame)**: Bàn tay trái mang Lưỡi Hái & Xiềng Xích Hư Không nối thân qua **4 chuỗi đốt sống Pixel 2D3D (`boss_x0_nihilus_vertebra_*`, 9 đốt xoay tiếp tuyến)**.
-3. **Hữu Thủ (`HỮU THỦ`, `9.4m × 9.4m`, sheet `192×192` px/frame)**: Bàn tay phải điều khiển Lư Hương Ác Mộng & Gông Cùm Trọng Trường.
-4. **Tả Dực Hư Vô (`TẢ DỰC`, `7.2m × 7.2m`, sheet `160×160` px/frame)**: Cánh trái tạo Bão Mưa Sao Băng, Quả Cầu Hố Đen Pixel 2D3D (`vfx_boss_x0_nihilus_doom_sphere_*`) & Mê Cung Xiềng Xích.
-5. **Hữu Dực Hư Vô (`HỮU DỰC`, `7.2m × 7.2m`, sheet `160×160` px/frame)**: Cánh phải phóng Đàn Vệ Tinh Nhật Thực & Lưỡi Cắt Không Gian.
-6. **Lõi Kỳ Dị Tâm Ngực (`LÕI KỲ DỊ` / `★LÕI`, `8.0m × 8.0m`, sheet `176×176` px/frame)**: Ban đầu được **niêm phong bảo hộ (`🔒`)**; mở khóa lộ điểm yếu chí tử kèm vụ nổ Supernova Pixel 2D3D khi các bộ phận ngoại vi bị phá hủy (`✗PHÁ`) hoặc chuyển pha!
+## 1. Cấu Trúc Giải Phẫu 24 Góc Nhìn (8 Yaw × 3 Pitch) · 1 Lõi Chính + 4 Tay Xương Lõi Phụ + Đầu Tử Thần
+Nihilus là thực thể siêu khổng lồ **24 góc nhìn 360° (`vframes = 24`, `forced_row = -1` đồng bộ góc xoay như 19 boss khác)** trên toàn bộ thân, đầu, 4 bàn tay xương, lõi ngực và 4 Oán Linh Bất Tử (**thân 4 tầng cánh Thiên Thần–Ác Quỷ `28.5m × 22.8m`**, `quad_y = 10.2m`, `16×24` khung `256×208` px; **Đầu Tử Thần Trùm Mũ Đầu Lâu Viền Vàng** `7.8m × 7.8m` khớp động phát Deathray & gầm rú):
+1. **Tả Hạ Thủ Xiềng Xích (`TẢ HẠ THỦ`, `9.2m × 9.2m`, `3600 HP`, `boss_x0_nihilus_hand_ll`)**: Bàn tay xương X-Quang bọc thịt hư vô xanh đậm mod **Còng Cổ Tay Rune Tím, Xích Treo & Nhãn Xích Tâm Bàn Tay**. Khi bị phá hủy → sinh **Oán Linh Xiềng Xích Bất Tử (`nihilus_hand_wraith_0`)** truy sát người chơi gần nhất và spam Cầu Xích dẫn đường + Cầu Hố Đen hút 3D!
+2. **Hữu Hạ Thủ Lưỡi Hái (`HỮU HẠ THỦ`, `9.2m × 9.2m`, `3600 HP`, `boss_x0_nihilus_hand_lr`)**: Bàn tay xương X-Quang mod **Móng Lưỡi Hái Đỏ Thẫm, Vây Dao Cắt Không Gian & Nhãn Xẻ Không Gian**. Khi bị phá hủy → sinh **Oán Linh Lưỡi Hái Bất Tử (`nihilus_hand_wraith_1`)** spam Lưỡi Hái Boomerang + Tia Cắt Chéo 3D!
+3. **Tả Thượng Thủ Ác Mộng (`TẢ THƯỢNG THỦ`, `8.8m × 8.8m`, `3600 HP`, `boss_x0_nihilus_hand_ul`)**: Bàn tay xương X-Quang mod **Vòng Lư Hương Hồn Hỏa Ngọc Bích & Gai Xương Cổ Tay**. Khi bị phá hủy → sinh **Oán Linh Ác Mộng Bất Tử (`nihilus_hand_wraith_2`)** spam Xoắn Ốc Hồn Cầu + Cột Ấn Chống Bay `10.5m`!
+4. **Hữu Thượng Thủ Thời Không (`HỮU THƯỢNG THỦ`, `8.8m × 8.8m`, `3600 HP`, `boss_x0_nihilus_hand_ur`)**: Bàn tay xương X-Quang mod **Vòng Bánh Răng Thiên Văn Vàng-Lam & Khớp Thời Không**. Khi bị phá hủy → sinh **Oán Linh Thời Không Bất Tử (`nihilus_hand_wraith_3`)** spam Đạn Tạm Dừng Bắn Tỉa + Tiểu Tử Quang Pixel Quét 3D!
+5. **Lõi Chính Tâm Ngực (`LÕI CHÍNH` / `★LÕI`, `8.2m × 8.2m`, `7600 HP`, `boss_x0_nihilus_core`)**: **KHÓA TUYỆT ĐỐI (`🔒 PHÁ 4 TAY TRƯỚC!`)** — miễn nhiễm 100% sát thương cho tới khi **cả 4/4 Tay Xương Lõi Phụ bị đánh bại**! Khi cả 4 tay gãy, Lõi Chính phơi bày vào Pha 4; chỉ khi hạ gục Lõi Chính thì cả 4 Oán Linh Bất Tử mới bị hút sập và tan biến cùng boss!
+
+### Cơ Chế Bay 3D Siêu Tốc, Hoạt Ảnh Xuất Hiện & Sụp Đổ Thân Thể
+- **Bay 3D Tốc Độ Cao**: `13.8 → 23.5 m/s` theo 4 pha, tự động nâng/hạ độ cao `1.6m–14.5m` bám theo người chơi bay cánh, kết hợp chiêu **Lướt Siêu Thanh Không Trung (`AERIAL_BLITZ`, `30.0 m/s`)** để lại chuỗi tàn ảnh Pixel 2D3D.
+- **Hoạt Ảnh Xuất Hiện (`SPAWN_INTRO`, `2.25s`)**: Giáng lâm từ độ cao `17.5m` trong kén cánh cuộn chặt trên Ấn Nhật Thực `11m` → bùng nổ bung 10 cánh & 4 tay xương kèm gầm rú → 4 tia phong ấn tím-vàng khóa Lõi Chính.
+- **Hoạt Ảnh Sụp Đổ Khi Bại Trận (`4.20s` 4 Hồi)**: Vỡ Lõi Chính & hút nổ 4 Oán Linh Bất Tử → 4 chuỗi đốt sống đứt rời lần lượt làm 4 bàn tay xương rơi đập xuống mặt đất → thân 30m nghiêng gãy (`col 15`) rơi sập xuống đấu trường tạo song sóng chấn động `28m` → tan rã bùng nổ 3 tầng Siêu Tân Tinh Pixel 2D3D!
 
 Toàn bộ vũ khí tầm xa, tia quét 3D, `TerraprismaManager` (phân bổ đều 13 Thánh Kiếm lên các bộ phận còn sống & chưa niêm phong) và `ClassCombatSystem` (Sphere / Cone / Ray / Bầy Ong Tinh Linh) đều nhắm & truyền `part_id` riêng cho từng bộ phận.
 

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08 00:21:04",
+  "updated_at": "2026-12-08 00:49:27",
   "vault_path": "D:\\LEVIETHUNG\\SOURCE CODE\\terraria3d\\vault",
   "summary": {
     "total_nodes": 326,
@@ -10491,11 +10491,12 @@
       "stats": {
         "max_hp": 22000,
         "touch_damage": 38,
-        "move_speed": 4.2
+        "move_speed": 13.8
       },
       "code_refs": [
         "tools/bake_final_boss_nihilus.py",
         "tools/lib_boss_sculptor.py",
+        "scripts/entities/nihilus_hand_wraith.gd",
         "scripts/entities/boss_final_experimental.gd",
         "scripts/entities/boss_skills/boss_skills_nihilus.gd",
         "scripts/core/campaign_roster.gd",
@@ -12258,6 +12259,7 @@
       "code_refs": [
         "tools/bake_final_boss_nihilus.py",
         "scripts/combat/vfx_manager.gd",
+        "scripts/entities/nihilus_hand_wraith.gd",
         "scripts/entities/boss_final_experimental.gd",
         "scripts/entities/boss_skills/boss_skills_nihilus.gd",
         "scripts/entities/player_2d3d.gd",

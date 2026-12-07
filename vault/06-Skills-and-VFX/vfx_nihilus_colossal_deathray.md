@@ -16,6 +16,7 @@ tags:
 code_refs:
 - tools/bake_final_boss_nihilus.py
 - scripts/combat/vfx_manager.gd
+- scripts/entities/nihilus_hand_wraith.gd
 - scripts/entities/boss_final_experimental.gd
 - scripts/entities/boss_skills/boss_skills_nihilus.gd
 - scripts/entities/player_2d3d.gd
@@ -33,6 +34,7 @@ code_refs:
 > - `assets/vfx/boss_skills/vfx_boss_x0_nihilus_cc_{albedo,normal,emissive}.png` (`4×6` của `64×64` px): Hàng 0 Bia Đá Phong Ấn (Obelisk Stake `2.2m`), Hàng 1 Mắt Xích Rèn Cổ (12 mắt xích tiếp tuyến), Hàng 2–5 4 trạng thái CC (`abyssal_shackle`, `chrono_stasis`, `nightmare_fear`, `gravity_crush`) billboard trực tiếp trên người chơi.
 > - `assets/vfx/boss_skills/vfx_boss_x0_nihilus_doom_sphere_{albedo,normal,emissive}.png` (`6×2` của `96×96` px): Hàng 0 Cầu Hố Đen Hư Vô (`spawn_nihilus_pixel_doom_sphere`), Hàng 1 Vụ Nổ Siêu Tân Tinh (`spawn_nihilus_pixel_supernova`).
 > - `assets/creatures/boss_x0_nihilus_vertebra_{albedo,normal,emissive}.png` (`4×2` của `64×64` px): Đốt sống rồng nối 4 chi ngoại vi (Hàng 0 nguyên vẹn, Hàng 1 nứt vỡ).
+> - `assets/creatures/nihilus_hand_wraith_{0..3}_{albedo,normal,emissive}.png` (`8×24` của `80×80` px mỗi con): 4 Oán Linh Bàn Tay Xương Hư Vô Bất Tử 24 góc nhìn truy sát người chơi & spam chiêu Nihilus.
 > - `assets/vfx/boss_skills/sigil_x0.png`: Ấn Trận Pháp Nhật Thực dưới mặt đất.
 
 ## Ứng Dụng Trong Chiến Đấu

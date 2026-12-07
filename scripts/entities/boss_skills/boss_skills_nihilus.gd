@@ -38,7 +38,7 @@ const PART_CENSER_L: String = "wing_censer_left"
 const PART_CENSER_R: String = "wing_censer_right"
 const PART_CORE: String = "heart_singularity_core"
 
-const SIGIL_TEX: String = "res://assets/vfx/vfx_magic_sigil_albedo.png"
+const SIGIL_TEX: String = "res://assets/vfx/boss_skills/sigil_x0.png"
 
 const COL_CRIMSON: Color = Color("#ff2468")
 const COL_CORE_WHITE: Color = Color("#fff2fa")
@@ -65,6 +65,10 @@ static func tick_skill(
 ) -> void:
 	var dt: float = maxf(0.0, delta)
 	var sk: int = int(b.skill_id)
+	if int(b.sub_stage) == 0:
+		b.desired_scale = Vector3(0.92, 1.08, 1.0)
+	else:
+		b.desired_scale = Vector3(1.12, 0.93, 1.0)
 	match sk:
 		1:
 			_skill_01_deathray_sweep(b, dt, player_pos, vfx, audio, out)
@@ -290,6 +294,42 @@ static func _smoothstep(u: float) -> float:
 	return c * c * (3.0 - 2.0 * c)
 
 
+static func _choreo_windup(b: Variant, col: int = 6) -> void:
+	b.skill_col = clampi(col, 6, 8)
+	b.desired_scale = Vector3(0.92, 1.08, 1.0)
+
+
+static func _choreo_strike(b: Variant, col: int = 10) -> void:
+	b.skill_col = clampi(col, 9, 12)
+	b.desired_scale = Vector3(1.12, 0.93, 1.0)
+
+
+static func _aerial_reposition(
+	b: Variant,
+	player_pos: Vector3,
+	dt: float,
+	flank_sgn: float,
+	dist_pref: float,
+	speed: float,
+	_vfx: VfxManager
+) -> void:
+	var to_p: Vector3 = _flat_dir(b.pos3, player_pos)
+	var perp: Vector3 = _perp_xz(to_p) * flank_sgn
+	var dest: Vector3 = _clamp_arena(player_pos - to_p * dist_pref + perp * (dist_pref * 0.65), 6.5)
+	var diff := Vector3(dest.x - float(b.pos3.x), 0.0, dest.z - float(b.pos3.z))
+	var d_len: float = diff.length()
+	if d_len > 0.35:
+		var step_v: Vector3 = (diff / d_len) * minf(speed, d_len / maxf(dt, 0.016))
+		b.vel3 = Vector3(step_v.x, 0.0, step_v.z)
+		b.pos3 = b.pos3 + b.vel3 * dt
+	else:
+		b.vel3 = perp * (speed * 0.45)
+		b.pos3 = b.pos3 + b.vel3 * dt
+	b.skill_col = 13 + (int(floor(float(b.anim_time) * 12.0)) % 2)
+	b.desired_scale = Vector3(1.10, 0.92, 1.0)
+	b.face_toward(_flat_dir(b.pos3, player_pos))
+
+
 # ==============================================================================
 # SKILL 1: PHÁO TỬ QUANG NHẬT THỰC HƯ VÔ (Sweeping 3D Colossal Deathray)
 # ==============================================================================
@@ -340,12 +380,17 @@ static func _skill_01_deathray_sweep(
 
 	if int(b.sub_stage) == 0:
 		b.state_timer = float(b.state_timer) - dt
+		if float(b.state_timer) > 0.42:
+			_aerial_reposition(b, player_pos, dt, _flt(b, 1, 1.0), 12.5, 18.0, vfx)
+		else:
+			_choreo_windup(b, 7)
 		_pose_if_alive(b, PART_HEAD, Vector3(0.0, -1.65, 2.15), 1, 0, 10.0)
 		_update_deathray_pose(vfx, "nihilus_eye_ray", eye_p, _pt(b, 0, player_pos))
 		if float(b.state_timer) <= 0.0:
 			b.sub_stage = 1
 			b.state_timer = 2.25
 			b.step_cd = 0.30
+			_choreo_strike(b, 10)
 			_trauma(vfx, 0.55)
 			_sfx(audio, "boss_explode", 0.04, -2.0)
 
@@ -360,6 +405,10 @@ static func _skill_01_deathray_sweep(
 		var tracked_y: float = lerpf(_flt(b, 3, player_pos.y + 0.75), maxf(gy + 0.55, player_pos.y + 0.75), minf(1.0, dt * 4.2))
 		if b.skill_floats.size() >= 4:
 			b.skill_floats[3] = tracked_y
+		if u > 0.25 and u < 0.75:
+			_aerial_reposition(b, player_pos, dt, -sgn, 13.0, 14.5, vfx)
+		else:
+			_choreo_strike(b, 10 if u < 0.5 else 11)
 		var target_3d := Vector3(
 			eye_p.x + cos(cur_yaw) * 34.0,
 			tracked_y,
@@ -389,7 +438,7 @@ static func _skill_01_deathray_sweep(
 		b.expose_core_overheat(3.6)
 		var core_p: Vector3 = _live_part_pos(b, PART_CORE)
 		_burst(vfx, core_p, COL_CYAN_CHRONO, 18, 7.5)
-		_text(vfx, core_p + Vector3(0.0, 2.0, 0.0), "LÕI QUÁ TẢI — TẤN CÔNG NGAY! (3.6s)", COL_CYAN_CHRONO, 1.25)
+		_text(vfx, core_p + Vector3(0.0, 2.0, 0.0), "LÕI TÂM NGỰC QUÁ NHIỆT!", COL_CYAN_CHRONO, 1.22)
 		_sfx(audio, "magic", 0.05, -2.5)
 		_end_skill(b, 1.1)
 
@@ -428,6 +477,7 @@ static func _skill_02_shackle_cc(
 
 	if int(b.sub_stage) == 0:
 		b.state_timer = float(b.state_timer) - dt
+		_choreo_windup(b, 6)
 		if float(b.state_timer) <= 0.0:
 			b.sub_stage = 1
 			b.state_timer = 1.05
@@ -435,6 +485,7 @@ static func _skill_02_shackle_cc(
 
 	elif int(b.sub_stage) == 1:
 		b.state_timer = float(b.state_timer) - dt
+		_choreo_strike(b, 9 if int(b.sub_step) <= 1 else 11)
 		var anc: Vector3 = _pt(b, 0, player_pos)
 		if int(b.sub_step) == 0:
 			b.sub_step = 1
@@ -489,9 +540,14 @@ static func _skill_03_twin_claw_crush(
 
 	if int(b.sub_stage) == 0:
 		b.state_timer = float(b.state_timer) - dt
+		if float(b.state_timer) > 0.28:
+			_aerial_reposition(b, player_pos, dt, 1.0, 10.5, 22.0, vfx)
+		else:
+			_choreo_windup(b, 7)
 		if float(b.state_timer) <= 0.0:
 			b.sub_stage = 1
 			b.state_timer = 0.72
+			_choreo_strike(b, 11)
 			var cp: Vector3 = _pt(b, 0, player_pos)
 			var slam_c := Vector3(cp.x, maxf(gy + 1.15, player_pos.y + 0.85), cp.z)
 			_target_if_alive(b, PART_CLAW_L, slam_c, 2, 0, 18.0)
@@ -508,6 +564,7 @@ static func _skill_03_twin_claw_crush(
 
 	elif int(b.sub_stage) == 1:
 		b.state_timer = float(b.state_timer) - dt
+		_choreo_strike(b, 11)
 		if float(b.state_timer) <= 0.0:
 			_end_skill(b, 0.85)
 
@@ -606,9 +663,14 @@ static func _skill_05_reaper_rift(
 
 	if int(b.sub_stage) == 0:
 		b.state_timer = float(b.state_timer) - dt
+		if float(b.state_timer) > 0.20:
+			_aerial_reposition(b, player_pos, dt, -1.0, 11.5, 24.0, vfx)
+		else:
+			_choreo_windup(b, 7)
 		if float(b.state_timer) <= 0.0:
 			b.sub_stage = 1
 			b.state_timer = 1.15
+			_choreo_strike(b, 9)
 			var cr_p: Vector3 = _live_part_pos(b, PART_CLAW_R)
 			var tgt_p: Vector3 = _pt(b, 0, player_pos)
 			var fdir: Vector3 = _pt(b, 1, _flat_dir(cr_p, player_pos))
@@ -636,6 +698,7 @@ static func _skill_05_reaper_rift(
 
 	elif int(b.sub_stage) == 1:
 		b.state_timer = float(b.state_timer) - dt
+		_choreo_strike(b, 9)
 		if float(b.state_timer) <= 0.0:
 			_end_skill(b, 0.80)
 
@@ -909,6 +972,10 @@ static func _skill_10_blackhole_claw(
 	var vc: Vector3 = _pt(b, 0, b.pos3 + Vector3(0.0, 2.2, 0.0))
 	if int(b.sub_stage) == 0:
 		b.state_timer = float(b.state_timer) - dt
+		if float(b.state_timer) > 0.22:
+			_aerial_reposition(b, player_pos, dt, 1.0, 11.0, 22.0, vfx)
+		else:
+			_choreo_windup(b, 7)
 		_target_if_alive(b, PART_CLAW_L, vc, 2, 0, 10.5)
 		if float(b.state_timer) <= 0.0:
 			b.sub_stage = 1
@@ -917,6 +984,7 @@ static func _skill_10_blackhole_claw(
 
 	elif int(b.sub_stage) == 1:
 		b.state_timer = float(b.state_timer) - dt
+		_choreo_strike(b, 10 if int(b.sub_step) % 2 == 0 else 11)
 		_target_if_alive(b, PART_CLAW_L, vc, 2, 0, 10.5)
 		b.emit_pull_push_3d(out, vc, 22.0, 9.8, 0.85)
 		b.step_cd = float(b.step_cd) - dt
@@ -1151,16 +1219,22 @@ static func _skill_13_twin_scissor_rays(
 
 	if int(b.sub_stage) == 0:
 		b.state_timer = float(b.state_timer) - dt
+		if float(b.state_timer) > 0.44:
+			_aerial_reposition(b, player_pos, dt, -1.0, 13.0, 20.5, vfx)
+		else:
+			_choreo_windup(b, 7)
 		_update_deathray_pose(vfx, "nihilus_scissor_l", orig_a, _pt(b, 0, player_pos))
 		_update_deathray_pose(vfx, "nihilus_scissor_r", orig_b, _pt(b, 1, player_pos))
 		if float(b.state_timer) <= 0.0:
 			b.sub_stage = 1
 			b.state_timer = 2.05
+			_choreo_strike(b, 11)
 			_sfx(audio, "boss_explode", 0.04, -2.0)
 
 	if int(b.sub_stage) == 1:
 		b.state_timer = float(b.state_timer) - dt
 		var u: float = clampf(1.0 - (float(b.state_timer) / 2.05), 0.0, 1.0)
+		_choreo_strike(b, 10 if u < 0.5 else 12)
 		var su: float = _smoothstep(u)
 		var c_yaw: float = _flt(b, 0, 0.0)
 		var s_off: float = _flt(b, 1, deg_to_rad(72.0))
@@ -1183,7 +1257,7 @@ static func _skill_13_twin_scissor_rays(
 		b.expose_core_overheat(2.8)
 		var core_p: Vector3 = _live_part_pos(b, PART_CORE)
 		_burst(vfx, core_p, COL_CYAN_CHRONO, 16, 7.0)
-		_text(vfx, core_p + Vector3(0.0, 2.0, 0.0), "LÕI HỞ MẠCH (2.8s)!", COL_CYAN_CHRONO, 1.2)
+		_text(vfx, core_p + Vector3(0.0, 2.0, 0.0), "XUNG NHIỆT LÕI TÂM NGỰC!", COL_CYAN_CHRONO, 1.2)
 		_end_skill(b, 1.0)
 
 
@@ -1551,17 +1625,26 @@ static func _skill_19_four_arm_pinwheel(
 
 	if int(b.sub_stage) == 0:
 		b.state_timer = float(b.state_timer) - dt
+		if float(b.state_timer) > 0.42:
+			_aerial_reposition(b, player_pos, dt, _flt(b, 1, 1.0), 12.0, 24.0, vfx)
+		else:
+			_choreo_windup(b, 8)
 		for arm in range(4):
 			_update_deathray_pose(vfx, "nihilus_pin_" + str(arm), core_p, _pt(b, arm, player_pos))
 		if float(b.state_timer) <= 0.0:
 			b.sub_stage = 1
 			b.state_timer = 2.35
 			b.step_cd = 0.25
+			_choreo_strike(b, 11)
 			_sfx(audio, "boss_explode", 0.04, -2.0)
 
 	if int(b.sub_stage) == 1:
 		b.state_timer = float(b.state_timer) - dt
 		var u: float = clampf(1.0 - (float(b.state_timer) / 2.35), 0.0, 1.0)
+		if u > 0.30 and u < 0.72:
+			_aerial_reposition(b, player_pos, dt, _flt(b, 1, 1.0), 12.5, 16.0, vfx)
+		else:
+			_choreo_strike(b, 11)
 		var base_y_ang: float = _flt(b, 0, 0.0)
 		var sgn: float = _flt(b, 1, 1.0)
 		var tot_ang: float = _flt(b, 2, deg_to_rad(135.0))
@@ -1590,7 +1673,7 @@ static func _skill_19_four_arm_pinwheel(
 		b.active_deathray_flag = false
 		b.expose_core_overheat(3.0)
 		_burst(vfx, core_p, COL_CYAN_CHRONO, 16, 7.5)
-		_text(vfx, core_p + Vector3(0.0, 2.0, 0.0), "LÕI KỲ DỊ QUÁ TẢI! (3.0s)", COL_CYAN_CHRONO, 1.2)
+		_text(vfx, core_p + Vector3(0.0, 2.0, 0.0), "XUNG NĂNG LÕI TÂM NGỰC!", COL_CYAN_CHRONO, 1.2)
 		_end_skill(b, 1.0)
 
 
@@ -1756,17 +1839,28 @@ static func _skill_22_apocalypse_finale(
 
 	if int(b.sub_stage) == 0:
 		b.state_timer = float(b.state_timer) - dt
+		if float(b.state_timer) > 0.45:
+			_aerial_reposition(b, player_pos, dt, -1.0, 13.5, 26.0, vfx)
+		else:
+			_choreo_windup(b, 8)
+			b.desired_scale = Vector3(0.90, 1.10, 1.0)
 		_update_deathray_pose(vfx, "nihilus_apoc_ray", core_p, _pt(b, 0, player_pos))
 		if float(b.state_timer) <= 0.0:
 			b.sub_stage = 1
 			b.state_timer = 2.60
 			b.step_cd = 0.08
 			b.sub_step = 0
+			_choreo_strike(b, 12)
 			_sfx(audio, "boss_explode", 0.03, -1.5)
 
 	if int(b.sub_stage) == 1:
 		b.state_timer = float(b.state_timer) - dt
 		var u: float = clampf(1.0 - (float(b.state_timer) / 2.60), 0.0, 1.0)
+		if u >= 0.40 and u < 0.72:
+			_aerial_reposition(b, player_pos, dt, 1.0, 13.5, 19.0, vfx)
+		else:
+			_choreo_strike(b, 12)
+			b.desired_scale = Vector3(1.14, 0.92, 1.0)
 		var base_y_ang: float = _flt(b, 0, 0.0)
 		var tracked_y: float = lerpf(_flt(b, 1, player_pos.y + 0.75), maxf(gy + 0.65, player_pos.y + 0.75), minf(1.0, dt * 4.0))
 		if b.skill_floats.size() >= 2:
@@ -1819,6 +1913,6 @@ static func _skill_22_apocalypse_finale(
 		b.expose_core_overheat(3.8)
 		_ring(vfx, Vector3(core_p.x, gy, core_p.z), 20.0, COL_CRIMSON, 18.0, true)
 		_burst(vfx, core_p, COL_CYAN_CHRONO, 24, 9.0)
-		_text(vfx, core_p + Vector3(0.0, 2.2, 0.0), "LÕI KỲ DỊ SỤP ĐỔ — PHẢN CÔNG! (3.8s)", COL_CYAN_CHRONO, 1.3)
+		_text(vfx, core_p + Vector3(0.0, 2.2, 0.0), "DƯ CHẤN HƯ VÔ RUNG CHUYỂN!", COL_CYAN_CHRONO, 1.3)
 		_sfx(audio, "magic", 0.04, -2.0)
 		_end_skill(b, 1.25)

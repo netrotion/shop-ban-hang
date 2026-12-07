@@ -3,17 +3,22 @@ extends BossBase
 
 ## Experimental Colossal Multi-Part Legendary Final Boss:
 ## "Đấng Hư Vô Nihilus" (boss_x0_nihilus_abyssal_apocalypse)
-##   - ~30m-wide x ~21m-tall Articulated 6-Part Colossal Boss (Towering 4x4 Backdrop Torso
-##     + 6 Independent 8x4 Multi-Hitbox Anatomical Parts + 4 Quadratic-Bezier 9-Vertebrae
-##     Pixel 2D3D PBR Spine-Tendril Chains + Crisp Floating 3D Part Status Labels)
-##   - 4 Escalating Phases (100%->72% / 72%->44% / 44%->18% / <=18% or 1/3/5 limbs shattered)
-##   - Core Seal Mechanic: Trái Tim Kỳ Dị blocks all direct damage while sealed until all 5 outer
-##     parts shatter, Phase 4 triggers, or an Overheat window exposes the Core!
+##   - Full 24-View (8 Yaw x 3 Pitch, forced_row=-1) True 2D3D Pixel-PBR Architecture across:
+##       1) Colossal 28.5m x 22.8m 10-Winged Seraphic-Abyssal Body (16x24)
+##       2) Separate Articulated Hooded Grim-Reaper Skull Head emitter organ (16x24, non-targetable)
+##       3) 4 Targetable Sub-Core Skeletal Hands (16x24, 3600 HP each = 14400 HP) + 4 Quadratic-Bezier
+##          9-Vertebrae Pixel-2D3D Spine-Tendril Chains
+##       4) 1 Targetable Main Chest Core ("Lõi Chính Tâm Ngực", 16x24, 7600 HP; Total = 22000 HP)
+##       5) 4 Invincible Pursuing Hand Wraiths (NihilusHandWraith, 8x24) spawned when each Hand breaks
+##   - Strict 4-Hand Core Lock: Main Chest Core CANNOT take damage until ALL 4 Sub-Core Hands fall!
+##   - High-Speed Full 3D Flight (13.8..23.5 m/s) + Supersonic AERIAL_BLITZ (30.0 m/s)
+##   - Cinematic 3-Stage SPAWN_INTRO (2.25s) & Cataclysmic 4-Act Body-Collapse Defeat (4.20s)
 ##   - Dispatches 22 Unique Handcrafted Multi-Part Skills via BossSkillsNihilus.
 
+const WraithType := preload("res://scripts/entities/nihilus_hand_wraith.gd")
 const BOSS_ID := "boss_x0_nihilus_abyssal_apocalypse"
+
 const PART_ORDER: Array[String] = [
-	"head_crown_eye",
 	"claw_left_shackle",
 	"claw_right_reaper",
 	"wing_censer_left",
@@ -21,39 +26,51 @@ const PART_ORDER: Array[String] = [
 	"heart_singularity_core",
 ]
 
+const HAND_PART_IDS: Array[String] = [
+	"claw_left_shackle",
+	"claw_right_reaper",
+	"wing_censer_left",
+	"wing_censer_right",
+]
+
 const SPINE_LINK_SPECS: Array[Dictionary] = [
 	{
 		"part_id": "claw_left_shackle",
-		"anchor": Vector3(-4.2, 7.6, 0.55),
-		"arc": Vector3(-2.4, 1.8, 1.85),
+		"anchor": Vector3(-4.4, 7.4, 0.55),
+		"arc": Vector3(-2.6, 1.4, 1.85),
 		"sz_start": 2.35,
 		"sz_end": 1.55,
 	},
 	{
 		"part_id": "claw_right_reaper",
-		"anchor": Vector3(4.2, 7.6, 0.55),
-		"arc": Vector3(2.4, 1.8, 1.85),
+		"anchor": Vector3(4.4, 7.4, 0.55),
+		"arc": Vector3(2.6, 1.4, 1.85),
 		"sz_start": 2.35,
 		"sz_end": 1.55,
 	},
 	{
 		"part_id": "wing_censer_left",
-		"anchor": Vector3(-3.6, 10.3, -0.25),
-		"arc": Vector3(-1.8, 2.2, -0.45),
-		"sz_start": 1.95,
-		"sz_end": 1.35,
+		"anchor": Vector3(-4.6, 11.0, 0.25),
+		"arc": Vector3(-2.4, 2.0, 0.85),
+		"sz_start": 2.10,
+		"sz_end": 1.45,
 	},
 	{
 		"part_id": "wing_censer_right",
-		"anchor": Vector3(3.6, 10.3, -0.25),
-		"arc": Vector3(1.8, 2.2, -0.45),
-		"sz_start": 1.95,
-		"sz_end": 1.35,
+		"anchor": Vector3(4.6, 11.0, 0.25),
+		"arc": Vector3(2.4, 2.0, 0.85),
+		"sz_start": 2.10,
+		"sz_end": 1.45,
 	},
 ]
 
+const HEAD_HOME_OFFSET: Vector3 = Vector3(0.0, 12.8, 1.15)
+const HAND_DROP_TIMES: Array[float] = [1.15, 1.45, 1.75, 2.05]
+
 enum State {
+	SPAWN_INTRO,
 	STALK,
+	AERIAL_BLITZ,
 	PHASE_ROAR,
 	EXECUTE_SKILL,
 }
@@ -61,10 +78,10 @@ enum State {
 var short_name: String = "NIHILUS"
 var primary_color: Color = Color("#ff2a68")
 var secondary_color: Color = Color("#9b4dff")
-var base_hover_height: float = 0.0
-var base_move_speed: float = 4.2
-var quad_y_base: float = 9.2
-var torso_quad_size: Vector2 = Vector2(26.5, 21.2)
+var base_hover_height: float = 2.4
+var base_move_speed: float = 13.8
+var quad_y_base: float = 10.2
+var torso_quad_size: Vector2 = Vector2(28.5, 22.8)
 
 var parts: Dictionary = {}
 var _part_visuals: Dictionary = {}
@@ -72,6 +89,23 @@ var _part_labels: Dictionary = {}
 var _spine_chains: Array[Dictionary] = []
 var _parts_root: Node3D = null
 var _spine_root: Node3D = null
+
+# Separate Articulated Hooded Grim-Reaper Skull Head (Non-Targetable visual & emitter organ)
+var _head_visual: Actor2D3DVisual = null
+var _head_target_local: Vector3 = HEAD_HOME_OFFSET
+var _head_target_world: Vector3 = Vector3.ZERO
+var _head_use_world_target: bool = false
+var _head_lerp_rate: float = 8.5
+var _head_world_pos: Vector3 = Vector3.ZERO
+var _head_override_col: int = -1
+var _head_override_col_min: int = -1
+var _head_override_col_max: int = -1
+var _head_pose_time: float = 0.0
+
+# Invincible Pursuing Hand Wraiths Registry
+var spawned_wraiths: Array[WraithType] = []
+var _wraiths_by_hand: Dictionary = {}
+var _wraiths_root: Node3D = null
 
 var state: int = State.STALK
 var skill_id: int = 1
@@ -104,6 +138,33 @@ var last_cam_tilt_x: float = 0.0
 var _albedo_sheet: Texture2D = null
 var cur_world_map: World3DMap = null
 var _crack_fx_cd: float = 0.0
+var _sealed_msg_cd: float = 0.0
+
+# Cinematic Spawn Intro State
+var _intro_timer: float = 0.0
+var _intro_stage: int = 0
+
+# Supersonic Aerial Blitz State
+var _stalk_cycles_since_blitz: int = 0
+var _blitz_target: Vector3 = Vector3.ZERO
+var _blitz_dir: Vector3 = Vector3.FORWARD
+var _blitz_duration: float = 0.62
+var _blitz_elapsed: float = 0.0
+
+# Cataclysmic 4-Act Defeat Body-Collapse State
+var _defeat_hand_fallen: Dictionary = {}
+var _defeat_hand_vel_y: Dictionary = {}
+var _defeat_hand_crashed: Dictionary = {}
+var _defeat_spine_scatter: Array = []
+var _defeat_body_crashed: bool = false
+var _defeat_body_vy: float = 0.0
+var _defeat_head_vy: float = 0.0
+var _defeat_act: int = 0
+var _defeat_final_nova_done: bool = false
+
+
+func _exit_tree() -> void:
+	clear_all_wraiths()
 
 
 func setup_nihilus(start_pos: Vector3) -> void:
@@ -127,6 +188,7 @@ func setup_nihilus(start_pos: Vector3) -> void:
 	forced_action_col = -1
 	is_defeated = false
 	defeat_finished = false
+	defeat_duration = 4.20
 
 	state = State.STALK
 	skill_id = 1
@@ -150,6 +212,23 @@ func setup_nihilus(start_pos: Vector3) -> void:
 	desired_scale = Vector3.ONE
 	_cur_scale = Vector3.ONE
 	afterimage_cd = 0.0
+	skill_col = -1
+	_sealed_msg_cd = 0.0
+	_intro_timer = 0.0
+	_intro_stage = 0
+	_stalk_cycles_since_blitz = 0
+	_blitz_elapsed = 0.0
+	_defeat_hand_fallen.clear()
+	_defeat_hand_vel_y.clear()
+	_defeat_hand_crashed.clear()
+	_defeat_spine_scatter.clear()
+	_defeat_body_crashed = false
+	_defeat_body_vy = 0.0
+	_defeat_head_vy = 0.0
+	_defeat_act = 0
+	_defeat_final_nova_done = false
+
+	clear_all_wraiths()
 
 	_albedo_sheet = AssetLoader.load_png("res://assets/creatures/boss_x0_nihilus_abyssal_apocalypse_albedo.png")
 
@@ -161,17 +240,26 @@ func setup_nihilus(start_pos: Vector3) -> void:
 		"res://assets/creatures/boss_x0_nihilus_abyssal_apocalypse",
 		torso_quad_size,
 		quad_y_base,
-		4,
-		4,
-		Vector2(18.5, 7.2),
+		16,
+		24,
+		Vector2(20.0, 7.6),
 		primary_color,
 		3.6,
 		28.0
 	)
 	visual.facing_yaw = 0.0
-	visual.forced_row = 0
+	visual.forced_row = -1
 
 	position = pos3
+	_head_target_local = HEAD_HOME_OFFSET
+	_head_use_world_target = false
+	_head_lerp_rate = 8.5
+	_head_override_col = -1
+	_head_override_col_min = -1
+	_head_override_col_max = -1
+	_head_pose_time = 0.0
+	_head_world_pos = pos3 + Vector3(0.0, air_height, 0.0) + HEAD_HOME_OFFSET
+
 	_init_parts_registry()
 	_build_part_nodes()
 	_build_spine_chains()
@@ -186,100 +274,79 @@ func _init_parts_registry() -> void:
 	parts.clear()
 	var specs: Array[Dictionary] = [
 		{
-			"id": "head_crown_eye",
-			"name": "Thiên Nhãn Nhật Thực",
-			"short": "THIÊN NHÃN",
-			"base_hp": 4200,
-			"sheet": "res://assets/creatures/boss_x0_nihilus_head",
-			"hframes": 8,
-			"vframes": 4,
-			"quad_size": Vector2(9.2, 9.2),
-			"home_offset": Vector3(0.0, 12.0, 0.35),
-			"radius": 3.2,
-			"half_h": 3.2,
-			"is_core": false,
-			"base_row_intact": 0,
-			"base_row_broken": 3,
-		},
-		{
 			"id": "claw_left_shackle",
-			"name": "Tả Thủ Xiềng Xích",
-			"short": "TẢ THỦ",
-			"base_hp": 3400,
-			"sheet": "res://assets/creatures/boss_x0_nihilus_claw_l",
-			"hframes": 8,
-			"vframes": 4,
-			"quad_size": Vector2(9.4, 9.4),
-			"home_offset": Vector3(-10.2, 4.4, 3.6),
+			"name": "Tả Hạ Thủ Xiềng Xích",
+			"short": "TẢ HẠ THỦ",
+			"base_hp": 3600,
+			"sheet": "res://assets/creatures/boss_x0_nihilus_hand_ll",
+			"hframes": 16,
+			"vframes": 24,
+			"quad_size": Vector2(9.2, 9.2),
+			"home_offset": Vector3(-10.6, 4.8, 3.4),
 			"radius": 3.3,
-			"half_h": 3.1,
+			"half_h": 3.3,
 			"is_core": false,
-			"base_row_intact": 0,
-			"base_row_broken": 3,
+			"wraith_role": 0,
 		},
 		{
 			"id": "claw_right_reaper",
-			"name": "Hữu Thủ Lưỡi Hái",
-			"short": "HỮU THỦ",
-			"base_hp": 3400,
-			"sheet": "res://assets/creatures/boss_x0_nihilus_claw_r",
-			"hframes": 8,
-			"vframes": 4,
-			"quad_size": Vector2(9.4, 9.4),
-			"home_offset": Vector3(10.2, 4.4, 3.6),
+			"name": "Hữu Hạ Thủ Lưỡi Hái",
+			"short": "HỮU HẠ THỦ",
+			"base_hp": 3600,
+			"sheet": "res://assets/creatures/boss_x0_nihilus_hand_lr",
+			"hframes": 16,
+			"vframes": 24,
+			"quad_size": Vector2(9.2, 9.2),
+			"home_offset": Vector3(10.6, 4.8, 3.4),
 			"radius": 3.3,
-			"half_h": 3.1,
+			"half_h": 3.3,
 			"is_core": false,
-			"base_row_intact": 0,
-			"base_row_broken": 3,
+			"wraith_role": 1,
 		},
 		{
 			"id": "wing_censer_left",
-			"name": "Tả Dực Ác Mộng",
-			"short": "TẢ DỰC",
-			"base_hp": 2600,
-			"sheet": "res://assets/creatures/boss_x0_nihilus_wing_organ",
-			"hframes": 8,
-			"vframes": 4,
-			"quad_size": Vector2(7.2, 7.2),
-			"home_offset": Vector3(-8.4, 10.1, 1.2),
-			"radius": 2.5,
-			"half_h": 2.5,
+			"name": "Tả Thượng Thủ Ác Mộng",
+			"short": "TẢ THƯỢNG THỦ",
+			"base_hp": 3600,
+			"sheet": "res://assets/creatures/boss_x0_nihilus_hand_ul",
+			"hframes": 16,
+			"vframes": 24,
+			"quad_size": Vector2(8.8, 8.8),
+			"home_offset": Vector3(-11.2, 11.4, 1.8),
+			"radius": 3.1,
+			"half_h": 3.1,
 			"is_core": false,
-			"base_row_intact": 0,
-			"base_row_broken": 1,
+			"wraith_role": 2,
 		},
 		{
 			"id": "wing_censer_right",
-			"name": "Hữu Dực Đồng Hồ",
-			"short": "HỮU DỰC",
-			"base_hp": 2600,
-			"sheet": "res://assets/creatures/boss_x0_nihilus_wing_organ",
-			"hframes": 8,
-			"vframes": 4,
-			"quad_size": Vector2(7.2, 7.2),
-			"home_offset": Vector3(8.4, 10.1, 1.2),
-			"radius": 2.5,
-			"half_h": 2.5,
+			"name": "Hữu Thượng Thủ Thời Không",
+			"short": "HỮU THƯỢNG THỦ",
+			"base_hp": 3600,
+			"sheet": "res://assets/creatures/boss_x0_nihilus_hand_ur",
+			"hframes": 16,
+			"vframes": 24,
+			"quad_size": Vector2(8.8, 8.8),
+			"home_offset": Vector3(11.2, 11.4, 1.8),
+			"radius": 3.1,
+			"half_h": 3.1,
 			"is_core": false,
-			"base_row_intact": 2,
-			"base_row_broken": 3,
+			"wraith_role": 3,
 		},
 		{
 			"id": "heart_singularity_core",
-			"name": "Trái Tim Kỳ Dị",
-			"short": "LÕI KỲ DỊ",
-			"base_hp": 5800,
+			"name": "Lõi Chính Tâm Ngực",
+			"short": "LÕI CHÍNH",
+			"base_hp": 7600,
 			"sheet": "res://assets/creatures/boss_x0_nihilus_core",
-			"hframes": 8,
-			"vframes": 4,
-			"quad_size": Vector2(8.0, 8.0),
-			"home_offset": Vector3(0.0, 6.7, 1.25),
-			"radius": 2.8,
-			"half_h": 2.8,
+			"hframes": 16,
+			"vframes": 24,
+			"quad_size": Vector2(8.2, 8.2),
+			"home_offset": Vector3(0.0, 7.8, 1.35),
+			"radius": 3.0,
+			"half_h": 3.0,
 			"is_core": true,
-			"base_row_intact": 0,
-			"base_row_broken": 3,
+			"wraith_role": -1,
 		},
 	]
 	for sp in specs:
@@ -307,12 +374,14 @@ func _init_parts_registry() -> void:
 			"radius": float(sp["radius"]),
 			"half_h": float(sp["half_h"]),
 			"is_core": bool(sp["is_core"]),
+			"wraith_role": int(sp["wraith_role"]),
 			"destroyed": false,
 			"hit_flash": 0.0,
-			"override_row": -1,
 			"override_col": -1,
-			"base_row_intact": int(sp["base_row_intact"]),
-			"base_row_broken": int(sp["base_row_broken"]),
+			"override_col_min": -1,
+			"override_col_max": -1,
+			"pose_time": 0.0,
+			"cast_pulse": 0.0,
 		}
 	_recompute_total_hp_and_max()
 
@@ -322,10 +391,31 @@ func _build_part_nodes() -> void:
 		_parts_root.queue_free()
 	_part_visuals.clear()
 	_part_labels.clear()
+	_head_visual = null
 
 	_parts_root = Node3D.new()
 	_parts_root.name = "NihilusParts"
 	add_child(_parts_root)
+
+	# Separate Articulated Hooded Grim-Reaper Skull Head (Non-Targetable visual & emitter organ)
+	_head_visual = Actor2D3DVisual.new()
+	_head_visual.name = "HeadVisual_Nihilus"
+	_parts_root.add_child(_head_visual)
+	_head_visual.setup(
+		"res://assets/creatures/boss_x0_nihilus_head",
+		Vector2(7.8, 7.8),
+		0.0,
+		16,
+		24,
+		Vector2(0.1, 0.1),
+		primary_color,
+		1.4,
+		14.0
+	)
+	if _head_visual.contact_shadow != null:
+		_head_visual.contact_shadow.visible = false
+	_head_visual.forced_row = -1
+	_head_visual.facing_yaw = visual.facing_yaw if visual != null else 0.0
 
 	var label_font: Font = PixelFont.bold()
 	for pid in PART_ORDER:
@@ -348,7 +438,8 @@ func _build_part_nodes() -> void:
 		)
 		if pvis.contact_shadow != null:
 			pvis.contact_shadow.visible = false
-		pvis.forced_row = int(p["base_row_intact"])
+		pvis.forced_row = -1
+		pvis.facing_yaw = visual.facing_yaw if visual != null else 0.0
 		_part_visuals[pid] = pvis
 
 		var lbl := Label3D.new()
@@ -428,6 +519,106 @@ func _build_spine_chains() -> void:
 
 
 # ==============================================================================
+# INVINCIBLE HAND WRAITHS & HEAD VISUAL ACCESSORS
+# ==============================================================================
+
+func get_head_visual() -> Actor2D3DVisual:
+	return _head_visual
+
+
+func _ensure_wraiths_root() -> void:
+	if _wraiths_root == null or not is_instance_valid(_wraiths_root):
+		_wraiths_root = Node3D.new()
+		_wraiths_root.name = "NihilusHandWraiths"
+		_wraiths_root.top_level = true
+		add_child(_wraiths_root)
+		_wraiths_root.position = Vector3.ZERO
+
+
+func _spawn_wraith_for_hand(pid: String, vfx: VfxManager, audio: AudioManager) -> WraithType:
+	if not parts.has(pid):
+		return null
+	var p: Dictionary = parts[pid]
+	if bool(p["is_core"]):
+		return null
+	if _wraiths_by_hand.has(pid):
+		var ex: Variant = _wraiths_by_hand[pid]
+		if ex != null and is_instance_valid(ex):
+			return ex as WraithType
+
+	_ensure_wraiths_root()
+	var role_i: int = int(p.get("wraith_role", 0))
+	var spawn_p: Vector3 = Vector3(p["world_pos"])
+	var w: WraithType = WraithType.new()
+	w.name = "Wraith_" + pid
+	_wraiths_root.add_child(w)
+	w.setup_wraith(pid, role_i, spawn_p, mp_dmg_mult)
+	spawned_wraiths.append(w)
+	_wraiths_by_hand[pid] = w
+
+	if vfx != null:
+		vfx.spawn_burst(spawn_p, w.primary_color, 16, 7.6, true)
+		vfx.spawn_floating_text(spawn_p + Vector3(0.0, 2.8, 0.0), "∞ TRIỆU HỒI: " + w.display_label, w.primary_color.lightened(0.22), 1.18)
+	if audio != null:
+		audio.play_sfx("magic", 0.06, -2.5)
+	return w
+
+
+func get_active_wraith_count() -> int:
+	var cnt: int = 0
+	for w in spawned_wraiths:
+		if w != null and is_instance_valid(w) and not w.collapse_finished:
+			cnt += 1
+	return cnt
+
+
+func get_spawned_wraiths() -> Array[WraithType]:
+	return spawned_wraiths
+
+
+func clear_all_wraiths() -> void:
+	for w in spawned_wraiths:
+		if w != null and is_instance_valid(w) and not w.is_queued_for_deletion():
+			w.queue_free()
+	spawned_wraiths.clear()
+	_wraiths_by_hand.clear()
+	if _wraiths_root != null and is_instance_valid(_wraiths_root) and not _wraiths_root.is_queued_for_deletion():
+		_wraiths_root.queue_free()
+	_wraiths_root = null
+
+
+func qa_position_wraiths_around(center_pos: Vector3) -> void:
+	var semi_offsets: Array[Vector3] = [
+		Vector3(-5.8, 2.7, -1.6),
+		Vector3(5.8, 2.9, -1.4),
+		Vector3(-7.6, 5.2, -4.4),
+		Vector3(7.6, 5.4, -4.2),
+	]
+	var vp: Viewport = get_viewport()
+	var cam: Camera3D = vp.get_camera_3d() if vp != null else null
+	var sun_d := Vector3(0.3, -0.7, 0.5).normalized()
+	for w in spawned_wraiths:
+		if w == null or not is_instance_valid(w):
+			continue
+		var r_idx: int = clampi(w.role_idx, 0, 3)
+		var off: Vector3 = semi_offsets[r_idx]
+		var p_w: Vector3 = clamp_arena(center_pos + off, 2.5)
+		p_w.y = maxf(center_pos.y + off.y, 2.2)
+		w.pos3 = p_w
+		w.position = p_w
+		w.vel3 = Vector3.ZERO
+		w.visible = true
+		if w.badge_label != null and is_instance_valid(w.badge_label):
+			w.badge_label.visible = true
+		if w.visual != null and is_instance_valid(w.visual):
+			var to_c := Vector2(center_pos.x - p_w.x, center_pos.z - p_w.z)
+			if to_c.length_squared() > 0.001:
+				w.visual.facing_yaw = atan2(to_c.x, to_c.y)
+		if cam != null:
+			w.update_billboard_only(cam, sun_d)
+
+
+# ==============================================================================
 # POLYMORPHIC MULTI-PART & DREAD API
 # ==============================================================================
 
@@ -442,11 +633,16 @@ func get_targetable_parts() -> Array[Dictionary]:
 		if not parts.has(pid):
 			continue
 		var p: Dictionary = parts[pid]
+		var wp: Vector3 = Vector3(p["world_pos"])
+		var sname: String = String(p["short"])
 		out.append({
 			"id": pid,
+			"part_id": pid,
 			"name": String(p["name"]),
-			"short": String(p["short"]),
-			"pos": Vector3(p["world_pos"]),
+			"short": sname,
+			"short_name": sname,
+			"pos": wp,
+			"center": wp,
 			"radius": float(p["radius"]),
 			"half_h": float(p["half_h"]),
 			"hp": int(p["hp"]),
@@ -525,7 +721,7 @@ func resolve_part_hit(hit_pos: Vector3, extra_radius: float = 0.0) -> String:
 
 
 func take_part_damage(part_id: String, amount: int, hit_pos: Vector3, vfx: VfxManager, audio: AudioManager) -> Dictionary:
-	if is_defeated:
+	if is_defeated or (state == State.SPAWN_INTRO and invulnerable):
 		return {
 			"dealt": 0,
 			"sealed_blocked": false,
@@ -553,8 +749,12 @@ func take_part_damage(part_id: String, amount: int, hit_pos: Vector3, vfx: VfxMa
 	var p: Dictionary = parts[pid]
 	if bool(p["is_core"]) and not is_core_unsealed():
 		p["hit_flash"] = 0.8
+		var c_wp: Vector3 = Vector3(p["world_pos"])
 		if vfx != null:
-			vfx.spawn_burst(Vector3(p["world_pos"]), secondary_color, 5, 4.5, true)
+			vfx.spawn_burst(c_wp, secondary_color, 5, 4.5, true)
+			if _sealed_msg_cd <= 0.0:
+				_sealed_msg_cd = 0.65
+				vfx.spawn_floating_text(c_wp + Vector3(0.0, 2.1, 0.0), "🔒 PHÁ 4 TAY TRƯỚC!", Color("#d8a6ff"), 1.22)
 		if audio != null:
 			audio.play_sfx("mine_hit", 0.14, -7.5)
 		return {
@@ -605,6 +805,7 @@ func take_part_damage(part_id: String, amount: int, hit_pos: Vector3, vfx: VfxMa
 			vfx.spawn_floating_text(wp + Vector3(0.0, 2.2, 0.0), "★ PHÁ VỠ: " + String(p["name"]).to_upper() + "!", Color("#ffdc72"), 1.32)
 		if audio != null:
 			audio.play_sfx("boss_explode", 0.08, -3.5)
+
 		if bool(p["is_core"]):
 			for opid in PART_ORDER:
 				var op: Dictionary = parts[opid]
@@ -612,6 +813,16 @@ func take_part_damage(part_id: String, amount: int, hit_pos: Vector3, vfx: VfxMa
 				op["destroyed"] = true
 			hp = 0
 			boss_killed = true
+		else:
+			# Instantly manifest the corresponding Invincible Pursuing Hand Wraith!
+			_spawn_wraith_for_hand(pid, vfx, audio)
+			if _count_destroyed_outer_parts() >= 4 and vfx != null:
+				vfx.spawn_floating_text(
+					get_combat_center_3d() + Vector3(0.0, 2.7, 0.0),
+					"★ 4 TAY ĐÃ VỠ — PHONG ẤN LÕI CHÍNH ĐÃ MỞ! ★",
+					Color("#ffe066"),
+					1.44
+				)
 
 	if not boss_killed:
 		_check_phase_transitions(vfx, audio)
@@ -627,7 +838,7 @@ func take_part_damage(part_id: String, amount: int, hit_pos: Vector3, vfx: VfxMa
 
 
 func take_damage(amount: int, vfx: VfxManager, audio: AudioManager) -> bool:
-	if is_defeated:
+	if is_defeated or (state == State.SPAWN_INTRO and invulnerable):
 		return false
 	var target_pid: String = _pick_closest_living_targetable_part(get_combat_center_3d())
 	if target_pid == "":
@@ -645,10 +856,13 @@ func get_multi_part_hud_states() -> Array[Dictionary]:
 		var p: Dictionary = parts[pid]
 		var pm: int = maxi(1, int(p["max_hp"]))
 		var ph: int = int(p["hp"])
+		var sname: String = String(p["short"])
 		out.append({
 			"id": pid,
+			"part_id": pid,
 			"name": String(p["name"]),
-			"short": String(p["short"]),
+			"short": sname,
+			"short_name": sname,
 			"hp": ph,
 			"max_hp": pm,
 			"ratio": clampf(float(ph) / float(pm), 0.0, 1.0),
@@ -665,7 +879,7 @@ func get_camera_zoom_override() -> float:
 
 
 func get_camera_focus_offset() -> Vector3:
-	return Vector3(0.0, 6.1, 0.0)
+	return Vector3(0.0, 8.2 + air_height * 0.65, 0.0)
 
 
 func get_dread_intensity() -> float:
@@ -713,11 +927,11 @@ func get_defeat_secondary_color() -> Color:
 func get_combat_center_3d() -> Vector3:
 	if parts.has("heart_singularity_core"):
 		return parts["heart_singularity_core"]["world_pos"]
-	return Vector3(pos3.x, pos3.y + 6.7 + air_height, pos3.z)
+	return Vector3(pos3.x, pos3.y + 7.8 + air_height, pos3.z)
 
 
 func get_combat_half_height() -> float:
-	return 6.5
+	return 6.8
 
 
 func get_hud_title() -> String:
@@ -745,7 +959,7 @@ func get_loot_drops() -> Array[Dictionary]:
 
 
 # ==============================================================================
-# SCALING, CORE SEAL & PHASE TRANSITION HELPERS
+# SCALING, STRICT 4-HAND CORE SEAL & PHASE TRANSITION HELPERS
 # ==============================================================================
 
 func apply_multiplayer_scaling(n_players: int, reset_full_hp: bool = false) -> void:
@@ -810,12 +1024,12 @@ func _count_destroyed_outer_parts() -> int:
 
 
 func is_core_unsealed() -> bool:
-	if phase >= 4 or core_overheat_timer > 0.0:
-		return true
-	return _count_destroyed_outer_parts() >= 5
+	# STRICT 4-HAND CORE SEAL: Main Chest Core NEVER unseals until ALL 4 Sub-Core Hands fall!
+	return _count_destroyed_outer_parts() >= 4
 
 
 func expose_core_overheat(dur: float = 3.6) -> void:
+	# Purely cosmetic glow/pulse trigger (never bypasses the 4-hand seal!)
 	core_overheat_timer = maxf(core_overheat_timer, dur)
 
 
@@ -855,11 +1069,11 @@ func _check_phase_transitions(vfx: VfxManager, audio: AudioManager) -> void:
 	var hp_ratio: float = float(hp) / float(maxi(1, max_hp))
 	var broken_outer: int = _count_destroyed_outer_parts()
 	var want_ph: int = phase
-	if (hp_ratio <= 0.18 or broken_outer >= 5) and phase < 4:
+	if broken_outer >= 4 and phase < 4:
 		want_ph = 4
-	elif (hp_ratio <= 0.44 or broken_outer >= 3) and phase < 3:
+	elif (broken_outer >= 2 or hp_ratio <= 0.56) and phase < 3:
 		want_ph = 3
-	elif (hp_ratio <= 0.72 or broken_outer >= 1) and phase < 2:
+	elif (broken_outer >= 1 or hp_ratio <= 0.78) and phase < 2:
 		want_ph = 2
 
 	if want_ph > phase and want_ph > pending_phase:
@@ -889,19 +1103,26 @@ func _apply_phase_visuals() -> void:
 	var mult: float = 1.55 if phase >= 4 else (1.35 if phase == 3 else (1.18 if phase == 2 else 1.0))
 	touch_damage = scale_damage(int(round(float(base_unscaled_touch_dmg) * mult)))
 	if visual != null:
-		visual.forced_row = clampi(phase - 1, 0, 3)
+		visual.forced_row = -1
 		if visual.aura_light != null:
 			visual.aura_light.light_color = get_phase_color()
 			visual.aura_light.light_energy = 4.8 if phase >= 4 else (4.2 if phase == 3 else (3.9 if phase == 2 else 3.6))
 		if visual.sprite_mat != null:
 			if phase >= 4:
-				visual.sprite_mat.set_shader_parameter("tint", Color(1.08, 0.88, 1.04, 1.0))
+				visual.sprite_mat.set_shader_parameter("tint", Color(1.26, 1.12, 1.28, 1.0))
 			elif phase == 3:
-				visual.sprite_mat.set_shader_parameter("tint", Color(1.04, 0.92, 1.08, 1.0))
+				visual.sprite_mat.set_shader_parameter("tint", Color(1.22, 1.16, 1.32, 1.0))
 			elif phase == 2:
-				visual.sprite_mat.set_shader_parameter("tint", Color(1.05, 0.96, 0.96, 1.0))
+				visual.sprite_mat.set_shader_parameter("tint", Color(1.24, 1.18, 1.26, 1.0))
 			else:
-				visual.sprite_mat.set_shader_parameter("tint", Color(1.0, 1.0, 1.0, 1.0))
+				visual.sprite_mat.set_shader_parameter("tint", Color(1.22, 1.20, 1.28, 1.0))
+	if _head_visual != null:
+		_head_visual.forced_row = -1
+		if _head_visual.sprite_mat != null:
+			_head_visual.sprite_mat.set_shader_parameter("tint", Color(1.30, 1.26, 1.34, 1.0))
+		if _head_visual.aura_light != null:
+			_head_visual.aura_light.light_color = get_phase_color()
+			_head_visual.aura_light.light_energy = 2.4 if phase >= 4 else (1.9 if phase >= 2 else 1.4)
 
 
 func _cap_total_hp_to(cap_hp: int) -> void:
@@ -910,7 +1131,7 @@ func _cap_total_hp_to(cap_hp: int) -> void:
 		hp = cur
 		return
 	var excess: int = cur - cap_hp
-	for pid in ["wing_censer_left", "wing_censer_right", "claw_left_shackle", "claw_right_reaper", "head_crown_eye", "heart_singularity_core"]:
+	for pid in ["wing_censer_left", "wing_censer_right", "claw_left_shackle", "claw_right_reaper", "heart_singularity_core"]:
 		if excess <= 0:
 			break
 		if not parts.has(pid):
@@ -932,7 +1153,7 @@ func force_phase_2() -> void:
 	phase = 2
 	pending_phase = 0
 	invulnerable = false
-	_cap_total_hp_to(int(round(float(max_hp) * 0.68)))
+	_cap_total_hp_to(int(round(float(max_hp) * 0.72)))
 	_apply_phase_visuals()
 	_update_part_labels()
 
@@ -941,7 +1162,7 @@ func force_phase_3() -> void:
 	phase = 3
 	pending_phase = 0
 	invulnerable = false
-	_cap_total_hp_to(int(round(float(max_hp) * 0.40)))
+	_cap_total_hp_to(int(round(float(max_hp) * 0.50)))
 	_apply_phase_visuals()
 	_update_part_labels()
 
@@ -951,35 +1172,24 @@ func force_phase_4() -> void:
 	pending_phase = 0
 	invulnerable = false
 	_cap_total_hp_to(int(round(float(max_hp) * 0.16)))
-	if parts.has("heart_singularity_core"):
-		parts["heart_singularity_core"]["override_row"] = 3
 	_apply_phase_visuals()
 	_update_part_labels()
 
 
 func qa_shatter_parts_for_phase4(vfx: VfxManager) -> void:
-	var shatter_ids: Array[String] = ["claw_left_shackle", "wing_censer_left", "wing_censer_right"]
-	for sid in shatter_ids:
+	for sid in HAND_PART_IDS:
 		if parts.has(sid):
 			var sp: Dictionary = parts[sid]
 			sp["hp"] = 0
 			sp["destroyed"] = true
-			sp["override_row"] = int(sp["base_row_broken"])
 			if vfx != null:
 				vfx.spawn_burst(Vector3(sp["world_pos"]), primary_color, 10, 6.0, true)
+			_spawn_wraith_for_hand(sid, null, null)
 
-	var keep_specs: Array[Dictionary] = [
-		{"id": "head_crown_eye", "ratio": 0.56},
-		{"id": "claw_right_reaper", "ratio": 0.48},
-		{"id": "heart_singularity_core", "ratio": 0.72},
-	]
-	for ks in keep_specs:
-		var kid: String = String(ks["id"])
-		if parts.has(kid):
-			var kp: Dictionary = parts[kid]
-			kp["destroyed"] = false
-			kp["hp"] = clampi(int(round(float(kp["max_hp"]) * float(ks["ratio"]))), 120, int(kp["max_hp"]))
-			kp["override_row"] = 3 if kid == "heart_singularity_core" else 2
+	if parts.has("heart_singularity_core"):
+		var kp: Dictionary = parts["heart_singularity_core"]
+		kp["destroyed"] = false
+		kp["hp"] = clampi(int(round(float(kp["max_hp"]) * 0.72)), 120, int(kp["max_hp"]))
 
 	phase = 4
 	pending_phase = 0
@@ -988,6 +1198,7 @@ func qa_shatter_parts_for_phase4(vfx: VfxManager) -> void:
 	_recompute_total_hp_and_max()
 	_apply_phase_visuals()
 	_snap_parts_to_targets()
+	qa_position_wraiths_around(pos3 + Vector3(0.0, 0.0, 9.0))
 	_update_part_labels()
 	var vp: Viewport = get_viewport()
 	_update_spine_chains(vp.get_camera_3d() if vp != null else null)
@@ -1015,6 +1226,189 @@ func force_pipeline(pipe_name: String, player_pos: Vector3, vfx: VfxManager, aud
 
 
 # ==============================================================================
+# CINEMATIC SPAWN ENTRANCE & SUPERSONIC AERIAL BLITZ
+# ==============================================================================
+
+func begin_spawn_intro(vfx: VfxManager, audio: AudioManager) -> void:
+	state = State.SPAWN_INTRO
+	invulnerable = true
+	active_deathray_flag = false
+	custom_air_override = false
+	air_height = 17.5
+	vel3 = Vector3.ZERO
+	_intro_timer = 0.0
+	_intro_stage = 0
+	state_timer = 2.25
+	skill_col = 6
+	active_skill_label = "GIÁNG LÂM NHẬT THỰC"
+	desired_scale = Vector3(0.80, 1.22, 1.0)
+	_cur_scale = Vector3(0.80, 1.22, 1.0)
+	afterimage_cd = 0.0
+
+	# Cross all 4 Skeletal Hands tightly over chest during cocoon descent
+	var cocoon_locals: Dictionary = {
+		"claw_left_shackle": Vector3(-2.4, 7.6, 2.4),
+		"claw_right_reaper": Vector3(2.4, 7.6, 2.4),
+		"wing_censer_left": Vector3(-2.4, 8.8, 2.2),
+		"wing_censer_right": Vector3(2.4, 8.8, 2.2),
+	}
+	for pid in HAND_PART_IDS:
+		if parts.has(pid):
+			var p: Dictionary = parts[pid]
+			p["use_world_target"] = false
+			p["target_local"] = cocoon_locals[pid]
+			p["lerp_rate"] = 12.0
+			p["override_col_min"] = 5
+			p["override_col_max"] = 7
+			p["override_col"] = 6
+			p["pose_time"] = 0.0
+
+	_head_use_world_target = false
+	_head_target_local = HEAD_HOME_OFFSET + Vector3(0.0, -0.8, 0.35)
+	_head_lerp_rate = 10.0
+	_head_override_col_min = 6
+	_head_override_col_max = 7
+	_head_override_col = 6
+	_head_pose_time = 0.0
+
+	_snap_parts_to_targets()
+
+	if vfx != null:
+		var gy_i: float = cur_world_map.get_ground_y(pos3.x, pos3.z) if cur_world_map != null else pos3.y
+		vfx.spawn_ground_telegraph(
+			Vector3(pos3.x, gy_i, pos3.z),
+			11.0,
+			1.65,
+			primary_color,
+			0,
+			false,
+			get_sigil_tex(),
+			10.0
+		)
+		vfx.add_trauma(0.45)
+	if audio != null:
+		audio.play_sfx("magic", -0.10, -2.0)
+
+
+func _step_spawn_intro(delta: float, dir_p: Vector3, vfx: VfxManager, audio: AudioManager) -> void:
+	_intro_timer += delta
+	vel3 = Vector3.ZERO
+	face_toward(dir_p)
+
+	if _intro_timer < 0.80:
+		# Stage 0: Rapid sky descent 17.5m -> 2.6m in coiled wing cocoon
+		var u0: float = clampf(_intro_timer / 0.80, 0.0, 1.0)
+		var su0: float = u0 * u0 * (3.0 - 2.0 * u0)
+		air_height = lerpf(17.5, 2.6, su0)
+		skill_col = 6 if u0 < 0.55 else 7
+		desired_scale = Vector3(0.80, 1.22, 1.0)
+		_head_override_col_min = 6
+		_head_override_col_max = 7
+		_head_override_col = 6 if u0 < 0.5 else 7
+		if afterimage_cd <= 0.0:
+			afterimage_cd = 0.10
+			spawn_afterimage(vfx, primary_color, 0.28)
+	elif _intro_timer < 1.55:
+		# Stage 1: Explosive 10-wing unfurl + Supernova + Head Roar + 4 Hands rocket outward!
+		if _intro_stage < 1:
+			_intro_stage = 1
+			air_height = 2.6
+			if vfx != null:
+				vfx.spawn_shockwave_ring(pos3, 26.0, primary_color, 18.0, true)
+				if vfx.has_method("spawn_nihilus_pixel_supernova"):
+					vfx.call("spawn_nihilus_pixel_supernova", get_combat_center_3d(), 4.8, primary_color)
+				else:
+					vfx.spawn_aerial_nova_burst(get_combat_center_3d(), 4.8, primary_color)
+				vfx.add_trauma(0.85)
+				vfx.trigger_hitstop(55)
+			if audio != null:
+				audio.play_sfx("boss_roar", 0.02, -1.0)
+
+			var flare_offs: Dictionary = {
+				"claw_left_shackle": Vector3(-1.8, 0.8, 1.4),
+				"claw_right_reaper": Vector3(1.8, 0.8, 1.4),
+				"wing_censer_left": Vector3(-2.0, 1.2, 1.0),
+				"wing_censer_right": Vector3(2.0, 1.2, 1.0),
+			}
+			for pid in HAND_PART_IDS:
+				if parts.has(pid):
+					set_part_pose(pid, flare_offs[pid], 2, 0, 13.0)
+			set_part_pose("head_crown_eye", Vector3(0.0, 1.1, 0.5), 2, 0, 12.0)
+
+		var u1: float = clampf((_intro_timer - 0.80) / 0.75, 0.0, 1.0)
+		skill_col = 9 + mini(3, int(floor(u1 * 4.0)))
+		desired_scale = Vector3(1.14, 0.94, 1.0)
+		if afterimage_cd <= 0.0:
+			afterimage_cd = 0.14
+			spawn_afterimage(vfx, secondary_color, 0.28)
+	else:
+		# Stage 2: 4 Harmless Violet-Gold Seal Beams connect 4 Hands into Chest Core
+		if _intro_stage < 2:
+			_intro_stage = 2
+			var core_p_i: Vector3 = get_part_world_pos("heart_singularity_core")
+			if vfx != null:
+				for h_idx in range(HAND_PART_IDS.size()):
+					var hp_i: Vector3 = get_part_world_pos(HAND_PART_IDS[h_idx])
+					var beam_c: Color = Color("#b84cff") if h_idx % 2 == 0 else Color("#ffd466")
+					vfx.spawn_hazard_lane(hp_i, core_p_i, 1.25, 0.72, beam_c, 0)
+				vfx.spawn_burst(core_p_i, Color("#ffd466"), 18, 7.5, true)
+				vfx.spawn_floating_text(
+					pos3 + Vector3(0.0, 15.8 + air_height, 0.0),
+					"★ PHÁ HỦY 4 TAY ĐỂ MỞ PHONG ẤN LÕI CHÍNH! ★",
+					Color("#ffe066"),
+					1.42
+				)
+			if audio != null:
+				audio.play_sfx("magic", 0.04, -2.0)
+			for pid in HAND_PART_IDS:
+				set_part_pose(pid, Vector3.ZERO, 2, 0, 8.5)
+			set_part_pose("head_crown_eye", Vector3(0.0, 0.4, 0.2), 2, 0, 8.5)
+
+		skill_col = 11
+		desired_scale = Vector3.ONE
+		if _intro_timer >= 2.25:
+			invulnerable = false
+			skill_col = -1
+			desired_scale = Vector3.ONE
+			reset_all_part_poses()
+			state = State.STALK
+			state_timer = 0.65
+			active_skill_label = "ÁP SÁT HƯ VÔ"
+
+
+func _begin_aerial_blitz(focus_pos: Vector3, vfx: VfxManager, audio: AudioManager) -> void:
+	state = State.AERIAL_BLITZ
+	_blitz_duration = randf_range(0.55, 0.72)
+	state_timer = _blitz_duration
+	_blitz_elapsed = 0.0
+
+	var to_f := Vector3(focus_pos.x - pos3.x, 0.0, focus_pos.z - pos3.z)
+	var f_dir: Vector3 = to_f.normalized() if to_f.length_squared() > 0.01 else Vector3.FORWARD
+	var flank_sgn: float = 1.0 if randf() < 0.5 else -1.0
+	var perp_f := Vector3(-f_dir.z, 0.0, f_dir.x) * flank_sgn
+	var dest_raw: Vector3 = focus_pos + perp_f * randf_range(9.5, 13.5) - f_dir * randf_range(4.0, 8.0)
+	_blitz_target = clamp_arena(dest_raw, 6.5)
+	var b_vec := Vector3(_blitz_target.x - pos3.x, 0.0, _blitz_target.z - pos3.z)
+	_blitz_dir = b_vec.normalized() if b_vec.length_squared() > 0.01 else f_dir
+
+	skill_col = 13
+	active_skill_label = "LƯỚT SIÊU THANH KHÔNG TRUNG!"
+	afterimage_cd = 0.0
+
+	for pid in HAND_PART_IDS:
+		if is_part_alive(pid):
+			var side_x: float = -1.8 if (pid == "claw_left_shackle" or pid == "wing_censer_left") else 1.8
+			set_part_pose(pid, Vector3(side_x, -0.8, -2.6), 1, 6, 12.0)
+	set_part_pose("head_crown_eye", Vector3(0.0, -0.35, 1.35), 2, 13, 12.0)
+
+	if vfx != null:
+		vfx.spawn_shockwave_ring(pos3 + Vector3(0.0, air_height * 0.4, 0.0), 15.0, get_phase_color(), 22.0, true)
+		vfx.spawn_dash_ring(pos3 + Vector3(0.0, 6.4 + air_height, 0.0), atan2(_blitz_dir.x, _blitz_dir.z), get_phase_color())
+	if audio != null:
+		audio.play_sfx("swing", 0.06, -2.0)
+
+
+# ==============================================================================
 # SKILL DISPATCH, COMBAT HELPERS & LIMB KINEMATICS (USED BY BossSkillsNihilus)
 # ==============================================================================
 
@@ -1023,18 +1417,89 @@ func get_skill_label(sk_id: int) -> String:
 
 
 func get_part_world_pos(part_id: String) -> Vector3:
+	if part_id == "head_crown_eye":
+		return _head_world_pos
 	if parts.has(part_id):
 		return Vector3(parts[part_id]["world_pos"])
 	return get_combat_center_3d()
 
 
 func is_part_alive(part_id: String) -> bool:
+	if part_id == "head_crown_eye":
+		return not is_defeated
 	if not parts.has(part_id):
 		return false
 	return not bool(parts[part_id]["destroyed"]) and int(parts[part_id]["hp"]) > 0
 
 
+func _apply_head_anim_override(anim_row: int, anim_col: int) -> void:
+	_head_pose_time = 0.0
+	if anim_row < 0:
+		_head_override_col_min = -1
+		_head_override_col_max = -1
+	elif anim_row == 0:
+		_head_override_col_min = 0
+		_head_override_col_max = 5
+	elif anim_row == 1:
+		_head_override_col_min = 6
+		_head_override_col_max = 8
+	else:
+		_head_override_col_min = 9
+		_head_override_col_max = 12
+
+	if anim_col > 0:
+		if anim_col >= 8:
+			_head_override_col = clampi(anim_col, 0, 14)
+		elif _head_override_col_min >= 0:
+			var frac: float = clampf(float(anim_col) / 7.0, 0.0, 1.0)
+			_head_override_col = int(round(lerpf(float(_head_override_col_min), float(_head_override_col_max), frac)))
+		else:
+			_head_override_col = clampi(int(round(float(anim_col) * 14.0 / 7.0)), 0, 14)
+	else:
+		_head_override_col = -1
+
+
+func _apply_hand_anim_override(p: Dictionary, anim_row: int, anim_col: int) -> void:
+	if bool(p["is_core"]):
+		# Core columns are strictly governed by 4-hand seal progress (0..5 / 6..9 / 10..14 / 15)
+		p["cast_pulse"] = maxf(float(p["cast_pulse"]), 0.85 if anim_row >= 1 else 0.0)
+		return
+	p["pose_time"] = 0.0
+	if anim_row >= 1:
+		p["cast_pulse"] = 1.0
+	var cmin: int = -1
+	var cmax: int = -1
+	if anim_row == 0:
+		cmin = 0
+		cmax = 4
+	elif anim_row == 1:
+		cmin = 5
+		cmax = 11
+	elif anim_row >= 2:
+		cmin = 12
+		cmax = 14
+	p["override_col_min"] = cmin
+	p["override_col_max"] = cmax
+
+	if anim_col > 0:
+		if anim_col >= 8:
+			p["override_col"] = clampi(anim_col, 0, 14)
+		elif cmin >= 0:
+			var frac: float = clampf(float(anim_col) / 7.0, 0.0, 1.0)
+			p["override_col"] = int(round(lerpf(float(cmin), float(cmax), frac)))
+		else:
+			p["override_col"] = clampi(int(round(float(anim_col) * 14.0 / 7.0)), 0, 14)
+	else:
+		p["override_col"] = -1
+
+
 func set_part_pose(part_id: String, local_offset: Vector3, anim_row: int = -1, anim_col: int = -1, lerp_rate: float = 7.5) -> void:
+	if part_id == "head_crown_eye":
+		_head_use_world_target = false
+		_head_target_local = HEAD_HOME_OFFSET + local_offset
+		_head_lerp_rate = maxf(1.0, lerp_rate)
+		_apply_head_anim_override(anim_row, anim_col)
+		return
 	if not parts.has(part_id):
 		return
 	var p: Dictionary = parts[part_id]
@@ -1042,14 +1507,16 @@ func set_part_pose(part_id: String, local_offset: Vector3, anim_row: int = -1, a
 	p["target_local"] = Vector3(p["home_offset"]) + local_offset
 	p["lerp_rate"] = maxf(1.0, lerp_rate)
 	if not bool(p["destroyed"]):
-		if bool(p["is_core"]) and anim_row <= 0:
-			p["override_row"] = -1
-		else:
-			p["override_row"] = anim_row
-		p["override_col"] = anim_col
+		_apply_hand_anim_override(p, anim_row, anim_col)
 
 
 func set_part_world_target(part_id: String, world_p: Vector3, anim_row: int = -1, anim_col: int = -1, lerp_rate: float = 7.5) -> void:
+	if part_id == "head_crown_eye":
+		_head_use_world_target = true
+		_head_target_world = world_p
+		_head_lerp_rate = maxf(1.0, lerp_rate)
+		_apply_head_anim_override(anim_row, anim_col)
+		return
 	if not parts.has(part_id):
 		return
 	var p: Dictionary = parts[part_id]
@@ -1057,11 +1524,17 @@ func set_part_world_target(part_id: String, world_p: Vector3, anim_row: int = -1
 	p["target_world"] = world_p
 	p["lerp_rate"] = maxf(1.0, lerp_rate)
 	if not bool(p["destroyed"]):
-		p["override_row"] = anim_row
-		p["override_col"] = anim_col
+		_apply_hand_anim_override(p, anim_row, anim_col)
 
 
 func reset_all_part_poses() -> void:
+	_head_use_world_target = false
+	_head_target_local = HEAD_HOME_OFFSET
+	_head_lerp_rate = 8.5
+	_head_override_col = -1
+	_head_override_col_min = -1
+	_head_override_col_max = -1
+
 	for pid in PART_ORDER:
 		if not parts.has(pid):
 			continue
@@ -1070,8 +1543,9 @@ func reset_all_part_poses() -> void:
 		p["target_local"] = Vector3(p["home_offset"])
 		p["lerp_rate"] = 7.5
 		if not bool(p["destroyed"]):
-			p["override_row"] = -1
 			p["override_col"] = -1
+			p["override_col_min"] = -1
+			p["override_col_max"] = -1
 
 
 func pace() -> float:
@@ -1207,7 +1681,7 @@ func emit_cc(
 	radius: float = 16.0
 ) -> void:
 	out.append({
-		"type": "boss_cc",
+		"type": "apply_cc",
 		"cc_type": cc_type,
 		"duration": duration,
 		"anchor": anchor,
@@ -1273,8 +1747,8 @@ func spawn_afterimage(vfx: VfxManager, tint_override: Color = Color(0.0, 0.0, 0.
 	var tcol: Color = tint_override if tint_override.a > 0.01 else get_phase_color()
 	vfx.spawn_boss_afterimage(
 		_albedo_sheet,
-		4,
-		4,
+		16,
+		24,
 		last_col,
 		last_row,
 		pos3 + Vector3(0.0, air_height, 0.0),
@@ -1362,7 +1836,7 @@ func start_skill_by_id(p_sk: int, player_pos: Vector3, _vfx: VfxManager, _audio:
 
 
 # ==============================================================================
-# DEFEAT & PER-FRAME STEPPING
+# CATACLYSMIC 4-ACT DEFEAT BODY-COLLAPSE & PER-FRAME STEPPING
 # ==============================================================================
 
 func begin_defeat_sequence(vfx: VfxManager, audio: AudioManager) -> void:
@@ -1371,14 +1845,384 @@ func begin_defeat_sequence(vfx: VfxManager, audio: AudioManager) -> void:
 	active_deathray_flag = false
 	core_overheat_timer = 0.0
 	invulnerable = false
+	_defeat_hand_fallen.clear()
+	_defeat_hand_vel_y.clear()
+	_defeat_hand_crashed.clear()
+	_defeat_spine_scatter.clear()
+	_defeat_body_crashed = false
+	_defeat_body_vy = 0.0
+	_defeat_head_vy = 0.0
+	_defeat_act = 0
+	_defeat_final_nova_done = false
+
 	for pid in PART_ORDER:
 		if parts.has(pid):
 			parts[pid]["hp"] = 0
 			parts[pid]["destroyed"] = true
 			if _part_labels.has(pid) and _part_labels[pid] != null:
 				(_part_labels[pid] as Label3D).visible = false
-	defeat_duration = 2.65
+
+	# Snapshot spine chain segment positions for Act II vertebra snap-and-scatter physics
+	for c_idx in range(_spine_chains.size()):
+		var ch: Dictionary = _spine_chains[c_idx]
+		var segs: Array = ch["segs"]
+		var seg_states: Array[Dictionary] = []
+		for si in range(segs.size()):
+			var mi: MeshInstance3D = segs[si] as MeshInstance3D
+			var lp: Vector3 = mi.position if mi != null else Vector3.ZERO
+			seg_states.append({
+				"pos": lp,
+				"vel": Vector3.ZERO,
+				"detached": false,
+			})
+		_defeat_spine_scatter.append(seg_states)
+
+	# Collapse ALL Invincible Hand Wraiths inward toward the Chest Core!
+	var core_c3: Vector3 = get_combat_center_3d()
+	for w in spawned_wraiths:
+		if w != null and is_instance_valid(w):
+			w.begin_collapse_toward(core_c3)
+
+	defeat_duration = 4.20
 	super.begin_defeat_sequence(vfx, audio)
+
+
+func _step_nihilus_collapse_defeat(
+	delta: float,
+	world_map: World3DMap,
+	cam: Camera3D,
+	sun_dir: Vector3,
+	vfx: VfxManager,
+	audio: AudioManager
+) -> Array[Dictionary]:
+	var dt: float = maxf(0.0, delta)
+	defeat_timer += dt
+	anim_time += dt
+
+	var gy: float = world_map.get_ground_y(defeat_origin.x, defeat_origin.z) if world_map != null else defeat_origin.y
+	var glow_c: Color = primary_color.lightened(0.24)
+	var yaw: float = visual.facing_yaw if visual != null else 0.0
+
+	# Step collapsing Invincible Hand Wraiths (they emit no hostile actions in collapse mode)
+	var dummy_actions: Array[Dictionary] = []
+	var core_c3: Vector3 = get_combat_center_3d()
+	for w in spawned_wraiths:
+		if w != null and is_instance_valid(w) and not w.collapse_finished:
+			w.collapse_target = core_c3
+			w.step_wraith(dt, [], core_c3, world_map, cam, sun_dir, vfx, audio, self, dummy_actions)
+
+	var diss: float = 0.0
+	var body_sc := Vector3.ONE
+	var body_emi: float = 2.8
+	var core_sc_mult: float = 1.0
+	var core_flash: float = hit_flash
+
+	if defeat_timer < 1.10:
+		# ACT I (0.00..1.10s): Chest Core violently pulsates (1.38x, white-hot), torso convulses,
+		# and all Invincible Hand Wraiths spiral into the chest & shatter in supernovas!
+		var u1: float = clampf(defeat_timer / 1.10, 0.0, 1.0)
+		var jx: float = round(sin(defeat_timer * 48.0) * 6.0) / 32.0
+		var jz: float = round(cos(defeat_timer * 40.0) * 3.5) / 32.0
+		pos3 = Vector3(defeat_origin.x + jx, lerpf(pos3.y, gy, minf(1.0, dt * 8.0)), defeat_origin.z + jz)
+		defeat_roll_z = sin(defeat_timer * 24.0) * 0.07
+		body_sc = Vector3(1.0 + sin(defeat_timer * 34.0) * 0.06, 1.0 - sin(defeat_timer * 34.0) * 0.06, 1.0)
+		hit_flash = 0.45 + 0.50 * absf(sin(defeat_timer * 26.0))
+		core_sc_mult = lerpf(1.08, 1.38, absf(sin(defeat_timer * 18.0)))
+		core_flash = 0.72 + 0.28 * u1
+		body_emi = 2.8 + u1 * 0.9
+
+		defeat_fx_cd -= dt
+		if defeat_fx_cd <= 0.0:
+			defeat_fx_cd = 0.14
+			if vfx != null:
+				var off_e := Vector3(randf_range(-3.6, 3.6), randf_range(4.0, 12.0), randf_range(-1.5, 1.8))
+				vfx.spawn_burst(pos3 + off_e, secondary_color if int(floor(defeat_timer * 12.0)) % 2 == 0 else primary_color, 10, 7.2, true)
+			if audio != null:
+				audio.play_sfx("enemy_hit", 0.18, -6.0)
+
+		_update_spine_chains(cam)
+
+	elif defeat_timer < 2.35:
+		# ACT II (1.10..2.35s): Sequential collapse of the 4 Skeletal Hands & Spine Chains
+		# + 30m Winged Body & Head buckle and crash down into the arena floor!
+		if _defeat_act < 1:
+			_defeat_act = 1
+			_defeat_body_vy = -2.2
+			if vfx != null:
+				vfx.add_trauma(0.65)
+			if audio != null:
+				audio.play_sfx("boss_roar", -0.22, -2.5)
+
+		var u2: float = clampf((defeat_timer - 1.10) / 1.25, 0.0, 1.0)
+		var j2: float = round(sin(defeat_timer * 36.0) * 3.5 * (1.0 - u2 * 0.4)) / 32.0
+		pos3 = Vector3(defeat_origin.x + j2, gy, defeat_origin.z)
+
+		# Body loses lift, buckles (1.18, 0.68, 1.0), tilts +14 deg, and crashes to air_height = -1.6m
+		_defeat_body_vy -= 18.5 * dt
+		air_height = maxf(-1.6, air_height + _defeat_body_vy * dt)
+		body_sc = Vector3(lerpf(1.02, 1.18, u2), lerpf(0.96, 0.68, u2), 1.0)
+		defeat_roll_z = lerpf(defeat_roll_z, deg_to_rad(14.0), minf(1.0, dt * 4.5))
+		diss = lerpf(0.0, 0.08, u2)
+		hit_flash = 0.25 + 0.35 * u2
+		body_emi = 2.4
+
+		if air_height <= -1.55 and not _defeat_body_crashed:
+			_defeat_body_crashed = true
+			if vfx != null:
+				vfx.add_trauma(0.95)
+				vfx.spawn_shockwave_ring(pos3, 28.0, primary_color, 18.5, true)
+				vfx.spawn_shockwave_ring(pos3, 22.0, secondary_color, 14.5, true)
+				vfx.spawn_burst(pos3 + Vector3(0.0, 2.2, 0.0), primary_color, 28, 10.5, true)
+			if audio != null:
+				audio.play_sfx("boss_explode", 0.02, -1.0)
+
+		# Sequential 4-Hand & 9-Vertebrae Spine-Chain Collapse at 1.15s, 1.45s, 1.75s, 2.05s
+		for hi in range(HAND_PART_IDS.size()):
+			var h_pid: String = HAND_PART_IDS[hi]
+			if not parts.has(h_pid):
+				continue
+			if defeat_timer >= HAND_DROP_TIMES[hi] and not bool(_defeat_hand_fallen.get(h_pid, false)):
+				_defeat_hand_fallen[h_pid] = true
+				_defeat_hand_vel_y[h_pid] = -2.4
+				var h_wp: Vector3 = Vector3(parts[h_pid]["world_pos"])
+				if vfx != null:
+					vfx.spawn_burst(h_wp, primary_color, 14, 7.6, true)
+				if audio != null:
+					audio.play_sfx("enemy_hit", -0.14, -3.5)
+				# Detach all 9 vertebrae of this hand's spine chain with scatter velocity!
+				if hi < _defeat_spine_scatter.size():
+					var seg_list: Array = _defeat_spine_scatter[hi]
+					for si in range(seg_list.size()):
+						var sd: Dictionary = seg_list[si]
+						sd["detached"] = true
+						sd["vel"] = Vector3(
+							randf_range(-5.2, 5.2),
+							randf_range(2.2, 6.4),
+							randf_range(-4.2, 4.2)
+						)
+
+			if bool(_defeat_hand_fallen.get(h_pid, false)):
+				var p_h: Dictionary = parts[h_pid]
+				var wp_h: Vector3 = Vector3(p_h["world_pos"])
+				var vy_h: float = float(_defeat_hand_vel_y.get(h_pid, 0.0)) - 26.0 * dt
+				_defeat_hand_vel_y[h_pid] = vy_h
+				wp_h.y += vy_h * dt
+				var floor_h: float = gy + 1.0
+				if wp_h.y <= floor_h:
+					wp_h.y = floor_h
+					_defeat_hand_vel_y[h_pid] = 0.0
+					if not bool(_defeat_hand_crashed.get(h_pid, false)):
+						_defeat_hand_crashed[h_pid] = true
+						if vfx != null:
+							vfx.spawn_burst(wp_h, primary_color, 16, 8.2, true)
+							vfx.spawn_shockwave_ring(Vector3(wp_h.x, gy, wp_h.z), 12.5, primary_color, 16.0, true)
+							vfx.add_trauma(0.32)
+						if audio != null:
+							audio.play_sfx("boss_explode", 0.08, -3.5)
+				p_h["world_pos"] = wp_h
+
+		_step_defeat_spine_scatter(dt, gy, cam, 1.0)
+
+	elif defeat_timer < 3.45:
+		# ACT III (2.35..3.45s): Collapsed body & fallen hands shudder on the ground
+		# as dissolve rises 0.08 -> 0.68, erupting golden-crimson pixel supernova fissures!
+		if _defeat_act < 2:
+			_defeat_act = 2
+			air_height = -1.6
+			defeat_fx_cd = 0.05
+			# Ensure any remaining hand has crashed onto floor
+			for h_pid2 in HAND_PART_IDS:
+				if parts.has(h_pid2):
+					var wp2: Vector3 = Vector3(parts[h_pid2]["world_pos"])
+					wp2.y = gy + 1.0
+					parts[h_pid2]["world_pos"] = wp2
+		var u3: float = clampf((defeat_timer - 2.35) / 1.10, 0.0, 1.0)
+		var sh3: float = round(sin(defeat_timer * 42.0) * 3.0) / 32.0
+		pos3 = Vector3(defeat_origin.x + sh3, gy, defeat_origin.z)
+		air_height = -1.6
+		body_sc = Vector3(1.18, 0.68, 1.0)
+		defeat_roll_z = deg_to_rad(14.0) + sin(defeat_timer * 18.0) * 0.04
+		diss = lerpf(0.08, 0.68, u3)
+		hit_flash = lerpf(0.35, 0.85, u3)
+		body_emi = 2.8 + u3 * 1.4
+
+		defeat_fx_cd -= dt
+		if defeat_fx_cd <= 0.0:
+			defeat_fx_cd = 0.22
+			var fis_col: Color = Color("#ffd466") if int(floor(defeat_timer * 7.0)) % 2 == 0 else Color("#ff2a68")
+			var fis_p: Vector3 = pos3 + Vector3(randf_range(-6.5, 6.5), randf_range(1.2, 7.2), randf_range(-2.0, 2.5))
+			if vfx != null:
+				if vfx.has_method("spawn_nihilus_pixel_supernova"):
+					vfx.call("spawn_nihilus_pixel_supernova", fis_p, 2.8, fis_col)
+				else:
+					vfx.spawn_burst(fis_p, fis_col, 16, 8.5, true)
+				vfx.add_trauma(0.24)
+			if audio != null:
+				audio.play_sfx("enemy_hit", 0.14, -4.5)
+
+		_step_defeat_spine_scatter(dt, gy, cam, maxf(0.15, 1.0 - diss))
+
+	else:
+		# ACT IV (3.45..4.20s): Final 0.25s implosion pull (scale -> 0.25) ->
+		# Apocalyptic triple spawn_nihilus_pixel_supernova + defeat_finished = true!
+		pos3 = Vector3(defeat_origin.x, gy, defeat_origin.z)
+		air_height = -1.6
+		var impl_c: Vector3 = pos3 + Vector3(0.0, 4.8, 0.0)
+		if defeat_timer < 3.70:
+			var ui: float = clampf((defeat_timer - 3.45) / 0.25, 0.0, 1.0)
+			body_sc = Vector3(lerpf(1.18, 0.25, ui), lerpf(0.68, 0.25, ui), 1.0)
+			defeat_roll_z = lerpf(deg_to_rad(14.0), 0.0, ui)
+			diss = lerpf(0.68, 0.85, ui)
+			hit_flash = 0.92
+			body_emi = 4.2
+			for pid_in in PART_ORDER:
+				if parts.has(pid_in):
+					parts[pid_in]["world_pos"] = Vector3(parts[pid_in]["world_pos"]).lerp(impl_c, minf(1.0, dt * 10.0))
+		else:
+			if not _defeat_final_nova_done:
+				_defeat_final_nova_done = true
+				if vfx != null:
+					var nova_pts: Array[Vector3] = [
+						impl_c,
+						impl_c + Vector3(-5.8, 1.6, 1.2),
+						impl_c + Vector3(5.8, 1.6, 1.2),
+					]
+					var nova_cols: Array[Color] = [Color("#ff2a68"), Color("#ffd466"), Color("#b84cff")]
+					for ni in range(3):
+						if vfx.has_method("spawn_nihilus_pixel_supernova"):
+							vfx.call("spawn_nihilus_pixel_supernova", nova_pts[ni], 5.6 if ni == 0 else 4.2, nova_cols[ni])
+						else:
+							vfx.spawn_burst(nova_pts[ni], nova_cols[ni], 24, 11.0, true)
+					vfx.spawn_shockwave_ring(pos3, 30.0, Color("#ffd466"), 22.0, true)
+					vfx.spawn_shockwave_ring(pos3, 24.0, primary_color, 18.0, true)
+					vfx.trigger_hitstop(80)
+					vfx.add_trauma(1.0)
+				if audio != null:
+					audio.play_sfx("boss_explode", 0.0, -0.5)
+
+			var uf: float = clampf((defeat_timer - 3.70) / maxf(0.1, defeat_duration - 3.70), 0.0, 1.0)
+			body_sc = Vector3(lerpf(0.25, 0.05, uf), lerpf(0.25, 0.05, uf), 1.0)
+			defeat_roll_z = 0.0
+			diss = lerpf(0.85, 1.0, uf)
+			hit_flash = 1.0
+			body_emi = 4.4 * (1.0 - uf)
+			if visual != null and visual.aura_light != null:
+				visual.aura_light.light_energy = lerpf(4.8, 0.0, uf)
+			if visual != null and visual.contact_shadow != null:
+				var cs_d: float = lerpf(0.95, 0.10, uf)
+				visual.contact_shadow.scale = Vector3(cs_d, cs_d, 1.0)
+			if _spine_root != null:
+				_spine_root.visible = false
+			if defeat_timer >= defeat_duration:
+				defeat_finished = true
+
+	position = pos3
+
+	# Update collapsing Main Body visual (col = 15 buckled collapse, full 24-view!)
+	if visual != null:
+		visual.forced_row = -1
+		visual.set_defeat_dissolve(diss, glow_c)
+		if visual.sprite_quad != null:
+			visual.sprite_quad.position.y = maxf(3.8, quad_y_base + air_height)
+			visual.sprite_quad.scale = body_sc
+		if visual.shadow_proxy != null:
+			visual.shadow_proxy.position.y = maxf(3.8, quad_y_base + air_height)
+			visual.shadow_proxy.scale = body_sc
+		visual.update_billboard(cam, sun_dir, 15, hit_flash, body_emi, 1.12)
+		if visual.sprite_quad != null:
+			visual.sprite_quad.rotation.z = defeat_roll_z
+
+	# Update collapsing Hooded Grim-Reaper Head visual (col = 15 slumped cowl, falls with body!)
+	if _head_visual != null:
+		var head_goal_y: float = maxf(gy + 1.6, pos3.y + maxf(3.8, quad_y_base + air_height) + 4.2 * body_sc.y)
+		_head_world_pos = Vector3(
+			pos3.x + sin(defeat_roll_z) * 3.8,
+			lerpf(_head_world_pos.y, head_goal_y, minf(1.0, dt * 8.0)),
+			pos3.z + 0.95
+		)
+		_head_visual.position = _head_world_pos - pos3
+		_head_visual.facing_yaw = yaw
+		_head_visual.forced_row = -1
+		_head_visual.set_defeat_dissolve(diss, glow_c)
+		var h_sc: float = lerpf(1.0, 0.22, diss)
+		if _head_visual.sprite_quad != null:
+			_head_visual.sprite_quad.scale = Vector3(h_sc, h_sc, 1.0)
+		if _head_visual.shadow_proxy != null:
+			_head_visual.shadow_proxy.scale = Vector3(h_sc, h_sc, 1.0)
+		if _head_visual.aura_light != null:
+			_head_visual.aura_light.light_energy = lerpf(2.2, 0.0, diss)
+		_head_visual.update_billboard(cam, sun_dir, 15, hit_flash, body_emi * 0.85, 1.1)
+		if _head_visual.sprite_quad != null:
+			_head_visual.sprite_quad.rotation.z = defeat_roll_z * 1.15
+
+	# Update collapsing Chest Core & 4 Fallen Skeletal Hands (all col = 15, full 24-view!)
+	for pid_d in PART_ORDER:
+		if not parts.has(pid_d) or not _part_visuals.has(pid_d):
+			continue
+		var p_d: Dictionary = parts[pid_d]
+		var pvis_d: Actor2D3DVisual = _part_visuals[pid_d]
+		if pvis_d == null:
+			continue
+		if bool(p_d["is_core"]):
+			var core_y_d: float = maxf(gy + 2.2, pos3.y + 7.8 * body_sc.y + air_height)
+			p_d["world_pos"] = Vector3(pos3.x, lerpf(Vector3(p_d["world_pos"]).y, core_y_d, minf(1.0, dt * 9.0)), pos3.z + 1.35)
+		pvis_d.position = Vector3(p_d["world_pos"]) - pos3
+		pvis_d.facing_yaw = yaw
+		pvis_d.forced_row = -1
+		pvis_d.set_defeat_dissolve(diss, glow_c)
+		var sc_p: float = (core_sc_mult if bool(p_d["is_core"]) else 0.92) * lerpf(1.0, 0.20, diss)
+		if pvis_d.sprite_quad != null:
+			pvis_d.sprite_quad.scale = Vector3(sc_p, sc_p, 1.0)
+		if pvis_d.shadow_proxy != null:
+			pvis_d.shadow_proxy.scale = Vector3(sc_p, sc_p, 1.0)
+		if pvis_d.aura_light != null:
+			pvis_d.aura_light.light_energy = lerpf(3.0, 0.0, diss)
+		pvis_d.update_billboard(
+			cam,
+			sun_dir,
+			15,
+			core_flash if bool(p_d["is_core"]) else hit_flash,
+			(3.8 if bool(p_d["is_core"]) else 2.2) * (1.0 - diss * 0.65),
+			1.1
+		)
+
+	return []
+
+
+func _step_defeat_spine_scatter(dt: float, gy: float, cam: Camera3D, scale_mult: float) -> void:
+	if _spine_root == null:
+		return
+	var cam_basis: Basis = cam.global_basis if cam != null else Basis.IDENTITY
+	var floor_local_y: float = (gy - pos3.y) + 0.35
+	for c_idx in range(_spine_chains.size()):
+		if c_idx >= _defeat_spine_scatter.size():
+			continue
+		var ch: Dictionary = _spine_chains[c_idx]
+		var segs: Array = ch["segs"]
+		var seg_list: Array = _defeat_spine_scatter[c_idx]
+		var any_detached: bool = false
+		for si in range(mini(segs.size(), seg_list.size())):
+			var sd: Dictionary = seg_list[si]
+			if bool(sd["detached"]):
+				any_detached = true
+				var sv: Vector3 = sd["vel"]
+				var sp: Vector3 = sd["pos"]
+				sv.y -= 24.0 * dt
+				sp += sv * dt
+				if sp.y <= floor_local_y:
+					sp.y = floor_local_y
+					sv.y = absf(sv.y) * 0.25 if absf(sv.y) > 1.8 else 0.0
+					sv.x *= 0.72
+					sv.z *= 0.72
+				sd["vel"] = sv
+				sd["pos"] = sp
+				var mi: MeshInstance3D = segs[si] as MeshInstance3D
+				if mi != null:
+					mi.position = sp
+					mi.basis = cam_basis
+					mi.scale = Vector3(scale_mult, scale_mult, 1.0)
+		if not any_detached:
+			_update_single_spine_chain(c_idx, cam)
 
 
 func step_boss(
@@ -1392,23 +2236,20 @@ func step_boss(
 ) -> Array[Dictionary]:
 	cur_world_map = world_map
 	if is_defeated:
-		var out_def: Array[Dictionary] = step_defeat_common(
-			delta, world_map, cam, sun_dir, vfx, audio,
-			quad_y_base, "cosmic_architect", Vector3i(1, 2, 3),
-			primary_color, secondary_color,
-			func() -> void: spawn_afterimage(vfx, primary_color, 0.32)
-		)
-		_step_parts_defeat(delta, cam, sun_dir)
-		return out_def
+		return _step_nihilus_collapse_defeat(delta, world_map, cam, sun_dir, vfx, audio)
 
 	anim_time += delta
 	hit_flash = maxf(0.0, hit_flash - delta * 6.0)
 	afterimage_cd = maxf(0.0, afterimage_cd - delta)
 	core_overheat_timer = maxf(0.0, core_overheat_timer - delta)
 	_crack_fx_cd = maxf(0.0, _crack_fx_cd - delta)
+	_sealed_msg_cd = maxf(0.0, _sealed_msg_cd - delta)
+	_head_pose_time += delta
 	for pid in PART_ORDER:
 		if parts.has(pid):
 			parts[pid]["hit_flash"] = maxf(0.0, float(parts[pid]["hit_flash"]) - delta * 6.5)
+			parts[pid]["pose_time"] = float(parts[pid]["pose_time"]) + delta
+			parts[pid]["cast_pulse"] = maxf(0.0, float(parts[pid]["cast_pulse"]) - delta * 4.2)
 
 	var actions: Array[Dictionary] = []
 	var focus_pos: Vector3 = get_primary_target_pos(player_pos)
@@ -1422,35 +2263,72 @@ func step_boss(
 			last_cam_yaw = atan2(dc.x, dc.z)
 
 	desired_scale = Vector3.ONE
-	var desired_air: float = base_hover_height + float(phase - 1) * 0.16 + sin(anim_time * 2.1) * 0.28
+	var desired_air: float = clampf(
+		base_hover_height + focus_pos.y * 0.78 + float(phase - 1) * 0.45 + sin(anim_time * 2.8) * 1.15,
+		1.6,
+		14.5
+	)
 
 	match state:
+		State.SPAWN_INTRO:
+			_step_spawn_intro(delta, dir_p, vfx, audio)
+
 		State.STALK:
 			state_timer -= delta
 			face_toward(dir_p)
-			var spd: float = base_move_speed * (1.30 if phase >= 4 else (1.18 if phase == 3 else (1.08 if phase == 2 else 1.0)))
+			var spd: float = 23.5 if phase >= 4 else (19.5 if phase == 3 else (16.5 if phase == 2 else base_move_speed))
 			var perp := Vector3(-dir_p.z, 0.0, dir_p.x)
-			var radial_push: float = clampf((dist - 14.0) * 0.55, -0.55, 1.0)
-			var want_v: Vector3 = dir_p * (radial_push * spd) + perp * (spd * 0.45 * sin(anim_time * 0.85))
-			vel3.x = lerpf(vel3.x, want_v.x, minf(1.0, delta * 3.8))
-			vel3.z = lerpf(vel3.z, want_v.z, minf(1.0, delta * 3.8))
+			var radial_push: float = clampf((dist - 12.5) * 0.58, -0.58, 1.0)
+			var want_v: Vector3 = dir_p * (radial_push * spd) + perp * (spd * 0.52 * sin(anim_time * 1.15))
+			vel3.x = lerpf(vel3.x, want_v.x, minf(1.0, delta * 5.2))
+			vel3.z = lerpf(vel3.z, want_v.z, minf(1.0, delta * 5.2))
 			pos3 += vel3 * delta
-			air_height = lerpf(air_height, desired_air, minf(1.0, delta * 5.0))
+			air_height = lerpf(air_height, desired_air, minf(1.0, delta * 7.5))
 			if state_timer <= 0.0:
-				var next_sk: int = _choose_next_skill()
-				start_skill_by_id(next_sk, focus_pos, vfx, audio)
+				_stalk_cycles_since_blitz += 1
+				if _stalk_cycles_since_blitz >= 2 or dist > 16.5:
+					_stalk_cycles_since_blitz = 0
+					_begin_aerial_blitz(focus_pos, vfx, audio)
+				else:
+					var next_sk: int = _choose_next_skill()
+					start_skill_by_id(next_sk, focus_pos, vfx, audio)
+
+		State.AERIAL_BLITZ:
+			state_timer -= delta
+			_blitz_elapsed += delta
+			var u_b: float = clampf(_blitz_elapsed / maxf(0.1, _blitz_duration), 0.0, 1.0)
+			var to_bt := Vector3(_blitz_target.x - pos3.x, 0.0, _blitz_target.z - pos3.z)
+			var rem_d: float = to_bt.length()
+			if rem_d > 0.45:
+				var dir_b: Vector3 = to_bt / rem_d
+				var step_spd: float = minf(30.0, rem_d / maxf(delta, 0.016))
+				vel3 = Vector3(dir_b.x * step_spd, 0.0, dir_b.z * step_spd)
+			else:
+				vel3 = _blitz_dir * (30.0 * (1.0 - u_b * 0.45))
+			pos3 += vel3 * delta
+			var arc_air: float = clampf(desired_air + sin(u_b * PI) * 3.2, 2.2, 16.5)
+			air_height = lerpf(air_height, arc_air, minf(1.0, delta * 12.0))
+			skill_col = 13 + (int(floor(anim_time * 12.0)) % 2)
+			desired_scale = Vector3(1.12, 0.92, 1.0)
+			face_toward(dir_p)
+			if state_timer <= 0.0:
+				if vfx != null:
+					vfx.spawn_shockwave_ring(pos3, 15.0, get_phase_color(), 20.0, true)
+				var blitz_sk: int = _choose_next_skill()
+				start_skill_by_id(blitz_sk, focus_pos, vfx, audio)
 
 		State.PHASE_ROAR:
 			state_timer -= delta
 			vel3 = vel3.lerp(Vector3.ZERO, minf(1.0, delta * 10.0))
 			face_toward(dir_p)
 			if sub_stage == 0:
-				air_height = lerpf(air_height, base_hover_height + 0.95, minf(1.0, delta * 5.5))
+				air_height = lerpf(air_height, maxf(desired_air, base_hover_height + 1.4), minf(1.0, delta * 6.5))
 				desired_scale = Vector3(0.92, 1.10, 1.0)
+				set_part_pose("head_crown_eye", Vector3(0.0, -0.6, 0.4), 1, 0, 8.0)
 				for pid_c in PART_ORDER:
 					if parts.has(pid_c) and not bool(parts[pid_c]["destroyed"]):
 						var ho_c: Vector3 = parts[pid_c]["home_offset"]
-						set_part_pose(pid_c, Vector3(-ho_c.x * 0.28, 0.55, -ho_c.z * 0.28), 1, -1, 6.0)
+						set_part_pose(pid_c, Vector3(-ho_c.x * 0.28, 0.55, -ho_c.z * 0.28), 1, 0, 6.0)
 				if state_timer <= 0.0:
 					sub_stage = 1
 					state_timer = 0.62
@@ -1463,7 +2341,7 @@ func step_boss(
 						vfx.add_trauma(0.90)
 						vfx.spawn_transformation_vfx(pos3, primary_color, secondary_color, 2.85)
 						vfx.spawn_shockwave_ring(pos3, 24.0, get_phase_color(), 15.5)
-						var tag_t: String = "PHA 4 — TẬN THẾ NHẬT THỰC! LÕI PHƠI BÀY!"
+						var tag_t: String = "PHA 4 — TẬN THẾ NHẬT THỰC! LÕI CHÍNH PHƠI BÀY!"
 						if phase == 2:
 							tag_t = "PHA 2 — HƯ VÔ THỨC TỈNH!"
 						elif phase == 3:
@@ -1473,10 +2351,11 @@ func step_boss(
 						audio.play_sfx("boss_roar", 0.02, -1.0)
 			else:
 				desired_scale = Vector3(1.08, 1.04, 1.0)
+				set_part_pose("head_crown_eye", Vector3(0.0, 0.85, 0.75), 2, 0, 10.0)
 				for pid_e in PART_ORDER:
 					if parts.has(pid_e) and not bool(parts[pid_e]["destroyed"]):
 						var ho_e: Vector3 = parts[pid_e]["home_offset"]
-						set_part_pose(pid_e, Vector3(ho_e.x * 0.16, 0.70, 0.50), 2, -1, 9.0)
+						set_part_pose(pid_e, Vector3(ho_e.x * 0.16, 0.70, 0.50), 2, 0, 9.0)
 				if afterimage_cd <= 0.0:
 					afterimage_cd = 0.14
 					spawn_afterimage(vfx, get_phase_color(), 0.30)
@@ -1488,7 +2367,12 @@ func step_boss(
 		State.EXECUTE_SKILL:
 			BossSkillsNihilus.tick_skill(self, delta, focus_pos, vfx, audio, actions)
 			if not custom_air_override:
-				air_height = lerpf(air_height, desired_air, minf(1.0, delta * 6.0))
+				air_height = lerpf(air_height, desired_air, minf(1.0, delta * 7.5))
+
+	# Automatic Pixel-2D3D afterimages during high-speed 3D flight (> 11.5 m/s)
+	if vel3.length() > 11.5 and afterimage_cd <= 0.0 and state != State.SPAWN_INTRO:
+		afterimage_cd = 0.07 if state == State.AERIAL_BLITZ else 0.14
+		spawn_afterimage(vfx, get_phase_color(), 0.26)
 
 	pos3.x = clampf(pos3.x, -World3DMap.WORLD_BOUND + 6.5, World3DMap.WORLD_BOUND - 6.5)
 	pos3.z = clampf(pos3.z, -World3DMap.WORLD_BOUND + 6.5, World3DMap.WORLD_BOUND - 6.5)
@@ -1498,7 +2382,7 @@ func step_boss(
 
 	_cur_scale = _cur_scale.lerp(desired_scale, minf(1.0, delta * 11.0))
 	if visual != null:
-		visual.forced_row = clampi(phase - 1, 0, 3)
+		visual.forced_row = -1
 		if visual.sprite_quad != null:
 			visual.sprite_quad.position.y = quad_y_base + air_height
 			visual.sprite_quad.scale = _cur_scale
@@ -1506,10 +2390,10 @@ func step_boss(
 			visual.shadow_proxy.position.y = quad_y_base + air_height
 			visual.shadow_proxy.scale = _cur_scale
 		if visual.contact_shadow != null:
-			var cs_f: float = lerpf(1.0, 0.56, clampf(air_height / 7.5, 0.0, 1.0))
+			var cs_f: float = lerpf(1.0, 0.56, clampf(air_height / 12.0, 0.0, 1.0))
 			visual.contact_shadow.scale = Vector3(cs_f, cs_f, 1.0)
 
-		var torso_col: int = forced_action_col if forced_action_col >= 0 else (clampi(skill_col, 0, 3) if (state == State.EXECUTE_SKILL and skill_col >= 0) else (int(floor(anim_time * (6.2 if phase >= 4 else 4.2))) % 4))
+		var torso_col: int = _resolve_torso_col()
 		last_col = torso_col
 		var torso_emi: float = 1.68 if phase >= 4 else (1.48 if phase == 3 else (1.32 if phase == 2 else 1.18))
 		last_row = visual.update_billboard(cam, sun_dir, torso_col, hit_flash, torso_emi, 1.12)
@@ -1517,11 +2401,70 @@ func step_boss(
 			last_cam_tilt_x = visual.sprite_quad.global_rotation.x
 
 	_step_parts_and_rig(delta, cam, sun_dir, vfx)
+
+	# Step all spawned Invincible Hand Wraiths & forward their emitted actions!
+	for w in spawned_wraiths:
+		if w == null or not is_instance_valid(w) or w.collapse_finished:
+			continue
+		if state == State.SPAWN_INTRO:
+			w.update_billboard_only(cam, sun_dir)
+		else:
+			w.step_wraith(delta, combat_targets, focus_pos, world_map, cam, sun_dir, vfx, audio, self, actions)
+
 	return actions
+
+
+func _resolve_torso_col() -> int:
+	if forced_action_col >= 0:
+		return clampi(forced_action_col, 0, 15)
+	match state:
+		State.SPAWN_INTRO:
+			return clampi(skill_col if skill_col >= 0 else 6, 0, 15)
+		State.AERIAL_BLITZ:
+			return 13 + (int(floor(anim_time * 12.0)) % 2)
+		State.PHASE_ROAR:
+			if sub_stage == 0:
+				return 6 + (int(floor(anim_time * 8.0)) % 3)
+			return 9 + (int(floor(anim_time * 10.0)) % 4)
+		State.EXECUTE_SKILL:
+			if skill_col >= 0:
+				return clampi(skill_col, 0, 15)
+			if sub_stage == 0:
+				return 6 + (int(floor(anim_time * 8.0)) % 3)
+			return 9 + (int(floor(anim_time * 10.0)) % 4)
+		_:
+			var beat_fps: float = 10.0 if phase >= 4 else (9.0 if phase == 3 else (8.2 if phase == 2 else 7.5))
+			return int(floor(anim_time * beat_fps)) % 6
+
+
+func _resolve_head_col() -> int:
+	if is_defeated:
+		return 15
+	if state == State.AERIAL_BLITZ:
+		return 13 + (int(floor(anim_time * 12.0)) % 2)
+	if _head_override_col >= 0:
+		return clampi(_head_override_col, 0, 14)
+	if _head_override_col_min >= 0 and _head_override_col_max >= _head_override_col_min:
+		var span: int = _head_override_col_max - _head_override_col_min + 1
+		return _head_override_col_min + (int(floor(_head_pose_time * 10.5)) % span)
+	if state == State.PHASE_ROAR:
+		return (6 + (int(floor(anim_time * 8.0)) % 3)) if sub_stage == 0 else (9 + (int(floor(anim_time * 10.0)) % 4))
+	if state == State.EXECUTE_SKILL and active_deathray_flag:
+		return (6 + (int(floor(anim_time * 8.0)) % 3)) if sub_stage == 0 else (9 + (int(floor(anim_time * 11.0)) % 4))
+	return int(floor(anim_time * 7.2)) % 6
 
 
 func _snap_parts_to_targets() -> void:
 	var yaw: float = visual.facing_yaw if visual != null else 0.0
+
+	if _head_use_world_target:
+		_head_world_pos = _head_target_world
+	else:
+		_head_world_pos = pos3 + Vector3(0.0, air_height, 0.0) + _head_target_local.rotated(Vector3.UP, yaw)
+	if _head_visual != null:
+		_head_visual.position = _head_world_pos - pos3
+		_head_visual.facing_yaw = yaw
+
 	for pid in PART_ORDER:
 		if not parts.has(pid):
 			continue
@@ -1534,7 +2477,9 @@ func _snap_parts_to_targets() -> void:
 			wp = pos3 + Vector3(0.0, air_height, 0.0) + off.rotated(Vector3.UP, yaw)
 		p["world_pos"] = wp
 		if _part_visuals.has(pid) and _part_visuals[pid] != null:
-			(_part_visuals[pid] as Actor2D3DVisual).position = wp - pos3
+			var pv: Actor2D3DVisual = _part_visuals[pid]
+			pv.position = wp - pos3
+			pv.facing_yaw = yaw
 
 
 func _step_parts_and_rig(delta: float, cam: Camera3D, sun_dir: Vector3, vfx: VfxManager) -> void:
@@ -1546,6 +2491,32 @@ func _step_parts_and_rig(delta: float, cam: Camera3D, sun_dir: Vector3, vfx: Vfx
 		_crack_fx_cd = 0.34
 		spawn_crack_fx = true
 
+	if visual != null:
+		if visual.sprite_quad != null:
+			visual.sprite_quad.position.y = quad_y_base + air_height
+		if visual.shadow_proxy != null:
+			visual.shadow_proxy.position.y = quad_y_base + air_height
+
+	# 1. Step Separate Articulated Hooded Grim-Reaper Skull Head (full 24-view, non-targetable)
+	var head_goal: Vector3
+	if _head_use_world_target:
+		head_goal = _head_target_world
+	else:
+		var h_sway := Vector3(sin(anim_time * 1.4) * 0.16, sin(anim_time * 2.1) * 0.28, 0.0)
+		head_goal = pos3 + Vector3(0.0, air_height, 0.0) + (_head_target_local + h_sway).rotated(Vector3.UP, yaw)
+	if delta > 0.0001:
+		_head_world_pos = _head_world_pos.lerp(head_goal, minf(1.0, delta * _head_lerp_rate))
+	else:
+		_head_world_pos = head_goal
+	if _head_visual != null:
+		_head_visual.position = _head_world_pos - pos3
+		_head_visual.facing_yaw = yaw
+		_head_visual.forced_row = -1
+		var head_col: int = _resolve_head_col()
+		var head_emi: float = 2.05 if active_deathray_flag else (1.72 if phase >= 3 else 1.42)
+		_head_visual.update_billboard(cam, sun_dir, head_col, hit_flash * 0.7, head_emi, 1.12)
+
+	# 2. Step 5 Targetable Parts (4 Skeletal Sub-Core Hands + 1 Main Chest Core, all 16x24, forced_row=-1)
 	for i in range(PART_ORDER.size()):
 		var pid: String = PART_ORDER[i]
 		if not parts.has(pid):
@@ -1566,17 +2537,15 @@ func _step_parts_and_rig(delta: float, cam: Camera3D, sun_dir: Vector3, vfx: Vfx
 					sway = Vector3(0.0, sin(anim_time * 3.2) * 0.22, 0.0)
 				elif pid.begins_with("wing_"):
 					var side_s: float = -1.0 if pid == "wing_censer_left" else 1.0
-					sway = Vector3(side_s * cos(anim_time * 1.85) * 0.36, sin(anim_time * 2.55 + ph_off) * 0.56, sin(anim_time * 1.5) * 0.24)
-				elif pid.begins_with("claw_"):
-					sway = Vector3(0.0, sin(anim_time * 2.15 + ph_off) * 0.52, cos(anim_time * 1.7 + ph_off) * 0.34)
+					sway = Vector3(side_s * cos(anim_time * 1.85) * 0.38, sin(anim_time * 2.55 + ph_off) * 0.56, sin(anim_time * 1.5) * 0.26)
 				else:
-					sway = Vector3(0.0, sin(anim_time * 1.9) * 0.34, 0.0)
+					sway = Vector3(0.0, sin(anim_time * 2.15 + ph_off) * 0.52, cos(anim_time * 1.7 + ph_off) * 0.36)
 			else:
 				off = Vector3(off.x * 0.92, off.y - 1.15, off.z - 0.35)
 				sway = Vector3(sin(anim_time * 9.0 + float(i)) * 0.06, 0.0, 0.0)
 			goal = pos3 + Vector3(0.0, air_height, 0.0) + (off + sway).rotated(Vector3.UP, yaw)
 
-		var wp: Vector3 = Vector3(p["world_pos"]).lerp(goal, minf(1.0, delta * float(p["lerp_rate"])))
+		var wp: Vector3 = Vector3(p["world_pos"]).lerp(goal, minf(1.0, delta * float(p["lerp_rate"]))) if delta > 0.0001 else goal
 		p["world_pos"] = wp
 
 		if is_broken and spawn_crack_fx and vfx != null:
@@ -1585,87 +2554,93 @@ func _step_parts_and_rig(delta: float, cam: Camera3D, sun_dir: Vector3, vfx: Vfx
 		if _part_visuals.has(pid) and _part_visuals[pid] != null:
 			var pvis: Actor2D3DVisual = _part_visuals[pid]
 			pvis.position = wp - pos3
-			var row_use: int = int(p["base_row_intact"])
-			if is_broken:
-				row_use = int(p["base_row_broken"])
-			elif pid == "wing_censer_left" or pid == "wing_censer_right":
-				row_use = int(p["base_row_intact"])
-			elif int(p["override_row"]) >= 0:
-				row_use = clampi(int(p["override_row"]), 0, 3)
-			elif is_core_p:
-				if core_unsealed:
-					row_use = 3 if (phase >= 4 or broken_outer >= 5) else 2
-				else:
-					row_use = 1 if (phase >= 2 or broken_outer >= 1) else 0
-			else:
-				row_use = 2 if phase >= 3 else (1 if phase == 2 else 0)
+			pvis.facing_yaw = yaw
+			pvis.forced_row = -1
 
-			var col_use: int
-			if int(p["override_col"]) >= 0 and not is_broken:
-				col_use = clampi(int(p["override_col"]), 0, int(p["hframes"]) - 1)
-			else:
-				var fps_p: float = 3.8 if is_broken else (8.0 if (is_core_p and core_unsealed) else 6.4)
-				col_use = int(floor(anim_time * fps_p + float(i))) % int(p["hframes"])
-
-			pvis.forced_row = row_use
+			var col_use: int = _resolve_part_col(p, i, is_core_p, is_broken, broken_outer, delta <= 0.0001)
 			var p_flash: float = float(p["hit_flash"])
-			var p_emi: float = 0.42 if is_broken else (2.15 + 0.38 * absf(sin(anim_time * 6.5)) if (is_core_p and core_unsealed) else (1.58 if phase >= 3 else 1.32))
+			var p_emi: float = 0.48 if is_broken else (2.25 + 0.38 * absf(sin(anim_time * 6.5)) if (is_core_p and core_unsealed) else (1.85 if (is_core_p and core_overheat_timer > 0.0) else (1.62 if phase >= 3 else 1.35)))
 			pvis.update_billboard(cam, sun_dir, col_use, p_flash, p_emi, 1.12)
 
-			var p_scale_v: float = 0.85 if is_broken else (1.06 + 0.05 * sin(anim_time * 6.2) if (is_core_p and core_unsealed) else 1.0)
+			var pulse_c: float = float(p.get("cast_pulse", 0.0))
+			var base_sc: float = 0.85 if is_broken else (1.06 + 0.05 * sin(anim_time * 6.2) if (is_core_p and core_unsealed) else 1.0)
+			var sc_vec := Vector3(base_sc * (1.0 + 0.13 * pulse_c), base_sc * (1.0 - 0.09 * pulse_c), 1.0)
 			if pvis.sprite_quad != null:
-				pvis.sprite_quad.scale = Vector3(p_scale_v, p_scale_v, 1.0)
+				pvis.sprite_quad.scale = sc_vec
 			if pvis.shadow_proxy != null:
-				pvis.shadow_proxy.scale = Vector3(p_scale_v, p_scale_v, 1.0)
+				pvis.shadow_proxy.scale = sc_vec
 			if pvis.sprite_mat != null:
 				if is_broken:
-					pvis.sprite_mat.set_shader_parameter("tint", Color(0.54, 0.46, 0.56, 0.92))
+					pvis.sprite_mat.set_shader_parameter("tint", Color(0.56, 0.48, 0.58, 0.92))
 				elif is_core_p and not core_unsealed:
-					pvis.sprite_mat.set_shader_parameter("tint", Color(0.86, 0.78, 1.06, 1.0))
+					var oh_tint: Color = Color(1.06, 0.88, 1.12, 1.0) if core_overheat_timer > 0.0 else Color(0.86, 0.78, 1.06, 1.0)
+					pvis.sprite_mat.set_shader_parameter("tint", oh_tint)
 				elif is_core_p and core_unsealed:
 					pvis.sprite_mat.set_shader_parameter("tint", Color(1.12, 0.96, 1.04, 1.0))
 				else:
-					pvis.sprite_mat.set_shader_parameter("tint", Color.WHITE)
+					pvis.sprite_mat.set_shader_parameter("tint", Color(1.26, 1.24, 1.36, 1.0))
 			if is_core_p and pvis.aura_light != null:
 				pvis.aura_light.light_color = Color("#ff2a68") if core_unsealed else secondary_color
-				pvis.aura_light.light_energy = (3.4 + 0.6 * sin(anim_time * 7.0)) if core_unsealed else 1.6
+				pvis.aura_light.light_energy = (3.4 + 0.6 * sin(anim_time * 7.0)) if core_unsealed else (2.4 if core_overheat_timer > 0.0 else 1.6)
+
+	# Keep all spawned Invincible Hand Wraiths billboarded crisply even when freeze_enemies is true (QA shots!)
+	if delta <= 0.0001:
+		for w in spawned_wraiths:
+			if w != null and is_instance_valid(w) and not w.collapse_finished:
+				w.update_billboard_only(cam, sun_dir)
 
 	_update_part_labels()
 	_update_spine_chains(cam)
 
 
-func _step_parts_defeat(delta: float, cam: Camera3D, sun_dir: Vector3) -> void:
-	var u: float = clampf(defeat_timer / maxf(0.5, defeat_duration), 0.0, 1.0)
-	var diss: float = 0.0 if u < 0.34 else (lerpf(0.05, 0.45, (u - 0.34) / 0.40) if u < 0.74 else lerpf(0.45, 1.0, (u - 0.74) / 0.26))
-	var glow_c: Color = primary_color.lightened(0.24)
-	for i in range(PART_ORDER.size()):
-		var pid: String = PART_ORDER[i]
-		if not parts.has(pid) or not _part_visuals.has(pid):
-			continue
-		var p: Dictionary = parts[pid]
-		var pvis: Actor2D3DVisual = _part_visuals[pid]
-		if pvis == null:
-			continue
-		pvis.position.y = lerpf(pvis.position.y, maxf(0.55, pvis.position.y - delta * 2.2), minf(1.0, delta * 3.0))
-		pvis.set_defeat_dissolve(diss, glow_c)
-		pvis.forced_row = int(p["base_row_broken"])
-		pvis.update_billboard(cam, sun_dir, int(floor(defeat_timer * 6.0 + float(i))) % int(p["hframes"]), hit_flash, 2.4 * (1.0 - diss * 0.6), 1.1)
-		if pvis.sprite_quad != null:
-			var sc_d: float = lerpf(0.95, 0.35, diss)
-			pvis.sprite_quad.scale = Vector3(sc_d, sc_d, 1.0)
-		if pvis.aura_light != null:
-			pvis.aura_light.light_energy = lerpf(2.8, 0.0, u)
-	if _spine_root != null:
-		var ch_s: float = maxf(0.02, 1.0 - diss)
-		if diss < 0.96:
-			_update_spine_chains(cam)
-		_spine_root.scale = Vector3(ch_s, ch_s, ch_s)
-		if diss >= 0.96:
-			_spine_root.visible = false
+func _resolve_part_col(
+	p: Dictionary,
+	part_idx: int,
+	is_core_p: bool,
+	is_broken: bool,
+	broken_outer: int,
+	is_frozen_frame: bool
+) -> int:
+	if is_core_p:
+		if is_defeated or is_broken:
+			return 15
+		if broken_outer >= 4:
+			# Unsealed Exposed Bleeding Singularity Heart (cols 10..14)
+			return 10 + (int(floor(anim_time * 9.2)) % 5)
+		if broken_outer >= 1:
+			# Cracking Straining Seal Core (cols 6..9)
+			return 6 + (int(floor(anim_time * 7.6)) % 4)
+		# Quad-Locked 4-Chain Sealed Core (cols 0..5)
+		return int(floor(anim_time * 6.4)) % 6
+
+	if is_broken:
+		# Shattered severed forearm & carpal bone-stump (col 15)
+		return 15
+
+	var oc: int = int(p.get("override_col", -1))
+	var cmin: int = int(p.get("override_col_min", -1))
+	var cmax: int = int(p.get("override_col_max", -1))
+	if oc >= 0:
+		if is_frozen_frame:
+			return clampi(oc, 0, 14)
+		if cmin >= 0 and cmax >= cmin:
+			var span_f: int = cmax - cmin + 1
+			var step_off: int = int(floor(float(p.get("pose_time", 0.0)) * 11.5))
+			return cmin + ((maxi(0, oc - cmin) + step_off) % span_f)
+		return clampi(oc, 0, 14)
+
+	if cmin >= 0 and cmax >= cmin:
+		var span: int = cmax - cmin + 1
+		var ptime: float = float(p.get("pose_time", 0.0))
+		return cmin + (int(floor(ptime * 12.0)) % span)
+
+	# Default living hand idle 5-finger phalangeal wave (cols 0..4)
+	return int(floor(anim_time * 7.4 + float(part_idx) * 1.4)) % 5
 
 
 func _update_part_labels() -> void:
 	var core_unsealed: bool = is_core_unsealed()
+	var broken_outer: int = _count_destroyed_outer_parts()
 	for pid in PART_ORDER:
 		if not parts.has(pid) or not _part_labels.has(pid):
 			continue
@@ -1680,14 +2655,14 @@ func _update_part_labels() -> void:
 		var pm: int = maxi(1, int(p["max_hp"]))
 		var pct: int = clampi(int(round(100.0 * float(p["hp"]) / float(pm))), 0, 100)
 		if bool(p["destroyed"]):
-			lbl.text = "✗ VẾT NỨT"
+			lbl.text = "✗ ĐÃ PHÁ (OÁN LINH)"
 			lbl.modulate = Color("#8f82a0")
 		elif bool(p["is_core"]):
 			if core_unsealed:
-				lbl.text = "★ LÕI PHƠI BÀY! " + str(pct) + "%"
+				lbl.text = "★ LÕI CHÍNH PHƠI BÀY! " + str(pct) + "%"
 				lbl.modulate = Color("#ffd86b") if int(floor(anim_time * 6.0)) % 2 == 0 else Color("#ff4684")
 			else:
-				lbl.text = "🔒 LÕI PHONG ẤN"
+				lbl.text = "🔒 LÕI CHÍNH (" + str(broken_outer) + "/4 TAY)"
 				lbl.modulate = Color("#c8a2ff")
 		else:
 			lbl.text = String(p["short"]) + " " + str(pct) + "%"
@@ -1695,54 +2670,59 @@ func _update_part_labels() -> void:
 
 
 func _update_spine_chains(cam: Camera3D = null) -> void:
+	for c_idx in range(_spine_chains.size()):
+		_update_single_spine_chain(c_idx, cam)
+
+
+func _update_single_spine_chain(c_idx: int, cam: Camera3D = null) -> void:
 	var yaw: float = visual.facing_yaw if visual != null else 0.0
 	var cam_basis: Basis = cam.global_basis if cam != null else Basis.IDENTITY
 	var cam_right: Vector3 = cam_basis.x.normalized()
 	var cam_up: Vector3 = cam_basis.y.normalized()
 	var cam_fwd: Vector3 = cam_basis.z.normalized()
-	for c_idx in range(_spine_chains.size()):
-		var ch: Dictionary = _spine_chains[c_idx]
-		var pid: String = String(ch["part_id"])
-		if not parts.has(pid):
+
+	var ch: Dictionary = _spine_chains[c_idx]
+	var pid: String = String(ch["part_id"])
+	if not parts.has(pid):
+		return
+	var p: Dictionary = parts[pid]
+	var broken: bool = bool(p["destroyed"])
+	var p0: Vector3 = Vector3(0.0, air_height, 0.0) + Vector3(ch["anchor"]).rotated(Vector3.UP, yaw)
+	var p2: Vector3 = Vector3(p["world_pos"]) - pos3
+	var sag_y: float = -1.35 if broken else sin(anim_time * 2.4 + float(c_idx) * 1.3) * 0.42
+	var p1: Vector3 = (p0 + p2) * 0.5 + Vector3(ch["arc"]).rotated(Vector3.UP, yaw) + Vector3(0.0, sag_y, 0.0)
+
+	var segs: Array = ch["segs"]
+	var mats: Array = ch["mats"]
+	var cnt: int = segs.size()
+	var row_v: float = 1.0 if broken else 0.0
+	var emi_v: float = 0.55 if broken else 1.55
+	var tint_v: Color = Color(0.58, 0.50, 0.62, 0.92) if broken else Color.WHITE
+	for i in range(cnt):
+		var mi: MeshInstance3D = segs[i] as MeshInstance3D
+		if mi == null:
 			continue
-		var p: Dictionary = parts[pid]
-		var broken: bool = bool(p["destroyed"])
-		var p0: Vector3 = Vector3(0.0, air_height, 0.0) + Vector3(ch["anchor"]).rotated(Vector3.UP, yaw)
-		var p2: Vector3 = Vector3(p["world_pos"]) - pos3
-		var sag_y: float = -1.35 if broken else sin(anim_time * 2.4 + float(c_idx) * 1.3) * 0.42
-		var p1: Vector3 = (p0 + p2) * 0.5 + Vector3(ch["arc"]).rotated(Vector3.UP, yaw) + Vector3(0.0, sag_y, 0.0)
+		var t: float = (float(i) + 0.5) / float(cnt)
+		var omt: float = 1.0 - t
+		var pt: Vector3 = (omt * omt) * p0 + (2.0 * omt * t) * p1 + (t * t) * p2
+		var tang: Vector3 = 2.0 * omt * (p1 - p0) + 2.0 * t * (p2 - p1)
+		if tang.length_squared() < 0.0001:
+			tang = (p2 - p0)
+		if tang.length_squared() < 0.0001:
+			tang = Vector3.UP
 
-		var segs: Array = ch["segs"]
-		var mats: Array = ch["mats"]
-		var cnt: int = segs.size()
-		var row_v: float = 1.0 if broken else 0.0
-		var emi_v: float = 0.55 if broken else 1.55
-		var tint_v: Color = Color(0.58, 0.50, 0.62, 0.92) if broken else Color.WHITE
-		for i in range(cnt):
-			var mi: MeshInstance3D = segs[i] as MeshInstance3D
-			if mi == null:
-				continue
-			var t: float = (float(i) + 0.5) / float(cnt)
-			var omt: float = 1.0 - t
-			var pt: Vector3 = (omt * omt) * p0 + (2.0 * omt * t) * p1 + (t * t) * p2
-			var tang: Vector3 = 2.0 * omt * (p1 - p0) + 2.0 * t * (p2 - p1)
-			if tang.length_squared() < 0.0001:
-				tang = (p2 - p0)
-			if tang.length_squared() < 0.0001:
-				tang = Vector3.UP
+		var px: float = tang.dot(cam_right)
+		var py: float = tang.dot(cam_up)
+		var roll_ang: float = atan2(-px, py) if (px * px + py * py) > 0.0001 else 0.0
+		mi.position = pt
+		mi.basis = Basis(cam_fwd, roll_ang) * cam_basis
+		var pulse: float = 0.80 if broken else (1.0 + 0.12 * sin(anim_time * 4.5 + float(i) * 0.8 + float(c_idx)))
+		mi.scale = Vector3(pulse, pulse, 1.0)
 
-			var px: float = tang.dot(cam_right)
-			var py: float = tang.dot(cam_up)
-			var roll_ang: float = atan2(-px, py) if (px * px + py * py) > 0.0001 else 0.0
-			mi.position = pt
-			mi.basis = Basis(cam_fwd, roll_ang) * cam_basis
-			var pulse: float = 0.80 if broken else (1.0 + 0.12 * sin(anim_time * 4.5 + float(i) * 0.8 + float(c_idx)))
-			mi.scale = Vector3(pulse, pulse, 1.0)
-
-			var smat: ShaderMaterial = mats[i] as ShaderMaterial
-			if smat != null:
-				var col_v: float = floor(fmod(anim_time * 5.0 + float(i), 4.0))
-				smat.set_shader_parameter("col_idx", col_v)
-				smat.set_shader_parameter("row_idx", row_v)
-				smat.set_shader_parameter("emissive_energy", emi_v)
-				smat.set_shader_parameter("tint", tint_v)
+		var smat: ShaderMaterial = mats[i] as ShaderMaterial
+		if smat != null:
+			var col_v: float = floor(fmod(anim_time * 5.0 + float(i), 4.0))
+			smat.set_shader_parameter("col_idx", col_v)
+			smat.set_shader_parameter("row_idx", row_v)
+			smat.set_shader_parameter("emissive_energy", emi_v)
+			smat.set_shader_parameter("tint", tint_v)

@@ -1715,6 +1715,8 @@ func _try_summon_boss(allow_free: bool, boss_id_override: String = "", from_net:
 		nf.setup_nihilus(b_pos)
 		boss = nf
 		sky.snap_boss_atmosphere(target_id, 0.94, false)
+		if not qa_mode:
+			nf.begin_spawn_intro(vfx, audio)
 	else:
 		var cb := CampaignBoss.new()
 		add_child(cb)
@@ -2929,14 +2931,14 @@ func _process(delta: float) -> void:
 			var focus: Vector3 = player.pos3 + Vector3(0.0, 0.95, 0.0)
 			var b_alive_cam: bool = (boss != null and is_instance_valid(boss))
 			var b_zoom_c: float = boss.get_camera_zoom_override() if b_alive_cam else 1.0
-			var target_tps_fov: float = 42.0 if b_zoom_c > 1.25 else 23.0
+			var target_tps_fov: float = 44.0 if b_zoom_c > 1.25 else 23.0
 			main_cam.fov = target_tps_fov if _cam_snap_next else lerpf(main_cam.fov, target_tps_fov, minf(1.0, delta * 9.0))
 			if b_alive_cam:
 				var b_foff: Vector3 = boss.get_camera_focus_offset()
 				var b_w: float = 0.58 if b_zoom_c > 1.25 else 0.25
 				focus = focus.lerp(boss.pos3 + b_foff, b_w)
-			var dist_z: float = ((17.6 * b_zoom_c if b_zoom_c > 1.25 else 17.5 * b_zoom_c) if b_alive_cam else 14.5) * cam_zoom_mult
-			var height_y: float = ((6.4 if b_zoom_c > 1.25 else 8.4) if b_alive_cam else 6.8) * cam_zoom_mult
+			var dist_z: float = ((19.2 * b_zoom_c if b_zoom_c > 1.25 else 17.5 * b_zoom_c) if b_alive_cam else 14.5) * cam_zoom_mult
+			var height_y: float = ((6.2 if b_zoom_c > 1.25 else 8.4) if b_alive_cam else 6.8) * cam_zoom_mult
 			var cam_off: Vector3 = Vector3(0.0, height_y, dist_z).rotated(Vector3.UP, cam_orbit_yaw)
 			if _cam_snap_next:
 				main_cam.global_position = focus + cam_off + shake
@@ -3143,7 +3145,7 @@ func _step_boss(delta: float, sun_dir: Vector3) -> void:
 			if h_amt > 0 and boss.hp > 0:
 				boss.hp = mini(boss.max_hp, boss.hp + h_amt)
 				vfx.spawn_floating_text(boss.pos3 + Vector3(0.0, 3.0 + boss.air_height, 0.0), "+" + str(h_amt) + " HP", Color("#66ff9e"), 1.05)
-		elif t == "apply_cc":
+		elif t == "apply_cc" or t == "boss_cc":
 			if not qa_mode:
 				var cc_kind: String = String(act.get("cc_type", "abyssal_shackle"))
 				var cc_dur: float = float(act.get("duration", 2.2))
@@ -5344,15 +5346,19 @@ func _tick_qa_capture() -> void:
 		add_child(nih56)
 		nih56.setup_nihilus(Vector3(0.0, 0.0, -5.6))
 		nih56.phase = 2
+		nih56.air_height = 0.6
+		nih56.forced_action_col = 10
 		nih56.take_part_damage("claw_left_shackle", 950, nih56.get_part_world_pos("claw_left_shackle"), null, null)
 		nih56.hit_flash = 0.0
 		for pk56 in nih56.parts.keys():
 			nih56.parts[pk56]["hit_flash"] = 0.0
 		nih56.active_deathray_flag = true
 		nih56.skill_id = 1
-		nih56.set_part_pose("head_crown_eye", Vector3(0.0, -0.35, 0.75), 1, 4, 40.0)
-		nih56.set_part_pose("claw_left_shackle", Vector3(-0.6, -0.45, 1.35), 1, 2, 40.0)
-		nih56.set_part_pose("claw_right_reaper", Vector3(0.6, -0.30, 1.35), 1, 5, 40.0)
+		nih56.set_part_pose("head_crown_eye", Vector3(0.0, 0.35, 0.65), 2, 10, 40.0)
+		nih56.set_part_pose("claw_left_shackle", Vector3(-0.6, -0.45, 1.35), 1, 8, 40.0)
+		nih56.set_part_pose("claw_right_reaper", Vector3(0.6, -0.30, 1.35), 2, 13, 40.0)
+		nih56.set_part_pose("wing_censer_left", Vector3(-0.5, 0.45, 0.85), 2, 12, 40.0)
+		nih56.set_part_pose("wing_censer_right", Vector3(0.5, 0.45, 0.85), 2, 13, 40.0)
 		boss = nih56
 		freeze_enemies = true
 		_sync_adaptive_bgm()
@@ -5366,16 +5372,16 @@ func _tick_qa_capture() -> void:
 		vfx.spawn_nihilus_pixel_doom_sphere(Vector3(-6.8, 4.4, 0.8), 2.25, 3.0, Color("#ff2a68"), 0, 0.0, nih56.get_sigil_tex())
 		_spawn_projectile(Vector3(-4.8, 5.2, -0.6), Vector3(1.2, -0.3, 2.2), 28, false, Color("#ff2a68"), true, 1.75, 1, nih56.get_proj_sheet())
 		_spawn_projectile(Vector3(5.0, 5.4, -0.4), Vector3(-1.1, -0.2, 2.2), 28, false, Color("#b84dff"), true, 1.72, 1, nih56.get_proj_sheet())
-		cam_orbit_yaw = deg_to_rad(3.0)
-		cam_zoom_mult = 1.02
+		cam_orbit_yaw = deg_to_rad(14.0)
+		cam_zoom_mult = 1.08
 		set_camera_mode(CamMode.TPS_CENTER, false)
 		_cam_snap_next = true
-		hud.show_toast("FINAL BOSS THỬ NGHIỆM [X0]: ĐẤNG HƯ VÔ NIHILUS SIÊU KHỔNG LỒ (30m) · 100% PIXEL 2D3D · DEATHRAY & 22 TUYỆT KỸ!", 4.8)
+		hud.show_toast("FINAL BOSS [X0]: ĐẤNG HƯ VÔ NIHILUS (24 GÓC NHÌN · CÁNH THIÊN THẦN-ÁC QUỶ · ĐẦU TỬ THẦN · 4 TAY XƯƠNG & LÕI CHÍNH)!", 4.8)
 		qa_step = 55
 		qa_wait = 0
 	elif qa_step == 55 and qa_wait == 8:
 		_save_qa("qa_56_experimental_final_boss_nihilus_colossal_multipart_and_deathray.png")
-		# QA 57: Phase 4 Climax — 3 Severed Limbs, Unsealed Hypernova Singularity Core, 100% Pixel-2D3D Abyssal Shackle Stake & Chain + 13 Terraprisma + Nihilus Scepter!
+		# QA 57: Phase 4 Climax — ALL 4 Skeletal Hands Shattered -> Unsealed Main Chest Core + 4 Invincible Pursuing 24-View Hand Wraiths + Pixel-2D3D Shackle & 13 Terraprisma!
 		vfx.clear_transient_vfx()
 		for p57 in projectiles:
 			if is_instance_valid(p57):
@@ -5394,6 +5400,8 @@ func _tick_qa_capture() -> void:
 		if boss is BossFinalExperimental:
 			var nih57: BossFinalExperimental = boss as BossFinalExperimental
 			nih57.qa_shatter_parts_for_phase4(vfx)
+			nih57.qa_position_wraiths_around(player.pos3)
+			nih57.forced_action_col = 11
 			nih57.hit_flash = 0.0
 			for pk57 in nih57.parts.keys():
 				nih57.parts[pk57]["hit_flash"] = 0.0
@@ -5412,11 +5420,11 @@ func _tick_qa_capture() -> void:
 			terraprisma_mgr.qa_pose_variant = 1
 			terraprisma_mgr.clear_blades()
 			terraprisma_mgr.summon_full_arsenal(player.pos3, null, null, 13)
-		cam_orbit_yaw = deg_to_rad(-3.0)
-		cam_zoom_mult = 1.02
+		cam_orbit_yaw = deg_to_rad(-28.0)
+		cam_zoom_mult = 1.08
 		set_camera_mode(CamMode.TPS_CENTER, false)
 		_cam_snap_next = true
-		hud.show_toast("PHA 4 NIHILUS · LÕI KỲ DỊ PHƠI BÀY · XIỀNG XÍCH KHỐNG CHẾ 3D ([SPACE/A/D] VÙNG THOÁT) & QUYỀN TRƯỢNG TỬ QUANG!", 4.8)
+		hud.show_toast("PHA 4 NIHILUS · PHÁ 4 TAY MỞ KHÓA LÕI CHÍNH · 4 OÁN LINH BÀN TAY BẤT TỬ TRUY SÁT & XIỀNG XÍCH KHỐNG CHẾ 3D!", 4.8)
 		qa_step = 56
 		qa_wait = 0
 	elif qa_step == 56 and qa_wait == 8:
@@ -5444,8 +5452,14 @@ func _save_qa(fname: String) -> void:
 	DirAccess.make_dir_recursive_absolute(out_dir)
 	var img: Image = get_viewport().get_texture().get_image()
 	var full_p: String = out_dir.path_join(fname)
-	img.save_png(full_p)
-	print("[Terraria3D QA] Saved: " + full_p)
+	var err: Error = img.save_png(full_p)
+	if err != OK:
+		OS.delay_msec(120)
+		err = img.save_png(full_p)
+	if err != OK:
+		push_error("[Terraria3D QA] Failed to save: " + full_p + " (err=" + str(err) + ")")
+	else:
+		print("[Terraria3D QA] Saved: " + full_p)
 
 
 func _run_all_228_boss_skills_audit() -> void:
@@ -5651,19 +5665,54 @@ func _run_boss_3d_anti_air_audit() -> void:
 func _run_experimental_final_boss_audit() -> void:
 	var sun_d := Vector3(0.3, -0.7, 0.5).normalized()
 	var target_p := Vector3(0.0, 1.5, 5.0)
+	var target_air := Vector3(0.0, 6.5, 5.0)
 	var nih := BossFinalExperimental.new()
 	add_child(nih)
 	nih.setup_nihilus(Vector3(0.0, 0.0, -8.0))
 	var parts_n: int = nih.get_targetable_parts().size()
-	var sealed_res: Dictionary = nih.take_part_damage("heart_singularity_core", 500, nih.get_part_world_pos("heart_singularity_core"), vfx, audio)
-	var sealed_ok: bool = bool(sealed_res.get("sealed_blocked", false)) and int(sealed_res.get("dealt", -1)) == 0
-	var limb_res: Dictionary = nih.take_part_damage("claw_left_shackle", 99999, nih.get_part_world_pos("claw_left_shackle"), vfx, audio)
-	var limb_broken_ok: bool = bool(limb_res.get("part_destroyed", false))
-	nih.expose_core_overheat(3.6)
-	var unseal_res: Dictionary = nih.take_part_damage("heart_singularity_core", 400, nih.get_part_world_pos("heart_singularity_core"), vfx, audio)
-	var overheat_unseal_ok: bool = (not bool(unseal_res.get("sealed_blocked", true))) and int(unseal_res.get("dealt", 0)) == 400
 
-	# Verify Colossal Sweeping 3D Deathray spawns & registers into active_beam_hazards past warmup
+	# 1. Verify 24-view (vframes == 24) on Body, Articulated Reaper Skull Head & all 5 targetable parts
+	var head_vis: Actor2D3DVisual = nih.get_head_visual()
+	var views24_ok: bool = (
+		nih.visual != null and nih.visual.vframes == 24
+		and head_vis != null and head_vis.vframes == 24
+	)
+
+	# 2. Verify STRICT 4-Hand Core Lock: Core stays 100% sealed at 0, 1, 2, AND 3 broken hands (even with overheat!)
+	var sealed0: Dictionary = nih.take_part_damage("heart_singularity_core", 500, nih.get_part_world_pos("heart_singularity_core"), vfx, audio)
+	var sealed_ok: bool = bool(sealed0.get("sealed_blocked", false)) and int(sealed0.get("dealt", -1)) == 0
+	var limb_broken_ok: bool = true
+	for hid_3 in ["claw_left_shackle", "claw_right_reaper", "wing_censer_left"]:
+		var lr: Dictionary = nih.take_part_damage(hid_3, 99999, nih.get_part_world_pos(hid_3), vfx, audio)
+		if not bool(lr.get("part_destroyed", false)):
+			limb_broken_ok = false
+	nih.expose_core_overheat(3.6)
+	var sealed3: Dictionary = nih.take_part_damage("heart_singularity_core", 500, nih.get_part_world_pos("heart_singularity_core"), vfx, audio)
+	sealed_ok = sealed_ok and bool(sealed3.get("sealed_blocked", false)) and int(sealed3.get("dealt", -1)) == 0
+
+	# 3. Breaking the 4th Hand MUST spawn 4th invincible Wraith (4/4) AND unseal the Main Chest Core!
+	var lr4: Dictionary = nih.take_part_damage("wing_censer_right", 99999, nih.get_part_world_pos("wing_censer_right"), vfx, audio)
+	limb_broken_ok = limb_broken_ok and bool(lr4.get("part_destroyed", false))
+	var wraith_cnt: int = nih.get_active_wraith_count()
+	var wraiths_ok: bool = (wraith_cnt == 4)
+	for wr in nih.get_spawned_wraiths():
+		if not wr.is_invincible() or wr.visual == null or wr.visual.vframes != 24:
+			wraiths_ok = false
+			views24_ok = false
+	var unseal_res: Dictionary = nih.take_part_damage("heart_singularity_core", 400, nih.get_part_world_pos("heart_singularity_core"), vfx, audio)
+	var core_unseal_ok: bool = nih.is_core_unsealed() and (not bool(unseal_res.get("sealed_blocked", true))) and int(unseal_res.get("dealt", 0)) == 400
+
+	# 4. Verify High-Speed 3D Flight & Wraith Attack Spam against airborne player
+	var flight_ok: bool = nih.base_move_speed >= 13.0
+	var max_air_seen: float = nih.air_height
+	var wraith_actions: int = 0
+	for _fi in range(18):
+		var fa: Array[Dictionary] = nih.step_boss(0.14, world_map, target_air, main_cam, sun_d, vfx, audio)
+		max_air_seen = maxf(max_air_seen, nih.air_height)
+		wraith_actions += fa.size()
+	flight_ok = flight_ok and max_air_seen >= 3.2 and wraith_actions > 0
+
+	# 5. Verify Colossal Sweeping 3D Deathray spawns & registers into active_beam_hazards past warmup
 	vfx.clear_transient_vfx()
 	nih.force_pipeline("1", target_p, vfx, audio)
 	var deathray_active_ok: bool = false
@@ -5674,12 +5723,24 @@ func _run_experimental_final_boss_audit() -> void:
 			for ab in vfx.active_beam_hazards:
 				if bool(ab.get("is_deathray", false)):
 					deathray_active_ok = true
+
+	# 6. Verify Cinematic Spawn Intro + Defeat Body Collapse & Invincible Wraith Vanish on Boss Defeat
+	nih.begin_spawn_intro(vfx, audio)
+	var intro_ok: bool = (nih.state == BossFinalExperimental.State.SPAWN_INTRO) and nih.air_height >= 15.0
+	nih.begin_defeat_sequence(vfx, audio)
+	var collapse_ok: bool = nih.is_defeated and nih.defeat_duration >= 4.0
+	for wr_d in nih.get_spawned_wraiths():
+		if not wr_d.is_collapsing:
+			collapse_ok = false
+	for _dc in range(10):
+		nih.step_boss(0.12, world_map, target_p, main_cam, sun_d, vfx, audio)
+
 	var zoom_ok: bool = nih.get_camera_zoom_override() >= 1.50
 	var dread_ok: bool = nih.get_dread_intensity() >= 0.30
 	nih.queue_free()
 	vfx.clear_transient_vfx()
 
-	# Verify all 4 Player Crowd-Control types + struggle-break counterplay
+	# 7. Verify all 4 Player Crowd-Control types + struggle-break counterplay
 	var saved_god: bool = player.god_mode
 	player.god_mode = false
 	var cc_passed: int = 0
@@ -5702,19 +5763,21 @@ func _run_experimental_final_boss_audit() -> void:
 	player.god_mode = saved_god
 	vfx.clear_transient_vfx()
 
-	print("[FinalBossAudit] Verified %d/6 multi-parts · SealedCore=%s · LimbBreak=%s · OverheatUnseal=%s · Deathray3D=%s · DreadZoom=%s · CC_Modes=%d/4 · StruggleBreak=%s!" % [
+	print("[FinalBossAudit] Verified %d/5 parts (4 Hands + Main Core) · 24View=%s · Strict4HandSeal=%s · Wraiths=%d/4(Invincible=%s) · Fast3DFlight=%s · SpawnIntro=%s · Collapse=%s · Deathray3D=%s · CC=%d/4!" % [
 		parts_n,
-		str(sealed_ok),
-		str(limb_broken_ok),
-		str(overheat_unseal_ok),
-		str(deathray_active_ok),
-		str(zoom_ok and dread_ok),
+		str(views24_ok),
+		str(sealed_ok and limb_broken_ok and core_unseal_ok),
+		wraith_cnt,
+		str(wraiths_ok),
+		str(flight_ok),
+		str(intro_ok),
+		str(collapse_ok),
+		str(deathray_active_ok and zoom_ok and dread_ok),
 		cc_passed,
-		str(struggle_ok),
 	])
-	if parts_n != 6 or not sealed_ok or not limb_broken_ok or not overheat_unseal_ok or not deathray_active_ok or not zoom_ok or cc_passed != 4 or not struggle_ok:
-		push_error("[FinalBossAudit] FAILED! parts=%d sealed=%s limb=%s unseal=%s ray=%s zoom=%s cc=%d/4 struggle=%s" % [
-			parts_n, str(sealed_ok), str(limb_broken_ok), str(overheat_unseal_ok), str(deathray_active_ok), str(zoom_ok), cc_passed, str(struggle_ok)
+	if parts_n != 5 or not views24_ok or not sealed_ok or not limb_broken_ok or not core_unseal_ok or not wraiths_ok or not flight_ok or not intro_ok or not collapse_ok or not deathray_active_ok or not zoom_ok or cc_passed != 4 or not struggle_ok:
+		push_error("[FinalBossAudit] FAILED! parts=%d v24=%s sealed=%s limb=%s unseal=%s wraiths=%d/%s flight=%s intro=%s collapse=%s ray=%s zoom=%s cc=%d/4 struggle=%s" % [
+			parts_n, str(views24_ok), str(sealed_ok), str(limb_broken_ok), str(core_unseal_ok), wraith_cnt, str(wraiths_ok), str(flight_ok), str(intro_ok), str(collapse_ok), str(deathray_active_ok), str(zoom_ok), cc_passed, str(struggle_ok)
 		])
 
 
