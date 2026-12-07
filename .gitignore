@@ -1,0 +1,31 @@
+# Godot 4.4+ local engine cache & exports
+.godot/
+.import/
+export_presets.cfg
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Live Studio Bridge runtime IPC & temporary snapshots
+live_bridge/*.pid
+live_bridge/*.tmp
+live_bridge/agent_reply.txt
+live_bridge/agent_stream.json
+live_bridge/daemon_status.json
+live_bridge/inbox_prompt.json
+live_bridge/outbox_reply.json
+live_bridge/session_history.json
+live_bridge/latest_viewport.png
+live_bridge/latest_viewport.png.import
+live_bridge/checkpoints/
+
+# Logs, OS metadata & local secrets
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.secret

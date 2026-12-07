@@ -1,0 +1,28 @@
+{
+	"nodes":[
+		{"id":"c_aeth","type":"file","file":"02-Items/Materials/item_crystal_aether.md","x":150,"y":-205,"width":240,"height":110,"color":"5"},
+		{"id":"c_iron","type":"file","file":"02-Items/Tools/pickaxe_iron.md","x":30,"y":-600,"width":240,"height":110,"color":"2"},
+		{"id":"c_staff","type":"file","file":"02-Items/Weapons/staff_starlight.md","x":460,"y":-490,"width":240,"height":110,"color":"1"},
+		{"id":"c_boss","type":"file","file":"05-Enemies-and-Bosses/boss_malakor.md","x":780,"y":-55,"width":260,"height":130,"color":"1"},
+		{"id":"c_bm","type":"file","file":"02-Items/Weapons/sword_bloodmoon.md","x":1220,"y":-335,"width":260,"height":130,"color":"1"},
+		{"id":"c_idol","type":"file","file":"02-Items/Consumables-Summons/item_boss_idol.md","x":420,"y":360,"width":240,"height":100,"color":"1"},
+		{"id":"c_wb","type":"file","file":"04-Stations-and-Nodes/station_workbench.md","x":-300,"y":-320,"width":250,"height":120,"color":"3"},
+		{"id":"c_wood","type":"file","file":"02-Items/Materials/item_wood.md","x":-740,"y":-35,"width":240,"height":110,"color":"4"},
+		{"id":"c_t0","type":"file","file":"02-Items/Tools/pickaxe_copper.md","x":-780,"y":-460,"width":240,"height":110,"color":"2"},
+		{"id":"c_fn","type":"file","file":"04-Stations-and-Nodes/station_furnace.md","x":-380,"y":130,"width":250,"height":120,"color":"3"},
+		{"id":"c_arm","type":"file","file":"02-Items/Armor-Skins/armor_vanguard.md","x":30,"y":305,"width":240,"height":110,"color":"6"}
+	],
+	"edges":[
+		{"id":"e1","fromNode":"c_wood","fromSide":"right","toNode":"c_wb","toSide":"left","label":"6 Gỗ -> Bàn Chế Tạo"},
+		{"id":"e2","fromNode":"c_t0","fromSide":"right","toNode":"c_wb","toSide":"left","label":"Đào Đá & Đồng"},
+		{"id":"e3","fromNode":"c_wb","fromSide":"bottom","toNode":"c_fn","toSide":"top","label":"Chế Lò Nung"},
+		{"id":"e4","fromNode":"c_fn","fromSide":"right","toNode":"c_iron","toSide":"left","label":"Thỏi Sắt -> Cúp Sắt"},
+		{"id":"e5","fromNode":"c_fn","fromSide":"right","toNode":"c_arm","toSide":"left","label":"Giáp Hộ Vệ Đỏ"},
+		{"id":"e6","fromNode":"c_iron","fromSide":"bottom","toNode":"c_aeth","toSide":"top","label":"Power 70 -> Đào Aether"},
+		{"id":"e7","fromNode":"c_aeth","fromSide":"right","toNode":"c_staff","toSide":"left","label":"Trượng Tinh Quang"},
+		{"id":"e8","fromNode":"c_arm","fromSide":"right","toNode":"c_idol","toSide":"left","label":"4 Gel + 2 Hồn Cốt"},
+		{"id":"e9","fromNode":"c_idol","fromSide":"right","toNode":"c_boss","toSide":"left","label":"Triệu Hồi"},
+		{"id":"e10","fromNode":"c_staff","fromSide":"right","toNode":"c_boss","toSide":"left","label":"Chiến Đấu"},
+		{"id":"e11","fromNode":"c_boss","fromSide":"right","toNode":"c_bm","toSide":"left","label":"Lõi Hư Không -> Đại Kiếm"}
+	]
+}

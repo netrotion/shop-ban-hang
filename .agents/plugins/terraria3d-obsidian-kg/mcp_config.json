@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "terraria3d-kg": {
+      "command": "D:\\Programs\\PY312\\python.exe",
+      "args": [
+        "d:\\LEVIETHUNG\\SOURCE CODE\\terraria3d\\tools\\obsidian_kg_mcp.py"
+      ]
+    }
+  }
+}

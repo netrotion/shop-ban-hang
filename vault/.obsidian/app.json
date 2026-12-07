@@ -1,0 +1,8 @@
+{
+  "showFrontmatter": true,
+  "useMarkdownLinks": false,
+  "newLinkFormat": "shortest",
+  "defaultViewMode": "preview",
+  "readableLineLength": true,
+  "strictLineBreaks": false
+}
