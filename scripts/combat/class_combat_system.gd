@@ -356,6 +356,74 @@ func execute_weapon_attack(
 				})
 
 		# ======================================================================
+		# 1B. RAINBOW SWIRL LOLLIPOP (Special Character Synergy for hero_lollipop_kid!)
+		# ======================================================================
+		"weapon_rainbow_lollipop":
+			bundle["handled"] = true
+			bundle["trigger_attack_dur"] = maxf(0.26, cd)
+			bundle["slash_vfx"] = true
+			bundle["sfx"] = "swing"
+			var is_lolli_kid: bool = (String(_get_prop(player, "hero_skin", "")) == "hero_lollipop_kid")
+			var candy_cols: Array[Color] = [
+				Color("#ff3b4e"),
+				Color("#ff9429"),
+				Color("#ffe03d"),
+				Color("#39d96c"),
+				Color("#3bb8ff"),
+			]
+			var c_pick: Color = candy_cols[int(floor(_time_acc * 9.0)) % candy_cols.size()]
+			if is_lolli_kid:
+				# SPECIAL MODE: Colossal Lollipop Smash (x1.45 DMG, 5.4m arc, 5-Color Rainbow Swirl Fan, +4 HP & Propeller Boost!)
+				bundle["slash_col"] = c_pick
+				bundle["slash_scale"] = 1.65
+				bundle["sfx_pitch"] = 0.22
+				var big_dmg: int = maxi(18, int(round(float(base_dmg) * 1.45)))
+				var hit_before: int = hits.size()
+				_collect_sphere_hits(hits, origin + dir3 * 2.4, 3.1, big_dmg, dir3 * (knock_val * 1.25), enemies, boss, false)
+				if hits.size() > hit_before:
+					bundle["heal_party"] = 4
+				if player != null and player is Object and (player as Object).has_method("boost_hat_propeller"):
+					(player as Object).call("boost_hat_propeller", 0.95)
+				if vfx != null:
+					vfx.spawn_shockwave_ring(Vector3(p_pos.x, p_pos.y, p_pos.z), 5.2, c_pick, 14.0, true)
+					vfx.spawn_burst(origin + dir3 * 1.9, Color("#ffe03d"), 10, 6.2, true)
+					vfx.spawn_burst(origin + dir3 * 2.2, Color("#ff3b4e"), 8, 5.8, true)
+				var fan_angles: Array[float] = [-20.0, -10.0, 0.0, 10.0, 20.0]
+				var w_dmg: int = maxi(14, int(round(float(big_dmg) * 0.52)))
+				for ci in range(5):
+					var f_dir: Vector3 = dir3.rotated(Vector3.UP, deg_to_rad(fan_angles[ci])).normalized()
+					projs.append({
+						"pos": origin + f_dir * 0.95 + Vector3(0.0, 0.12 * sin(float(ci) * 1.2), 0.0),
+						"vel": f_dir * maxf(23.0, proj_spd),
+						"dmg": w_dmg,
+						"col": candy_cols[ci],
+						"piercing": true,
+						"scale": 1.28,
+						"sheet": SHEET_SWORD_WAVE,
+						"kin": {"mode": "straight"},
+						"lifetime": 1.10,
+					})
+			else:
+				# Standard Hero Mode: Sweet Candy Bonk (3.8m) + 1 Rainbow Swirl Wave
+				bundle["slash_col"] = Color("#ff6896")
+				bundle["slash_scale"] = 1.15
+				bundle["sfx_pitch"] = 0.12
+				_collect_sphere_hits(hits, origin + dir3 * 1.85, 2.25, base_dmg, dir3 * knock_val, enemies, boss, false)
+				if vfx != null:
+					vfx.spawn_burst(origin + dir3 * 1.6, Color("#ff8cb8"), 6, 4.6, true)
+				projs.append({
+					"pos": p_start,
+					"vel": dir3 * maxf(20.0, proj_spd),
+					"dmg": maxi(12, int(round(float(base_dmg) * 0.72))),
+					"col": c_pick,
+					"piercing": true,
+					"scale": 1.05,
+					"sheet": SHEET_SWORD_WAVE,
+					"kin": {"mode": "straight"},
+					"lifetime": 0.95,
+				})
+
+		# ======================================================================
 		# 2. RANGER (bow_sakura_wind, crossbow_clockwork, gun_supernova)
 		# ======================================================================
 		"bow_sakura_wind":

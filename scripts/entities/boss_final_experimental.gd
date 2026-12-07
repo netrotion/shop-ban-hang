@@ -36,35 +36,35 @@ const HAND_PART_IDS: Array[String] = [
 const SPINE_LINK_SPECS: Array[Dictionary] = [
 	{
 		"part_id": "claw_left_shackle",
-		"anchor": Vector3(-4.4, 7.4, 0.55),
-		"arc": Vector3(-2.6, 1.4, 1.85),
-		"sz_start": 2.35,
-		"sz_end": 1.55,
+		"anchor": Vector3(-3.2, 8.8, 0.45),
+		"elbow_off": Vector3(-4.0, -2.6, 0.40),
+		"sz_start": 2.55,
+		"sz_end": 2.00,
 	},
 	{
 		"part_id": "claw_right_reaper",
-		"anchor": Vector3(4.4, 7.4, 0.55),
-		"arc": Vector3(2.6, 1.4, 1.85),
-		"sz_start": 2.35,
-		"sz_end": 1.55,
+		"anchor": Vector3(3.2, 8.8, 0.45),
+		"elbow_off": Vector3(4.0, -2.6, 0.40),
+		"sz_start": 2.55,
+		"sz_end": 2.00,
 	},
 	{
 		"part_id": "wing_censer_left",
-		"anchor": Vector3(-4.6, 11.0, 0.25),
-		"arc": Vector3(-2.4, 2.0, 0.85),
-		"sz_start": 2.10,
-		"sz_end": 1.45,
+		"anchor": Vector3(-3.5, 12.5, 0.35),
+		"elbow_off": Vector3(-3.8, -1.6, -0.45),
+		"sz_start": 2.55,
+		"sz_end": 2.00,
 	},
 	{
 		"part_id": "wing_censer_right",
-		"anchor": Vector3(4.6, 11.0, 0.25),
-		"arc": Vector3(2.4, 2.0, 0.85),
-		"sz_start": 2.10,
-		"sz_end": 1.45,
+		"anchor": Vector3(3.5, 12.5, 0.35),
+		"elbow_off": Vector3(3.8, -1.6, -0.45),
+		"sz_start": 2.55,
+		"sz_end": 2.00,
 	},
 ]
 
-const HEAD_HOME_OFFSET: Vector3 = Vector3(0.0, 12.8, 1.15)
+const HEAD_HOME_OFFSET: Vector3 = Vector3(0.0, 14.2, 1.20)
 const HAND_DROP_TIMES: Array[float] = [1.15, 1.45, 1.75, 2.05]
 
 enum State {
@@ -80,7 +80,7 @@ var primary_color: Color = Color("#ff2a68")
 var secondary_color: Color = Color("#9b4dff")
 var base_hover_height: float = 2.4
 var base_move_speed: float = 13.8
-var quad_y_base: float = 10.2
+var quad_y_base: float = 9.8
 var torso_quad_size: Vector2 = Vector2(28.5, 22.8)
 
 var parts: Dictionary = {}
@@ -282,7 +282,7 @@ func _init_parts_registry() -> void:
 			"hframes": 16,
 			"vframes": 24,
 			"quad_size": Vector2(9.2, 9.2),
-			"home_offset": Vector3(-10.6, 4.8, 3.4),
+			"home_offset": Vector3(-10.8, 5.2, 3.2),
 			"radius": 3.3,
 			"half_h": 3.3,
 			"is_core": false,
@@ -297,7 +297,7 @@ func _init_parts_registry() -> void:
 			"hframes": 16,
 			"vframes": 24,
 			"quad_size": Vector2(9.2, 9.2),
-			"home_offset": Vector3(10.6, 4.8, 3.4),
+			"home_offset": Vector3(10.8, 5.2, 3.2),
 			"radius": 3.3,
 			"half_h": 3.3,
 			"is_core": false,
@@ -312,7 +312,7 @@ func _init_parts_registry() -> void:
 			"hframes": 16,
 			"vframes": 24,
 			"quad_size": Vector2(8.8, 8.8),
-			"home_offset": Vector3(-11.2, 11.4, 1.8),
+			"home_offset": Vector3(-11.4, 11.8, 1.8),
 			"radius": 3.1,
 			"half_h": 3.1,
 			"is_core": false,
@@ -327,7 +327,7 @@ func _init_parts_registry() -> void:
 			"hframes": 16,
 			"vframes": 24,
 			"quad_size": Vector2(8.8, 8.8),
-			"home_offset": Vector3(11.2, 11.4, 1.8),
+			"home_offset": Vector3(11.4, 11.8, 1.8),
 			"radius": 3.1,
 			"half_h": 3.1,
 			"is_core": false,
@@ -341,8 +341,8 @@ func _init_parts_registry() -> void:
 			"sheet": "res://assets/creatures/boss_x0_nihilus_core",
 			"hframes": 16,
 			"vframes": 24,
-			"quad_size": Vector2(8.2, 8.2),
-			"home_offset": Vector3(0.0, 7.8, 1.35),
+			"quad_size": Vector2(6.0, 6.0),
+			"home_offset": Vector3(0.0, 10.4, 1.40),
 			"radius": 3.0,
 			"half_h": 3.0,
 			"is_core": true,
@@ -403,7 +403,7 @@ func _build_part_nodes() -> void:
 	_parts_root.add_child(_head_visual)
 	_head_visual.setup(
 		"res://assets/creatures/boss_x0_nihilus_head",
-		Vector2(7.8, 7.8),
+		Vector2(7.5, 7.5),
 		0.0,
 		16,
 		24,
@@ -511,11 +511,18 @@ func _build_spine_chains() -> void:
 		_spine_chains.append({
 			"part_id": String(spec["part_id"]),
 			"anchor": spec["anchor"],
-			"arc": spec["arc"],
+			"elbow_off": spec["elbow_off"],
 			"root": chain_root,
 			"segs": segs,
 			"mats": mats,
 		})
+
+
+func _get_spine_spec(pid: String) -> Dictionary:
+	for spec in SPINE_LINK_SPECS:
+		if String(spec["part_id"]) == pid:
+			return spec
+	return {}
 
 
 # ==============================================================================
@@ -927,7 +934,7 @@ func get_defeat_secondary_color() -> Color:
 func get_combat_center_3d() -> Vector3:
 	if parts.has("heart_singularity_core"):
 		return parts["heart_singularity_core"]["world_pos"]
-	return Vector3(pos3.x, pos3.y + 7.8 + air_height, pos3.z)
+	return Vector3(pos3.x, pos3.y + 10.4 + air_height, pos3.z)
 
 
 func get_combat_half_height() -> float:
@@ -2164,8 +2171,8 @@ func _step_nihilus_collapse_defeat(
 		if pvis_d == null:
 			continue
 		if bool(p_d["is_core"]):
-			var core_y_d: float = maxf(gy + 2.2, pos3.y + 7.8 * body_sc.y + air_height)
-			p_d["world_pos"] = Vector3(pos3.x, lerpf(Vector3(p_d["world_pos"]).y, core_y_d, minf(1.0, dt * 9.0)), pos3.z + 1.35)
+			var core_y_d: float = maxf(gy + 2.2, pos3.y + 10.4 * body_sc.y + air_height)
+			p_d["world_pos"] = Vector3(pos3.x, lerpf(Vector3(p_d["world_pos"]).y, core_y_d, minf(1.0, dt * 9.0)), pos3.z + 1.40)
 		pvis_d.position = Vector3(p_d["world_pos"]) - pos3
 		pvis_d.facing_yaw = yaw
 		pvis_d.forced_row = -1
@@ -2476,6 +2483,14 @@ func _snap_parts_to_targets() -> void:
 			var off: Vector3 = Vector3(p["target_local"])
 			wp = pos3 + Vector3(0.0, air_height, 0.0) + off.rotated(Vector3.UP, yaw)
 		p["world_pos"] = wp
+		if not bool(p["is_core"]):
+			var sp_init: Dictionary = _get_spine_spec(pid)
+			if not sp_init.is_empty():
+				var sh_w: Vector3 = pos3 + Vector3(0.0, air_height, 0.0) + Vector3(sp_init["anchor"]).rotated(Vector3.UP, yaw)
+				var elb_w: Vector3 = (sh_w + wp) * 0.5 + Vector3(sp_init["elbow_off"]).rotated(Vector3.UP, yaw)
+				var fdir_i: Vector3 = (wp - elb_w).normalized() if (wp - elb_w).length_squared() > 0.0001 else Vector3.UP
+				p["elbow_world"] = elb_w
+				p["wrist_world"] = wp - fdir_i * (Vector2(p["quad_size"]).y * 0.34)
 		if _part_visuals.has(pid) and _part_visuals[pid] != null:
 			var pv: Actor2D3DVisual = _part_visuals[pid]
 			pv.position = wp - pos3
@@ -2565,10 +2580,38 @@ func _step_parts_and_rig(delta: float, cam: Camera3D, sun_dir: Vector3, vfx: Vfx
 			var pulse_c: float = float(p.get("cast_pulse", 0.0))
 			var base_sc: float = 0.85 if is_broken else (1.06 + 0.05 * sin(anim_time * 6.2) if (is_core_p and core_unsealed) else 1.0)
 			var sc_vec := Vector3(base_sc * (1.0 + 0.13 * pulse_c), base_sc * (1.0 - 0.09 * pulse_c), 1.0)
-			if pvis.sprite_quad != null:
-				pvis.sprite_quad.scale = sc_vec
-			if pvis.shadow_proxy != null:
-				pvis.shadow_proxy.scale = sc_vec
+			if not is_core_p:
+				var sp_h: Dictionary = _get_spine_spec(pid)
+				var shoulder_world: Vector3 = pos3 + Vector3(0.0, air_height, 0.0) + Vector3(sp_h.get("anchor", Vector3.ZERO)).rotated(Vector3.UP, yaw)
+				var sag_h: float = -1.35 if is_broken else sin(anim_time * 2.2 + float(i) * 1.2) * 0.32
+				var elbow_world: Vector3 = (shoulder_world + wp) * 0.5 + Vector3(sp_h.get("elbow_off", Vector3.ZERO)).rotated(Vector3.UP, yaw) + Vector3(0.0, sag_h, 0.0)
+				var forearm_vec: Vector3 = wp - elbow_world
+				var forearm_dir: Vector3 = forearm_vec.normalized() if forearm_vec.length_squared() > 0.0001 else Vector3.UP
+				var wrist_axis: Vector3 = forearm_dir
+				if pvis.sprite_quad != null:
+					var q_base: Basis = pvis.sprite_quad.global_basis.orthonormalized()
+					var px_h: float = forearm_dir.dot(q_base.x)
+					var py_h: float = forearm_dir.dot(q_base.y)
+					var hand_roll_z: float = atan2(-px_h, py_h) if (px_h * px_h + py_h * py_h) > 0.0001 else 0.0
+					var q_rolled: Basis = Basis(q_base.z, hand_roll_z) * q_base
+					pvis.sprite_quad.global_basis = q_rolled
+					pvis.sprite_quad.scale = sc_vec
+					wrist_axis = q_rolled.y.normalized()
+				if pvis.shadow_proxy != null:
+					var sh_base: Basis = pvis.shadow_proxy.global_basis.orthonormalized()
+					var spx_h: float = forearm_dir.dot(sh_base.x)
+					var spy_h: float = forearm_dir.dot(sh_base.y)
+					var sh_roll_z: float = atan2(-spx_h, spy_h) if (spx_h * spx_h + spy_h * spy_h) > 0.0001 else 0.0
+					pvis.shadow_proxy.global_basis = Basis(sh_base.z, sh_roll_z) * sh_base
+					pvis.shadow_proxy.scale = sc_vec
+				var wrist_frac: float = 0.30 if is_broken else 0.34
+				p["elbow_world"] = elbow_world
+				p["wrist_world"] = wp - wrist_axis * (Vector2(p["quad_size"]).y * base_sc * wrist_frac)
+			else:
+				if pvis.sprite_quad != null:
+					pvis.sprite_quad.scale = sc_vec
+				if pvis.shadow_proxy != null:
+					pvis.shadow_proxy.scale = sc_vec
 			if pvis.sprite_mat != null:
 				if is_broken:
 					pvis.sprite_mat.set_shader_parameter("tint", Color(0.56, 0.48, 0.58, 0.92))
@@ -2688,40 +2731,65 @@ func _update_single_spine_chain(c_idx: int, cam: Camera3D = null) -> void:
 	var p: Dictionary = parts[pid]
 	var broken: bool = bool(p["destroyed"])
 	var p0: Vector3 = Vector3(0.0, air_height, 0.0) + Vector3(ch["anchor"]).rotated(Vector3.UP, yaw)
-	var p2: Vector3 = Vector3(p["world_pos"]) - pos3
-	var sag_y: float = -1.35 if broken else sin(anim_time * 2.4 + float(c_idx) * 1.3) * 0.42
-	var p1: Vector3 = (p0 + p2) * 0.5 + Vector3(ch["arc"]).rotated(Vector3.UP, yaw) + Vector3(0.0, sag_y, 0.0)
+	var p_hand: Vector3 = Vector3(p["world_pos"]) - pos3
+	var p_elb: Vector3
+	if p.has("elbow_world"):
+		p_elb = Vector3(p["elbow_world"]) - pos3
+	else:
+		var sag_y: float = -1.35 if broken else sin(anim_time * 2.2 + float(c_idx) * 1.2) * 0.32
+		p_elb = (p0 + p_hand) * 0.5 + Vector3(ch["elbow_off"]).rotated(Vector3.UP, yaw) + Vector3(0.0, sag_y, 0.0)
+	var p2: Vector3 = (Vector3(p["wrist_world"]) - pos3) if p.has("wrist_world") else p_hand
+
+	var upper_vec: Vector3 = p_elb - p0
+	if upper_vec.length_squared() < 0.0001:
+		upper_vec = Vector3.UP
+	var fore_vec: Vector3 = p2 - p_elb
+	if fore_vec.length_squared() < 0.0001:
+		fore_vec = upper_vec
+	var elbow_bisect: Vector3 = upper_vec.normalized() + fore_vec.normalized()
+	if elbow_bisect.length_squared() < 0.0001:
+		elbow_bisect = fore_vec.normalized()
 
 	var segs: Array = ch["segs"]
 	var mats: Array = ch["mats"]
 	var cnt: int = segs.size()
 	var row_v: float = 1.0 if broken else 0.0
-	var emi_v: float = 0.55 if broken else 1.55
+	var emi_v: float = 0.55 if broken else 1.38
 	var tint_v: Color = Color(0.58, 0.50, 0.62, 0.92) if broken else Color.WHITE
 	for i in range(cnt):
 		var mi: MeshInstance3D = segs[i] as MeshInstance3D
 		if mi == null:
 			continue
-		var t: float = (float(i) + 0.5) / float(cnt)
-		var omt: float = 1.0 - t
-		var pt: Vector3 = (omt * omt) * p0 + (2.0 * omt * t) * p1 + (t * t) * p2
-		var tang: Vector3 = 2.0 * omt * (p1 - p0) + 2.0 * t * (p2 - p1)
-		if tang.length_squared() < 0.0001:
-			tang = (p2 - p0)
-		if tang.length_squared() < 0.0001:
-			tang = Vector3.UP
+		var pt: Vector3
+		var tang: Vector3
+		var col_v: float
+		if i == 0:
+			col_v = 0.0
+			pt = p0.lerp(p_elb, 0.06)
+			tang = upper_vec
+		elif i <= 3:
+			col_v = 1.0
+			pt = p0.lerp(p_elb, float(i) / 4.0)
+			tang = upper_vec
+		elif i == 4:
+			col_v = 2.0
+			pt = p_elb
+			tang = elbow_bisect
+		else:
+			col_v = 3.0
+			pt = p_elb.lerp(p2, float(i - 4) / 4.2)
+			tang = fore_vec
 
 		var px: float = tang.dot(cam_right)
 		var py: float = tang.dot(cam_up)
 		var roll_ang: float = atan2(-px, py) if (px * px + py * py) > 0.0001 else 0.0
-		mi.position = pt
+		mi.position = pt - cam_fwd * 0.06
 		mi.basis = Basis(cam_fwd, roll_ang) * cam_basis
-		var pulse: float = 0.80 if broken else (1.0 + 0.12 * sin(anim_time * 4.5 + float(i) * 0.8 + float(c_idx)))
+		var pulse: float = 0.84 if broken else (1.0 + 0.04 * sin(anim_time * 3.5 + float(i) * 0.6 + float(c_idx)))
 		mi.scale = Vector3(pulse, pulse, 1.0)
 
 		var smat: ShaderMaterial = mats[i] as ShaderMaterial
 		if smat != null:
-			var col_v: float = floor(fmod(anim_time * 5.0 + float(i), 4.0))
 			smat.set_shader_parameter("col_idx", col_v)
 			smat.set_shader_parameter("row_idx", row_v)
 			smat.set_shader_parameter("emissive_energy", emi_v)

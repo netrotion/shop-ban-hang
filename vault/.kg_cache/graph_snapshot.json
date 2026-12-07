@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-08 00:49:27",
+  "updated_at": "2026-12-08 01:35:09",
   "vault_path": "D:\\LEVIETHUNG\\SOURCE CODE\\terraria3d\\vault",
   "summary": {
-    "total_nodes": 326,
-    "total_edges": 3638,
+    "total_nodes": 330,
+    "total_edges": 3679,
     "counts_by_type": {
       "hub": 4,
-      "hero": 10,
-      "item": 117,
-      "recipe": 94,
+      "hero": 11,
+      "item": 119,
+      "recipe": 95,
       "resource_node": 8,
       "station": 4,
       "boss": 20,
@@ -140,6 +140,7 @@
         "hero_chiikawa",
         "hero_courage_eggplant",
         "hero_hachiware",
+        "hero_lollipop_kid",
         "hero_purin",
         "hero_tapi_potato",
         "hero_unicorn",
@@ -204,6 +205,7 @@
         "pickaxe_iron",
         "prop_player_gravestone",
         "recipe_sigil_nihilus",
+        "recipe_weapon_rainbow_lollipop",
         "scepter_nihilus_apocalypse",
         "scepter_omega_singularity",
         "scythe_crypt_warden",
@@ -212,6 +214,7 @@
         "skin_chiikawa",
         "skin_courage_eggplant",
         "skin_hachiware",
+        "skin_lollipop_kid",
         "skin_purin",
         "skin_tapi_potato",
         "skin_unicorn",
@@ -272,6 +275,7 @@
         "vfx_terraprisma_slash",
         "vfx_transform_burst",
         "vfx_void_orb",
+        "weapon_rainbow_lollipop",
         "whip_soul_vine"
       ],
       "in": [
@@ -373,6 +377,7 @@
         "hero_chiikawa",
         "hero_courage_eggplant",
         "hero_hachiware",
+        "hero_lollipop_kid",
         "hero_purin",
         "hero_tapi_potato",
         "hero_unicorn",
@@ -529,6 +534,7 @@
         "recipe_sword_rune",
         "recipe_sword_zenith_aetherfall",
         "recipe_tome_verdant_spore",
+        "recipe_weapon_rainbow_lollipop",
         "recipe_whip_soul_vine",
         "scepter_nihilus_apocalypse",
         "scepter_omega_singularity",
@@ -538,6 +544,7 @@
         "skin_chiikawa",
         "skin_courage_eggplant",
         "skin_hachiware",
+        "skin_lollipop_kid",
         "skin_purin",
         "skin_tapi_potato",
         "skin_unicorn",
@@ -598,6 +605,7 @@
         "vfx_terraprisma_slash",
         "vfx_transform_burst",
         "vfx_void_orb",
+        "weapon_rainbow_lollipop",
         "whip_soul_vine"
       ]
     },
@@ -774,6 +782,7 @@
         "hero_chiikawa",
         "hero_courage_eggplant",
         "hero_hachiware",
+        "hero_lollipop_kid",
         "hero_purin",
         "hero_tapi_potato",
         "hero_unicorn",
@@ -874,6 +883,39 @@
         "mode_1_begin_journey",
         "skin_hachiware",
         "sys_multiplayer_and_coop_raid"
+      ]
+    },
+    "hero_lollipop_kid": {
+      "id": "hero_lollipop_kid",
+      "name": "Bé Chong Chóng Kẹo Mút (8-Dir)",
+      "type": "hero",
+      "path": "01-Heroes/hero_lollipop_kid.md",
+      "tags": [
+        "hero"
+      ],
+      "desc": "",
+      "stats": {},
+      "code_refs": [
+        "scripts/entities/player_2d3d.gd",
+        "scripts/entities/held_item_2d3d.gd",
+        "scripts/combat/class_combat_system.gd",
+        "tools/bake_game_assets.py"
+      ],
+      "out": [
+        "00-MOC-Gameplay-Graph",
+        "companion_gemini",
+        "recipe_weapon_rainbow_lollipop",
+        "skill_dash",
+        "skin_lollipop_kid",
+        "sys_combat_and_physics",
+        "vfx_slash_arc",
+        "vfx_transform_burst",
+        "weapon_rainbow_lollipop"
+      ],
+      "in": [
+        "00-MOC-Gameplay-Graph",
+        "skin_lollipop_kid",
+        "weapon_rainbow_lollipop"
       ]
     },
     "hero_purin": {
@@ -3340,6 +3382,39 @@
         "vfx_transform_burst"
       ]
     },
+    "skin_lollipop_kid": {
+      "id": "skin_lollipop_kid",
+      "name": "Bùa Bé Chong Chóng Kẹo Mút (8-Dir)",
+      "type": "item",
+      "path": "02-Items/Armor-Skins/skin_lollipop_kid.md",
+      "tags": [
+        "item",
+        "item/skin"
+      ],
+      "desc": "Chuột phải để hóa thân Bé Chong Chóng Kẹo Mút (chong chóng tự quay khi di chuyển, cầm Kẹo Mút Xoáy Cầu Vồng siêu to đặc biệt)!",
+      "stats": {
+        "kind": "skin_lollipop_kid",
+        "tier": 0
+      },
+      "code_refs": [
+        "scripts/core/game_data.gd",
+        "scripts/entities/player_2d3d.gd",
+        "scripts/entities/held_item_2d3d.gd",
+        "scripts/main_game.gd"
+      ],
+      "out": [
+        "00-MOC-Gameplay-Graph",
+        "hero_lollipop_kid",
+        "sys_crafting_and_inventory",
+        "vfx_transform_burst",
+        "weapon_rainbow_lollipop"
+      ],
+      "in": [
+        "00-MOC-Gameplay-Graph",
+        "hero_lollipop_kid",
+        "weapon_rainbow_lollipop"
+      ]
+    },
     "skin_purin": {
       "id": "skin_purin",
       "name": "Mũ Beret Purin Pudding (8-Dir)",
@@ -4150,6 +4225,7 @@
         "recipe_staff_vespera_bee",
         "recipe_summon_terraprisma",
         "recipe_tome_verdant_spore",
+        "recipe_weapon_rainbow_lollipop",
         "sys_crafting_and_inventory"
       ],
       "in": [
@@ -4183,7 +4259,8 @@
         "recipe_staff_starlight",
         "recipe_staff_vespera_bee",
         "recipe_summon_terraprisma",
-        "recipe_tome_verdant_spore"
+        "recipe_tome_verdant_spore",
+        "recipe_weapon_rainbow_lollipop"
       ]
     },
     "item_essence_nature": {
@@ -4373,6 +4450,7 @@
         "recipe_item_torch",
         "recipe_sword_rune",
         "recipe_tome_verdant_spore",
+        "recipe_weapon_rainbow_lollipop",
         "sys_crafting_and_inventory"
       ],
       "in": [
@@ -4395,7 +4473,8 @@
         "recipe_item_potion_mana",
         "recipe_item_torch",
         "recipe_sword_rune",
-        "recipe_tome_verdant_spore"
+        "recipe_tome_verdant_spore",
+        "recipe_weapon_rainbow_lollipop"
       ]
     },
     "item_lens": {
@@ -4793,6 +4872,7 @@
         "recipe_item_workbench",
         "recipe_lute_sakura_chime",
         "recipe_pickaxe_iron",
+        "recipe_weapon_rainbow_lollipop",
         "sys_crafting_and_inventory"
       ],
       "in": [
@@ -4808,7 +4888,8 @@
         "recipe_item_torch",
         "recipe_item_workbench",
         "recipe_lute_sakura_chime",
-        "recipe_pickaxe_iron"
+        "recipe_pickaxe_iron",
+        "recipe_weapon_rainbow_lollipop"
       ]
     },
     "item_banner_frame": {
@@ -6229,6 +6310,52 @@
         "00-MOC-Gameplay-Graph",
         "recipe_tome_verdant_spore",
         "sys_classes_leveling_and_accessories"
+      ]
+    },
+    "weapon_rainbow_lollipop": {
+      "id": "weapon_rainbow_lollipop",
+      "name": "Kẹo Mút Xoáy Cầu Vồng",
+      "type": "item",
+      "path": "02-Items/Weapons/weapon_rainbow_lollipop.md",
+      "tags": [
+        "item",
+        "item/weapon",
+        "class/melee"
+      ],
+      "desc": "Kẹo mút xoáy 5 sắc màu! Đặc biệt khi Bé Chong Chóng Kẹo Mút cầm: hóa Kẹo Khổng Lồ x1.45 sát thương, quạt 5 lốc kẹo cầu vồng & hồi máu!",
+      "stats": {
+        "kind": "melee_zenith",
+        "weapon_class": "melee",
+        "tier": 2,
+        "damage": 88,
+        "range": 5.2,
+        "cooldown": 0.3,
+        "mana_cost": 0,
+        "proj_speed": 23.0,
+        "knockback": 6.4
+      },
+      "code_refs": [
+        "scripts/core/game_data.gd",
+        "scripts/entities/held_item_2d3d.gd",
+        "scripts/combat/class_combat_system.gd",
+        "scripts/entities/player_2d3d.gd",
+        "scripts/main_game.gd"
+      ],
+      "out": [
+        "00-MOC-Gameplay-Graph",
+        "hero_lollipop_kid",
+        "recipe_weapon_rainbow_lollipop",
+        "skin_lollipop_kid",
+        "sys_combat_and_physics",
+        "sys_crafting_and_inventory",
+        "vfx_slash_arc",
+        "vfx_sword_wave"
+      ],
+      "in": [
+        "00-MOC-Gameplay-Graph",
+        "hero_lollipop_kid",
+        "recipe_weapon_rainbow_lollipop",
+        "skin_lollipop_kid"
       ]
     },
     "whip_soul_vine": {
@@ -9892,6 +10019,47 @@
         "tome_verdant_spore"
       ]
     },
+    "recipe_weapon_rainbow_lollipop": {
+      "id": "recipe_weapon_rainbow_lollipop",
+      "name": "recipe_weapon_rainbow_lollipop",
+      "type": "recipe",
+      "path": "03-Recipes/recipe_weapon_rainbow_lollipop.md",
+      "tags": [
+        "recipe"
+      ],
+      "desc": "",
+      "stats": {
+        "station": "station_workbench",
+        "result": "weapon_rainbow_lollipop",
+        "count": 1,
+        "ing": {
+          "item_wood": 2,
+          "item_gel": 5,
+          "item_crystal_aether": 2
+        }
+      },
+      "code_refs": [
+        "scripts/core/game_data.gd",
+        "scripts/ui/game_hud.gd"
+      ],
+      "out": [
+        "00-MOC-Gameplay-Graph",
+        "item_crystal_aether",
+        "item_gel",
+        "item_wood",
+        "station_workbench",
+        "sys_crafting_and_inventory",
+        "weapon_rainbow_lollipop"
+      ],
+      "in": [
+        "00-MOC-Gameplay-Graph",
+        "hero_lollipop_kid",
+        "item_crystal_aether",
+        "item_gel",
+        "item_wood",
+        "weapon_rainbow_lollipop"
+      ]
+    },
     "recipe_whip_soul_vine": {
       "id": "recipe_whip_soul_vine",
       "name": "recipe_whip_soul_vine",
@@ -10392,6 +10560,7 @@
         "recipe_sword_rune",
         "recipe_sword_zenith_aetherfall",
         "recipe_tome_verdant_spore",
+        "recipe_weapon_rainbow_lollipop",
         "recipe_whip_soul_vine",
         "sys_crafting_and_inventory",
         "sys_mana_and_arcane_regen"
@@ -11637,6 +11806,7 @@
         "hero_chiikawa",
         "hero_courage_eggplant",
         "hero_hachiware",
+        "hero_lollipop_kid",
         "hero_purin",
         "hero_tapi_potato",
         "hero_unicorn",
@@ -12310,6 +12480,7 @@
         "hero_chiikawa",
         "hero_courage_eggplant",
         "hero_hachiware",
+        "hero_lollipop_kid",
         "hero_purin",
         "hero_tapi_potato",
         "hero_unicorn",
@@ -12327,6 +12498,7 @@
         "sword_rune",
         "sword_zenith_aetherfall",
         "sys_combat_and_physics",
+        "weapon_rainbow_lollipop",
         "whip_soul_vine"
       ]
     },
@@ -12397,7 +12569,8 @@
         "sword_bloodmoon",
         "sword_zenith_aetherfall",
         "sys_combat_and_physics",
-        "sys_mana_and_arcane_regen"
+        "sys_mana_and_arcane_regen",
+        "weapon_rainbow_lollipop"
       ]
     },
     "vfx_terraprisma_blade": {
@@ -12498,10 +12671,12 @@
         "00-MOC-Gameplay-Graph",
         "decisions-log",
         "hero_courage_eggplant",
+        "hero_lollipop_kid",
         "hero_tapi_potato",
         "skin_chiikawa",
         "skin_courage_eggplant",
         "skin_hachiware",
+        "skin_lollipop_kid",
         "skin_purin",
         "skin_tapi_potato",
         "skin_unicorn",
@@ -13073,6 +13248,7 @@
         "hero_chiikawa",
         "hero_courage_eggplant",
         "hero_hachiware",
+        "hero_lollipop_kid",
         "hero_purin",
         "hero_tapi_potato",
         "hero_unicorn",
@@ -13121,7 +13297,8 @@
         "vfx_terraprisma_blade",
         "vfx_terraprisma_slash",
         "vfx_transform_burst",
-        "vfx_void_orb"
+        "vfx_void_orb",
+        "weapon_rainbow_lollipop"
       ]
     },
     "sys_crafting_and_inventory": {
@@ -13344,6 +13521,7 @@
         "recipe_sword_rune",
         "recipe_sword_zenith_aetherfall",
         "recipe_tome_verdant_spore",
+        "recipe_weapon_rainbow_lollipop",
         "recipe_whip_soul_vine",
         "scepter_omega_singularity",
         "scythe_crypt_warden",
@@ -13351,6 +13529,7 @@
         "skin_chiikawa",
         "skin_courage_eggplant",
         "skin_hachiware",
+        "skin_lollipop_kid",
         "skin_purin",
         "skin_tapi_potato",
         "skin_unicorn",
@@ -13372,6 +13551,7 @@
         "sys_mana_and_arcane_regen",
         "sys_npc_town_and_quests",
         "tome_verdant_spore",
+        "weapon_rainbow_lollipop",
         "whip_soul_vine"
       ]
     },

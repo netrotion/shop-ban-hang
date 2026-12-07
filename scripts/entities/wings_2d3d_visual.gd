@@ -121,7 +121,7 @@ func update_wings(
 		"hero_unicorn":
 			root_y = 1.12
 			w_scale = 1.18
-		"hero_chiikawa", "hero_hachiware", "hero_usagi", "hero_purin", "hero_courage_eggplant", "hero_tapi_potato":
+		"hero_chiikawa", "hero_hachiware", "hero_usagi", "hero_purin", "hero_courage_eggplant", "hero_tapi_potato", "hero_lollipop_kid":
 			root_y = 0.54
 			w_scale = 0.90
 		_:

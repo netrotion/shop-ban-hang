@@ -1405,6 +1405,11 @@ func _handle_right_click() -> void:
 		audio.play_sfx("craft", 0.12, -5.0)
 		trigger_hero_transformation_vfx("hero_tapi_potato")
 		hud.show_toast("Đã đổi nhân vật -> " + player.get_hero_skin_label(), 2.2)
+	elif kind == "skin_lollipop_kid":
+		player.set_hero_skin("hero_lollipop_kid")
+		audio.play_sfx("craft", 0.12, -5.0)
+		trigger_hero_transformation_vfx("hero_lollipop_kid")
+		hud.show_toast("Đã đổi nhân vật -> " + player.get_hero_skin_label(), 2.2)
 	elif kind == "structure":
 		if Vector2(wp.x - player.pos3.x, wp.z - player.pos3.z).length() <= 6.0:
 			var st_id: String = String(info["struct_id"])
@@ -1799,7 +1804,7 @@ func _handle_left_click_hold() -> void:
 				audio.play_sfx("magic", 0.1, -5.0)
 	elif kind == "ranged":
 		_execute_class_weapon(id_s, info, aim_pack)
-	elif kind == "structure" or kind == "consumable" or kind == "summon_boss" or kind == "armor" or kind == "accessory" or kind == "skin_purin" or kind == "skin_unicorn" or kind == "skin_chiikawa" or kind == "skin_hachiware" or kind == "skin_usagi" or kind == "skin_courage_eggplant" or kind == "skin_tapi_potato":
+	elif kind == "structure" or kind == "consumable" or kind == "summon_boss" or kind == "armor" or kind == "accessory" or kind == "skin_purin" or kind == "skin_unicorn" or kind == "skin_chiikawa" or kind == "skin_hachiware" or kind == "skin_usagi" or kind == "skin_courage_eggplant" or kind == "skin_tapi_potato" or kind == "skin_lollipop_kid":
 		player.action_cd = 0.35
 		_handle_right_click()
 
@@ -2744,7 +2749,7 @@ func _process(delta: float) -> void:
 	var banner_bright: float = 0.68 if sky.time_preset == 2 else (0.78 if sky.time_preset == 0 else 0.84)
 	world_map.tick(delta, time_acc, main_cam, sun_dir, banner_bright)
 	live_bridge.tick_bridge(delta)
-	live_bridge.tick_companion(delta, time_acc, player.pos3, player.visual.facing_yaw, not turnaround_mode and cam_mode != CamMode.FIRST_PERSON, main_cam, sun_dir)
+	live_bridge.tick_companion(delta, time_acc, player.pos3, player.visual.facing_yaw, not turnaround_mode and cam_mode != CamMode.FIRST_PERSON and not (qa_mode and qa_step == 57), main_cam, sun_dir)
 
 	if turnaround_mode:
 		build_cursor.visible = false
@@ -5346,7 +5351,7 @@ func _tick_qa_capture() -> void:
 		add_child(nih56)
 		nih56.setup_nihilus(Vector3(0.0, 0.0, -5.6))
 		nih56.phase = 2
-		nih56.air_height = 0.6
+		nih56.air_height = 0.15
 		nih56.forced_action_col = 10
 		nih56.take_part_damage("claw_left_shackle", 950, nih56.get_part_world_pos("claw_left_shackle"), null, null)
 		nih56.hit_flash = 0.0
@@ -5373,7 +5378,7 @@ func _tick_qa_capture() -> void:
 		_spawn_projectile(Vector3(-4.8, 5.2, -0.6), Vector3(1.2, -0.3, 2.2), 28, false, Color("#ff2a68"), true, 1.75, 1, nih56.get_proj_sheet())
 		_spawn_projectile(Vector3(5.0, 5.4, -0.4), Vector3(-1.1, -0.2, 2.2), 28, false, Color("#b84dff"), true, 1.72, 1, nih56.get_proj_sheet())
 		cam_orbit_yaw = deg_to_rad(14.0)
-		cam_zoom_mult = 1.08
+		cam_zoom_mult = 1.44
 		set_camera_mode(CamMode.TPS_CENTER, false)
 		_cam_snap_next = true
 		hud.show_toast("FINAL BOSS [X0]: ĐẤNG HƯ VÔ NIHILUS (24 GÓC NHÌN · CÁNH THIÊN THẦN-ÁC QUỶ · ĐẦU TỬ THẦN · 4 TAY XƯƠNG & LÕI CHÍNH)!", 4.8)
@@ -5432,6 +5437,106 @@ func _tick_qa_capture() -> void:
 		player.clear_all_cc(false)
 		terraprisma_mgr.qa_pose_variant = 0
 		terraprisma_mgr.clear_blades()
+		clear_all_enemies(true)
+		for p58_rm in projectiles:
+			if is_instance_valid(p58_rm):
+				p58_rm.queue_free()
+		projectiles.clear()
+		vfx.clear_transient_vfx()
+		sky.clear_boss_atmosphere()
+		sky.apply_preset(0)
+		set_npcs_visible(false)
+		# QA 58: Bé Chong Chóng Kẹo Mút (hero_lollipop_kid, 24-View) + Spinning Propeller + Special Giant Lollipop vs Standard Lollipop!
+		player.visible = true
+		if player.visual != null:
+			player.visual.visible = true
+		for ak58 in player.get_unlocked_acc_slots():
+			if String(player.equipment.get(ak58, "")) == "acc_wings_architect":
+				player.equipment[ak58] = ""
+		player.recalculate_equipment_stats(false)
+		player.set_hero_skin("hero_lollipop_kid")
+		player.set_hotbar_slot(0, "weapon_rainbow_lollipop", 1)
+		player.set_hotbar_slot(1, "skin_lollipop_kid", 1)
+		player.select_slot(0)
+		player.pos3 = Vector3(0.0, 0.0, 1.85)
+		player.position = player.pos3
+		player.vel3 = Vector3.ZERO
+		player.anim_state = "walk"
+		player.qa_force_propeller_spin = true
+		player.visual.facing_yaw = deg_to_rad(10.0)
+		# Spawn 5-color rainbow swirl waves firing off from his giant lollipop!
+		var lolli_cols: Array[Color] = [Color("#ff3b4e"), Color("#ff9429"), Color("#ffe03d"), Color("#39d96c"), Color("#3bb8ff")]
+		for li58 in range(5):
+			var ang58: float = deg_to_rad(-24.0 + float(li58) * 12.0)
+			var d58 := Vector3(sin(ang58), 0.05, cos(ang58)).normalized()
+			_spawn_projectile(player.pos3 + Vector3(0.0, 0.85, 0.0) + d58 * 1.1, d58 * 6.5, 0, true, lolli_cols[li58], true, 1.25)
+		var prop_sh58: Shader = load("res://shaders/char_2d3d_pbr.gdshader") as Shader
+		var prop_alb58: Texture2D = AssetLoader.load_png("res://assets/characters/prop_hat_propeller_albedo.png")
+		var prop_nrm58: Texture2D = AssetLoader.load_png("res://assets/characters/prop_hat_propeller_normal.png")
+		var prop_emi58: Texture2D = AssetLoader.load_png("res://assets/characters/prop_hat_propeller_emissive.png")
+		var lolli_lineup: Array[Dictionary] = [
+			{"skin": "hero_lollipop_kid", "item": "weapon_rainbow_lollipop", "x": -3.2, "z": 0.4, "row": 0, "col_f": 0, "pcol": 0},
+			{"skin": "hero_lollipop_kid", "item": "weapon_rainbow_lollipop", "x": -1.8, "z": -0.2, "row": 1, "col_f": 5, "pcol": 3},
+			{"skin": "hero_lollipop_kid", "item": "skin_lollipop_kid", "x": -0.5, "z": -0.7, "row": 4, "col_f": 4, "pcol": 5},
+			{"skin": "hero_lollipop_kid", "item": "weapon_rainbow_lollipop", "x": 1.1, "z": -0.6, "row": 8, "col_f": 6, "pcol": 2},
+			{"skin": "hero_lollipop_kid", "item": "weapon_rainbow_lollipop", "x": 2.4, "z": -0.1, "row": 16, "col_f": 7, "pcol": 6},
+			{"skin": "hero_vanguard", "item": "weapon_rainbow_lollipop", "x": 3.8, "z": 0.5, "row": 0, "col_f": 0, "pcol": -1},
+		]
+		for cl58 in lolli_lineup:
+			var sk58: String = String(cl58["skin"])
+			var av58 := Actor2D3DVisual.new()
+			add_child(av58)
+			av58.setup("res://assets/characters/" + sk58, Vector2(2.0, 2.0), 0.71875, 16, 24, Vector2(0.92, 0.70), Color("#5ec8ff"), 0.55, 3.2)
+			av58.position = Vector3(float(cl58["x"]), 0.0, float(cl58["z"]))
+			av58.forced_row = int(cl58["row"])
+			av58.forced_col = int(cl58["col_f"])
+			if int(cl58["pcol"]) >= 0 and av58.sprite_quad != null:
+				var pqm58 := QuadMesh.new()
+				pqm58.size = Vector2(2.0, 2.0)
+				var pmat58 := ShaderMaterial.new()
+				pmat58.shader = prop_sh58
+				pmat58.set_shader_parameter("albedo_sheet", prop_alb58)
+				pmat58.set_shader_parameter("normal_sheet", prop_nrm58)
+				pmat58.set_shader_parameter("emissive_sheet", prop_emi58)
+				pmat58.set_shader_parameter("hframes", 8.0)
+				pmat58.set_shader_parameter("vframes", 3.0)
+				pmat58.set_shader_parameter("col_idx", float(int(cl58["pcol"])))
+				pmat58.set_shader_parameter("row_idx", float(clampi(int(cl58["row"]) / 8, 0, 2)))
+				pmat58.set_shader_parameter("normal_strength", 1.05)
+				pmat58.set_shader_parameter("emissive_energy", 1.5)
+				pmat58.set_shader_parameter("defeat_dissolve", 0.0)
+				var pmi58 := MeshInstance3D.new()
+				pmi58.mesh = pqm58
+				pmi58.layers = 2
+				pmi58.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				pmi58.material_override = pmat58
+				var bob58_m: float = Player2D3D.HAT_PROP_COL_BOB_PX[clampi(int(cl58["col_f"]), 0, 15)] / 32.0
+				pmi58.position = Vector3(0.0, bob58_m, 0.008)
+				av58.sprite_quad.add_child(pmi58)
+			qa_showcase_actors.append(av58)
+			var hr58 := HeldItem2D3D.new()
+			av58.add_child(hr58)
+			hr58.setup_third_person()
+			qa_showcase_held.append({"actor": av58, "rig": hr58, "item": String(cl58["item"]), "skin": sk58})
+		cam_orbit_yaw = deg_to_rad(8.0)
+		cam_zoom_mult = 0.86
+		set_camera_mode(CamMode.TPS_CENTER, false)
+		_cam_snap_next = true
+		hud.show_toast("NHÂN VẬT MỚI: BÉ CHONG CHÓNG KẸO MÚT (CHONG CHÓNG TỰ QUAY KHI ĐI · KẸO MÚT KHỔNG LỒ ĐẶC BIỆT vs THƯỜNG)!", 4.5)
+		qa_step = 57
+		qa_wait = 0
+	elif qa_step == 57 and qa_wait == 10:
+		_save_qa("qa_58_hero_lollipop_kid_propeller_and_giant_lollipop_showcase.png")
+		player.qa_force_propeller_spin = false
+		for old_a58 in qa_showcase_actors:
+			if is_instance_valid(old_a58):
+				old_a58.queue_free()
+		qa_showcase_actors.clear()
+		for old_h58 in qa_showcase_held:
+			var old_r58: HeldItem2D3D = old_h58["rig"] as HeldItem2D3D
+			if is_instance_valid(old_r58):
+				old_r58.queue_free()
+		qa_showcase_held.clear()
 		_local_respawn_timer = 0.0
 		freeze_enemies = false
 		hud.toggle_chat(0)
@@ -5443,7 +5548,7 @@ func _tick_qa_capture() -> void:
 		cam_zoom_mult = 1.0
 		Engine.time_scale = 1.0
 		get_viewport().debug_draw = Viewport.DEBUG_DRAW_DISABLED
-		print("[Terraria3D QA] All 57 Dev Sandbox + 10-Class Expansion, 3D Anti-Air Boss Overhaul, Chubby Tapi Potato Hero, Experimental Colossal Final Boss Nihilus & 117 Items QA shots captured successfully!")
+		print("[Terraria3D QA] All 58 Dev Sandbox + 10-Class Expansion, 3D Anti-Air Boss Overhaul, Lollipop Kid + Nihilus Refinements & 119 Items QA shots captured successfully!")
 		get_tree().quit()
 
 
@@ -5453,7 +5558,9 @@ func _save_qa(fname: String) -> void:
 	var img: Image = get_viewport().get_texture().get_image()
 	var full_p: String = out_dir.path_join(fname)
 	var err: Error = img.save_png(full_p)
-	if err != OK:
+	for _retry in range(4):
+		if err == OK:
+			break
 		OS.delay_msec(120)
 		err = img.save_png(full_p)
 	if err != OK:

@@ -223,6 +223,21 @@ var held_rig: HeldItem2D3D
 var slash_vfx: MeshInstance3D
 var slash_mat: ShaderMaterial
 
+# Movement-Driven Spinning Hat Propeller Rig for hero_lollipop_kid (8x3 of 64x64)
+const HAT_PROP_COL_BOB_PX: Array[float] = [
+	0.0, 0.45, 0.0, -0.45,
+	1.15, 0.50, -0.25, 1.15, 0.50, -0.25,
+	0.20, 0.70, 0.95, 0.55, 0.25, 0.0,
+]
+var _hat_prop_quad: MeshInstance3D = null
+var _hat_prop_shadow: MeshInstance3D = null
+var _hat_prop_mat: ShaderMaterial = null
+var _hat_prop_shadow_mat: ShaderMaterial = null
+var _hat_prop_phase: float = 0.0
+var _hat_prop_ang_vel: float = 0.0
+var _hat_prop_boost_timer: float = 0.0
+var qa_force_propeller_spin: bool = false
+
 
 func setup(spawn_p: Vector3) -> void:
 	pos3 = spawn_p
@@ -256,6 +271,9 @@ func setup(spawn_p: Vector3) -> void:
 
 	# Lightweight 3D Crowd-Control Shackle/Stasis Visual Rings
 	_init_cc_visual()
+
+	# Movement-Driven True 2D3D Spinning Hat Propeller Overlay (hero_lollipop_kid)
+	_init_hat_propeller_visual()
 
 	# Animated 6-Frame True 2D3D Pixel-PBR Crescent Slash Arc Sprite!
 	var slash_shader: Shader = load("res://shaders/vfx_2d3d_sprite.gdshader") as Shader
@@ -302,6 +320,8 @@ func _init_starter_inventory() -> void:
 	bag["skin_usagi"] = 1
 	bag["skin_courage_eggplant"] = 1
 	bag["skin_tapi_potato"] = 1
+	bag["skin_lollipop_kid"] = 1
+	bag["weapon_rainbow_lollipop"] = 1
 	bag["item_wood"] = 8
 	bag["item_potion_mana"] = 4
 	bag["item_sigil_nihilus"] = 1
@@ -331,6 +351,7 @@ func set_hero_skin(skin_id: String) -> void:
 		"hero_vanguard",
 		"hero_courage_eggplant",
 		"hero_tapi_potato",
+		"hero_lollipop_kid",
 	]
 	if not valid_skins.has(skin_id):
 		skin_id = "hero_unicorn"
@@ -346,6 +367,7 @@ func set_hero_skin(skin_id: String) -> void:
 				"skin_usagi": "hero_usagi",
 				"skin_courage_eggplant": "hero_courage_eggplant",
 				"skin_tapi_potato": "hero_tapi_potato",
+				"skin_lollipop_kid": "hero_lollipop_kid",
 			}
 			if String(van_to_skin.get(van_cur, "")) != skin_id:
 				equipment["vanity"] = ""
@@ -368,6 +390,7 @@ func cycle_hero_skin() -> String:
 		"hero_purin",
 		"hero_courage_eggplant",
 		"hero_tapi_potato",
+		"hero_lollipop_kid",
 		"hero_wanderer",
 		"hero_vanguard",
 	]
@@ -393,6 +416,8 @@ func get_hero_skin_label() -> String:
 			return "Chú Chó Nhút Nhát Courage (8-Dir)"
 		"hero_tapi_potato":
 			return "Bé Khoai Tây Tapi Potato (8-Dir)"
+		"hero_lollipop_kid":
+			return "Bé Chong Chóng Kẹo Mút (8-Dir)"
 		"hero_vanguard":
 			return "Hộ Vệ Long Huyết (8-Dir)"
 		_:
@@ -892,6 +917,7 @@ func recalculate_equipment_stats(heal_delta: bool = false) -> void:
 			"skin_usagi": "hero_usagi",
 			"skin_courage_eggplant": "hero_courage_eggplant",
 			"skin_tapi_potato": "hero_tapi_potato",
+			"skin_lollipop_kid": "hero_lollipop_kid",
 		}
 		if skin_map.has(van_id) and hero_skin != String(skin_map[van_id]):
 			_applying_vanity_skin = true
@@ -1071,6 +1097,9 @@ func trigger_dash(cam_yaw: float, audio: AudioManager, vfx: VfxManager) -> void:
 		"hero_tapi_potato":
 			d_col = Color("#ff78b6")
 			b_col = Color("#fff0aa")
+		"hero_lollipop_kid":
+			d_col = Color("#5ec8ff")
+			b_col = Color("#ffe470")
 	vfx.spawn_dash_ring(pos3 + Vector3(0.0, 0.72, 0.0), visual.facing_yaw, d_col)
 	vfx.spawn_burst(pos3 + Vector3(0.0, 0.35, 0.0), b_col, 7, 3.8, true)
 
@@ -1388,7 +1417,110 @@ func step_3d(
 			aim_pitch_deg
 		)
 	_update_wings_visual(cam, sun_dir, row, eff_flash, delta)
+	_update_hat_propeller_visual(delta, cam, sun_dir, col, eff_flash)
 	_update_cc_visual(delta, cam)
+
+
+func boost_hat_propeller(dur: float = 0.90) -> void:
+	_hat_prop_boost_timer = maxf(_hat_prop_boost_timer, dur)
+	_hat_prop_ang_vel = maxf(_hat_prop_ang_vel, 26.0)
+
+
+func _init_hat_propeller_visual() -> void:
+	var char_shader: Shader = load("res://shaders/char_2d3d_pbr.gdshader") as Shader
+	var qm := QuadMesh.new()
+	qm.size = Vector2(2.0, 2.0)
+
+	_hat_prop_mat = ShaderMaterial.new()
+	_hat_prop_mat.shader = char_shader
+	_hat_prop_shadow_mat = ShaderMaterial.new()
+	_hat_prop_shadow_mat.shader = char_shader
+
+	var p_alb: Texture2D = AssetLoader.load_png("res://assets/characters/prop_hat_propeller_albedo.png")
+	var p_nrm: Texture2D = AssetLoader.load_png("res://assets/characters/prop_hat_propeller_normal.png")
+	var p_emi: Texture2D = AssetLoader.load_png("res://assets/characters/prop_hat_propeller_emissive.png")
+	for mat in [_hat_prop_mat, _hat_prop_shadow_mat]:
+		mat.set_shader_parameter("albedo_sheet", p_alb)
+		mat.set_shader_parameter("normal_sheet", p_nrm)
+		mat.set_shader_parameter("emissive_sheet", p_emi)
+		mat.set_shader_parameter("hframes", 8.0)
+		mat.set_shader_parameter("vframes", 3.0)
+		mat.set_shader_parameter("col_idx", 0.0)
+		mat.set_shader_parameter("row_idx", 0.0)
+		mat.set_shader_parameter("normal_strength", 1.05)
+		mat.set_shader_parameter("emissive_energy", 1.6)
+		mat.set_shader_parameter("defeat_dissolve", 0.0)
+
+	_hat_prop_quad = MeshInstance3D.new()
+	_hat_prop_quad.name = "HatPropellerQuad"
+	_hat_prop_quad.layers = 2
+	_hat_prop_quad.mesh = qm
+	_hat_prop_quad.rotation_order = EULER_ORDER_YXZ
+	_hat_prop_quad.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_hat_prop_quad.material_override = _hat_prop_mat
+	_hat_prop_quad.visible = false
+	add_child(_hat_prop_quad)
+
+	_hat_prop_shadow = MeshInstance3D.new()
+	_hat_prop_shadow.name = "HatPropellerShadow"
+	_hat_prop_shadow.mesh = qm
+	_hat_prop_shadow.rotation_order = EULER_ORDER_YXZ
+	_hat_prop_shadow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	_hat_prop_shadow.material_override = _hat_prop_shadow_mat
+	_hat_prop_shadow.visible = false
+	add_child(_hat_prop_shadow)
+
+
+func _update_hat_propeller_visual(delta: float, cam: Camera3D, sun_dir: Vector3, anim_col: int, eff_flash: float) -> void:
+	if _hat_prop_quad == null or _hat_prop_mat == null:
+		return
+	var active: bool = (hero_skin == "hero_lollipop_kid") and visible and (visual != null and visual.visible)
+	_hat_prop_quad.visible = active
+	if _hat_prop_shadow != null:
+		_hat_prop_shadow.visible = active
+	if not active:
+		_hat_prop_ang_vel = 0.0
+		_hat_prop_boost_timer = 0.0
+		return
+
+	var dt: float = maxf(0.0, delta)
+	_hat_prop_boost_timer = maxf(0.0, _hat_prop_boost_timer - dt)
+	var move_spd_3d: float = Vector3(vel3.x, vel3.y * 0.65, vel3.z).length()
+	var is_moving_now: bool = (move_spd_3d > 0.20) or is_wing_flying or is_wing_gliding or (dash_timer > 0.0) or (_hat_prop_boost_timer > 0.0) or qa_force_propeller_spin
+	if is_moving_now:
+		var spd_ref: float = maxf(move_spd_3d, 6.8 if (qa_force_propeller_spin or _hat_prop_boost_timer > 0.0) else 0.0)
+		var target_spin: float = clampf(10.0 + spd_ref * 2.4, 11.0, 32.0)
+		_hat_prop_ang_vel = move_toward(_hat_prop_ang_vel, target_spin, 48.0 * dt)
+	else:
+		# Decelerate smoothly to complete standstill whenever the player stops moving!
+		_hat_prop_ang_vel = move_toward(_hat_prop_ang_vel, 0.0, 28.0 * dt)
+
+	_hat_prop_phase = fposmod(_hat_prop_phase + _hat_prop_ang_vel * dt, 8.0)
+
+	var bob_px: float = HAT_PROP_COL_BOB_PX[clampi(anim_col, 0, HAT_PROP_COL_BOB_PX.size() - 1)]
+	var bob_m: float = bob_px / 32.0
+	if visual != null and visual.sprite_quad != null:
+		var qb: Basis = visual.sprite_quad.global_basis.orthonormalized()
+		var sc_v: Vector3 = visual.sprite_quad.scale
+		_hat_prop_quad.global_position = visual.sprite_quad.global_position + qb.y * (bob_m * sc_v.y) + qb.z * 0.008
+		_hat_prop_quad.global_rotation = visual.sprite_quad.global_rotation
+		_hat_prop_quad.scale = sc_v
+	if _hat_prop_shadow != null and visual != null and visual.shadow_proxy != null:
+		_hat_prop_shadow.global_position = visual.shadow_proxy.global_position + Vector3(0.0, bob_m, 0.0)
+		_hat_prop_shadow.global_rotation = visual.shadow_proxy.global_rotation
+		_hat_prop_shadow.scale = visual.shadow_proxy.scale
+
+	var cam_yaw_now: float = visual.sprite_quad.global_rotation.y if (visual != null and visual.sprite_quad != null) else 0.0
+	var yaw_phase_off: float = (wrapf(visual.facing_yaw - cam_yaw_now, -PI, PI) / PI) * 8.0 if visual != null else 0.0
+	var prop_col: int = posmod(int(floor(_hat_prop_phase + yaw_phase_off)), 8)
+	var pitch_row: int = clampi(visual.last_pitch_band if visual != null else 0, 0, 2)
+
+	_hat_prop_mat.set_shader_parameter("col_idx", float(prop_col))
+	_hat_prop_mat.set_shader_parameter("row_idx", float(pitch_row))
+	_hat_prop_mat.set_shader_parameter("hit_flash", eff_flash)
+	if _hat_prop_shadow_mat != null:
+		_hat_prop_shadow_mat.set_shader_parameter("col_idx", float(prop_col))
+		_hat_prop_shadow_mat.set_shader_parameter("row_idx", 0.0)
 
 
 func export_state() -> Dictionary:

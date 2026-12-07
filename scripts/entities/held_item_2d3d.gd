@@ -17,10 +17,10 @@ const HELD_BASE_ROWS: int = 6
 const HELD_ATLAS_ROWS: int = 24       # 4 3D Angle Bands x 6 Base Item Rows (DroppedItem uses Band 0: rows 0..5!)
 const EXT_ATLAS_COLS: int = 12
 const EXT_BASE_ROWS: int = 6
-const EXT_ATLAS_ROWS: int = 24        # 4 3D Angle Bands x 6 Base Rows (72 slots, 0..68 used!)
+const EXT_ATLAS_ROWS: int = 24        # 4 3D Angle Bands x 6 Base Rows (72 slots, 0..71 used!)
 const HAND_ATLAS_COLS: int = 8        # 4 Hold Postures x 2 Depth Layers (Back, Front)
-const TP_HAND_ROWS: int = 135         # 9 skins x 3 pitch bands x 5 canonical yaw slots
-const FP_HAND_ROWS: int = 27          # 9 skins x 3 FP camera pitch bands (Level, Look Down, Look Up)
+const TP_HAND_ROWS: int = 150         # 10 skins x 3 pitch bands x 5 canonical yaw slots
+const FP_HAND_ROWS: int = 30          # 10 skins x 3 FP camera pitch bands (Level, Look Down, Look Up)
 
 const ITEM_MAP: Dictionary = {
 	# Row 0 (0..7): Shafted tools, weapons, staff & handheld torch (grip pivot px (24, 36))
@@ -155,6 +155,8 @@ const EXT_ITEM_MAP: Dictionary = {
 	"skin_tapi_potato": {"idx": 66, "style": "carry"},
 	"item_sigil_nihilus": {"idx": 67, "style": "carry"},
 	"scepter_nihilus_apocalypse": {"idx": 68, "style": "raised"},
+	"skin_lollipop_kid": {"idx": 69, "style": "carry"},
+	"weapon_rainbow_lollipop": {"idx": 70, "style": "tool"},
 }
 
 const SKIN_ROW_MAP: Dictionary = {
@@ -167,6 +169,7 @@ const SKIN_ROW_MAP: Dictionary = {
 	"hero_vanguard": 6,
 	"hero_courage_eggplant": 7,
 	"hero_tapi_potato": 8,
+	"hero_lollipop_kid": 9,
 }
 
 # Per-skin anatomical shoulder-socket anchors (exact 32 texels/m parity!) & carry kinematics
@@ -216,6 +219,11 @@ const SKIN_PROFILES: Dictionary = {
 		"hy_carry": 0.42, "hx_carry": 0.34,
 		"side_x_mult": 0.65, "fp_scale": 1.02, "carry_bob": 1.30,
 	},
+	"hero_lollipop_kid": {
+		"hy_tool": 0.28, "hx_tool": 0.28,
+		"hy_carry": 0.30, "hx_carry": 0.26,
+		"side_x_mult": 0.62, "fp_scale": 0.98, "carry_bob": 1.34,
+	},
 }
 
 # Exact 1:1 texel scale constants
@@ -248,6 +256,7 @@ var _cur_base_rows: int = HELD_BASE_ROWS
 var _cur_style: String = "tool"
 var _has_item: bool = false
 var _is_single_icon_fallback: bool = false
+var _is_lollipop_special_mode: bool = false
 
 
 static func _res_exists(res_path: String) -> bool:
@@ -473,8 +482,10 @@ func _spawn_layer_quad(qm: QuadMesh, mat: ShaderMaterial, pos: Vector3) -> MeshI
 
 
 func _apply_item_and_skin(item_id: String, hero_skin: String) -> void:
-	if item_id != _last_item_id:
+	var want_lolli_special: bool = (item_id == "weapon_rainbow_lollipop" and hero_skin == "hero_lollipop_kid")
+	if item_id != _last_item_id or want_lolli_special != _is_lollipop_special_mode:
 		_last_item_id = item_id
+		_is_lollipop_special_mode = want_lolli_special
 		var cell: Dictionary = get_item_cell(item_id)
 		_has_item = bool(cell["valid"])
 		if _has_item:
@@ -482,6 +493,12 @@ func _apply_item_and_skin(item_id: String, hero_skin: String) -> void:
 			_base_item_col = int(cell["col"])
 			_base_item_row = int(cell["row"])
 			_cur_style = String(cell["style"])
+			if want_lolli_special:
+				# Exclusive Giant Rainbow Swirl Lollipop held design (ext slot #71: col 11, row 5)!
+				atlas_kind = "ext"
+				_base_item_col = 71 % EXT_ATLAS_COLS
+				_base_item_row = 71 / EXT_ATLAS_COLS
+				_cur_style = "raised"
 			_is_single_icon_fallback = false
 			if atlas_kind == "ext":
 				if _ext_tool_mat == null and has_ext_atlas():
@@ -515,34 +532,48 @@ func _apply_item_and_skin(item_id: String, hero_skin: String) -> void:
 			if is_first_person:
 				tool_quad.visible = true
 				front_quad.visible = true
-				match _cur_style:
-					"tool":
-						tool_tilt_node.rotation_degrees = Vector3(0.0, 0.0, 15.0)
-						tool_quad.scale = Vector3.ONE
-						tool_quad.position = Vector3(0.0, 12.0 * FP_PX_SIZE, 0.0)
-					"raised":
-						tool_tilt_node.rotation_degrees = Vector3(0.0, 0.0, 5.0)
-						tool_quad.scale = Vector3.ONE
-						tool_quad.position = Vector3(0.8 * FP_PX_SIZE, 14.2 * FP_PX_SIZE, 0.0)
-					"heavy":
-						tool_tilt_node.rotation_degrees = Vector3(0.0, 0.0, -2.0)
-						tool_quad.scale = Vector3(1.04, 1.04, 1.04)
-						tool_quad.position = Vector3(0.0, 9.2 * FP_PX_SIZE, 0.0)
-					_:
-						tool_tilt_node.rotation_degrees = Vector3(0.0, 0.0, -6.0)
-						tool_quad.scale = Vector3(0.92, 0.92, 0.92)
-						tool_quad.position = Vector3(1.5 * FP_PX_SIZE, 8.6 * FP_PX_SIZE, 0.0)
+				if want_lolli_special:
+					tool_tilt_node.rotation_degrees = Vector3(0.0, 0.0, 12.0)
+					tool_quad.scale = Vector3(1.08, 1.08, 1.08)
+					tool_quad.position = Vector3(1.2 * FP_PX_SIZE, 14.8 * FP_PX_SIZE, 0.0)
+				else:
+					match _cur_style:
+						"tool":
+							tool_tilt_node.rotation_degrees = Vector3(0.0, 0.0, 15.0)
+							tool_quad.scale = Vector3.ONE
+							tool_quad.position = Vector3(0.0, 12.0 * FP_PX_SIZE, 0.0)
+						"raised":
+							tool_tilt_node.rotation_degrees = Vector3(0.0, 0.0, 5.0)
+							tool_quad.scale = Vector3.ONE
+							tool_quad.position = Vector3(0.8 * FP_PX_SIZE, 14.2 * FP_PX_SIZE, 0.0)
+						"heavy":
+							tool_tilt_node.rotation_degrees = Vector3(0.0, 0.0, -2.0)
+							tool_quad.scale = Vector3(1.04, 1.04, 1.04)
+							tool_quad.position = Vector3(0.0, 9.2 * FP_PX_SIZE, 0.0)
+						_:
+							tool_tilt_node.rotation_degrees = Vector3(0.0, 0.0, -6.0)
+							tool_quad.scale = Vector3(0.92, 0.92, 0.92)
+							tool_quad.position = Vector3(1.5 * FP_PX_SIZE, 8.6 * FP_PX_SIZE, 0.0)
 			else:
-				match _cur_style:
-					"tool", "raised":
-						tool_quad.scale = Vector3.ONE
-						tool_quad.position = Vector3(0.0, 0.375, 0.0)
-					"heavy":
-						tool_quad.scale = Vector3(0.74, 0.74, 0.74)
-						tool_quad.position = Vector3(0.0, 0.232, 0.0)
-					_:
-						tool_quad.scale = Vector3(0.66, 0.66, 0.66)
-						tool_quad.position = Vector3(0.012, 0.228, 0.0)
+				if want_lolli_special:
+					# Meme-faithful oversized Lollipop framing his chubby cheek & propeller hat cleanly without hiding his face!
+					tool_quad.scale = Vector3(0.84, 0.84, 0.84)
+					tool_quad.position = Vector3(0.05, 0.35, 0.0)
+				elif item_id == "weapon_rainbow_lollipop":
+					# Standard lollipop size on other heroes (contrasts sharply with Lollipop Kid's special 2x giant version!)
+					tool_quad.scale = Vector3(0.72, 0.72, 0.72)
+					tool_quad.position = Vector3(0.0, 0.30, 0.0)
+				else:
+					match _cur_style:
+						"tool", "raised":
+							tool_quad.scale = Vector3.ONE
+							tool_quad.position = Vector3(0.0, 0.375, 0.0)
+						"heavy":
+							tool_quad.scale = Vector3(0.74, 0.74, 0.74)
+							tool_quad.position = Vector3(0.0, 0.232, 0.0)
+						_:
+							tool_quad.scale = Vector3(0.66, 0.66, 0.66)
+							tool_quad.position = Vector3(0.012, 0.228, 0.0)
 		else:
 			if is_first_person:
 				tool_quad.visible = false
@@ -610,6 +641,10 @@ func update_third_person(
 	elif is_heavy:
 		hy_base += 0.032
 		hx_abs *= 0.82
+	if _is_lollipop_special_mode:
+		# Outward side grip so the giant rainbow swirl disc frames his smiling face & propeller hat clearly!
+		hy_base = 0.25
+		hx_abs = 0.42
 
 	# Per-pitch-band shoulder tracking so arm socket stays glued across Top-Tilt (+28°) & Low-Tilt (-16°)
 	if hero_skin == "hero_unicorn":
@@ -630,7 +665,9 @@ func update_third_person(
 	var hx_mult: float = 1.0
 	var hz_depth: float = 0.042
 	var ready_tilt_deg: float = 24.0
-	if is_raised:
+	if _is_lollipop_special_mode:
+		ready_tilt_deg = 24.0
+	elif is_raised:
 		ready_tilt_deg = 9.0
 	elif is_heavy:
 		ready_tilt_deg = 4.0

@@ -139,6 +139,10 @@ EXT_ITEM_IDS: list[str] = [
     # Final Boss Nihilus Relics (67..68)
     "item_sigil_nihilus",
     "scepter_nihilus_apocalypse",
+    # Lollipop Propeller Kid Charm, Standard Rainbow Lollipop & Special Giant Lollipop Held Variant (69..71)
+    "skin_lollipop_kid",
+    "weapon_rainbow_lollipop",
+    "weapon_rainbow_lollipop_special",
 ]
 
 CLASS_IDS: list[str] = [
@@ -302,6 +306,105 @@ class XformBuf:
             self._pt(p_base), self._pt(p_tip), self._r(half_w), self._r(half_t),
             mat_id, part_id, side_hint=self._dir(side_hint), mid_t=mid_t, flare_mid=flare_mid,
         )
+
+    def add_rainbow_swirl_disc(
+        self,
+        center: tuple[float, float, float],
+        radius: float,
+        half_thick: float,
+        mat_ids_5: tuple[int, int, int, int, int],
+        mat_groove: int,
+        part_id: int,
+        turns: float = 1.85,
+        local_rot: np.ndarray | None = None,
+    ) -> None:
+        """
+        Analytic 3D rounded candy disc with true 5-color Archimedes spiral coils (Red, Orange, Yellow,
+        Green, Sky-Blue) & crisp dark spiral crease grooves across Front, 3/4, Side edge, and Back!
+        """
+        c_w = self._pt(center)
+        rad = self._r(radius)
+        hz = self._r(half_thick)
+        R_loc = self._rot(local_rot)
+        R_use = np.eye(3, dtype=np.float32) if R_loc is None else R_loc
+        buf = self.buf
+        c_cam = buf.to_cam(c_w)
+        R_tot = buf.char_to_cam @ R_use
+        rmax = max(rad, hz) + 2.0
+        x0, x1, y0, y1 = buf._screen_bbox(
+            float(c_cam[0] - rmax), float(c_cam[0] + rmax),
+            float(c_cam[1] - rmax), float(c_cam[1] + rmax),
+        )
+        if x0 >= x1 or y0 >= y1:
+            return
+
+        dx = buf.gx[y0:y1, x0:x1] - c_cam[0]
+        dy = buf.gy[y0:y1, x0:x1] - c_cam[1]
+        u0x = R_tot[0, 0] * dx + R_tot[1, 0] * dy
+        u0y = R_tot[0, 1] * dx + R_tot[1, 1] * dy
+        u0z = R_tot[0, 2] * dx + R_tot[1, 2] * dy
+        dz_rx, dz_ry, dz_rz = float(R_tot[2, 0]), float(R_tot[2, 1]), float(R_tot[2, 2])
+        ir = 1.0 / max(1e-4, rad)
+        ihz = 1.0 / max(1e-4, hz)
+
+        # Solve frontmost hit on smooth superellipsoid disc: ((x^2 + y^2)/R^2)^2 + (z/hz)^2 <= 1 (or rounded oblate ellipsoid!)
+        ax, ay, az = dz_rx * ir, dz_ry * ir, dz_rz * ihz
+        bx, by, bz = u0x * ir, u0y * ir, u0z * ihz
+        A = ax * ax + ay * ay + az * az
+        B = 2.0 * (ax * bx + ay * by + az * bz)
+        C = bx * bx + by * by + bz * bz - 1.0
+        disc = B * B - 4.0 * A * C
+        hit = disc >= 0.0
+        if not np.any(hit):
+            return
+
+        sqrt_d = np.sqrt(np.maximum(0.0, disc[hit]))
+        t_front = (-B[hit] + sqrt_d) / (2.0 * A)
+        lx = u0x[hit] + dz_rx * t_front
+        ly = u0y[hit] + dz_ry * t_front
+        lz = u0z[hit] + dz_rz * t_front
+        z_world = c_cam[2] + t_front
+
+        nlx = lx * (ir * ir)
+        nly = ly * (ir * ir)
+        nlz = lz * (ihz * ihz)
+        nlen = np.maximum(1e-6, np.sqrt(nlx * nlx + nly * nly + nlz * nlz))
+        nlx /= nlen
+        nly /= nlen
+        nlz /= nlen
+        nx_c = R_tot[0, 0] * nlx + R_tot[0, 1] * nly + R_tot[0, 2] * nlz
+        ny_c = R_tot[1, 0] * nlx + R_tot[1, 1] * nly + R_tot[1, 2] * nlz
+        nz_c = R_tot[2, 0] * nlx + R_tot[2, 1] * nly + R_tot[2, 2] * nlz
+
+        # Crisp 5-color Archimedes rainbow swirl (Red -> Orange -> Yellow -> Green -> Sky-Blue)
+        r_norm = np.sqrt(lx * lx + ly * ly) * ir
+        ang = np.arctan2(ly, lx)
+        # Continuous spiral coordinate winding outward across `turns` full coils
+        spiral_u = r_norm * turns - (ang / math.tau)
+        coil_frac = spiral_u - np.floor(spiral_u)
+        # 5 vibrant color segments per loop, shifted smoothly along the spiral!
+        color_phase = (spiral_u * 2.5 + (ang / math.tau) * 5.0)
+        band_idx = np.floor(color_phase).astype(np.int32) % 5
+        m_lut = np.asarray(mat_ids_5, dtype=np.int32)
+        mat_arr = m_lut[band_idx]
+
+        # Crisp dark pixel spiral groove crease along the winding seam (exact meme lollipop spiral line!)
+        is_groove = (coil_frac < 0.13) & (r_norm > 0.10) & (r_norm < 0.94)
+        mat_arr = np.where(is_groove, mat_groove, mat_arr)
+
+        hy, hx = np.where(hit)
+        z_sub = buf.z[y0:y1, x0:x1]
+        win = z_world > z_sub[hy, hx]
+        if not np.any(win):
+            return
+        wy, wx = hy[win], hx[win]
+        z_sub[wy, wx] = z_world[win]
+        buf.mat[y0:y1, x0:x1][wy, wx] = mat_arr[win]
+        buf.part[y0:y1, x0:x1][wy, wx] = part_id
+        n_sub = buf.nrm[y0:y1, x0:x1]
+        n_sub[wy, wx, 0] = nx_c[win]
+        n_sub[wy, wx, 1] = ny_c[win]
+        n_sub[wy, wx, 2] = nz_c[win]
 
     def add_ellipsoid(
         self,
@@ -1486,7 +1589,88 @@ def build_item_registry(p: dict[str, list[tuple[int, int, int]]]) -> list[dict]:
         "spec": {1, 2, 3},
     })
 
-    assert len(items) == 69, f"Expected 69 items, got {len(items)}"
+    # Lollipop Propeller Kid & Rainbow Swirl Lollipop Palettes (69..71)
+    r_lk_white = make_6tone_ramp("#8d92b0", "#b2b8d4", "#d2d8ee", "#ebeefa", "#f8faff", "#ffffff")
+    r_lk_red = make_6tone_ramp("#6e101c", "#a31929", "#d92638", "#f54251", "#ff7582", "#ffb8bf")
+    r_lk_orange = make_6tone_ramp("#7d330a", "#b84f14", "#e6731e", "#ff9633", "#ffbd6b", "#ffe3b3")
+    r_lk_yellow = make_6tone_ramp("#7a4d0e", "#b37416", "#e09c22", "#f8c53a", "#ffe470", "#fff7bd")
+    r_lk_green = make_6tone_ramp("#124f22", "#1e7a35", "#2ea84b", "#4cd468", "#88f09c", "#d4ffdc")
+    r_lk_blue = make_6tone_ramp("#104b78", "#1a72ad", "#2c9cde", "#54c2fa", "#9ce0ff", "#dff5ff")
+    r_lk_blush = make_6tone_ramp("#9e425a", "#c95b76", "#eb7a95", "#fca2b7", "#ffc7d4", "#ffe6ec")
+    r_lk_ink = make_6tone_ramp("#101018", "#1b1a26", "#2a2838", "#3d3b50", "#54526b", "#706e8a")
+    r_lk_prop = make_6tone_ramp("#5288b5", "#76b0db", "#9dd0f5", "#c4e6ff", "#e5f5ff", "#ffffff")
+    r_lk_star = make_6tone_ramp("#ffe066", "#fff2a8", "#ffffff", "#ffffff", "#ffffff", "#ffffff")
+
+    # 69: skin_lollipop_kid — Cute Mini Propeller-Cap Lollipop Kid Figurine Charm!
+    def _l69_skin_lollipop_kid(b: XformBuf) -> None:
+        # Tiny marshmallow chibi body & stubby feet
+        b.add_ellipsoid((-2.2, 2.2, 0.4), (1.45, 1.8, 1.5), 1, 1)
+        b.add_ellipsoid((2.2, 2.2, 0.4), (1.45, 1.8, 1.5), 1, 1)
+        b.add_ellipsoid((0.0, 5.4, 0.0), (3.8, 3.0, 3.2), 1, 1)
+        b.add_ellipsoid((-5.0, 5.6, 0.6), (1.8, 1.2, 1.3), 1, 1)
+        b.add_ellipsoid((5.0, 5.6, 0.6), (1.8, 1.2, 1.3), 1, 1)
+        # Giant puffed-cheek goofy head
+        b.add_ellipsoid((0.0, 13.8, 0.0), (7.6, 6.4, 6.8), 1, 2)
+        b.add_ellipsoid((0.0, 10.6, 0.6), (9.5, 4.6, 7.2), 1, 2)
+        # Huge side-by-side bug eyes + dark pupils
+        for sx in (-1.0, 1.0):
+            b.add_ellipsoid((sx * 2.9, 14.0, 5.6), (2.7, 2.8, 1.8), 1, 3 + int(sx > 0))
+            b.add_ellipsoid((sx * 2.8, 13.9, 7.3), (1.25, 1.35, 0.9), 7, 5 + int(sx > 0))
+            # Rosy puffed cheeks
+            b.add_ellipsoid((sx * 6.8, 10.7, 5.2), (2.2, 2.0, 1.4), 6, 7 + int(sx > 0))
+        # Cute buck-teeth smile center
+        b.add_faceted_prism((-2.4, 9.6, 7.6), (2.4, 9.6, 7.6), 0.55, 0.55, 4, 7, 9)
+        b.add_obb((0.0, 8.6, 7.6), (1.6, 1.1, 0.7), 1, 10)
+        # Striped red-and-yellow beanie cap + vertical black stem + sky-blue 2-blade propeller!
+        b.add_ellipsoid((0.0, 19.6, -0.2), (5.0, 3.8, 5.0), 2, 11)
+        for sx in (-2.4, 2.4):
+            b.add_ellipsoid((sx, 19.8, 1.6), (1.6, 3.3, 3.4), 3, 12)
+        b.add_faceted_prism((0.0, 22.8, -0.2), (0.0, 25.4, -0.2), 0.65, 0.60, 6, 7, 13)
+        b.add_ellipsoid((-3.0, 25.4, -0.2), (2.9, 0.95, 1.4), 8, 14)
+        b.add_ellipsoid((3.0, 25.4, -0.2), (2.9, 0.95, 1.4), 8, 15)
+
+    items.append({
+        "id": "skin_lollipop_kid", "upright": False, "icon_diag": 0.0, "icon_scale": 0.80, "icon_cy": 13.0,
+        "yaw": -10.0, "pitch": 10.0, "fn": _l69_skin_lollipop_kid,
+        "ramps": {1: r_lk_white, 2: r_lk_red, 3: r_lk_yellow, 6: r_lk_blush, 7: r_lk_ink, 8: r_lk_prop},
+        "emi": {}, "spec": {8},
+    })
+
+    # 70: weapon_rainbow_lollipop — Standard Rainbow Swirl Lollipop Item (normal size for all heroes!)
+    def _l70_rainbow_lollipop(b: XformBuf) -> None:
+        # Clean glossy white lollipop stick
+        b.add_faceted_prism((0.0, 2.0, 0.0), (0.0, 21.5, 0.0), 1.45, 1.45, 8, 1, 1)
+        b.add_ellipsoid((0.0, 2.0, 0.0), (1.65, 1.35, 1.65), 1, 1)
+        # Vibrant 5-color Archimedes spiral candy disc (Red, Orange, Yellow, Green, Sky-Blue + dark coil grooves!)
+        b.add_rainbow_swirl_disc((0.0, 28.5, 0.0), radius=10.6, half_thick=3.2, mat_ids_5=(2, 3, 4, 5, 6), mat_groove=7, part_id=2, turns=1.75)
+
+    items.append({
+        "id": "weapon_rainbow_lollipop", "upright": True, "icon_diag": -34.0, "icon_scale": 0.72, "icon_cy": 21.5,
+        "yaw": -10.0, "pitch": 8.0, "fn": _l70_rainbow_lollipop,
+        "ramps": {1: r_lk_white, 2: r_lk_red, 3: r_lk_orange, 4: r_lk_yellow, 5: r_lk_green, 6: r_lk_blue, 7: r_lk_ink},
+        "emi": {}, "spec": {2, 3, 4, 5, 6},
+    })
+
+    # 71: weapon_rainbow_lollipop_special — BESPOKE GIANT MEME SWIRL LOLLIPOP held exclusively by hero_lollipop_kid!
+    def _l71_rainbow_lollipop_special(b: XformBuf) -> None:
+        # Sturdy slightly-canted white lollipop stick + cute grip collar
+        b.add_faceted_prism((0.0, 1.5, 0.0), (0.0, 16.0, 0.0), 1.85, 1.85, 8, 1, 1)
+        b.add_ellipsoid((0.0, 1.5, 0.0), (2.1, 1.6, 2.1), 1, 1)
+        # MASSIVE full-cell 5-color rainbow spiral lollipop disc (Red/Orange/Yellow/Green/Sky-Blue, 2.1 coils!)
+        b.add_rainbow_swirl_disc((0.0, 26.2, 0.0), radius=15.6, half_thick=4.2, mat_ids_5=(2, 3, 4, 5, 6), mat_groove=7, part_id=2, turns=2.05)
+        # Selective glossy sugar-star sparkles gleaming around the giant candy edge!
+        for sx, sy, sz in ((-11.2, 34.0, 3.6), (11.5, 32.5, 3.4), (0.0, 39.2, 2.8)):
+            b.add_faceted_icosphere((sx, sy, sz), (1.45, 1.45, 1.15), 8, 5, detail=0)
+
+    items.append({
+        "id": "weapon_rainbow_lollipop_special", "upright": True, "no_icon": True,
+        "icon_diag": -34.0, "icon_scale": 0.68, "icon_cy": 21.5,
+        "yaw": -8.0, "pitch": 7.0, "fn": _l71_rainbow_lollipop_special,
+        "ramps": {1: r_lk_white, 2: r_lk_red, 3: r_lk_orange, 4: r_lk_yellow, 5: r_lk_green, 6: r_lk_blue, 7: r_lk_ink, 8: r_lk_star},
+        "emi": {8: ((255, 250, 200), (255, 198, 120))}, "spec": {2, 3, 4, 5, 6},
+    })
+
+    assert len(items) == 72, f"Expected 72 items, got {len(items)}"
     assert [it["id"] for it in items] == EXT_ITEM_IDS, "Item ID list mismatch!"
     return items
 
@@ -1532,44 +1716,45 @@ def bake_66_items_and_held_atlas(p: dict[str, list[tuple[int, int, int]]]) -> tu
         spec_mats = spec["spec"]
         fn = spec["fn"]
 
-        # 1) 32x32 Crisp Pixel Icon
-        ic_foot = 16.0 if is_upright else 6.0
-        ic_buf = OrthoPixelBuffer(32, 32, pitch_deg=pitch_deg, foot_row_from_bottom=ic_foot)
-        ic_buf.set_camera_yaw(yaw_deg)
-        diag_deg = float(spec.get("icon_diag", 0.0))
-        ic_scale = float(spec.get("icon_scale", 0.74))
-        if is_upright:
-            cy = float(spec.get("icon_cy", 20.5))
-            ox = float(spec.get("icon_ox", 0.0))
-            xf_ic = XformBuf(
-                ic_buf,
-                scale=ic_scale,
-                rot_mat=rot_z(diag_deg) if abs(diag_deg) > 0.1 else None,
-                pivot=(0.0, cy, 0.0),
-                offset=(ox, -cy, 0.0),
-                min_r=0.45,
+        # 1) 32x32 Crisp Pixel Icon (skip writing file for internal character-exclusive held variants like slot 71)
+        if not bool(spec.get("no_icon", False)):
+            ic_foot = 16.0 if is_upright else 6.0
+            ic_buf = OrthoPixelBuffer(32, 32, pitch_deg=pitch_deg, foot_row_from_bottom=ic_foot)
+            ic_buf.set_camera_yaw(yaw_deg)
+            diag_deg = float(spec.get("icon_diag", 0.0))
+            ic_scale = float(spec.get("icon_scale", 0.74))
+            if is_upright:
+                cy = float(spec.get("icon_cy", 20.5))
+                ox = float(spec.get("icon_ox", 0.0))
+                xf_ic = XformBuf(
+                    ic_buf,
+                    scale=ic_scale,
+                    rot_mat=rot_z(diag_deg) if abs(diag_deg) > 0.1 else None,
+                    pivot=(0.0, cy, 0.0),
+                    offset=(ox, -cy, 0.0),
+                    min_r=0.45,
+                )
+            else:
+                cy_obj = float(spec.get("icon_cy", 12.0))
+                xf_ic = XformBuf(
+                    ic_buf,
+                    scale=ic_scale,
+                    pivot=(0.0, cy_obj, 0.0),
+                    offset=(0.0, -2.0 if cy_obj < 13.0 else -3.0, 0.0),
+                    min_r=0.42,
+                )
+            fn(xf_ic)
+            ic_a, _ic_n, _ic_e = shade_ortho_buffer(
+                ic_buf, ramps, emissive_mats=emi_mats, spec_mat_ids=spec_mats, outline_ink=(16, 13, 24),
             )
-        else:
-            cy_obj = float(spec.get("icon_cy", 12.0))
-            xf_ic = XformBuf(
-                ic_buf,
-                scale=ic_scale,
-                pivot=(0.0, cy_obj, 0.0),
-                offset=(0.0, -2.0 if cy_obj < 13.0 else -3.0, 0.0),
-                min_r=0.42,
-            )
-        fn(xf_ic)
-        ic_a, _ic_n, _ic_e = shade_ortho_buffer(
-            ic_buf, ramps, emissive_mats=emi_mats, spec_mat_ids=spec_mats, outline_ink=(16, 13, 24),
-        )
-        arr_ic = np.asarray(ic_a)
-        ys_ic, xs_ic = np.where(arr_ic[..., 3] > 0)
-        if len(xs_ic) < 25:
-            raise RuntimeError(f"Icon {item_id} too empty ({len(xs_ic)} px)!")
-        if xs_ic.min() <= 0 or xs_ic.max() >= 31 or ys_ic.min() <= 0 or ys_ic.max() >= 31:
-            clipped_warnings.append(f"icon:{item_id} bbox=({xs_ic.min()},{ys_ic.min()})..({xs_ic.max()},{ys_ic.max()})")
-        ic_a.save(items_dir / f"{item_id}.png")
-        icon_map[item_id] = ic_a
+            arr_ic = np.asarray(ic_a)
+            ys_ic, xs_ic = np.where(arr_ic[..., 3] > 0)
+            if len(xs_ic) < 25:
+                raise RuntimeError(f"Icon {item_id} too empty ({len(xs_ic)} px)!")
+            if xs_ic.min() <= 0 or xs_ic.max() >= 31 or ys_ic.min() <= 0 or ys_ic.max() >= 31:
+                clipped_warnings.append(f"icon:{item_id} bbox=({xs_ic.min()},{ys_ic.min()})..({xs_ic.max()},{ys_ic.max()})")
+            ic_a.save(items_dir / f"{item_id}.png")
+            icon_map[item_id] = ic_a
 
         # 2) 48x48 Held Items Extension Atlas (12 cols x 24 rows = 576x1152)
         col = idx % 12
@@ -2039,7 +2224,11 @@ def render_qa_showcase(
         x0 = 24 + c * cw_s1
         y0 = y_s1 + 24 + r * ch_s1
         dr.rectangle((x0, y0, x0 + 98, y0 + 98), fill=(42, 46, 66, 255), outline=(92, 102, 134, 255))
-        im_up = icon_map[item_id].resize((96, 96), Image.Resampling.NEAREST)
+        if item_id in icon_map:
+            im_up = icon_map[item_id].resize((96, 96), Image.Resampling.NEAREST)
+        else:
+            col_s, base_rs = idx % 12, idx // 12
+            im_up = ext_alb.crop((col_s * 48, base_rs * 48, (col_s + 1) * 48, (base_rs + 1) * 48)).resize((96, 96), Image.Resampling.NEAREST)
         board.alpha_composite(im_up, (x0 + 1, y0 + 1))
         short_lbl = f"{idx:02d}:{item_id[:15]}"
         dr.text((x0, y0 + 102), short_lbl, fill=(224, 232, 248, 255))
@@ -2131,8 +2320,8 @@ def main() -> None:
     ui_icons = bake_ui_icons(p)
     render_qa_showcase(icon_map, ext_alb, ext_nrm, ext_emi, wing_alb, wing_nrm, wing_emi, ui_icons)
 
-    # Strict Verification Checks
-    assert len(icon_map) == 69
+    # Strict Verification Checks (71 saved 32x32 icons + 1 internal character-exclusive held slot #71 = 72 ext cells)
+    assert len(icon_map) == 71, f"Expected 71 icons, got {len(icon_map)}"
     assert ext_alb.size == (576, 1152) and ext_nrm.size == (576, 1152) and ext_emi.size == (576, 1152)
     assert wing_alb.size == (512, 512) and wing_nrm.size == (512, 512) and wing_emi.size == (512, 512)
     assert len(ui_icons) == 12

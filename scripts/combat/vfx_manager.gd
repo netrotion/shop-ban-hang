@@ -1259,6 +1259,8 @@ static func _get_skin_gib_palette(skin_id: String) -> Array[Color]:
 			return [Color("#f5a6dc"), Color("#c994e8"), Color("#eb9ad8"), Color("#241c34")]
 		"hero_tapi_potato":
 			return [Color("#fff0b5"), Color("#ee6aa8"), Color("#f5df9b"), Color("#ffe272")]
+		"hero_lollipop_kid":
+			return [Color("#ffffff"), Color("#f54251"), Color("#ffe470"), Color("#9dd0f5")]
 		"hero_vanguard":
 			return [Color("#7c8cb4"), Color("#c82e46"), Color("#526082"), Color("#f8c852")]
 		_:

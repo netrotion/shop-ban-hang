@@ -168,6 +168,13 @@ const ITEMS: Dictionary = {
 		"icon": "res://assets/items/item_workbench.png",
 		"desc": "Chuột phải đặt xuống sân — Mở khóa chế Lò Nung, Vũ khí & Giáp",
 	},
+	"skin_lollipop_kid": {
+		"name": "Bùa Bé Chong Chóng Kẹo Mút (8-Dir)",
+		"kind": "skin_lollipop_kid",
+		"icon": "res://assets/items/skin_lollipop_kid.png",
+		"glow": Color(0.42, 0.84, 1.00),
+		"desc": "Chuột phải để hóa thân Bé Chong Chóng Kẹo Mút (chong chóng tự quay khi di chuyển, cầm Kẹo Mút Xoáy Cầu Vồng siêu to đặc biệt)!",
+	},
 	"item_furnace": {
 		"name": "Lò Nung Đá 3D",
 		"kind": "structure",
@@ -1286,6 +1293,20 @@ const ITEMS: Dictionary = {
 		"desc": "Chiến lợi phẩm Đấng Hư Vô Nihilus — Bắn tia Tử Quang 3D xuyên phá 22m kèm 3 Nhãn Cầu Kỳ Dị truy sát!",
 		"class_id": "mage",
 	},
+	"weapon_rainbow_lollipop": {
+		"name": "Kẹo Mút Xoáy Cầu Vồng",
+		"kind": "melee_zenith",
+		"weapon_class": "melee",
+		"damage": 88,
+		"range": 5.2,
+		"proj_speed": 23.0,
+		"knockback": 6.4,
+		"cooldown": 0.3,
+		"mana_cost": 0,
+		"icon": "res://assets/items/weapon_rainbow_lollipop.png",
+		"glow": Color(1.00, 0.56, 0.76),
+		"desc": "Kẹo mút xoáy 5 sắc màu! Đặc biệt khi Bé Chong Chóng Kẹo Mút cầm: hóa Kẹo Khổng Lồ x1.45 sát thương, quạt 5 lốc kẹo cầu vồng & hồi máu!",
+	},
 }
 
 const RECIPES: Array = [
@@ -1383,6 +1404,7 @@ const RECIPES: Array = [
 	{"result": "item_crystal_heart", "count": 1, "station": Station.WORKBENCH, "ing": {"item_crystal_aether": 4, "item_potion_heal": 3, "item_core_crimson": 1}},
 	{"result": "item_worldtree_fruit", "count": 1, "station": Station.WORKBENCH, "ing": {"item_essence_nature": 5, "item_shard_solar": 2, "item_crystal_aether": 4}},
 	{"result": "item_sigil_nihilus", "count": 1, "station": Station.ALTAR, "ing": {"item_core_crimson": 2, "item_bar_aether": 4, "item_soul_ectoplasm": 3}},
+	{"result": "weapon_rainbow_lollipop", "count": 1, "station": Station.WORKBENCH, "ing": {"item_wood": 2, "item_gel": 5, "item_crystal_aether": 2}},
 ]
 
 

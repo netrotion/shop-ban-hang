@@ -790,8 +790,8 @@ def _build_winged_body_scene(col: int) -> tuple[sc.SculptScene, dict]:
     R_body = rot_z(roll_z) @ rot_x(hunch_x)
 
     def tp(x: float, y: float, z: float) -> tuple[float, float, float]:
-        # Clean 0.92 uniform framing scale guarantees >= 8px transparent margin across all 24 views (incl. +28° Side!)
-        v = R_body @ np.array([x * 0.92, (y + body_y) * 0.92, z * 0.92], dtype=np.float32)
+        # Clean 0.90 uniform framing scale guarantees >= 5px transparent margin across all 24 views (incl. +28° Side!)
+        v = R_body @ np.array([x * 0.90, (y + body_y) * 0.90, z * 0.90], dtype=np.float32)
         return (float(v[0]), float(v[1]), float(v[2]))
 
     m_f_light = M_SERAPH_FEATHER
@@ -800,286 +800,324 @@ def _build_winged_body_scene(col: int) -> tuple[sc.SculptScene, dict]:
     m_tip_acc = M_EMI_CRIMSON if is_flare else (M_EMI_VIOLET if is_windup else m_f_light)
 
     # ------------------------------------------------------------------
-    # A. CENTRAL 3D THORACIC RIBCAGE, RECESSED COLLAR SOCKET & DORSAL SPINE!
-    #    (NO eye in head spot — recessed dark gothic collar arch seats Reaper Head!)
+    # A. RESTORED TOWERING GOTHIC OBSIDIAN-GOLD CATHEDRAL TORSO, RIBCAGE,
+    #    SPIKED SHOULDER PAULDRONS & TATTERED ABYSSAL CATHEDRAL ROBES!
+    #    Positioned boldly in FRONT-CENTER (z = -5..+14) while ALL 4 tiers of
+    #    the new Seraphim-Demon wings mount BEHIND & FLANKING (z <= -10)!
     # ------------------------------------------------------------------
-    cav_w = 18.5 - t3_tuck * 7.5 + (3.2 if is_flare else 0.0)
-    # Recessed dark obsidian thoracic cavity (visible front) & thick gothic core body
+    cav_w = 22.5 - t3_tuck * 5.0 + (3.2 if is_flare else 0.0)
+    rib_split = (5.2 if is_flare else (2.0 if is_windup else 0.0))
+
+    # A1. Fractured Golden-Obsidian Eclipse Crown Halo Arch behind neck/collar (z = -15.5)
+    halo_c = tp(0.0, 38.0, -15.5)
+    if is_flare:
+        for si in range(6):
+            a0 = si * math.tau / 6.0 + 0.14
+            hc_s = (halo_c[0] + math.cos(a0 + 0.4) * 3.8, halo_c[1] + math.sin(a0 + 0.4) * 3.8, halo_c[2])
+            _add_ring_tube(scene, hc_s, 33.5, 2.6, 1.9, M_GOLD if si % 2 == 0 else M_OBSIDIAN, 10 + si, rot_mat=R_body @ rot_z(si * 5.0), segs=9, arc_start=a0, arc_span=math.tau / 8.5)
+            sp0 = (hc_s[0] + math.cos(a0 + 0.4) * 34.0, hc_s[1] + math.sin(a0 + 0.4) * 34.0, hc_s[2])
+            sp1 = (hc_s[0] + math.cos(a0 + 0.4) * 42.0, hc_s[1] + math.sin(a0 + 0.4) * 42.0, hc_s[2] - 1.5)
+            scene.add_spline_tube([sp0, sp1], [2.1, 0.35], None, mat_id=M_EMI_CRIMSON, part_id=18, n_rings=5, n_sides=6)
+        _add_ring_tube(scene, halo_c, 28.0, 1.8, 1.3, M_EMI_CRIMSON, 19, rot_mat=R_body, segs=22)
+    else:
+        _add_ring_tube(scene, halo_c, 36.0, 2.6, 1.9, M_GOLD, 10, rot_mat=R_body, segs=24, arc_start=-0.28, arc_span=math.pi + 0.56)
+        _add_ring_tube(scene, halo_c, 30.5, 2.0, 1.5, M_OBSIDIAN, 11, rot_mat=R_body, segs=22, arc_start=-0.22, arc_span=math.pi + 0.44)
+        for si in range(9):
+            sa = -0.18 + (si / 8.0) * (math.pi + 0.36)
+            sp0 = (halo_c[0] + math.cos(sa) * 36.5, halo_c[1] + math.sin(sa) * 36.5, halo_c[2])
+            sp_l = 9.5 if si % 2 == 0 else 5.8
+            sp1 = (halo_c[0] + math.cos(sa) * (36.5 + sp_l), halo_c[1] + math.sin(sa) * (36.5 + sp_l), halo_c[2])
+            scene.add_spline_tube([sp0, sp1], [2.0, 0.35], None, mat_id=M_GOLD, part_id=12, n_rings=5, n_sides=6)
+
+    # A2. GRAND LAYERED ABYSSAL VESTMENTS & TATTERED CATHEDRAL ROBES (y = -11 down to y = -82!)
+    robe_sway = math.sin(t3_wave) * 3.0
+    robe_back_z = -12.0 if not is_blitz else -18.0
+    scene.add_billowing_cloth(
+        [tp(-24.0, -11.0, -3.5), tp(0.0, -9.5, -5.5), tp(24.0, -11.0, -3.5)],
+        [tp(-38.0 + robe_sway * 0.6, -78.0, robe_back_z), tp(robe_sway, -83.5, robe_back_z - 2.5), tp(38.0 + robe_sway * 0.6, -78.0, robe_back_z)],
+        M_VESTMENT, 13, relief=sc.RELIEF_BROCADE, belly=6.2, pleat_amp=2.8, pleat_freq=6,
+        tatter_amp=0.28, seed=41, n_u=12, n_v=9, trim_mat=M_GOLD,
+    )
+    # Central crimson-gold / dark-violet liturgical cathedral altar apron panel (+Z foreground!)
+    scene.add_billowing_cloth(
+        [tp(-12.5, -13.0, 4.2), tp(0.0, -11.5, 6.2), tp(12.5, -13.0, 4.2)],
+        [tp(-16.5 + robe_sway * 0.4, -77.5, 3.0 if not is_blitz else -4.0), tp(robe_sway * 0.5, -82.0, 4.5 if not is_blitz else -3.0), tp(16.5 + robe_sway * 0.4, -77.5, 3.0 if not is_blitz else -4.0)],
+        M_CRIMSON if is_flare else M_VESTMENT, 14, relief=sc.RELIEF_BROCADE, belly=3.4, belly_dir=(0.0, 0.0, 1.0),
+        pleat_amp=1.6, pleat_freq=4, tatter_amp=0.24, seed=13, n_u=9, n_v=8, trim_mat=M_GOLD,
+    )
+    # Twin front tattered obsidian cathedral stole ribbons framing armored pelvis!
+    for sx in (-1.0, 1.0):
+        scene.add_billowing_cloth(
+            [tp(sx * 8.0, -14.5, 8.8), tp(sx * 15.5, -15.5, 7.2), tp(sx * 22.0, -17.0, 4.5)],
+            [tp(sx * 11.5 + robe_sway * 0.3, -72.0, 6.2 if not is_blitz else -1.5), tp(sx * 21.0 + robe_sway * 0.4, -76.5, 3.0 if not is_blitz else -4.5), tp(sx * 29.0 + robe_sway * 0.5, -68.0, -1.5 if not is_blitz else -8.0)],
+            M_OBSIDIAN, 15 + int(sx > 0), relief=sc.RELIEF_BROCADE, belly=2.6, belly_dir=(0.0, 0.0, 1.0),
+            pleat_amp=1.5, pleat_freq=3, tatter_amp=0.26, seed=19 + int(sx > 0), n_u=7, n_v=7,
+            trim_mat=M_CRIMSON if is_flare else M_GOLD,
+        )
+
+    # A3. HEAVY ARMORED PELVIC SACRUM OBSIDIAN-GOLD PLATE & WAIST MEDALLION
+    scene.add_lofted_shell(
+        [tp(0.0, -30.0, 1.0), tp(0.0, -20.0, 2.5), tp(0.0, -11.0, 1.5)],
+        lambda vt, th: (13.0 + 7.6 * vt + 2.2 * math.cos(th * 4.0), 8.2 + 3.6 * vt),
+        M_OBSIDIAN, 17, relief=sc.RELIEF_FLUTED_ARMOR, n_rings=9, n_sides=18, rot_mat=R_body,
+    )
+    scene.sculpt_ellipsoid(tp(0.0, -18.5, 10.2), (6.4, 8.0, 4.0), M_GOLD, 18, local_rot=R_body, relief=sc.RELIEF_FLUTED_ARMOR)
+    scene.sculpt_ellipsoid(tp(0.0, -18.5, 13.0), (2.7, 3.9, 1.9), M_EMI_CRIMSON if is_flare else M_OBSIDIAN, 19, local_rot=R_body)
+
+    # A4. MONUMENTAL OBSIDIAN-AND-GOLD CATHEDRAL RIBCAGE & DORSAL THORACIC SPINE
     scene.sculpt_ellipsoid(
-        tp(0.0, -8.0, -2.5), (cav_w, 27.5, 9.5), M_OBSIDIAN, 10,
+        tp(0.0, 10.0, -3.5), (cav_w, 24.5, 9.5), M_OBSIDIAN, 20,
         local_rot=R_body, relief=sc.RELIEF_VORONOI_BASALT if is_flare else sc.RELIEF_FLUTED_ARMOR,
     )
     if is_flare or is_windup:
-        scene.sculpt_ellipsoid(tp(0.0, -8.5, 3.8), (cav_w * 0.56, 15.0, 4.0), M_EMI_CRIMSON if is_flare else M_CRIMSON, 11, local_rot=R_body)
+        scene.sculpt_ellipsoid(tp(0.0, 9.5, 2.8), (cav_w * 0.56, 14.0, 4.2), M_EMI_CRIMSON if is_flare else M_CRIMSON, 21, local_rot=R_body)
 
-    # Recessed Upper-Center Dark Gothic Collar / Spine Arch (head docking socket at y ~ +26..+36!)
-    scene.sculpt_ellipsoid(tp(0.0, 27.5, -2.5), (12.5, 11.5, 9.0), M_OBSIDIAN, 12, local_rot=R_body, relief=sc.RELIEF_FLUTED_ARMOR)
-    # High-collared curved obsidian-gold Gothic mantle arch hugging behind/around the neck socket
-    _add_ring_tube(scene, tp(0.0, 29.0, -3.0), 15.5, 2.6, 2.2, M_OBSIDIAN, 13, rot_mat=R_body @ rot_x(72.0), segs=18, arc_start=-0.3, arc_span=math.pi + 0.6)
-    _add_ring_tube(scene, tp(0.0, 31.5, -3.2), 16.5, 1.5, 1.3, M_GOLD, 14, rot_mat=R_body @ rot_x(72.0), segs=18, arc_start=-0.2, arc_span=math.pi + 0.4)
-    for sx in (-1.0, 1.0):
-        # Twin Gothic high-collar spires flanking neck socket (framing the Hooded Reaper Skull!)
-        scene.add_spline_tube(
-            [tp(sx * 12.0, 24.0, -4.0), tp(sx * 16.0, 34.0, -5.5), tp(sx * 12.5, 43.0, -4.5)],
-            [3.0, 2.1, 0.55], None, mat_id=M_OBSIDIAN, part_id=15 + int(sx > 0), relief=sc.RELIEF_FLUTED_ARMOR, n_rings=7, n_sides=7,
-        )
-        scene.add_spline_tube(
-            [tp(sx * 10.5, 24.5, 2.0), tp(sx * 14.0, 33.5, 1.5), tp(sx * 11.5, 40.5, 0.0)],
-            [1.6, 1.2, 0.35], None, mat_id=M_GOLD, part_id=17 + int(sx > 0), n_rings=6, n_sides=6,
-        )
-
-    # Full 3D Segmented Dorsal Vertebral Spine Column (visible from BACK 180° & BACK 3/4 ±135°!)
+    # Massive segmented dorsal vertebral spine column (visible on BACK 180° & BACK 3/4 ±135°!)
     scene.add_spline_tube(
-        [tp(0.0, -34.0, -10.0), tp(0.0, -10.0, -13.0), tp(0.0, 14.0, -13.5), tp(0.0, 34.0, -10.5)],
-        [4.2, 5.2, 5.0, 3.8], None, mat_id=M_OBSIDIAN, part_id=19, relief=sc.RELIEF_BONE_VEIN, n_rings=10, n_sides=8,
+        [tp(0.0, -30.0, -8.5), tp(0.0, -6.0, -11.5), tp(0.0, 16.0, -12.0), tp(0.0, 38.0, -8.5)],
+        [4.8, 6.2, 5.8, 4.6], None, mat_id=M_OBSIDIAN, part_id=22, relief=sc.RELIEF_BONE_VEIN, n_rings=10, n_sides=8,
     )
     for vi in range(5):
-        vy = -24.0 + vi * 12.5
+        vy = -20.0 + vi * 12.5
         scene.add_spline_tube(
-            [tp(0.0, vy, -12.0), tp(0.0, vy - 2.5, -18.5)],
-            [2.4, 0.45], None, mat_id=M_GOLD if vi % 2 == 0 else M_BONE, part_id=20 + vi, n_rings=5, n_sides=6,
+            [tp(0.0, vy, -11.0), tp(0.0, vy - 2.2, -17.5)],
+            [2.4, 0.45], None, mat_id=M_GOLD if vi % 2 == 0 else M_BONE, part_id=23 + vi, n_rings=5, n_sides=6,
         )
 
-    # 4 Pairs of Curved Gothic Ribs wrapping around chest cavity
-    for ri in range(4):
-        ry = -25.0 + ri * 10.5
+    # 6 Pairs of Thick Curved Bone-and-Gold Gothic Cathedral Ribs framing the central Core socket!
+    for ri in range(6):
+        u_r = ri / 5.0
+        ry = -8.5 + u_r * 38.0
+        r_span = (22.5 + 8.5 * math.sin(u_r * math.pi * 0.85)) + rib_split * 0.8
+        tip_gap = 9.0 + rib_split * 1.1 + (4.5 if ri in (1, 2, 3) else 0.0)
+        rib_mat = M_BONE if ri % 2 == 0 else M_OBSIDIAN
         for sx in (-1.0, 1.0):
+            p_spine = tp(sx * (5.2 + rib_split * 0.25), ry + 2.2, -7.5)
+            p_mid = tp(sx * r_span, ry - 0.5, 4.5)
+            p_tip = tp(sx * tip_gap, ry - 3.6, 13.2 + rib_split * 0.35)
             scene.add_spline_tube(
-                [tp(sx * 4.5, ry + 2.0, -9.5), tp(sx * (cav_w * 0.96), ry, 1.0), tp(sx * (9.5 - t3_tuck * 3.0), ry - 2.5, 7.5)],
-                [2.2, 1.9, 0.85], None, mat_id=M_GOLD if ri == 3 else M_OBSIDIAN,
-                part_id=26 + ri * 2 + int(sx > 0), relief=sc.RELIEF_FLUTED_ARMOR, n_rings=6, n_sides=6,
+                [p_spine, p_mid, p_tip],
+                [3.1, 2.6, 1.15], [2.5, 2.1, 0.90],
+                mat_id=rib_mat, part_id=28 + ri * 2 + int(sx > 0),
+                relief=sc.RELIEF_BONE_VEIN, n_rings=8, n_sides=8,
             )
-    if is_collapse:
-        scene.add_spline_tube([tp(-8.0, -12.0, 4.0), tp(-23.0, -16.0, 11.0)], [2.2, 0.4], None, mat_id=M_BONE, part_id=35, n_rings=5, n_sides=6)
-        scene.add_spline_tube([tp(7.0, -4.0, 4.0), tp(21.0, 0.0, 11.0)], [2.0, 0.4], None, mat_id=M_GOLD, part_id=36, n_rings=5, n_sides=6)
+            scene.sculpt_ellipsoid(p_tip, (1.6, 1.9, 1.6), M_GOLD, 39)
 
-    # Subtle Eclipse Arch Halo tucked behind upper collar (never covers head socket!)
-    _add_ring_tube(
-        scene, tp(0.0, 32.0, -15.5), 25.0, 1.9, 1.3,
-        M_EMI_CRIMSON if is_flare else M_GOLD, 38, rot_mat=R_body, segs=20,
-        arc_start=-0.1, arc_span=math.pi + 0.2,
-    )
+    # A5. BROAD ARMORED GOTHIC OBSIDIAN-GOLD SHOULDER PAULDRONS, CLAVICLES & HIGH-COLLAR SPIRES
+    for sx in (-1.0, 1.0):
+        # Ornate gilded clavicle arch bridging collar to shoulder pauldron
+        scene.add_spline_tube(
+            [tp(sx * 9.0, 31.5, 7.2), tp(sx * 19.5, 35.5, 6.0), tp(sx * 31.0, 32.5, 2.0)],
+            [3.6, 3.4, 4.0], None, mat_id=M_GOLD, part_id=34, relief=sc.RELIEF_FLUTED_ARMOR, n_rings=8, n_sides=8,
+        )
+        # Heavy multi-tiered Gothic fluted obsidian shoulder pauldron + secondary shield plate
+        scene.sculpt_ellipsoid(
+            tp(sx * 33.0, 31.0, 1.5), (13.2, 10.5, 11.2), M_OBSIDIAN, 35 if sx < 0 else 36,
+            local_rot=R_body @ rot_z(-sx * 22.0), relief=sc.RELIEF_FLUTED_ARMOR,
+        )
+        scene.sculpt_ellipsoid(
+            tp(sx * 39.0, 33.5, 3.2), (9.6, 7.6, 8.4), M_GOLD if is_flare else M_VESTMENT, 37 if sx < 0 else 38,
+            local_rot=R_body @ rot_z(-sx * 32.0), relief=sc.RELIEF_FLUTED_ARMOR,
+        )
+        # Twin spiked Gothic shoulder buttress horns (bone & gold!)
+        scene.add_spline_tube(
+            [tp(sx * 31.5, 36.0, 1.8), tp(sx * 41.5, 46.5, 0.5), tp(sx * 46.0, 59.0, -3.0)],
+            [3.6, 2.3, 0.50], None, mat_id=M_BONE, part_id=31 + int(sx > 0), relief=sc.RELIEF_BONE_VEIN, n_rings=7, n_sides=7,
+        )
+        scene.add_spline_tube(
+            [tp(sx * 38.0, 32.0, 2.5), tp(sx * 49.0, 39.0, 1.5), tp(sx * 55.5, 45.5, -1.5)],
+            [2.8, 1.8, 0.42], None, mat_id=M_GOLD, part_id=33, relief=sc.RELIEF_FLUTED_ARMOR, n_rings=7, n_sides=7,
+        )
+        # Glowing Gothic shoulder socket emblem where upper skeletal arms attach
+        scene.sculpt_ellipsoid(tp(sx * 31.0, 31.5, 9.8), (3.1, 3.9, 2.0), M_EMI_CRIMSON if is_flare else M_GOLD, 39)
+        # Flared Cathedral High-Collar Buttress Spires framing the Hooded Reaper Head neck socket!
+        scene.add_spline_tube(
+            [tp(sx * 11.5, 33.0, -3.5), tp(sx * 16.8, 45.5, -5.5), tp(sx * 11.8, 57.5, -4.0)],
+            [3.4, 2.4, 0.55], None, mat_id=M_BONE if not is_collapse else M_OBSIDIAN, part_id=35 + int(sx > 0),
+            relief=sc.RELIEF_FLUTED_ARMOR, n_rings=7, n_sides=7,
+        )
+    # Recessed dark Gothic neck/collar cradle directly behind & below Reaper Head!
+    scene.sculpt_ellipsoid(tp(0.0, 38.0, -3.0), (10.5, 7.2, 7.0), M_OBSIDIAN, 39, local_rot=R_body, relief=sc.RELIEF_FLUTED_ARMOR)
+    _add_ring_tube(scene, tp(0.0, 37.5, -2.5), 14.5, 2.0, 1.6, M_GOLD, 39, rot_mat=R_body @ rot_x(76.0), segs=18, arc_start=-0.25, arc_span=math.pi + 0.5)
 
     # ------------------------------------------------------------------
     # B. TIER 4 — 2 FLANKING LOWER-OUTER HOOKED DEMONIC BAT-MEMBRANE WINGS
+    #    Mounted BEHIND torso (z <= -11) flaring cleanly outside the cathedral robes!
     # ------------------------------------------------------------------
     for sw in (-1.0, 1.0):
         side_fl = t4_flap + (-13.0 if (is_collapse and sw < 0) else (7.0 if (is_collapse and sw > 0) else 0.0))
         side_sp = t4_spread * (0.84 if (is_collapse and sw < 0) else 1.0)
         side_dr = -8.0 if (is_collapse and sw < 0) else (-2.5 if is_collapse else 0.0)
+        def _tp_back(x: float, y: float, z: float, _sw=sw) -> tuple[float, float, float]:
+            return tp(x + _sw * 7.5, y - 2.0, z - 6.5)
         _add_nihilus_demon_bat_wing_24(
-            scene, tp, sw=sw, spread=side_sp, flap_deg=side_fl,
+            scene, _tp_back, sw=sw, spread=side_sp, flap_deg=side_fl,
             claw_cock=claw_cock, is_flare=is_flare, part_base=40 if sw < 0 else 54, droop_y=side_dr,
         )
 
     # ------------------------------------------------------------------
     # C. TIER 1 — 4 TOWERING ASCENDING DORSAL SERAPHIM CROWN PLUMES
-    #    (2 Inner Vertical +-11° + 2 Outer Diagonal +-38°, sweeping gracefully back in 3D Z!)
+    #    Mounted behind Eclipse Halo & Shoulder Pauldrons (z = -14..-22)!
     # ------------------------------------------------------------------
     for sw in (-1.0, 1.0):
         p_off = 0 if sw < 0 else 16
         asym_b = -12.0 if (is_collapse and sw < 0) else (5.5 if (is_collapse and sw > 0) else 0.0)
 
-        # C1. Inner Vertical Plume (safely inside y <= +74 so Top-Tilt +28° keeps >= 10px margin!)
         in_specs = [
-            (6.0, 35.0, 4.3, 6.8, 32.5, -8.5, m_f_dark),
-            (11.0, 41.5, 4.7, 8.2, 33.0, -10.0, m_f_light),
-            (15.5, 37.5, 4.4, 10.0, 32.0, -11.2, m_f_mid),
-            (20.0, 30.5, 4.0, 11.6, 31.0, -12.2, m_f_dark),
+            (7.5, 34.0, 4.3, 10.5, 37.5, -14.0, m_f_dark),
+            (12.5, 40.5, 4.7, 12.2, 38.0, -15.5, m_f_light),
+            (17.0, 36.5, 4.4, 14.0, 37.0, -16.8, m_f_mid),
+            (21.5, 29.5, 4.0, 15.8, 36.0, -17.8, m_f_dark),
         ]
         for fi, (adeg, flen, fw_f, rx, ry, z0, fmat) in enumerate(in_specs):
             ar = math.radians(adeg + t1_fan * 0.42 + asym_b * 0.45)
             dx_u, dy_u = sw * math.sin(ar), math.cos(ar)
             p0 = tp(sw * rx, ry, z0)
-            pm = tp(sw * rx + dx_u * flen * 0.54 + sw * 1.0, ry + dy_u * flen * 0.54, z0 - 4.0)
-            pt = tp(sw * rx + dx_u * flen, ry + dy_u * flen, z0 - 9.0)
+            pm = tp(sw * rx + dx_u * flen * 0.54 + sw * 1.0, ry + dy_u * flen * 0.54, z0 - 3.5)
+            pt = tp(sw * rx + dx_u * flen, ry + dy_u * flen, z0 - 7.5)
             _add_seraph_feather(scene, p0, pm, pt, fw_f, m_tip_acc if (is_flare and fi == 1) else fmat, 70 + p_off + fi, style="needle")
 
-        # C2. Outer Diagonal Plume (+-38°, sweeping up-out & back in 3D Z!)
         out_specs = [
-            (31.5, 35.5, 4.3, 12.0, 31.0, -7.5, m_f_dark),
-            (37.5, 46.0, 4.8, 13.5, 30.5, -8.8, m_f_light),
-            (43.5, 42.5, 4.6, 15.0, 29.5, -10.0, m_f_mid),
-            (49.5, 34.5, 4.2, 16.5, 28.5, -11.0, m_f_dark),
+            (32.5, 35.0, 4.3, 17.5, 35.5, -13.0, m_f_dark),
+            (38.5, 45.0, 4.8, 19.2, 35.0, -14.2, m_f_light),
+            (44.5, 41.5, 4.6, 21.0, 34.0, -15.4, m_f_mid),
+            (50.5, 33.5, 4.2, 22.8, 33.0, -16.4, m_f_dark),
         ]
         for fi, (adeg, flen, fw_f, rx, ry, z0, fmat) in enumerate(out_specs):
             ar = math.radians(adeg + t1_fan * 0.85 + asym_b)
             dx_u, dy_u = sw * math.sin(ar), math.cos(ar)
             p0 = tp(sw * rx, ry, z0)
-            pm = tp(sw * rx + dx_u * flen * 0.55 - sw * 1.1, ry + dy_u * flen * 0.55 + 0.9, z0 - 4.5)
-            pt = tp(sw * rx + dx_u * flen, ry + dy_u * flen, z0 - 10.0)
+            pm = tp(sw * rx + dx_u * flen * 0.55 - sw * 1.1, ry + dy_u * flen * 0.55 + 0.9, z0 - 4.0)
+            pt = tp(sw * rx + dx_u * flen, ry + dy_u * flen, z0 - 8.5)
             _add_seraph_feather(scene, p0, pm, pt, fw_f, m_tip_acc if (is_flare and fi == 1) else fmat, 76 + p_off + fi, style="needle")
-
-        # Scalloped covert root tuft on outer diagonal plume
-        for ci in range(3):
-            u = ci / 2.0
-            ac = math.radians(34.0 + u * 16.0 + t1_fan * 0.65 + asym_b * 0.5)
-            bx, by = sw * (11.5 + u * 10.5), 30.0 + u * 8.5
-            clen = 12.5 - u * 1.8
-            p0 = tp(bx, by, -5.2 - ci * 0.4)
-            pm = tp(bx + sw * math.sin(ac) * clen * 0.55, by + math.cos(ac) * clen * 0.55, -6.8 - ci * 0.4)
-            pt = tp(bx + sw * math.sin(ac) * clen, by + math.cos(ac) * clen, -8.6 - ci * 0.4)
-            _add_seraph_feather(scene, p0, pm, pt, 3.8, m_f_light if ci % 2 == 0 else m_f_dark, 81 + p_off + ci, style="covert")
 
     # ------------------------------------------------------------------
     # D. TIER 2 — 2 WIDE LUSH SWEEPING MID-LATERAL SERAPHIM PINIONS
-    #    Broader overlapping feather rows arching outward & sweeping UPWARD (Image 1!)
+    #    Mounted cleanly behind shoulder pauldrons (z = -12.5)!
     # ------------------------------------------------------------------
     for sw in (-1.0, 1.0):
         p_off = 0 if sw < 0 else 28
         asym_fl = -14.0 if (is_collapse and sw < 0) else (6.5 if (is_collapse and sw > 0) else 0.0)
         R_pin = rot_z(sw * (t2_flap + asym_fl))
-        piv2 = np.array([sw * 31.0, 12.5, -7.5], dtype=np.float32)
+        piv2 = np.array([sw * 34.5, 19.5, -12.5], dtype=np.float32)
 
         def p2(lx: float, ly: float, lz: float) -> tuple[float, float, float]:
             v = R_pin @ np.array([lx * t2_spread, ly, lz], dtype=np.float32) + piv2
             return tp(float(v[0]), float(v[1]), float(v[2]))
 
-        # Sculpted feathered leading wing spar curving gracefully back in 3D (-Z)
         scene.add_spline_tube(
-            [p2(0.0, 1.5, -1.0), p2(sw * 24.0, 5.5, -6.5), p2(sw * 44.0, 15.5, -13.0)],
+            [p2(0.0, 1.5, -1.0), p2(sw * 24.0, 5.5, -5.5), p2(sw * 43.0, 15.0, -11.0)],
             [3.5, 2.7, 1.0], None, mat_id=m_f_dark, part_id=104 + p_off,
             relief=sc.RELIEF_FEATHER_BARBS, n_rings=7, n_sides=7,
         )
 
-        # Row 1 (Outer/Back): 8 full sweeping primary flight feathers fanning wide & UPWARD!
         for fi in range(8):
             u = fi / 7.0
-            rx = sw * (9.0 + u * 36.5)
-            ry = -1.5 + (u ** 1.45) * 14.5
-            rz = -2.2 - u * 11.0
+            rx = sw * (8.5 + u * 35.0)
+            ry = -1.5 + (u ** 1.45) * 14.0
+            rz = -1.8 - u * 9.5
             ar = math.radians(102.0 - u * 64.0)
-            flen = 21.5 + u * 14.5 + (2.5 if fi in (5, 6) else 0.0)
+            flen = 21.0 + u * 14.0 + (2.4 if fi in (5, 6) else 0.0)
             dx_u, dy_u = sw * math.sin(ar), math.cos(ar)
             p_a = p2(rx, ry, rz)
-            p_m = p2(rx + dx_u * flen * 0.54, ry + dy_u * flen * 0.45 - 1.2 * (1.0 - u), rz - 2.6 + (fi % 2) * 0.7)
-            p_e = p2(rx + dx_u * flen, ry + dy_u * flen + 5.0 * u, rz - 6.8)
+            p_m = p2(rx + dx_u * flen * 0.54, ry + dy_u * flen * 0.45 - 1.2 * (1.0 - u), rz - 2.2 + (fi % 2) * 0.7)
+            p_e = p2(rx + dx_u * flen, ry + dy_u * flen + 4.8 * u, rz - 5.6)
             fm = m_tip_acc if ((is_flare or is_windup) and fi == 7) else (m_f_light if fi % 2 == 1 else m_f_mid)
-            _add_seraph_feather(scene, p_a, p_m, p_e, 5.2 - u * 0.8, fm, 106 + p_off + (fi % 4), style="needle")
+            _add_seraph_feather(scene, p_a, p_m, p_e, 5.1 - u * 0.8, fm, 106 + p_off + (fi % 4), style="needle")
 
-        # Row 2 (Mid): 6 lush broad secondary flight feathers filling the sweeping wing arch!
         for fi in range(6):
             u = fi / 5.0
-            rx = sw * (7.0 + u * 31.0)
-            ry = 0.5 + (u ** 1.3) * 11.0
-            rz = -0.2 - u * 8.5
+            rx = sw * (6.5 + u * 30.0)
+            ry = 0.5 + (u ** 1.3) * 10.5
+            rz = 0.0 - u * 7.2
             ar = math.radians(100.0 - u * 54.0)
-            flen = 17.5 + u * 8.5
+            flen = 17.0 + u * 8.0
             dx_u, dy_u = sw * math.sin(ar), math.cos(ar)
-            p_a = p2(rx, ry, rz + 1.0)
+            p_a = p2(rx, ry, rz + 0.8)
             p_m = p2(rx + dx_u * flen * 0.55, ry + dy_u * flen * 0.48, rz + 0.0)
-            p_e = p2(rx + dx_u * flen, ry + dy_u * flen + 3.0 * u, rz - 2.6)
-            _add_seraph_feather(scene, p_a, p_m, p_e, 5.0, m_f_dark if fi % 2 == 0 else m_f_light, 112 + p_off + (fi % 4), style="needle")
-
-        # Row 3 (Front Coverts): 5 plump scalloped covert feathers anchoring the shoulder-pinion root!
-        for fi in range(5):
-            u = fi / 4.0
-            rx = sw * (5.5 + u * 25.0)
-            ry = 2.5 + u * 8.0
-            rz = 1.6 - u * 5.8
-            ar = math.radians(96.0 - u * 44.0)
-            flen = 13.5 + u * 4.0
-            dx_u, dy_u = sw * math.sin(ar), math.cos(ar)
-            p_a = p2(rx, ry, rz + 1.4)
-            p_m = p2(rx + dx_u * flen * 0.55, ry + dy_u * flen * 0.52, rz + 0.8)
-            p_e = p2(rx + dx_u * flen, ry + dy_u * flen + 1.8 * u, rz - 1.0)
-            _add_seraph_feather(scene, p_a, p_m, p_e, 4.8, m_f_light if fi % 2 == 0 else m_f_dark, 118 + p_off + (fi % 4), style="covert")
+            p_e = p2(rx + dx_u * flen, ry + dy_u * flen + 2.8 * u, rz - 2.2)
+            _add_seraph_feather(scene, p_a, p_m, p_e, 4.9, m_f_dark if fi % 2 == 0 else m_f_light, 112 + p_off + (fi % 4), style="needle")
 
     # ------------------------------------------------------------------
-    # E. TIER 3 — 2 MASSIVE CASCADING DRAPED ANGEL-FEATHER MANTLE WINGS
-    #    Volumetric 3D shoulder arches (front + dorsal back coverts!) +
-    #    long vertical sword primaries ending in outward sickle tips & paired inner tails!
+    # E. TIER 3 — 2 CASCADING DRAPED ANGEL-FEATHER MANTLE WINGS
+    #    Positioned CLEANLY BEHIND & FLANKING OUTSIDE the Gothic Torso & Robes
+    #    (z <= -10.5, |x| >= 26) so the obsidian cathedral torso & robes shine front-center!
     # ------------------------------------------------------------------
     for sw in (-1.0, 1.0):
         p_off = 0 if sw < 0 else 44
-        tuck_x = 1.0 - t3_tuck
+        tuck_x = 1.0 - t3_tuck * 0.55
         sh_drop = -2.5 if (is_collapse and sw < 0) else 0.0
         sweep_y = -3.5 if is_blitz else 0.0
 
-        # Thick 3D sculpted arched shoulder mantle core (front-to-back volumetric wrap!)
+        # Arched dorsal wing root behind shoulder pauldrons (z = -11..-14)
         scene.add_spline_tube(
             [
-                tp(sw * (11.0 * tuck_x), 29.5 + sh_drop * 0.3, -1.0),
-                tp(sw * (27.5 * tuck_x), 32.0 + sh_drop * 0.5, -1.8),
-                tp(sw * (41.5 * tuck_x), 17.5 + sh_drop, -3.5),
-                tp(sw * (42.5 * tuck_x), -5.0 + sh_drop, -4.5),
+                tp(sw * (24.0 * tuck_x), 27.5 + sh_drop * 0.3, -11.5),
+                tp(sw * (39.5 * tuck_x), 29.0 + sh_drop * 0.5, -12.5),
+                tp(sw * (52.5 * tuck_x), 14.5 + sh_drop, -13.5),
+                tp(sw * (54.5 * tuck_x), -7.0 + sh_drop, -14.5),
             ],
-            [4.4, 6.0, 6.2, 4.4], [7.2, 9.2, 8.6, 6.0],
-            mat_id=m_f_dark, part_id=152 + p_off, relief=sc.RELIEF_FEATHER_BARBS, n_rings=9, n_sides=8,
+            [4.2, 5.4, 5.4, 4.0], [5.8, 7.2, 6.8, 5.0],
+            mat_id=m_f_dark, part_id=152 + p_off, relief=sc.RELIEF_FEATHER_BARBS, n_rings=8, n_sides=8,
         )
 
-        # E1. LOWER HALF — 5 Outer Cascading Sword-Like Primaries (bottom y ~ -74 sickle -> >= 12px margin!)
+        # E1. 5 Outer Cascading Sword-Like Primaries flanking outside the cathedral robes!
         outer_primaries = [
-            (41.5, 2.5, 49.0, -74.0, 5.6, -1.5, m_f_light),
-            (36.5, 1.0, 42.5, -67.0, 5.2, -0.5, m_f_mid),
-            (31.5, -0.5, 36.0, -58.5, 4.9, 0.5, m_f_light),
-            (26.5, -2.0, 29.5, -49.0, 4.6, 1.3, m_f_dark),
-            (22.0, -3.0, 23.5, -40.0, 4.3, 2.0, m_f_light),
+            (54.0, 2.5, 62.5, -75.0, 5.6, -12.5, m_f_light),
+            (48.5, 1.0, 55.0, -68.0, 5.2, -11.8, m_f_mid),
+            (43.0, -0.5, 48.0, -59.5, 4.9, -11.2, m_f_light),
+            (37.5, -2.0, 41.5, -50.5, 4.6, -10.8, m_f_dark),
+            (32.5, -3.0, 35.5, -42.0, 4.3, -10.5, m_f_light),
         ]
         for fi, (rx, ry, tx, ty, fw_p, zp, fmat) in enumerate(outer_primaries):
             w_rip = math.sin(t3_wave + fi * 0.55) * t3_amp * (1.0 - fi * 0.10)
             p_a = tp(sw * rx * tuck_x, ry + sh_drop, zp)
-            p_m = tp(sw * (rx * 0.45 + tx * 0.55) * tuck_x + sw * (w_rip * 0.42), (ry + ty) * 0.52 + sh_drop + sweep_y * 0.5, zp + 2.6)
+            p_m = tp(sw * (rx * 0.45 + tx * 0.55) * tuck_x + sw * (w_rip * 0.42), (ry + ty) * 0.52 + sh_drop + sweep_y * 0.5, zp + 1.8)
             sickle_x = sw * (tx * tuck_x + (3.4 if fi == 0 else (1.8 if fi == 1 else 0.4)) + w_rip)
-            p_e = tp(sickle_x, ty + sh_drop + sweep_y, zp - 3.6)
+            p_e = tp(sickle_x, ty + sh_drop + sweep_y, zp - 3.2)
             _add_seraph_feather(scene, p_a, p_m, p_e, fw_p, m_tip_acc if (is_flare and fi == 0) else fmat, 154 + p_off + fi, style="sickle")
 
-        # 4 Inner Paired Tail-Feathers flanking the central obsidian chest cavity (y ~ -62!)
-        inner_tails = [
-            (19.5, -9.0, 22.0, -62.0, 4.6, -2.6, m_f_dark),
-            (15.5, -10.5, 17.0, -55.5, 4.3, -1.9, m_f_light),
-            (12.0, -12.0, 12.2, -46.5, 4.0, -1.2, m_f_dark),
-            (8.8, -13.5, 7.6, -36.0, 3.6, -0.5, m_f_mid),
+        # E2. 3 Layered Scalloped Covert Rows on the FLANKING WING ARCH (x = 27..55, z = -10..-13 — NEVER over chest!)
+        flank_coverts = [
+            (2, 3.0, 21.0, 5.0, -10.2, 5, 29.0, 54.5, 5.5),
+            (1, 13.5, 18.5, 4.7, -10.6, 5, 27.5, 51.5, 6.2),
+            (0, 23.0, 15.5, 4.4, -11.0, 4, 26.0, 46.5, 5.2),
         ]
-        for fi, (rx, ry, tx, ty, fw_p, zp, fmat) in enumerate(inner_tails):
-            w_rip = math.sin(t3_wave + 1.4 + fi * 0.6) * (t3_amp * 0.65)
-            p_a = tp(sw * rx * tuck_x, ry + sh_drop * 0.5, zp)
-            p_m = tp(sw * (rx * 0.5 + tx * 0.5) * tuck_x + sw * (w_rip * 0.38), (ry + ty) * 0.52 + sh_drop * 0.5, zp + 1.6)
-            p_e = tp(sw * (tx * tuck_x + 1.6 + w_rip), ty + sh_drop * 0.55 + sweep_y * 0.5, zp - 3.0)
-            _add_seraph_feather(scene, p_a, p_m, p_e, fw_p, fmat, 160 + p_off + fi, style="sickle")
-
-        # E2. UPPER HALF — 4 Overlapping Scalloped Covert Rows on FRONT (+Z) + 2 Layered Dorsal Rows on BACK (-Z)!
-        front_coverts = [
-            (3, 2.5, 22.0, 5.0, 3.4, 6, 11.5, 42.5, 6.4),
-            (2, 12.5, 19.0, 4.8, 5.0, 6, 11.0, 40.0, 7.4),
-            (1, 21.5, 16.5, 4.5, 6.5, 5, 10.8, 35.5, 7.2),
-            (0, 29.0, 13.5, 4.2, 7.9, 4, 10.4, 30.0, 5.5),
-        ]
-        for r_idx, yb, clen, cw_f, zb, n_c, xmin, xmax, ay in front_coverts:
+        for r_idx, yb, clen, cw_f, zb, n_c, xmin, xmax, ay in flank_coverts:
             for ci in range(n_c):
                 u = ci / max(1, n_c - 1)
-                arch_off = math.sin(u * math.pi * 0.88) * ay - (u ** 2.2) * (9.5 - r_idx * 1.0)
+                arch_off = math.sin(u * math.pi * 0.88) * ay - (u ** 2.1) * (8.5 - r_idx * 1.0)
                 rx = (xmin + (xmax - xmin) * u) * tuck_x
                 ry = yb + arch_off + sh_drop * (0.3 + 0.7 * u)
-                splay_x = sw * (1.8 + u * 5.8 + math.sin(t3_wave + u * 2.0) * (t3_amp * 0.20))
-                zc = zb + (ci % 2) * 0.4 - u * 2.8
+                splay_x = sw * (2.0 + u * 5.4 + math.sin(t3_wave + u * 2.0) * (t3_amp * 0.20))
+                zc = zb + (ci % 2) * 0.35 - u * 2.0
                 p_a = tp(sw * rx, ry, zc)
-                p_m = tp(sw * rx + splay_x * 0.52, ry - clen * 0.50, zc + 1.4)
-                p_e = tp(sw * rx + splay_x, ry - clen, zc + 0.1)
+                p_m = tp(sw * rx + splay_x * 0.52, ry - clen * 0.50, zc + 1.2)
+                p_e = tp(sw * rx + splay_x, ry - clen, zc + 0.0)
                 fmat = m_f_dark if (r_idx == 0 and ci == 0) else (m_f_light if (ci + r_idx) % 2 == 0 else m_f_mid)
-                _add_seraph_feather(scene, p_a, p_m, p_e, cw_f, fmat, 166 + p_off + (r_idx * 4 + (ci % 4)), style="covert", camber=0.36)
+                _add_seraph_feather(scene, p_a, p_m, p_e, cw_f, fmat, 166 + p_off + (r_idx * 4 + (ci % 4)), style="covert", camber=0.34)
 
-        # Dorsal Back-Facing Shoulder Mantle Covert Rows (lush layered feather cloak on BACK & SIDE!)
+        # Dorsal back-facing wing covert cloak for rich BACK 180° & BACK 3/4 depth!
         back_coverts = [
-            (0, 25.0, 18.5, 5.2, -8.2, 5, 9.0, 37.5, 6.6),
-            (1, 10.5, 22.5, 5.4, -9.8, 5, 10.0, 41.0, 5.5),
+            (0, 23.0, 19.0, 5.2, -14.2, 5, 18.0, 49.0, 6.0),
+            (1, 9.0, 22.0, 5.4, -15.4, 5, 20.0, 52.0, 5.0),
         ]
         for r_idx, yb, clen, cw_f, zb, n_c, xmin, xmax, ay in back_coverts:
             for ci in range(n_c):
                 u = ci / max(1, n_c - 1)
-                arch_off = math.sin(u * math.pi * 0.88) * ay - (u ** 2.2) * 8.0
+                arch_off = math.sin(u * math.pi * 0.88) * ay - (u ** 2.2) * 7.5
                 rx = (xmin + (xmax - xmin) * u) * tuck_x
                 ry = yb + arch_off + sh_drop * (0.3 + 0.7 * u)
-                splay_x = sw * (1.8 + u * 5.4)
+                splay_x = sw * (1.8 + u * 5.2)
                 zc = zb - (ci % 2) * 0.45
                 p_a = tp(sw * rx, ry, zc)
-                p_m = tp(sw * rx + splay_x * 0.5, ry - clen * 0.50, zc - 1.6)
+                p_m = tp(sw * rx + splay_x * 0.5, ry - clen * 0.50, zc - 1.4)
                 p_e = tp(sw * rx + splay_x, ry - clen, zc - 0.5)
                 fmat = m_f_dark if (ci + r_idx) % 2 == 0 else m_f_light
                 _add_seraph_feather(
                     scene, p_a, p_m, p_e, cw_f, fmat,
                     182 + p_off + (r_idx * 4 + (ci % 4)), style="covert",
-                    normal_hint=(0.0, 0.08, -1.0), camber=0.35,
+                    normal_hint=(0.0, 0.08, -1.0), camber=0.34,
                 )
 
     meta = {
@@ -1953,8 +1991,8 @@ def _build_reaper_head_scene(col: int) -> tuple[sc.SculptScene, dict]:
         return (max(0.5, rx), max(0.5, rz))
 
     def _face_cutout(vt: float, th: float) -> bool:
-        # Wide-cheek pointed Gothic arch opening so Skull jaw & cheekbones jut visibly on SIDE & 3/4!
-        if vt < 0.14 or vt > 0.74:
+        # Wide-cheek pointed Gothic arch opening all the way to bottom hem so Skull jaw & neck tendons show cleanly!
+        if vt > 0.74:
             return False
         d_front = abs(math.atan2(math.sin(th - math.pi * 0.5), math.cos(th - math.pi * 0.5)))
         if vt < 0.44:
@@ -1999,16 +2037,16 @@ def _build_reaper_head_scene(col: int) -> tuple[sc.SculptScene, dict]:
     # ------------------------------------------------------------------
     # 2. ORNATE TARNISHED-GOLD V-BROW FILIGREE, COLLAR TRIM & DORSAL SEAM!
     # ------------------------------------------------------------------
-    # Signature V-shaped Gothic Gold Brow Filigree right at pointed hood peak (Image 3!)
+    # Signature V-shaped Gothic Gold Brow Filigree seated flush on pointed hood peak (Image 3!)
     for sx in (-1.0, 1.0):
         # Main ornate V-brow filigree sweeping from center brow apex up-outward
         scene.add_spline_tube(
-            [hp(0.0, 29.0, 27.5), hp(sx * 8.5, 36.5, 24.5), hp(sx * 16.5, 33.0, 21.0)],
+            [hp(0.0, 29.0, 24.2), hp(sx * 8.5, 36.5, 21.2), hp(sx * 16.5, 33.0, 18.0)],
             [2.1, 1.6, 0.55], None, mat_id=M_GOLD, part_id=20 + int(sx > 0), relief=sc.RELIEF_FLUTED_ARMOR, n_rings=8, n_sides=7,
         )
         # Delicate upper baroque filigree branch climbing toward hood crest
         scene.add_spline_tube(
-            [hp(sx * 3.5, 34.5, 26.2), hp(sx * 10.5, 42.5, 19.5), hp(sx * 5.0, 46.5, 12.0)],
+            [hp(sx * 3.5, 34.5, 22.8), hp(sx * 10.5, 42.5, 16.2), hp(sx * 5.0, 46.5, 10.0)],
             [1.35, 1.05, 0.40], None, mat_id=M_GOLD, part_id=22 + int(sx > 0), n_rings=7, n_sides=6,
         )
         # Golden filigree collar trim draping across front shoulder lapels
@@ -2017,73 +2055,117 @@ def _build_reaper_head_scene(col: int) -> tuple[sc.SculptScene, dict]:
             [1.65, 1.45, 0.85], None, mat_id=M_GOLD, part_id=24 + int(sx > 0), relief=sc.RELIEF_FLUTED_ARMOR, n_rings=8, n_sides=6,
         )
     # Central tarnished-gold V-apex diamond finial at forehead peak
-    scene.sculpt_ellipsoid(hp(0.0, 30.2, 28.2), (2.4, 3.6, 1.8), M_GOLD, 26, local_rot=R_hd)
+    scene.sculpt_ellipsoid(hp(0.0, 30.2, 24.8), (2.4, 3.6, 1.8), M_GOLD, 26, local_rot=R_hd)
     # Ornate golden vertical dorsal filigree seam along BACK of hood (visible on BACK & BACK 3/4!)
     scene.add_spline_tube(
         [hp(0.0, 48.0, -14.5 - cowl_billow * 0.7), hp(0.0, 26.0, -24.5), hp(0.0, -4.0, -26.5), hp(0.0, -42.0, -27.5)],
         [1.1, 1.8, 1.9, 1.5], None, mat_id=M_GOLD, part_id=27, relief=sc.RELIEF_FLUTED_ARMOR, n_rings=10, n_sides=7,
     )
-    # Rear golden collar trim arc
-    _add_ring_tube(scene, hp(0.0, -42.0, -2.0), 34.0, 1.45, 1.2, M_GOLD, 28, rot_mat=R_hd @ rot_x(84.0), segs=18, arc_start=math.pi + 0.3, arc_span=math.pi - 0.6)
+    # Rear golden collar trim arc (raised slightly so it never peeks below lapels during Roar!)
+    _add_ring_tube(scene, hp(0.0, -38.5, -2.0), 34.0, 1.45, 1.2, M_GOLD, 28, rot_mat=R_hd @ rot_x(84.0), segs=18, arc_start=math.pi + 0.3, arc_span=math.pi - 0.6)
 
     # ------------------------------------------------------------------
-    # 3. GAUNT PALE-IVORY DEATH SKULL & SINEWY SKELETAL NECK TENDONS!
+    # 3. TRUE ANATOMICAL HUMAN DEATH SKULL & SINEWY NECK TENDONS!
+    #    Faithful to anatomical human skull reference (media_1796666623003_987281cb.jpg)
+    #    inside the gold-filigree dark Reaper hood (media_1796664593319_e75e3bc5.png):
+    #      - Broad smooth vaulted frontal/parietal cranium + subtle temporal hollows
+    #      - Continuous arched supraorbital brow ridge & glabella furrow
+    #      - Large angular-oval deep black orbital sockets framed by bone rims
+    #      - Narrow nasal bridge + tall inverted-pear piriform nasal cavity
+    #      - Chiseled slender angular zygomatic arches + sunken sub-zygomatic cheek hollows
+    #        (ZERO round chipmunk/bubble cheek spheres!)
+    #      - Flat vertical alveolar maxilla + two crisp horizontal human teeth rows + tapered chin!
     # ------------------------------------------------------------------
-    # Elongated gaunt pale-ivory cranium dome inside shadowed hood
-    scene.sculpt_ellipsoid(hp(0.0, 13.5, 7.5), (15.2, 18.2, 16.8), M_DEATH_SKULL, 30, local_rot=R_hd, relief=sc.RELIEF_BONE_VEIN)
-    # Sculpted menacing angular supraorbital brow ridges & sharp high zygomatic cheekbones!
+    # 3A. Broad smooth vaulted human cranium dome (tucked cleanly under overhanging hood brow in Side view!)
+    scene.sculpt_ellipsoid(hp(0.0, 15.8, 8.2), (16.8, 15.6, 17.0), M_DEATH_SKULL, 30, local_rot=R_hd, relief=sc.RELIEF_BONE_VEIN)
+    scene.sculpt_ellipsoid(hp(0.0, 16.2, 10.6), (14.0, 11.2, 11.0), M_DEATH_SKULL, 30, local_rot=R_hd, relief=sc.RELIEF_BONE_VEIN)
+
+    # 3B. Arched Supraorbital Brow Ridge, Lateral Orbital Rims & Slender Angular Zygomatic Arches
     for sx in (-1.0, 1.0):
+        # Temporal fossa dark shadow indentation at side temples behind outer brow!
+        scene.sculpt_ellipsoid(hp(sx * 14.6, 11.6, 11.2), (2.4, 5.2, 4.2), M_HOLLOW_VOID, 29, local_rot=R_hd)
+        # Continuous sculpted superciliary brow arch dipping at glabella
         scene.add_spline_tube(
-            [hp(0.0, 11.2, 21.8), hp(sx * 7.8, 15.2, 21.2), hp(sx * 14.5, 11.0, 16.5)],
-            [2.4, 3.1, 2.2], None, mat_id=M_DEATH_SKULL, part_id=31 + int(sx > 0), n_rings=7, n_sides=7,
+            [hp(0.0, 10.6, 21.8), hp(sx * 6.8, 12.2, 21.4), hp(sx * 12.4, 9.2, 18.2)],
+            [1.9, 2.2, 1.65], None, mat_id=M_DEATH_SKULL, part_id=30, n_rings=7, n_sides=7,
         )
-        # Sharp high gaunt cheekbone catching light + hollow temple depression behind it!
-        scene.sculpt_ellipsoid(hp(sx * 12.2, 1.8, 18.2), (5.5, 4.9, 5.8), M_DEATH_SKULL, 33 + int(sx > 0), local_rot=R_hd @ rot_z(sx * -18.0))
+        # Slender angular zygomatic / malar cheekbone crest (chiseled arch — NOT round puffball spheres!)
         scene.add_spline_tube(
-            [hp(sx * 14.0, 1.5, 17.5), hp(sx * 12.5, -5.5, 15.5), hp(sx * 9.5, -13.5, 14.0)],
-            [3.2, 2.2, 2.0], None, mat_id=M_DEATH_SKULL, part_id=35 + int(sx > 0), n_rings=6, n_sides=7,
+            [hp(sx * 5.2, 2.2, 20.8), hp(sx * 11.8, 2.6, 18.0), hp(sx * 13.6, 4.0, 11.0)],
+            [1.55, 2.05, 1.25], None, mat_id=M_DEATH_SKULL, part_id=31 + int(sx > 0), n_rings=7, n_sides=7,
         )
+        # Outer orbital bone rim linking brow corner down to sharp malar cheekbone edge
+        scene.add_spline_tube(
+            [hp(sx * 12.2, 9.0, 18.0), hp(sx * 12.5, 5.6, 18.2), hp(sx * 11.8, 2.6, 18.0)],
+            [1.45, 1.55, 1.75], None, mat_id=M_DEATH_SKULL, part_id=31 + int(sx > 0), n_rings=6, n_sides=7,
+        )
+        # Sculpted maxillary cheek bone wall framing gaunt sub-zygomatic buccal recess behind outer jaw ramus!
+        scene.sculpt_ellipsoid(hp(sx * 7.0, -3.2, 17.8), (2.2, 3.2, 2.0), M_DEATH_SKULL, 38, local_rot=R_hd)
+        scene.sculpt_ellipsoid(hp(sx * 8.4, -4.0, 15.0), (2.3, 3.8, 2.4), M_HOLLOW_VOID, 35 + int(sx > 0), local_rot=R_hd)
 
-    # Upper Maxilla Nasal Bridge & Sinister Wide Upturned Dental Arch
-    scene.sculpt_ellipsoid(hp(0.0, 6.2, 21.5), (3.4, 6.2, 3.8), M_DEATH_SKULL, 37, local_rot=R_hd)
-    scene.sculpt_ellipsoid(hp(0.0, -6.2, 19.6), (11.2, 5.2, 7.8), M_DEATH_SKULL, 38, local_rot=R_hd)
+    # 3C. Sharp Nasal Bridge + Narrower Vertical Alveolar Maxilla (sits cleanly inside hollow cheeks!)
+    scene.add_spline_tube(
+        [hp(0.0, 10.8, 21.8), hp(0.0, 7.6, 22.8), hp(0.0, 4.6, 23.2)],
+        [2.0, 1.6, 1.45], None, mat_id=M_DEATH_SKULL, part_id=37, n_rings=6, n_sides=7,
+    )
+    scene.sculpt_ellipsoid(hp(0.0, -4.4, 19.0), (7.6, 3.6, 5.8), M_DEATH_SKULL, 38, local_rot=R_hd)
+    # Sculpted upper anatomical alveolar teeth arch (horizontal arch x in [-6.0..+6.0], y ~ -6.8!)
+    scene.add_spline_tube(
+        [hp(-6.2, -6.5, 17.6), hp(-3.6, -7.2, 21.2), hp(0.0, -7.4, 22.4), hp(3.6, -7.2, 21.2), hp(6.2, -6.5, 17.6)],
+        [1.55, 1.95, 2.10, 1.95, 1.55], None, mat_id=M_DEATH_SKULL, part_id=39, n_rings=10, n_sides=7,
+    )
 
-    # Deep Pitch-Black Hollow Eye Sockets (tilted menacingly inward like Image 3!)
+    # 3D. Large Deep Angular-Oval Orbital Eye Sockets (wider horizontally than tall, human proportions!)
     for sx in (-1.0, 1.0):
         scene.sculpt_ellipsoid(
-            hp(sx * 7.2, 7.4, 20.6), (5.5, 4.9, 4.2), M_HOLLOW_VOID, 40 + int(sx > 0),
-            local_rot=R_hd @ rot_z(sx * 18.0) @ rot_y(sx * -16.0),
+            hp(sx * 6.5, 6.4, 19.6), (5.1, 4.1, 4.5), M_HOLLOW_VOID, 40 + int(sx > 0),
+            local_rot=R_hd @ rot_z(sx * 10.0) @ rot_y(sx * -12.0),
         )
-        # ONLY during cols 9..12 (Lich Roar / Deathray): tiny fierce crimson-gold sparks ignite deep inside!
+        # ONLY during cols 9..12 (Lich Roar / Deathray): fierce crimson-gold sparks ignite deep inside!
         if is_roar:
-            scene.sculpt_ellipsoid(hp(sx * 7.0, 7.3, 23.6), (1.7, 1.9, 1.5), M_EMI_CRIMSON, 46 + int(sx > 0))
-            scene.sculpt_ellipsoid(hp(sx * 7.0, 7.3, 24.8), (0.85, 0.95, 0.85), M_EMI_WHITEHOT, 48 + int(sx > 0))
+            scene.sculpt_ellipsoid(hp(sx * 6.4, 6.4, 22.8), (1.7, 1.8, 1.5), M_EMI_CRIMSON, 46 + int(sx > 0))
+            scene.sculpt_ellipsoid(hp(sx * 6.4, 6.4, 24.0), (0.85, 0.90, 0.85), M_EMI_WHITEHOT, 48 + int(sx > 0))
 
-    # Sharp Dark Triangular Nasal Cavity right between the cheekbones!
-    scene.sculpt_ellipsoid(hp(0.0, 0.2, 22.8), (2.2, 4.1, 2.6), M_HOLLOW_VOID, 42, local_rot=R_hd)
+    # 3E. TALL INVERTED-PEAR / INVERTED-HEART PIRIFORM NASAL CAVITY (NOT a round dot!)
+    scene.sculpt_ellipsoid(hp(0.0, 2.8, 22.0), (1.35, 2.6, 2.8), M_HOLLOW_VOID, 42, local_rot=R_hd)
+    for sx in (-1.0, 1.0):
+        scene.sculpt_ellipsoid(
+            hp(sx * 1.35, -0.3, 21.7), (1.60, 2.2, 2.8), M_HOLLOW_VOID, 42,
+            local_rot=R_hd @ rot_z(sx * 18.0),
+        )
+    # Tiny crisp pale-bone anterior nasal spine notch at the bottom center of piriform aperture
+    scene.sculpt_ellipsoid(hp(0.0, -2.0, 22.3), (0.85, 1.05, 1.15), M_DEATH_SKULL, 38, local_rot=R_hd)
 
-    # Articulated Lower Mandible Jawbone (hinges WIDE open during Cols 9..12 Lich Roar!)
+    # 3F. ARTICULATED ANGULAR HUMAN MANDIBLE (JAWBONE) & LOWER TEETH ARCH!
     R_jaw = R_hd @ rot_x(jaw_open)
-    jaw_piv = np.array([0.0, -4.5 + head_y, 7.5], dtype=np.float32)
 
     def jp(x: float, y: float, z: float) -> tuple[float, float, float]:
-        v = R_hd @ np.array([0.0, -4.5 + head_y, 7.5], dtype=np.float32) + R_jaw @ np.array([x, y, z], dtype=np.float32)
+        v = R_hd @ np.array([0.0, -2.5 + head_y, 7.8], dtype=np.float32) + R_jaw @ np.array([x, y, z], dtype=np.float32)
         return (float(v[0]), float(v[1]), float(v[2]))
 
-    # Pitch-black grinning / gaping mouth cavity
-    mouth_h = 3.2 + jaw_open * 0.28
-    scene.sculpt_ellipsoid(hp(0.0, -8.5 - jaw_open * 0.16, 18.8), (10.5, mouth_h, 6.2), M_HOLLOW_VOID, 43, local_rot=R_hd)
+    # Dark interior oral cavity behind clenched teeth (opens wide during cols 9..12 Roar/Deathray!)
+    mouth_h = 2.4 + jaw_open * 0.30
+    scene.sculpt_ellipsoid(hp(0.0, -8.2 - jaw_open * 0.16, 17.8), (7.2, mouth_h, 5.2), M_HOLLOW_VOID, 43, local_rot=R_hd)
     if is_roar:
-        # Blazing abyssal crimson-gold Deathray charge burning deep inside unhinged Lich maw!
-        scene.sculpt_ellipsoid(hp(0.0, -10.5 - jaw_open * 0.15, 20.0), (5.8 * roar_lvl, 6.2 * roar_lvl, 4.5), M_EMI_CRIMSON, 44, local_rot=R_hd)
-        scene.sculpt_ellipsoid(hp(0.0, -10.5 - jaw_open * 0.15, 23.0), (2.8 * roar_lvl, 3.2 * roar_lvl, 2.6), M_EMI_WHITEHOT, 45, local_rot=R_hd)
+        scene.sculpt_ellipsoid(hp(0.0, -10.5 - jaw_open * 0.16, 19.6), (5.5 * roar_lvl, 6.0 * roar_lvl, 4.4), M_EMI_CRIMSON, 44, local_rot=R_hd)
+        scene.sculpt_ellipsoid(hp(0.0, -10.5 - jaw_open * 0.16, 22.6), (2.7 * roar_lvl, 3.0 * roar_lvl, 2.5), M_EMI_WHITEHOT, 45, local_rot=R_hd)
 
-    # Gaunt angular jawbone horseshoe & sharp chin point
+    # Lower anatomical teeth arch meeting upper arch cleanly when closed
     scene.add_spline_tube(
-        [jp(-11.0, -1.5, 4.5), jp(-9.5, -9.0, 9.5), jp(0.0, -12.8, 13.5), jp(9.5, -9.0, 9.5), jp(11.0, -1.5, 4.5)],
-        [2.4, 3.2, 3.8, 3.2, 2.4], None, mat_id=M_DEATH_SKULL, part_id=50, relief=sc.RELIEF_BONE_VEIN, n_rings=10, n_sides=8,
+        [jp(-5.8, -6.2, 9.6), jp(-3.4, -7.2, 13.0), jp(0.0, -7.5, 14.2), jp(3.4, -7.2, 13.0), jp(5.8, -6.2, 9.6)],
+        [1.35, 1.75, 1.85, 1.75, 1.35], None, mat_id=M_DEATH_SKULL, part_id=52, n_rings=10, n_sides=7,
     )
-    scene.sculpt_ellipsoid(jp(0.0, -12.5, 13.0), (5.8, 4.2, 4.5), M_DEATH_SKULL, 51, local_rot=R_jaw)
+    # Angular ascending ramus -> gonial jaw corners -> chiseled tapered human chin (visibly framing gaunt cheeks!)
+    for sx in (-1.0, 1.0):
+        scene.add_spline_tube(
+            [jp(sx * 10.8, 2.2, 6.5), jp(sx * 8.6, -6.8, 9.8), jp(sx * 5.6, -11.2, 12.0)],
+            [1.9, 2.3, 2.5], None, mat_id=M_DEATH_SKULL, part_id=50, relief=sc.RELIEF_BONE_VEIN, n_rings=8, n_sides=7,
+        )
+    scene.add_spline_tube(
+        [jp(-6.2, -10.8, 10.4), jp(-3.2, -12.2, 13.4), jp(0.0, -12.6, 14.0), jp(3.2, -12.2, 13.4), jp(6.2, -10.8, 10.4)],
+        [2.3, 2.6, 2.8, 2.6, 2.3], None, mat_id=M_DEATH_SKULL, part_id=51, relief=sc.RELIEF_BONE_VEIN, n_rings=8, n_sides=7,
+    )
+    scene.sculpt_ellipsoid(jp(0.0, -12.4, 13.4), (4.4, 2.7, 3.2), M_DEATH_SKULL, 51, local_rot=R_jaw)
 
     # 4. Gaunt Sinewy Skeletal Neck Tendons & Knotted Cervical Vertebrae (Image 3 neck anatomy!)
     scene.add_spline_tube(
@@ -2143,32 +2225,42 @@ def _bake_head_cols(col_start: int, col_end: int, ramps: dict, emi_mats: dict, s
                 if not _fv:
                     return
                 h_i, w_i = rb.h, rb.w
-                # 1) Etch razor-crisp Image-3 wide sinister jagged skeletal grin & alternating ivory teeth!
+                # 1) Etch razor-crisp ANATOMICAL HUMAN SKULL teeth rows (nearly-horizontal bite line + vertical
+                #    interdental grooves separating upper & lower incisors/canines/premolars — ZERO cartoon smiley!)
                 if not _m["is_roar"]:
-                    for ti in range(-9, 10):
-                        u = ti / 9.0
-                        # Wide upturned grin curving menacingly toward hollow cheekbones!
-                        gx_3 = u * 10.5
-                        gy_3 = -8.6 + (u * u) * 5.2
-                        px, py, pz = sc.project_to_px(rb, _hp(gx_3, gy_3, 24.5))
-                        if 6 <= px < w_i - 6 and 6 <= py < h_i - 6 and rb.part[py, px] in (38, 43, 50, 51, 35, 36):
-                            # Dark sinister grin seam + crisp alternating jagged skeletal teeth notches!
-                            albedo[py, px] = (8, 6, 12, 255)
+                    bone_parts = (38, 39, 43, 50, 51, 52)
+                    # Horizontal occlusal bite line separating upper & lower human teeth rows
+                    for ti in range(-7, 8):
+                        u = ti / 7.0
+                        gx_3 = u * 6.4
+                        gy_3 = -8.6 + (u * u) * 0.85  # Gentle anatomical dental cylinder perspective (NOT a U-smile!)
+                        gz_3 = 22.8 - (u * u) * 3.8
+                        px, py, _ = sc.project_to_px(rb, _hp(gx_3, gy_3, gz_3))
+                        if 6 <= px < w_i - 6 and 6 <= py < h_i - 6 and rb.part[py, px] in bone_parts:
+                            albedo[py, px] = (14, 12, 18, 255)
                             emissive[py, px] = (0, 0, 0, 0)
-                            if ti % 2 == 0 and abs(ti) <= 7:
-                                # Pale-ivory jagged tooth tip above & below grin line
-                                if py - 1 >= 5:
-                                    albedo[py - 1, px] = (232, 222, 206, 255)
-                                if py + 1 < h_i - 5:
-                                    albedo[py + 1, px] = (210, 198, 180, 255)
-                            else:
-                                # Pitch-black interdental gap extending 1px vertically
-                                if py - 1 >= 5 and abs(ti) <= 7:
-                                    albedo[py - 1, px] = (10, 8, 16, 255)
+                            # Bright pale-ivory rectangular upper & lower human tooth crowns!
+                            for dy_u in (-2, -1):
+                                if rb.part[py + dy_u, px] in bone_parts:
+                                    albedo[py + dy_u, px] = (238, 228, 212, 255) if dy_u == -1 else (218, 206, 188, 255)
+                            for dy_l in (1, 2):
+                                if rb.part[py + dy_l, px] in bone_parts:
+                                    albedo[py + dy_l, px] = (224, 212, 194, 255) if dy_l == 1 else (196, 182, 164, 255)
+                    # Crisp 1px vertical interdental shadow grooves between individual human teeth!
+                    for seam_x in (-5.0, -3.4, -1.75, 0.0, 1.75, 3.4, 5.0):
+                        u_s = seam_x / 6.4
+                        sy_3 = -8.6 + (u_s * u_s) * 0.85
+                        sz_3 = 22.8 - (u_s * u_s) * 3.8
+                        spx, spy, _ = sc.project_to_px(rb, _hp(seam_x, sy_3, sz_3))
+                        for dy_s in (-2, -1, 0, 1, 2):
+                            yy_s = spy + dy_s
+                            if 6 <= spx < w_i - 6 and 6 <= yy_s < h_i - 6 and rb.part[yy_s, spx] in bone_parts:
+                                albedo[yy_s, spx] = (22, 18, 24, 255) if abs(dy_s) == 2 else (12, 10, 16, 255)
+                                emissive[yy_s, spx] = (0, 0, 0, 0)
                 else:
-                    # Cols 9..12 Roar/Deathray: jagged upper/lower fangs + fierce crimson-gold eye-socket sparks!
+                    # Cols 9..12 Roar/Deathray: fierce crimson-gold eye-socket sparks + blazing Deathray maw!
                     for sx in (-1.0, 1.0):
-                        ex, ey, _ = sc.project_to_px(rb, _hp(sx * 7.0, 7.3, 24.5))
+                        ex, ey, _ = sc.project_to_px(rb, _hp(sx * 6.4, 6.4, 24.0))
                         if 6 <= ex < w_i - 6 and 6 <= ey < h_i - 6:
                             albedo[ey, ex] = (255, 248, 224, 255)
                             emissive[ey, ex] = (255, 248, 224, 255)
@@ -2177,7 +2269,7 @@ def _bake_head_cols(col_start: int, col_end: int, ramps: dict, emi_mats: dict, s
                                     albedo[ey + oy, ex + ox] = (255, 58, 96, 255)
                                     emissive[ey + oy, ex + ox] = (255, 58, 96, 255)
                     _paint_pixel_crack_sparks(
-                        albedo, emissive, rb, _hp(0.0, -10.5 - j_op * 0.15, 23.0),
+                        albedo, emissive, rb, _hp(0.0, -10.5 - j_op * 0.16, 22.6),
                         (255, 48, 98), (255, 238, 182), rays=6, radius_px=int(round(14 + _m["roar_lvl"] * 10)),
                         phase=_m["ph"], thickness=1,
                     )
@@ -2742,66 +2834,112 @@ def _bake_core_cols(col_start: int, col_end: int, ramps: dict, emi_mats: dict, s
 
 
 # ==============================================================================
-# 7. SPINE-VERTEBRAE & TENDRIL CONNECTOR (4x2 of 64x64 = 256x128)
+# 7. ANATOMICAL X-RAY VOID-FLESH SKELETAL ARM BONE & GOTHIC JOINT KIT
+#    (4x2 of 80x80 = 320x160 — Matches X-Ray Hands + Gothic Cathedral Torso!)
+#    Row 0 (Intact):
+#      Col 0: Gothic Obsidian-Gold Spiked Shoulder Pauldron Socket
+#      Col 1: Upper Arm — X-Ray Dark-Navy Void-Flesh + Single Thick Humerus Shaft
+#      Col 2: Articulated Skeletal Elbow Condyle Hinge Joint + Spiked Obsidian-Gold Guard
+#      Col 3: Forearm — X-Ray Dark-Navy Void-Flesh + Twin Parallel Radius & Ulna Shafts
+#    Row 1 (Severed/Broken):
+#      Cols 0..3: Fractured Void-Flesh & Shattered Slate-Bone Splinters!
 # ==============================================================================
 def _bake_vertebra_sheet(ramps: dict, emi_mats: dict, spec_mats: set[int]) -> tuple[str, Image.Image, Image.Image, Image.Image, int, int]:
-    fw = fh = 64
+    fw = fh = 80
     alb_s = Image.new("RGBA", (fw * 4, fh * 2), (0, 0, 0, 0))
     nrm_s = Image.new("RGBA", (fw * 4, fh * 2), (128, 128, 255, 0))
     emi_s = Image.new("RGBA", (fw * 4, fh * 2), (0, 0, 0, 0))
 
     for row in range(2):
         for col in range(4):
+            sf, sb, sm = sc.SculptScene(), sc.SculptScene(), sc.SculptScene()
+            buf = sc.SculptBuffer(fw, fh, pitch_deg=6.0, foot_row_from_bottom=39.5)
+            buf.set_camera_yaw(0.0)
             ph = (col / 4.0) * math.tau
-            pulse = math.sin(ph)
-            yaw_deg = -14.0 + col * 9.3
-            buf = sc.SculptBuffer(fw, fh, pitch_deg=14.0, foot_row_from_bottom=31.5)
-            buf.set_camera_yaw(yaw_deg)
 
-            post_fn: Callable | None = None
             if row == 0:
-                # Row 0: Intact Armored Obsidian-Gold Dragon-Spine Vertebra Segment + Pulsing Crimson-Violet Marrow Core!
-                R_v = rot_z(pulse * 4.0)
-                # Central gothic bone-obsidian vertebral centrum drum
-                buf.sculpt_ellipsoid((0.0, 0.0, 0.0), (11.5, 13.0, 10.5), M_OBSIDIAN, 10, local_rot=R_v, relief=sc.RELIEF_FLUTED_ARMOR)
-                # Gilded top & bottom articulating collar rings
-                _add_ring_tube(buf, (0.0, 9.5, 0.0), 10.5, 2.2, 1.8, M_GOLD, 11, rot_mat=R_v @ rot_x(90.0), segs=18)
-                _add_ring_tube(buf, (0.0, -9.5, 0.0), 10.5, 2.2, 1.8, M_GOLD, 12, rot_mat=R_v @ rot_x(90.0), segs=18)
-                # Spiked dorsal fin rising above & lateral armored rib-wing fins fanning wide (x ~ +-25!)
-                buf.add_spline_tube([(0.0, 6.0, -4.0), (0.0, 17.0, -6.0), (0.0, 25.0, -3.5)], [4.2, 2.8, 0.5], None, mat_id=M_BONE, part_id=13, relief=sc.RELIEF_BONE_VEIN, n_rings=7, n_sides=8)
-                buf.add_spline_tube([(0.0, -6.0, -4.0), (0.0, -18.0, -5.0), (0.0, -24.5, -2.5)], [3.6, 2.2, 0.45], None, mat_id=M_OBSIDIAN, part_id=14, relief=sc.RELIEF_FLUTED_ARMOR, n_rings=7, n_sides=8)
-                for sx in (-1.0, 1.0):
-                    # Upper swept dragon-vertebra transverse wing spurs
-                    buf.add_spline_tube(
-                        [(sx * 8.5, 3.0, 0.0), (sx * 19.0, 9.5 + pulse * 1.0, -2.0), (sx * 24.5, 16.0, -4.0)],
-                        [4.0, 2.6, 0.50], None, mat_id=M_OBSIDIAN, part_id=15 + int(sx > 0), relief=sc.RELIEF_FLUTED_ARMOR, n_rings=8, n_sides=8,
-                    )
-                    # Lower gilded claw-rib bracket
-                    buf.add_spline_tube(
-                        [(sx * 8.5, -3.5, 1.0), (sx * 17.5, -9.5, -1.0), (sx * 22.0, -15.5, -3.0)],
-                        [3.4, 2.1, 0.45], None, mat_id=M_GOLD, part_id=17 + int(sx > 0), relief=sc.RELIEF_FLUTED_ARMOR, n_rings=7, n_sides=8,
-                    )
-                # Pulsing crimson-violet energy marrow core in center socket
-                m_r = 5.4 + 0.9 * abs(pulse)
-                buf.sculpt_ellipsoid((0.0, 0.0, 8.8), (m_r + 1.4, m_r * 1.2 + 1.2, 4.2), M_EMI_VIOLET if col % 2 == 1 else M_EMI_CRIMSON, 20)
-                buf.sculpt_ellipsoid((0.0, 0.0, 11.4), (m_r * 0.58, m_r * 0.72, 2.8), M_EMI_CRIMSON if col % 2 == 1 else M_EMI_WHITEHOT, 21)
+                if col == 0:
+                    # COL 0: Gothic Obsidian-Gold Spiked Shoulder Ball-Socket gripping proximal Humerus head!
+                    sf.sculpt_capsule((0.0, -19.5, 0.0), (0.0, 17.5, 0.0), 11.8, 13.2, M_VOID_FLESH, 1)
+                    _sculpt_xray_bone_segment(sb, np.array([0.0, -19.0, 0.0], dtype=np.float32), np.array([0.0, 12.0, 0.0], dtype=np.float32), 4.4, 3.8, 7.2, 10)
+                    sb.sculpt_ellipsoid((0.0, 12.0, 0.0), (8.0, 7.8, 7.0), M_SKEL_BONE, 10)
+                    # Fluted obsidian-gold Gothic shoulder socket collar & dual armor spurs
+                    _add_ring_tube(sm, (0.0, -7.5, 0.0), 15.2, 3.0, 2.5, M_OBSIDIAN, 20, rot_mat=rot_x(86.0), segs=18)
+                    _add_ring_tube(sm, (0.0, -13.0, 0.0), 14.2, 1.9, 1.6, M_GOLD, 21, rot_mat=rot_x(86.0), segs=18)
+                    _add_ring_tube(sm, (0.0, 7.0, 0.0), 15.8, 2.8, 2.4, M_OBSIDIAN, 22, rot_mat=rot_x(86.0), segs=18)
+                    for sx in (-1.0, 1.0):
+                        sm.add_spline_tube([(sx * 13.5, -3.5, 0.0), (sx * 23.5, 5.5, -1.5), (sx * 27.5, 15.5, -2.5)], [3.4, 2.1, 0.45], None, mat_id=M_OBSIDIAN, part_id=24 + int(sx > 0), relief=sc.RELIEF_FLUTED_ARMOR, n_rings=6, n_sides=7)
+                        sm.add_spline_tube([(sx * 13.5, -10.5, 1.0), (sx * 21.5, -15.0, 0.0)], [2.3, 0.5], None, mat_id=M_GOLD, part_id=26 + int(sx > 0), n_rings=5, n_sides=6)
+                    sm.sculpt_ellipsoid((0.0, -9.8, 11.2), (2.5, 3.2, 1.5), M_GOLD, 28)
+
+                elif col == 1:
+                    # COL 1: Upper Arm — Continuous X-Ray Dark-Navy Void-Flesh + Single Thick Humerus Bone Shaft!
+                    sf.sculpt_capsule((0.0, -21.0, 0.0), (0.0, 21.0, 0.0), 11.2, 11.8, M_VOID_FLESH, 1)
+                    _sculpt_xray_bone_segment(sb, np.array([0.0, -21.5, 0.0], dtype=np.float32), np.array([0.0, 21.5, 0.0], dtype=np.float32), 5.8, 4.1, 6.0, 10)
+                    # Sleek Gothic obsidian-gold mid-humerus vambrace band (zero bulbous neon balls!)
+                    _add_ring_tube(sm, (0.0, 0.0, 0.0), 13.6, 2.3, 1.9, M_OBSIDIAN, 20, rot_mat=rot_x(88.0), segs=18)
+                    _add_ring_tube(sm, (0.0, 3.2, 0.0), 13.0, 1.2, 1.05, M_GOLD, 21, rot_mat=rot_x(88.0), segs=18)
+                    _add_ring_tube(sm, (0.0, -3.2, 0.0), 13.0, 1.2, 1.05, M_GOLD, 22, rot_mat=rot_x(88.0), segs=18)
+                    for sx in (-1.0, 1.0):
+                        sm.add_spline_tube([(sx * 13.0, 0.0, 0.0), (sx * 20.5, -6.5, -1.0)], [2.1, 0.45], None, mat_id=M_OBSIDIAN, part_id=24 + int(sx > 0), n_rings=5, n_sides=6)
+
+                elif col == 2:
+                    # COL 2: Articulated Skeletal Elbow Condyle Hinge Joint + Spiked Gothic Elbow Guard!
+                    sf.sculpt_capsule((0.0, -19.5, 0.0), (0.0, 19.5, 0.0), 12.2, 12.2, M_VOID_FLESH, 1)
+                    sf.sculpt_ellipsoid((0.0, 0.0, 0.0), (15.4, 14.4, 12.0), M_VOID_FLESH, 1)
+                    # Upper humerus trochlea condyle + lower olecranon socket with crisp dark joint space!
+                    _sculpt_xray_bone_segment(sb, np.array([0.0, 4.2, 0.0], dtype=np.float32), np.array([0.0, 20.5, 0.0], dtype=np.float32), 6.4, 4.2, 4.8, 10)
+                    _sculpt_xray_bone_segment(sb, np.array([-5.0, -20.5, 0.0], dtype=np.float32), np.array([-4.4, -4.2, 0.0], dtype=np.float32), 3.3, 2.7, 4.2, 11)
+                    _sculpt_xray_bone_segment(sb, np.array([5.0, -20.5, 0.0], dtype=np.float32), np.array([4.4, -4.2, 0.0], dtype=np.float32), 3.6, 3.0, 4.5, 12)
+                    # Spiked obsidian-gold Gothic elbow couter armor framing the skeletal hinge!
+                    _add_ring_tube(sm, (0.0, 0.0, 0.0), 16.0, 2.7, 2.1, M_OBSIDIAN, 20, rot_mat=rot_x(86.0), segs=18)
+                    _add_ring_tube(sm, (0.0, 0.0, 0.0), 17.0, 1.35, 1.15, M_GOLD, 21, rot_mat=rot_x(86.0), segs=18)
+                    for sx in (-1.0, 1.0):
+                        sm.add_spline_tube([(sx * 15.0, 1.5, 0.0), (sx * 25.5, 8.5, -1.5), (sx * 29.0, 15.5, -2.5)], [3.0, 1.8, 0.42], None, mat_id=M_OBSIDIAN, part_id=22 + int(sx > 0), relief=sc.RELIEF_FLUTED_ARMOR, n_rings=6, n_sides=7)
+                        sm.add_spline_tube([(sx * 14.5, -2.0, 0.5), (sx * 23.5, -10.0, -1.0)], [2.4, 0.45], None, mat_id=M_GOLD, part_id=24 + int(sx > 0), n_rings=5, n_sides=6)
+                    sm.sculpt_ellipsoid((0.0, 0.0, 11.4), (2.3, 2.8, 1.4), M_EMI_VIOLET, 28)
+
+                else:
+                    # COL 3: Forearm — Continuous X-Ray Dark-Navy Void-Flesh + TWIN PARALLEL RADIUS & ULNA SHAFTS!
+                    # Matches the exact twin-bone forearm base of the 4 X-Ray Skeletal Hands (Image 2)!
+                    sf.sculpt_capsule((-5.0, -24.5, 0.0), (-5.0, 24.5, 0.0), 5.8, 6.0, M_VOID_FLESH, 1)
+                    sf.sculpt_capsule((5.0, -24.5, 0.0), (5.0, 24.5, 0.0), 6.2, 6.5, M_VOID_FLESH, 1)
+                    sf.sculpt_ellipsoid((0.0, 0.0, 0.0), (11.0, 24.0, 6.0), M_VOID_FLESH, 1)
+                    # Twin parallel Slate-Ash Radius (right, thicker) & Ulna (left, sleeker)
+                    _sculpt_xray_bone_segment(sb, np.array([5.2, -24.0, 0.0], dtype=np.float32), np.array([5.4, 24.0, 0.0], dtype=np.float32), 3.4, 2.6, 3.6, 10)
+                    _sculpt_xray_bone_segment(sb, np.array([-5.4, -24.0, 0.0], dtype=np.float32), np.array([-5.4, 24.0, 0.0], dtype=np.float32), 2.8, 2.1, 3.0, 11)
+                    # Subtle Gothic iron-gold forearm cuff ring
+                    _add_ring_tube(sm, (0.0, 0.0, 0.0), 13.4, 1.85, 1.55, M_IRON, 20, rot_mat=rot_x(88.0), segs=18)
+                    _add_ring_tube(sm, (0.0, 0.0, 0.0), 14.1, 0.95, 0.85, M_GOLD, 21, rot_mat=rot_x(88.0), segs=18)
+
+                _render_xray_3pass(buf, sf, sb, sm)
+                post_fn: Callable | None = lambda a, e, rb: _paint_xray_bone_inner_ink(a, e, rb)
             else:
-                # Row 1: Shattered Cracked Dark-Violet Vertebra Segment leaking void sparks!
-                buf.sculpt_ellipsoid((0.0, 0.0, 0.0), (7.5 + pulse * 0.8, 8.5 + pulse * 0.8, 6.0), M_EMI_VIOLET, 10)
-                buf.sculpt_ellipsoid((0.0, 0.0, 4.5), (4.0, 5.2, 3.5), M_EMI_CRIMSON, 11)
+                # ROW 1 (Severed / Broken Arm Segments): Fractured Void-Flesh & Shattered Bone Splinters!
+                tilt_b = -10.0 + col * 7.0
+                R_br = rot_z(tilt_b)
+                def bp(x: float, y: float, z: float) -> np.ndarray:
+                    return R_br @ np.array([x, y, z], dtype=np.float32)
+
+                sf.sculpt_capsule(tuple(bp(0.0, -24.0, 0.0)), tuple(bp(0.0, -4.0, 0.0)), 10.0, 11.5, M_VOID_FLESH, 1)
+                sf.sculpt_capsule(tuple(bp(2.0, 6.0, 0.0)), tuple(bp(-1.0, 24.0, 0.0)), 9.5, 10.5, M_VOID_FLESH, 2)
+                _sculpt_xray_bone_segment(sb, bp(-4.0, -23.0, 0.0), bp(-5.5, -2.0, 0.0), 2.8, 2.3, 3.4, 10)
+                _sculpt_xray_bone_segment(sb, bp(4.5, 5.0, 0.0), bp(3.0, 23.0, 0.0), 3.2, 2.5, 3.5, 11)
+                sm.sculpt_ellipsoid(tuple(bp(0.0, 1.0, 0.0)), (7.2, 5.8, 5.4), M_EMI_VIOLET, 20)
+                sm.sculpt_ellipsoid(tuple(bp(0.0, 1.0, 4.0)), (3.8, 3.0, 3.0), M_OBSIDIAN, 21)
                 for sx in (-1.0, 1.0):
-                    buf.sculpt_ellipsoid((sx * 12.5, 5.5 + sx * pulse * 1.5, 3.0), (7.5, 9.0, 5.5), M_OBSIDIAN, 12 + int(sx > 0), local_rot=rot_z(sx * 24.0), relief=sc.RELIEF_VORONOI_BASALT)
-                    buf.add_spline_tube([(sx * 14.0, -4.0, 1.0), (sx * 22.0, -12.0, -1.5)], [2.8, 0.45], None, mat_id=M_GOLD if sx > 0 else M_BONE, part_id=15 + int(sx > 0), n_rings=6, n_sides=8)
-                buf.sculpt_ellipsoid((0.0, 17.5, -2.0), (4.8, 6.2, 4.0), M_OBSIDIAN, 18, local_rot=rot_z(15.0))
+                    sm.add_spline_tube([tuple(bp(sx * 10.0, -6.0, 0.0)), tuple(bp(sx * 20.0, -14.0, -1.0))], [2.2, 0.4], None, mat_id=M_OBSIDIAN if sx < 0 else M_GOLD, part_id=24 + int(sx > 0), n_rings=5, n_sides=6)
+                _render_xray_3pass(buf, sf, sb, sm)
 
-                def _sev_vert(albedo: np.ndarray, emissive: np.ndarray, rb: sc.SculptBuffer, _ph=ph) -> None:
-                    _paint_pixel_crack_sparks(albedo, emissive, rb, (0.0, 0.0, 5.0), (214, 66, 255), (255, 92, 168), rays=7, radius_px=20, phase=_ph)
+                def _sev_arm(albedo: np.ndarray, emissive: np.ndarray, rb: sc.SculptBuffer, _ph=ph) -> None:
+                    _paint_xray_bone_inner_ink(albedo, emissive, rb)
+                    _paint_pixel_crack_sparks(albedo, emissive, rb, (0.0, 1.0, 4.0), (196, 46, 255), (242, 188, 255), rays=6, radius_px=18, phase=_ph)
 
-                post_fn = _sev_vert
+                post_fn = _sev_arm
 
             a, n, e = sc.shade_sculpt_buffer(
                 buf, ramps, emissive_mats=emi_mats, spec_mat_ids=spec_mats,
-                outline_ink=OUTLINE_INK, post_paint_fn=post_fn,
+                outline_ink=(7, 10, 24), post_paint_fn=post_fn,
             )
             alb_s.paste(a, (col * fw, row * fh))
             nrm_s.paste(n, (col * fw, row * fh))
@@ -3828,28 +3966,57 @@ def render_anatomy_turnaround(
     sig_g = sig_up.resize((int(sig_up.width * 2.1), int(sig_up.height * 0.50)), Image.Resampling.NEAREST)
     board.alpha_composite(sig_g, (cx_b - sig_g.width // 2, 920 - sig_g.height // 2))
 
-    # Main 4-Tier Seraphim-Demon Winged Body (256x208, Front level row=0, col=0)
+    # Main Restored Gothic Cathedral Torso + 4-Tier Dorsal Seraphim-Demon Wings (256x208, Front row=0, col=0)
     body_a, _, body_e = _cell("boss_x0_nihilus_abyssal_apocalypse", 0, 0)
     _paste_with_bloom(board, body_a, body_e, cx_b - 128 * sc_f, cy_b - 104 * sc_f, sc_f)
 
-    # Main Chest Core (136x136, Unsealed Heart col=11, row=0) seated inside central chest cavity
+    # Main Chest Core (136x136, Sealed/Heart) seated cleanly INSIDE the Gothic Cathedral Ribcage (leaving robes visible below!)
     core_a, _, core_e = _cell("boss_x0_nihilus_core", 11, 0)
-    _paste_with_bloom(board, core_a, core_e, cx_b - 68 * sc_f, cy_b + 10 * sc_f - 68 * sc_f, sc_f)
+    core_sz = (int(round(136 * 0.78 * sc_f)), int(round(136 * 0.78 * sc_f)))
+    board.alpha_composite(core_a.resize(core_sz, Image.Resampling.NEAREST), (cx_b - core_sz[0] // 2, cy_b - 12 * sc_f - core_sz[1] // 2))
 
-    # Hooded Grim-Reaper Skull Head (144x144, Front col=0, row=0) docked seamlessly into upper collar arch!
+    # Anatomical Hooded Grim-Reaper Skull Head (144x144, Front col=0, row=0) seated proudly on the high Gothic collar!
     head_a, _, head_e = _cell("boss_x0_nihilus_head", 0, 0)
-    _paste_with_bloom(board, head_a, head_e, cx_b - 72 * sc_f, cy_b - 52 * sc_f - 72 * sc_f, sc_f)
+    _paste_with_bloom(board, head_a, head_e, cx_b - 72 * sc_f, cy_b - 68 * sc_f - 72 * sc_f, sc_f)
 
-    # All 4 Role-Modded X-Ray Skeletal Void Hands (144x144 each, Upright X-Ray Open-Palm col=13, row=0)
-    hand_pos = [
-        ("boss_x0_nihilus_hand_ul", 13, 0, -162, -62),
-        ("boss_x0_nihilus_hand_ur", 13, 0, 162, -62),
-        ("boss_x0_nihilus_hand_ll", 13, 0, -172, 74),
-        ("boss_x0_nihilus_hand_lr", 13, 0, 172, 74),
+    # Anatomical 2-Bone X-Ray Skeletal Arms (Shoulder -> Humerus -> Elbow -> Twin Radius/Ulna) + NATURALLY ROTATED 4 Hands!
+    arm_specs_p1 = [
+        # (hand_key, col, row, shoulder_xy, elbow_xy, hand_center_xy)
+        ("boss_x0_nihilus_hand_ul", 13, 0, (-40, -34), (-118, -14), (-168, -68)),
+        ("boss_x0_nihilus_hand_ur", 13, 0, (40, -34), (118, -14), (168, -68)),
+        ("boss_x0_nihilus_hand_ll", 13, 0, (-34, 8), (-118, 68), (-166, 32)),
+        ("boss_x0_nihilus_hand_lr", 13, 0, (34, 8), (118, 68), (166, 32)),
     ]
-    for h_key, h_col, h_row, ox_u, oy_u in hand_pos:
-        ha, _, he = _cell(h_key, h_col, h_row)
-        _paste_with_bloom(board, ha, he, cx_b + (ox_u - 72) * sc_f, cy_b + (oy_u - 72) * sc_f, sc_f)
+    has_arm_kit = "boss_x0_nihilus_vertebra" in sheets
+    for h_key, h_col, h_row, (sx0, sy0), (ex0, ey0), (hx0, hy0) in arm_specs_p1:
+        # Forearm vector from elbow -> hand center (screen coords: +Y down!)
+        fdx, fdy = float(hx0 - ex0), float(hy0 - ey0)
+        flen = max(1e-4, math.hypot(fdx, fdy))
+        ux_f, uy_f = fdx / flen, fdy / flen
+        # PIL rotate(deg) rotates CCW; quad +Y up is (0, -1) in screen coords -> angle from (0, -1) to (ux_f, uy_f)!
+        hand_rot_deg = -math.degrees(math.atan2(ux_f, -uy_f))
+        # Exact wrist docking point at 0.34 * 144px back along forearm from hand center
+        wx0 = hx0 - ux_f * 46.0
+        wy0 = hy0 - uy_f * 46.0
+        if has_arm_kit:
+            # Draw 7 anatomical skeletal arm segments: shoulder(0) -> humerus(1) -> elbow(2) -> twin forearm(3)
+            seg_pts = [
+                (0, sx0, sy0, ex0 - sx0, ey0 - sy0, 0.85),
+                (1, sx0 * 0.65 + ex0 * 0.35, sy0 * 0.65 + ey0 * 0.35, ex0 - sx0, ey0 - sy0, 0.82),
+                (1, sx0 * 0.30 + ex0 * 0.70, sy0 * 0.30 + ey0 * 0.70, ex0 - sx0, ey0 - sy0, 0.80),
+                (2, ex0, ey0, (ex0 - sx0) * 0.5 + fdx * 0.5, (ey0 - sy0) * 0.5 + fdy * 0.5, 0.82),
+                (3, ex0 * 0.68 + wx0 * 0.32, ey0 * 0.68 + wy0 * 0.32, fdx, fdy, 0.76),
+                (3, ex0 * 0.25 + wx0 * 0.75, ey0 * 0.25 + wy0 * 0.75, fdx, fdy, 0.74),
+            ]
+            for seg_col, px_s, py_s, tdx, tdy, sc_seg in seg_pts:
+                sa, _, _ = _cell("boss_x0_nihilus_vertebra", seg_col, 0)
+                s_ang = -math.degrees(math.atan2(tdx, -tdy))
+                rsz = max(16, int(round(sa.width * sc_seg * sc_f)))
+                sa_r = sa.resize((rsz, rsz), Image.Resampling.NEAREST).rotate(s_ang, resample=Image.Resampling.NEAREST, expand=True)
+                board.alpha_composite(sa_r, (int(round(cx_b + px_s * sc_f - sa_r.width * 0.5)), int(round(cy_b + py_s * sc_f - sa_r.height * 0.5))))
+        ha, _, _ = _cell(h_key, h_col, h_row)
+        ha_up = ha.resize((144 * sc_f, 144 * sc_f), Image.Resampling.NEAREST).rotate(hand_rot_deg, resample=Image.Resampling.NEAREST, expand=True)
+        board.alpha_composite(ha_up, (int(round(cx_b + hx0 * sc_f - ha_up.width * 0.5)), int(round(cy_b + hy0 * sc_f - ha_up.height * 0.5))))
 
     # Hero Vanguard (64x64) standing at EXACT same 2x scale!
     hv_path = ROOT / "assets" / "characters" / "hero_vanguard_albedo.png"
@@ -4035,40 +4202,45 @@ def bake_all_nihilus() -> int:
     AUDIO_DIR.mkdir(parents=True, exist_ok=True)
     EXPORTS_DIR.mkdir(parents=True, exist_ok=True)
 
-    # Parallelized column-chunk tasks for all 10 TRUE 24-VIEW sheets + VFX!
+    only_bha = "--only-body-head-arm" in sys.argv
     tasks: list[str] = []
     # Fine 2-col chunks for heaviest sheet (256x208 Body) for even multi-core load balancing!
     for cs in range(0, 16, 2):
         tasks.append(f"body_chunk:{cs}:{cs + 2}")
     for cs in (0, 4, 8, 12):
         tasks.append(f"head_chunk:{cs}:{cs + 4}")
-        tasks.append(f"core_chunk:{cs}:{cs + 4}")
-        for role in ("hand_ll", "hand_lr", "hand_ul", "hand_ur"):
-            tasks.append(f"hand_chunk:{role}:{cs}:{cs + 4}")
-    for wi in range(4):
-        tasks.append(f"wraith:{wi}")
+        if not only_bha:
+            tasks.append(f"core_chunk:{cs}:{cs + 4}")
+            for role in ("hand_ll", "hand_lr", "hand_ul", "hand_ur"):
+                tasks.append(f"hand_chunk:{role}:{cs}:{cs + 4}")
+    if not only_bha:
+        for wi in range(4):
+            tasks.append(f"wraith:{wi}")
 
     # Preserve existing legacy sheets on disk unless missing or --rebuild-legacy passed!
     rebuild_legacy = "--rebuild-legacy" in sys.argv
-    for leg_task, leg_key in (
-        ("claw_l", "boss_x0_nihilus_claw_l"),
-        ("claw_r", "boss_x0_nihilus_claw_r"),
-        ("wing_organ", "boss_x0_nihilus_wing_organ"),
-    ):
-        if rebuild_legacy or not (CREATURES_DIR / f"{leg_key}_albedo.png").exists():
-            tasks.append(leg_task)
-        else:
-            print(f"[Nihilus] Preserved existing legacy {leg_key}_{{albedo,normal,emissive}}.png")
+    if not only_bha:
+        for leg_task, leg_key in (
+            ("claw_l", "boss_x0_nihilus_claw_l"),
+            ("claw_r", "boss_x0_nihilus_claw_r"),
+            ("wing_organ", "boss_x0_nihilus_wing_organ"),
+        ):
+            if rebuild_legacy or not (CREATURES_DIR / f"{leg_key}_albedo.png").exists():
+                tasks.append(leg_task)
+            else:
+                print(f"[Nihilus] Preserved existing legacy {leg_key}_{{albedo,normal,emissive}}.png")
 
-    # Always keep VFX sheets intact & fast (skip only if --skip-vfx is explicitly passed)
-    if "--skip-vfx" not in sys.argv:
+    # Always bake redesigned skeletal arm joint sheet (`vertebra`); full VFX unless --only-body-head-arm or --skip-vfx
+    if only_bha:
+        tasks.append("vertebra")
+    elif "--skip-vfx" not in sys.argv:
         tasks.extend(["vertebra", "proj", "deathray", "deathray_cap", "cc", "doom_sphere"])
 
     workers = min(len(tasks), max(2, min(16, os.cpu_count() or 8)))
-    print(f"[Nihilus] Baking TRUE 24-View Nihilus (10 x 24-view sheets + VFX) via {len(tasks)} parallel jobs on {workers} workers...")
+    print(f"[Nihilus] Baking TRUE 24-View Nihilus ({'Body+Head+ArmJoints' if only_bha else '10 x 24-view sheets + VFX'}) via {len(tasks)} parallel jobs on {workers} workers...")
 
-    # Pre-allocate stitched canvases for the 6 chunked 24-view sheets
-    chunk_targets: dict[str, tuple[str, int, int, int]] = {
+    # Pre-allocate stitched canvases for active chunked 24-view sheets
+    all_chunk_targets: dict[str, tuple[str, int, int, int]] = {
         "body_chunk": ("boss_x0_nihilus_abyssal_apocalypse", 256, 208, 16),
         "head_chunk": ("boss_x0_nihilus_head", 144, 144, 16),
         "core_chunk": ("boss_x0_nihilus_core", 136, 136, 16),
@@ -4077,6 +4249,7 @@ def bake_all_nihilus() -> int:
         "hand_chunk:hand_ul": ("boss_x0_nihilus_hand_ul", 144, 144, 16),
         "hand_chunk:hand_ur": ("boss_x0_nihilus_hand_ur", 144, 144, 16),
     }
+    chunk_targets = {k: v for k, v in all_chunk_targets.items() if (not only_bha) or k in ("body_chunk", "head_chunk")}
     stitched: dict[str, tuple[Image.Image, Image.Image, Image.Image, int, int]] = {}
     for ck, (_, fw, fh, ncols) in chunk_targets.items():
         stitched[ck] = (
@@ -4123,6 +4296,27 @@ def bake_all_nihilus() -> int:
         n_viol, msg = _verify_margins_strict(key, alb, fw, fh, min_margin=4)
         print(msg)
         total_violations += n_viol
+
+    # Load unchanged existing 24-view sheets when running --only-body-head-arm so Turnaround Board renders completely!
+    if only_bha:
+        for ex_key, fw_e, fh_e in (
+            ("boss_x0_nihilus_core", 136, 136),
+            ("boss_x0_nihilus_hand_ll", 144, 144),
+            ("boss_x0_nihilus_hand_lr", 144, 144),
+            ("boss_x0_nihilus_hand_ul", 144, 144),
+            ("boss_x0_nihilus_hand_ur", 144, 144),
+            ("nihilus_hand_wraith_0", 80, 80),
+            ("nihilus_hand_wraith_1", 80, 80),
+            ("nihilus_hand_wraith_2", 80, 80),
+            ("nihilus_hand_wraith_3", 80, 80),
+        ):
+            sheets[ex_key] = (
+                Image.open(CREATURES_DIR / f"{ex_key}_albedo.png").convert("RGBA"),
+                Image.open(CREATURES_DIR / f"{ex_key}_normal.png").convert("RGBA"),
+                Image.open(CREATURES_DIR / f"{ex_key}_emissive.png").convert("RGBA"),
+                fw_e,
+                fh_e,
+            )
 
     sigil_img = bake_nihilus_sigil()
     n_sig_viol, sig_msg = _verify_margins_strict("sigil_x0", sigil_img, 96, 96, min_margin=4)

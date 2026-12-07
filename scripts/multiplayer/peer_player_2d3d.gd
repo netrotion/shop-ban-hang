@@ -57,6 +57,10 @@ var held_rig: HeldItem2D3D
 var nameplate: Label3D
 var slash_vfx: MeshInstance3D
 var slash_mat: ShaderMaterial
+var _hat_prop_quad: MeshInstance3D = null
+var _hat_prop_mat: ShaderMaterial = null
+var _hat_prop_phase: float = 0.0
+var _hat_prop_ang_vel: float = 0.0
 
 
 func setup_peer(
@@ -99,6 +103,30 @@ func setup_peer(
 	held_rig = HeldItem2D3D.new()
 	add_child(held_rig)
 	held_rig.setup_third_person()
+
+	var p_sh: Shader = load("res://shaders/char_2d3d_pbr.gdshader") as Shader
+	var pqm := QuadMesh.new()
+	pqm.size = Vector2(2.0, 2.0)
+	_hat_prop_mat = ShaderMaterial.new()
+	_hat_prop_mat.shader = p_sh
+	_hat_prop_mat.set_shader_parameter("albedo_sheet", AssetLoader.load_png("res://assets/characters/prop_hat_propeller_albedo.png"))
+	_hat_prop_mat.set_shader_parameter("normal_sheet", AssetLoader.load_png("res://assets/characters/prop_hat_propeller_normal.png"))
+	_hat_prop_mat.set_shader_parameter("emissive_sheet", AssetLoader.load_png("res://assets/characters/prop_hat_propeller_emissive.png"))
+	_hat_prop_mat.set_shader_parameter("hframes", 8.0)
+	_hat_prop_mat.set_shader_parameter("vframes", 3.0)
+	_hat_prop_mat.set_shader_parameter("col_idx", 0.0)
+	_hat_prop_mat.set_shader_parameter("row_idx", 0.0)
+	_hat_prop_mat.set_shader_parameter("normal_strength", 1.05)
+	_hat_prop_mat.set_shader_parameter("emissive_energy", 1.5)
+	_hat_prop_mat.set_shader_parameter("defeat_dissolve", 0.0)
+	_hat_prop_quad = MeshInstance3D.new()
+	_hat_prop_quad.mesh = pqm
+	_hat_prop_quad.layers = 2
+	_hat_prop_quad.rotation_order = EULER_ORDER_YXZ
+	_hat_prop_quad.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_hat_prop_quad.material_override = _hat_prop_mat
+	_hat_prop_quad.visible = false
+	add_child(_hat_prop_quad)
 
 	var slash_shader: Shader = load("res://shaders/vfx_2d3d_sprite.gdshader") as Shader
 	var sm := QuadMesh.new()
@@ -156,6 +184,7 @@ func set_skin_live(new_skin: String) -> void:
 		"hero_vanguard",
 		"hero_courage_eggplant",
 		"hero_tapi_potato",
+		"hero_lollipop_kid",
 	]
 	if not valid_skins.has(new_skin):
 		return
@@ -325,6 +354,23 @@ func step_peer(
 				visual.sprite_quad.position.y,
 				_net_aim_pitch
 			)
+		if _hat_prop_quad != null and _hat_prop_mat != null:
+			var prop_on: bool = (hero_skin == "hero_lollipop_kid") and is_alive() and visual.visible
+			_hat_prop_quad.visible = prop_on
+			if prop_on and visual.sprite_quad != null:
+				var mspd: float = Vector3(vel3.x, vel3.y * 0.65, vel3.z).length()
+				var target_w: float = clampf(10.0 + mspd * 2.4, 11.0, 32.0) if (mspd > 0.20 or anim_state == "walk") else 0.0
+				_hat_prop_ang_vel = move_toward(_hat_prop_ang_vel, target_w, (48.0 if target_w > 0.0 else 28.0) * delta)
+				_hat_prop_phase = fposmod(_hat_prop_phase + _hat_prop_ang_vel * delta, 8.0)
+				var bob_m_p: float = Player2D3D.HAT_PROP_COL_BOB_PX[clampi(col, 0, Player2D3D.HAT_PROP_COL_BOB_PX.size() - 1)] / 32.0
+				var qb_p: Basis = visual.sprite_quad.global_basis.orthonormalized()
+				_hat_prop_quad.global_position = visual.sprite_quad.global_position + qb_p.y * bob_m_p + qb_p.z * 0.008
+				_hat_prop_quad.global_rotation = visual.sprite_quad.global_rotation
+				_hat_prop_quad.scale = visual.sprite_quad.scale
+				var p_col_i: int = posmod(int(floor(_hat_prop_phase)), 8)
+				_hat_prop_mat.set_shader_parameter("col_idx", float(p_col_i))
+				_hat_prop_mat.set_shader_parameter("row_idx", float(clampi(visual.last_pitch_band, 0, 2)))
+				_hat_prop_mat.set_shader_parameter("hit_flash", hit_flash)
 	_sync_remote_terraprisma_wings(cam)
 	_refresh_nameplate()
 	return actions

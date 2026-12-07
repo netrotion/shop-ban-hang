@@ -45,6 +45,7 @@ const HERO_SKIN_CARDS: Array[Dictionary] = [
 	{"id": "hero_purin", "name": "Purin Pudding"},
 	{"id": "hero_courage_eggplant", "name": "Chó Courage"},
 	{"id": "hero_tapi_potato", "name": "Bé Khoai Tây Tapi"},
+	{"id": "hero_lollipop_kid", "name": "Bé Chong Chóng Kẹo Mút"},
 	{"id": "hero_wanderer", "name": "Kaelen Thợ Săn"},
 	{"id": "hero_vanguard", "name": "Hộ Vệ Long Huyết"},
 ]
