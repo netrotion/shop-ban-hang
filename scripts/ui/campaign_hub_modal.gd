@@ -60,6 +60,13 @@ const EVENT_BOSS_IDS: Array[String] = [
 	"boss_e5_seraphina_prism_empress",
 	"boss_e6_pumpkin_dreadlord_samhain",
 	"boss_e7_omega_chronos_prime",
+	"boss_e8_neon_cyber_mantis",
+	"boss_e9_glacial_valkyrie_skadi",
+	"boss_e10_cinder_phoenix_solenne",
+	"boss_e11_ancient_treant_yggdrakon",
+	"boss_e12_crimson_count_nosferatu",
+	"boss_e13_celestial_maestro_orpheus",
+	"boss_e14_grand_inquisitor_luxion",
 ]
 
 var _sb_slate: StyleBoxTexture

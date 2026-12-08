@@ -474,7 +474,7 @@ func _build_hotbar_and_stats() -> void:
 	btn_row.add_child(btn_inv)
 
 	var btn_hub := Button.new()
-	btn_hub.text = "10 HỆ [J]"
+	btn_hub.text = "11 HỆ [J]"
 	btn_hub.custom_minimum_size = Vector2(68, 24)
 	_style_pixel_button(btn_hub, 9, true)
 	btn_hub.add_theme_color_override("font_color", Color("#ffe48a"))
@@ -614,7 +614,7 @@ func refresh_controls_help(settings: GameSettings) -> void:
 		k_drop = GameSettings.keycode_to_short_label(settings.get_key("drop_item"))
 	_controls_label.text = (
 		"ĐIỀU KHIỂN PIXEL LOW-POLY ([F1] Ẩn · [ESC] Menu):\n"
-		+ "• [J] 10 Hệ Phái, 12 Hầm Ngục & Bestiary | [ENTER] Chat\n"
+		+ "• [J] 11 Hệ Phái, 12 Hầm Ngục & Bestiary | [ENTER] Chat\n"
 		+ "• [" + k_cam + "] 3 Góc Nhìn | [P] Đổi Nhân Vật | [U] Co-op\n"
 		+ "• [F5/F9] Lưu/Nạp | [T] Xoay | [K] Trời | [N] Nhạc\n"
 		+ "• [" + k_move + "] Đi 3D | [" + k_orb + "] Xoay | [-/+] Zoom Cam\n"
@@ -2265,7 +2265,7 @@ func _rebuild_craft_and_bag_grid(player: Player2D3D, world_map: World3DMap) -> v
 				worn_cnt += 1
 		_ws_set_bonus_title.text = "SET BONUS CHƯA KÍCH HOẠT (" + str(worn_cnt) + "/3 MÓN)"
 		_ws_set_bonus_title.add_theme_color_override("font_color", Color("#a6b0cc"))
-		_ws_set_bonus_desc.text = "Mặc trọn bộ 3 món cùng 1 trong 12 dòng Giáp (10 Hệ Phái) để kích hoạt Set Bonus! Nhấn [J] mở 10 Hệ Phái."
+		_ws_set_bonus_desc.text = "Mặc trọn bộ 3 món cùng dòng Giáp (11 Hệ Phái · 156 Bộ Giáp) để kích hoạt Set Bonus! Nhấn [J] mở 11 Hệ Phái."
 		_ws_set_bonus_desc.add_theme_color_override("font_color", Color("#8f9cb8"))
 
 	# 3. Column 2: Mini 9-Slot Hotbar + 30-Slot Bag Grid (bag only!) + Selected Inspector

@@ -14,7 +14,7 @@ code_refs:
 
 # Bản Đồ Tri Thức Gameplay — Aetherfall: Terraria 3D2D
 
-> **Nguồn Chân Lý Duy Nhất (Single Source of Truth)** cho toàn bộ thiết kế gameplay, **10 Hệ Chiến Đấu (10 Classes)**, **120 Items**, **95 Công Thức**, kịch bản phá đảo 3 giai đoạn, 12 cổng hầm ngục, 6 NPC, 20 Boss (gồm Final Boss Thử Nghiệm 6 Bộ Phận X0 Nihilus) và kỹ năng 2D3D.
+> **Nguồn Chân Lý Duy Nhất (Single Source of Truth)** cho toàn bộ thiết kế gameplay, **11 Hệ Chiến Đấu (11 Classes — gồm Kỹ Sư Cơ Khí Aether)**, **2,520 Items**, **2,351 Công Thức**, **156 Bộ Giáp**, kịch bản phá đảo 3 giai đoạn, 12 cổng hầm ngục, 6 NPC, **37 Boss** (`454` tuyệt kỹ 3D chống bay độc bản) và kỹ năng 2D3D.
 
 ## 1. Kiến Trúc, Kịch Bản & Đồng Bộ
 - [[01-Architecture-and-Sync-Spec]] — Quy trình Graph-First, Quy tắc 24-View Đa Góc Nghiêng & lệnh sync
@@ -74,3 +74,9 @@ code_refs:
 
 ## 9. Hệ Thống Cốt Lõi & Mở Rộng
 - [[sys_combat_and_physics]] · [[sys_mana_and_arcane_regen]] · [[sys_adaptive_soundtrack_bgm]] · [[sys_camera_3modes]] · [[sys_armor_and_equipment]] · [[sys_crafting_and_inventory]] · [[sys_sandbox_dev]] · [[sys_ingame_chat]] · [[sys_polygonal_world_blocks]] · [[sys_multiplayer_and_coop_raid]] · [[sys_game_menu_save_and_settings]] · [[sys_dungeon_portals_and_progress]] · [[sys_npc_town_and_quests]] · [[sys_classes_leveling_and_accessories]] · [[sys_world_events_and_endgame]]
+
+## 10. Mở Rộng Lô 01–12: Hệ Kỹ Sư Cơ Khí Aether, +2,400 Items & +17 Boss Mới
+- **Danh mục Vật phẩm Lô 01–12 (`+2,400` items -> `2,520` tổng)**: [[catalog_batch_01]] · [[catalog_batch_02]] · [[catalog_batch_03]] · [[catalog_batch_04]] · [[catalog_batch_05]] · [[catalog_batch_06]] · [[catalog_batch_07]] · [[catalog_batch_08]] · [[catalog_batch_09]] · [[catalog_batch_10]] · [[catalog_batch_11]] · [[catalog_batch_12]]
+- **Danh mục Công thức Lô 01–12 (`+2,256` công thức -> `2,351` tổng)**: [[recipes_batch_01]] · [[recipes_batch_02]] · [[recipes_batch_03]] · [[recipes_batch_04]] · [[recipes_batch_05]] · [[recipes_batch_06]] · [[recipes_batch_07]] · [[recipes_batch_08]] · [[recipes_batch_09]] · [[recipes_batch_10]] · [[recipes_batch_11]] · [[recipes_batch_12]]
+- **10 Boss Hành Trình Mở Rộng (`S13..S22`)**: [[boss_s13_clockwork_colossus_automat]] · [[boss_s14_steam_locomotive_leviathan]] · [[boss_s15_tesla_archon_voltaris]] · [[boss_s16_frost_wyvern_borealis]] · [[boss_s17_magma_hydra_pyroth]] · [[boss_s18_plague_alchemist_morbus]] · [[boss_s19_abyssal_kraken_charybdis]] · [[boss_s20_solar_obelisk_amunra]] · [[boss_s21_storm_dragon_zephyrus]] · [[boss_s22_necro_lich_malphas]]
+- **7 Boss Sự Kiện Mở Rộng (`E8..E14`)**: [[boss_e8_neon_cyber_mantis]] · [[boss_e9_glacial_valkyrie_skadi]] · [[boss_e10_cinder_phoenix_solenne]] · [[boss_e11_ancient_treant_yggdrakon]] · [[boss_e12_crimson_count_nosferatu]] · [[boss_e13_celestial_maestro_orpheus]] · [[boss_e14_grand_inquisitor_luxion]]

@@ -10998,5 +10998,1005 @@
     "atlas": "batch_11",
     "idx": 199,
     "style": "heavy"
+  },
+  "turret_aegis_barrier_gatling": {
+    "atlas": "batch_12",
+    "idx": 0,
+    "style": "heavy"
+  },
+  "turret_cathedral_sun_prism_tower": {
+    "atlas": "batch_12",
+    "idx": 1,
+    "style": "heavy"
+  },
+  "turret_seraph_halo_mortar": {
+    "atlas": "batch_12",
+    "idx": 2,
+    "style": "heavy"
+  },
+  "turret_templar_shield_flak": {
+    "atlas": "batch_12",
+    "idx": 3,
+    "style": "heavy"
+  },
+  "turret_stained_glass_arc_spire": {
+    "atlas": "batch_12",
+    "idx": 4,
+    "style": "heavy"
+  },
+  "turret_radiant_marble_rail_pylon": {
+    "atlas": "batch_12",
+    "idx": 5,
+    "style": "heavy"
+  },
+  "turret_luxion_judgement_cannon": {
+    "atlas": "batch_12",
+    "idx": 6,
+    "style": "heavy"
+  },
+  "drone_seraphic_halo_recon": {
+    "atlas": "batch_12",
+    "idx": 7,
+    "style": "heavy"
+  },
+  "drone_aegis_shield_pod": {
+    "atlas": "batch_12",
+    "idx": 8,
+    "style": "heavy"
+  },
+  "drone_cathedral_cherub_mech": {
+    "atlas": "batch_12",
+    "idx": 9,
+    "style": "heavy"
+  },
+  "drone_solar_lens_interceptor": {
+    "atlas": "batch_12",
+    "idx": 10,
+    "style": "heavy"
+  },
+  "drone_templar_cross_swarmer": {
+    "atlas": "batch_12",
+    "idx": 11,
+    "style": "heavy"
+  },
+  "drone_radiant_ark_sentinel": {
+    "atlas": "batch_12",
+    "idx": 12,
+    "style": "heavy"
+  },
+  "railgun_aegis_prism_carbine": {
+    "atlas": "batch_12",
+    "idx": 13,
+    "style": "raised"
+  },
+  "railgun_templar_rivet_driver": {
+    "atlas": "batch_12",
+    "idx": 14,
+    "style": "raised"
+  },
+  "railgun_solar_cathedral_sniper": {
+    "atlas": "batch_12",
+    "idx": 15,
+    "style": "raised"
+  },
+  "railgun_organ_pipe_cannon": {
+    "atlas": "batch_12",
+    "idx": 16,
+    "style": "raised"
+  },
+  "railgun_seraphic_twin_coil_lance": {
+    "atlas": "batch_12",
+    "idx": 17,
+    "style": "raised"
+  },
+  "railgun_stained_glass_gauss_ring": {
+    "atlas": "batch_12",
+    "idx": 18,
+    "style": "raised"
+  },
+  "railgun_luxion_judgement_railcannon": {
+    "atlas": "batch_12",
+    "idx": 19,
+    "style": "raised"
+  },
+  "tesla_sun_prism_spire": {
+    "atlas": "batch_12",
+    "idx": 20,
+    "style": "raised"
+  },
+  "tesla_trinity_lantern_inductor": {
+    "atlas": "batch_12",
+    "idx": 21,
+    "style": "raised"
+  },
+  "tesla_aegis_capacitor_rack": {
+    "atlas": "batch_12",
+    "idx": 22,
+    "style": "raised"
+  },
+  "tesla_seraph_twin_pylon": {
+    "atlas": "batch_12",
+    "idx": 23,
+    "style": "raised"
+  },
+  "tesla_rose_window_mirror_dish": {
+    "atlas": "batch_12",
+    "idx": 24,
+    "style": "raised"
+  },
+  "tesla_luxion_halo_arc": {
+    "atlas": "batch_12",
+    "idx": 25,
+    "style": "raised"
+  },
+  "wrench_aegis_prism_spanner": {
+    "atlas": "batch_12",
+    "idx": 26,
+    "style": "tool"
+  },
+  "wrench_templar_cross_socket": {
+    "atlas": "batch_12",
+    "idx": 27,
+    "style": "tool"
+  },
+  "wrench_cathedral_caliper_gauge": {
+    "atlas": "batch_12",
+    "idx": 28,
+    "style": "tool"
+  },
+  "wrench_seraph_ratchet_wheel": {
+    "atlas": "batch_12",
+    "idx": 29,
+    "style": "tool"
+  },
+  "wrench_sanctuary_pipe_clamp": {
+    "atlas": "batch_12",
+    "idx": 30,
+    "style": "tool"
+  },
+  "wrench_luxion_halo_calibrator": {
+    "atlas": "batch_12",
+    "idx": 31,
+    "style": "tool"
+  },
+  "mine_aegis_tripod_beacon": {
+    "atlas": "batch_12",
+    "idx": 32,
+    "style": "heavy"
+  },
+  "mine_prism_octahedron_buoy": {
+    "atlas": "batch_12",
+    "idx": 33,
+    "style": "heavy"
+  },
+  "mine_seraph_halo_disc": {
+    "atlas": "batch_12",
+    "idx": 34,
+    "style": "heavy"
+  },
+  "mine_sun_capacitor_cylinder": {
+    "atlas": "batch_12",
+    "idx": 35,
+    "style": "heavy"
+  },
+  "mine_templar_reliquary_cube": {
+    "atlas": "batch_12",
+    "idx": 36,
+    "style": "heavy"
+  },
+  "mine_luxion_judgement_core": {
+    "atlas": "batch_12",
+    "idx": 37,
+    "style": "heavy"
+  },
+  "drill_aegis_prism_auger": {
+    "atlas": "batch_12",
+    "idx": 38,
+    "style": "tool"
+  },
+  "pickaxe_sanctified_ivory_breaker": {
+    "atlas": "batch_12",
+    "idx": 39,
+    "style": "tool"
+  },
+  "drill_templar_twin_bore": {
+    "atlas": "batch_12",
+    "idx": 40,
+    "style": "tool"
+  },
+  "drill_luxion_solar_cutter": {
+    "atlas": "batch_12",
+    "idx": 41,
+    "style": "tool"
+  },
+  "sword_templar_radiant_saber": {
+    "atlas": "batch_12",
+    "idx": 42,
+    "style": "tool"
+  },
+  "sword_ivory_gold_claymore": {
+    "atlas": "batch_12",
+    "idx": 43,
+    "style": "tool"
+  },
+  "glaive_cathedral_pole_halberd": {
+    "atlas": "batch_12",
+    "idx": 44,
+    "style": "tool"
+  },
+  "sword_luxion_seraph_greatsword": {
+    "atlas": "batch_12",
+    "idx": 45,
+    "style": "tool"
+  },
+  "bow_seraphic_prism_longbow": {
+    "atlas": "batch_12",
+    "idx": 46,
+    "style": "raised"
+  },
+  "crossbow_templar_shield_arbalest": {
+    "atlas": "batch_12",
+    "idx": 47,
+    "style": "raised"
+  },
+  "rifle_solar_lens_sniper": {
+    "atlas": "batch_12",
+    "idx": 48,
+    "style": "raised"
+  },
+  "repeater_aegis_halo_carbine": {
+    "atlas": "batch_12",
+    "idx": 49,
+    "style": "raised"
+  },
+  "tablet_inquisitor_solar_stele": {
+    "atlas": "batch_12",
+    "idx": 50,
+    "style": "heavy"
+  },
+  "staff_stained_glass_crozier": {
+    "atlas": "batch_12",
+    "idx": 51,
+    "style": "raised"
+  },
+  "staff_cathedral_sun_scepter": {
+    "atlas": "batch_12",
+    "idx": 52,
+    "style": "raised"
+  },
+  "whip_radiant_light_chain": {
+    "atlas": "batch_12",
+    "idx": 53,
+    "style": "tool"
+  },
+  "whip_seraph_twin_cords": {
+    "atlas": "batch_12",
+    "idx": 54,
+    "style": "tool"
+  },
+  "staff_seraphic_dove_automaton": {
+    "atlas": "batch_12",
+    "idx": 55,
+    "style": "raised"
+  },
+  "dagger_sanctified_ivory_stiletto": {
+    "atlas": "batch_12",
+    "idx": 56,
+    "style": "tool"
+  },
+  "chakram_seraphic_halo_disc": {
+    "atlas": "batch_12",
+    "idx": 57,
+    "style": "heavy"
+  },
+  "dagger_inquisitor_prism_katar": {
+    "atlas": "batch_12",
+    "idx": 58,
+    "style": "tool"
+  },
+  "hammer_templar_crusade_greathammer": {
+    "atlas": "batch_12",
+    "idx": 59,
+    "style": "tool"
+  },
+  "lance_seraphic_aegis_jousting": {
+    "atlas": "batch_12",
+    "idx": 60,
+    "style": "tool"
+  },
+  "mace_star_flanged_morningstar": {
+    "atlas": "batch_12",
+    "idx": 61,
+    "style": "tool"
+  },
+  "lute_cathedral_harpsichord": {
+    "atlas": "batch_12",
+    "idx": 62,
+    "style": "heavy"
+  },
+  "trumpet_seraphic_herald_horn": {
+    "atlas": "batch_12",
+    "idx": 63,
+    "style": "heavy"
+  },
+  "flask_sanctified_holy_oil": {
+    "atlas": "batch_12",
+    "idx": 64,
+    "style": "heavy"
+  },
+  "bomb_radiant_prism_censer": {
+    "atlas": "batch_12",
+    "idx": 65,
+    "style": "heavy"
+  },
+  "scythe_inquisitor_crescent_reaper": {
+    "atlas": "batch_12",
+    "idx": 66,
+    "style": "tool"
+  },
+  "scythe_luxion_twin_judgement": {
+    "atlas": "batch_12",
+    "idx": 67,
+    "style": "tool"
+  },
+  "orb_seraphic_halo_armillary": {
+    "atlas": "batch_12",
+    "idx": 68,
+    "style": "heavy"
+  },
+  "orb_cathedral_rose_sphere": {
+    "atlas": "batch_12",
+    "idx": 69,
+    "style": "heavy"
+  },
+  "helm_engineer_aegis_cathedral": {
+    "atlas": "batch_12",
+    "idx": 70,
+    "style": "heavy"
+  },
+  "chest_engineer_aegis_cathedral": {
+    "atlas": "batch_12",
+    "idx": 71,
+    "style": "heavy"
+  },
+  "greaves_engineer_aegis_cathedral": {
+    "atlas": "batch_12",
+    "idx": 72,
+    "style": "carry"
+  },
+  "helm_engineer_seraph_halo": {
+    "atlas": "batch_12",
+    "idx": 73,
+    "style": "heavy"
+  },
+  "chest_engineer_seraph_halo": {
+    "atlas": "batch_12",
+    "idx": 74,
+    "style": "heavy"
+  },
+  "greaves_engineer_seraph_halo": {
+    "atlas": "batch_12",
+    "idx": 75,
+    "style": "carry"
+  },
+  "helm_engineer_judgment_prism": {
+    "atlas": "batch_12",
+    "idx": 76,
+    "style": "heavy"
+  },
+  "chest_engineer_judgment_prism": {
+    "atlas": "batch_12",
+    "idx": 77,
+    "style": "heavy"
+  },
+  "greaves_engineer_judgment_prism": {
+    "atlas": "batch_12",
+    "idx": 78,
+    "style": "carry"
+  },
+  "helm_luxion_aegis_paladin": {
+    "atlas": "batch_12",
+    "idx": 79,
+    "style": "heavy"
+  },
+  "chest_luxion_aegis_paladin": {
+    "atlas": "batch_12",
+    "idx": 80,
+    "style": "heavy"
+  },
+  "greaves_luxion_aegis_paladin": {
+    "atlas": "batch_12",
+    "idx": 81,
+    "style": "heavy"
+  },
+  "helm_crusader_bastion_melee": {
+    "atlas": "batch_12",
+    "idx": 82,
+    "style": "heavy"
+  },
+  "chest_crusader_bastion_melee": {
+    "atlas": "batch_12",
+    "idx": 83,
+    "style": "heavy"
+  },
+  "greaves_crusader_bastion_melee": {
+    "atlas": "batch_12",
+    "idx": 84,
+    "style": "heavy"
+  },
+  "helm_sanctuary_arbalest_ranger": {
+    "atlas": "batch_12",
+    "idx": 85,
+    "style": "carry"
+  },
+  "chest_sanctuary_arbalest_ranger": {
+    "atlas": "batch_12",
+    "idx": 86,
+    "style": "carry"
+  },
+  "greaves_sanctuary_arbalest_ranger": {
+    "atlas": "batch_12",
+    "idx": 87,
+    "style": "carry"
+  },
+  "helm_stainedglass_archon_mage": {
+    "atlas": "batch_12",
+    "idx": 88,
+    "style": "carry"
+  },
+  "chest_stainedglass_archon_mage": {
+    "atlas": "batch_12",
+    "idx": 89,
+    "style": "heavy"
+  },
+  "greaves_stainedglass_archon_mage": {
+    "atlas": "batch_12",
+    "idx": 90,
+    "style": "carry"
+  },
+  "helm_seraph_choir_summoner": {
+    "atlas": "batch_12",
+    "idx": 91,
+    "style": "carry"
+  },
+  "chest_seraph_choir_summoner": {
+    "atlas": "batch_12",
+    "idx": 92,
+    "style": "heavy"
+  },
+  "greaves_seraph_choir_summoner": {
+    "atlas": "batch_12",
+    "idx": 93,
+    "style": "carry"
+  },
+  "helm_templar_veiled_rogue": {
+    "atlas": "batch_12",
+    "idx": 94,
+    "style": "carry"
+  },
+  "chest_templar_veiled_rogue": {
+    "atlas": "batch_12",
+    "idx": 95,
+    "style": "carry"
+  },
+  "greaves_templar_veiled_rogue": {
+    "atlas": "batch_12",
+    "idx": 96,
+    "style": "carry"
+  },
+  "helm_cathedral_hymn_bard": {
+    "atlas": "batch_12",
+    "idx": 97,
+    "style": "carry"
+  },
+  "chest_cathedral_hymn_bard": {
+    "atlas": "batch_12",
+    "idx": 98,
+    "style": "carry"
+  },
+  "greaves_cathedral_hymn_bard": {
+    "atlas": "batch_12",
+    "idx": 99,
+    "style": "carry"
+  },
+  "helm_sanctum_apoth_alchemist": {
+    "atlas": "batch_12",
+    "idx": 100,
+    "style": "carry"
+  },
+  "chest_sanctum_apoth_alchemist": {
+    "atlas": "batch_12",
+    "idx": 101,
+    "style": "heavy"
+  },
+  "greaves_sanctum_apoth_alchemist": {
+    "atlas": "batch_12",
+    "idx": 102,
+    "style": "carry"
+  },
+  "helm_sundial_sentinel_chrono": {
+    "atlas": "batch_12",
+    "idx": 103,
+    "style": "heavy"
+  },
+  "chest_sundial_sentinel_chrono": {
+    "atlas": "batch_12",
+    "idx": 104,
+    "style": "heavy"
+  },
+  "greaves_sundial_sentinel_chrono": {
+    "atlas": "batch_12",
+    "idx": 105,
+    "style": "carry"
+  },
+  "acc_solar_prism_goggles": {
+    "atlas": "batch_12",
+    "idx": 106,
+    "style": "carry"
+  },
+  "acc_aegis_projector_belt": {
+    "atlas": "batch_12",
+    "idx": 107,
+    "style": "carry"
+  },
+  "acc_halo_coil_bandolier": {
+    "atlas": "batch_12",
+    "idx": 108,
+    "style": "carry"
+  },
+  "acc_photonic_halo_jetpack": {
+    "atlas": "batch_12",
+    "idx": 109,
+    "style": "heavy"
+  },
+  "acc_stained_glass_seraph_wings": {
+    "atlas": "batch_12",
+    "idx": 110,
+    "style": "heavy"
+  },
+  "acc_cathedral_pocket_compass": {
+    "atlas": "batch_12",
+    "idx": 111,
+    "style": "carry"
+  },
+  "acc_ivory_knight_gauntlet": {
+    "atlas": "batch_12",
+    "idx": 112,
+    "style": "carry"
+  },
+  "acc_seraph_greave_spurs": {
+    "atlas": "batch_12",
+    "idx": 113,
+    "style": "carry"
+  },
+  "acc_maltese_kite_aegis": {
+    "atlas": "batch_12",
+    "idx": 114,
+    "style": "heavy"
+  },
+  "acc_prism_barrier_tower_shield": {
+    "atlas": "batch_12",
+    "idx": 115,
+    "style": "heavy"
+  },
+  "acc_templar_rivet_pauldron": {
+    "atlas": "batch_12",
+    "idx": 116,
+    "style": "heavy"
+  },
+  "acc_aegis_cuff_bracer": {
+    "atlas": "batch_12",
+    "idx": 117,
+    "style": "carry"
+  },
+  "acc_halo_capacitor_pack": {
+    "atlas": "batch_12",
+    "idx": 118,
+    "style": "carry"
+  },
+  "acc_cathedral_caliper_emblem": {
+    "atlas": "batch_12",
+    "idx": 119,
+    "style": "carry"
+  },
+  "acc_sanctuary_anchor_boots": {
+    "atlas": "batch_12",
+    "idx": 120,
+    "style": "carry"
+  },
+  "acc_crusader_flanged_vambrace": {
+    "atlas": "batch_12",
+    "idx": 121,
+    "style": "carry"
+  },
+  "acc_seraph_prism_quiver": {
+    "atlas": "batch_12",
+    "idx": 122,
+    "style": "carry"
+  },
+  "acc_rosette_stained_medallion": {
+    "atlas": "batch_12",
+    "idx": 123,
+    "style": "carry"
+  },
+  "acc_sacred_mantle_clasp": {
+    "atlas": "batch_12",
+    "idx": 124,
+    "style": "carry"
+  },
+  "acc_inquisitor_cross_pin": {
+    "atlas": "batch_12",
+    "idx": 125,
+    "style": "carry"
+  },
+  "acc_luxion_bulwark_crest": {
+    "atlas": "batch_12",
+    "idx": 126,
+    "style": "heavy"
+  },
+  "acc_choir_lyre_brooch": {
+    "atlas": "batch_12",
+    "idx": 127,
+    "style": "carry"
+  },
+  "acc_sanctum_elixir_holster": {
+    "atlas": "batch_12",
+    "idx": 128,
+    "style": "carry"
+  },
+  "acc_luxion_templar_signet": {
+    "atlas": "batch_12",
+    "idx": 129,
+    "style": "carry"
+  },
+  "acc_meridian_sundial_brooch": {
+    "atlas": "batch_12",
+    "idx": 130,
+    "style": "carry"
+  },
+  "acc_gilded_rowel_spurs": {
+    "atlas": "batch_12",
+    "idx": 131,
+    "style": "carry"
+  },
+  "acc_sanctuary_round_targe": {
+    "atlas": "batch_12",
+    "idx": 132,
+    "style": "heavy"
+  },
+  "acc_aegis_mana_siphon_drum": {
+    "atlas": "batch_12",
+    "idx": 133,
+    "style": "carry"
+  },
+  "acc_templar_aegis_thruster_wings": {
+    "atlas": "batch_12",
+    "idx": 134,
+    "style": "heavy"
+  },
+  "acc_luxion_archangel_wings": {
+    "atlas": "batch_12",
+    "idx": 135,
+    "style": "heavy"
+  },
+  "mat_sanctified_ivory_ingot": {
+    "atlas": "batch_12",
+    "idx": 136,
+    "style": "carry"
+  },
+  "mat_cathedral_prism_pane": {
+    "atlas": "batch_12",
+    "idx": 137,
+    "style": "carry"
+  },
+  "mat_seraph_halo_coil": {
+    "atlas": "batch_12",
+    "idx": 138,
+    "style": "carry"
+  },
+  "mat_templar_gold_rivets": {
+    "atlas": "batch_12",
+    "idx": 139,
+    "style": "carry"
+  },
+  "mat_aegis_field_capacitor": {
+    "atlas": "batch_12",
+    "idx": 140,
+    "style": "carry"
+  },
+  "mat_sacred_silk_banner": {
+    "atlas": "batch_12",
+    "idx": 141,
+    "style": "carry"
+  },
+  "mat_radiant_marble_slab": {
+    "atlas": "batch_12",
+    "idx": 142,
+    "style": "heavy"
+  },
+  "mat_solar_cathedral_lens": {
+    "atlas": "batch_12",
+    "idx": 143,
+    "style": "carry"
+  },
+  "mat_luxion_radiant_crystal": {
+    "atlas": "batch_12",
+    "idx": 144,
+    "style": "carry"
+  },
+  "mat_seraph_gilded_feather": {
+    "atlas": "batch_12",
+    "idx": 145,
+    "style": "carry"
+  },
+  "mat_inquisitor_halo_shard": {
+    "atlas": "batch_12",
+    "idx": 146,
+    "style": "carry"
+  },
+  "mat_sanctuary_light_essence": {
+    "atlas": "batch_12",
+    "idx": 147,
+    "style": "carry"
+  },
+  "mat_aegis_prism_relay": {
+    "atlas": "batch_12",
+    "idx": 148,
+    "style": "carry"
+  },
+  "mat_sanctum_gear_escapement": {
+    "atlas": "batch_12",
+    "idx": 149,
+    "style": "carry"
+  },
+  "mat_templar_hydraulic_strut": {
+    "atlas": "batch_12",
+    "idx": 150,
+    "style": "carry"
+  },
+  "mat_cathedral_conduit_manifold": {
+    "atlas": "batch_12",
+    "idx": 151,
+    "style": "carry"
+  },
+  "mat_seraph_mirror_shutter": {
+    "atlas": "batch_12",
+    "idx": 152,
+    "style": "carry"
+  },
+  "mat_radiant_pressure_valve": {
+    "atlas": "batch_12",
+    "idx": 153,
+    "style": "carry"
+  },
+  "mat_halo_vacuum_resonator": {
+    "atlas": "batch_12",
+    "idx": 154,
+    "style": "carry"
+  },
+  "mat_sanctuary_bellows_blower": {
+    "atlas": "batch_12",
+    "idx": 155,
+    "style": "carry"
+  },
+  "mat_crusade_circuit_wafer": {
+    "atlas": "batch_12",
+    "idx": 156,
+    "style": "carry"
+  },
+  "mat_cathedral_plumb_regulator": {
+    "atlas": "batch_12",
+    "idx": 157,
+    "style": "carry"
+  },
+  "mat_aegis_shield_projector_core": {
+    "atlas": "batch_12",
+    "idx": 158,
+    "style": "heavy"
+  },
+  "mat_solar_retort_alembic": {
+    "atlas": "batch_12",
+    "idx": 159,
+    "style": "carry"
+  },
+  "mat_seraph_dynamo_armature": {
+    "atlas": "batch_12",
+    "idx": 160,
+    "style": "heavy"
+  },
+  "mat_blueprint_sanctum_kiln": {
+    "atlas": "batch_12",
+    "idx": 161,
+    "style": "carry"
+  },
+  "mat_blueprint_aegis_bastion": {
+    "atlas": "batch_12",
+    "idx": 162,
+    "style": "carry"
+  },
+  "mat_blueprint_high_sanctuary": {
+    "atlas": "batch_12",
+    "idx": 163,
+    "style": "carry"
+  },
+  "cons_sanctuary_vital_ampoule": {
+    "atlas": "batch_12",
+    "idx": 164,
+    "style": "carry"
+  },
+  "cons_templar_vital_injector": {
+    "atlas": "batch_12",
+    "idx": 165,
+    "style": "carry"
+  },
+  "cons_cathedral_mana_decanter": {
+    "atlas": "batch_12",
+    "idx": 166,
+    "style": "carry"
+  },
+  "cons_seraph_mana_phial": {
+    "atlas": "batch_12",
+    "idx": 167,
+    "style": "carry"
+  },
+  "cons_dual_sanctum_twinflask": {
+    "atlas": "batch_12",
+    "idx": 168,
+    "style": "carry"
+  },
+  "cons_dual_templar_reliquary_rack": {
+    "atlas": "batch_12",
+    "idx": 169,
+    "style": "carry"
+  },
+  "cons_stim_aegis_overdrive": {
+    "atlas": "batch_12",
+    "idx": 170,
+    "style": "carry"
+  },
+  "cons_elixir_luxion_solar_surge": {
+    "atlas": "batch_12",
+    "idx": 171,
+    "style": "carry"
+  },
+  "cons_elixir_templar_titan_ward": {
+    "atlas": "batch_12",
+    "idx": 172,
+    "style": "carry"
+  },
+  "cons_elixir_seraph_starlight_focus": {
+    "atlas": "batch_12",
+    "idx": 173,
+    "style": "carry"
+  },
+  "cons_stim_halo_hyper_haste": {
+    "atlas": "batch_12",
+    "idx": 174,
+    "style": "carry"
+  },
+  "cons_elixir_sanctuary_aether_flow": {
+    "atlas": "batch_12",
+    "idx": 175,
+    "style": "carry"
+  },
+  "cons_elixir_prism_instinct": {
+    "atlas": "batch_12",
+    "idx": 176,
+    "style": "carry"
+  },
+  "cons_elixir_inquisitor_hunter": {
+    "atlas": "batch_12",
+    "idx": 177,
+    "style": "carry"
+  },
+  "cons_elixir_cathedral_cryo_ward": {
+    "atlas": "batch_12",
+    "idx": 178,
+    "style": "carry"
+  },
+  "cons_elixir_crusade_fury": {
+    "atlas": "batch_12",
+    "idx": 179,
+    "style": "carry"
+  },
+  "struct_cathedral_sanctum_forge": {
+    "atlas": "batch_12",
+    "idx": 180,
+    "style": "heavy"
+  },
+  "struct_templar_blueprint_desk": {
+    "atlas": "batch_12",
+    "idx": 181,
+    "style": "heavy"
+  },
+  "struct_aegis_shield_assembly_bench": {
+    "atlas": "batch_12",
+    "idx": 182,
+    "style": "heavy"
+  },
+  "struct_radiant_glass_smelter": {
+    "atlas": "batch_12",
+    "idx": 183,
+    "style": "heavy"
+  },
+  "struct_high_sanctuary_altar": {
+    "atlas": "batch_12",
+    "idx": 184,
+    "style": "heavy"
+  },
+  "struct_seraphic_pillar_brazier": {
+    "atlas": "batch_12",
+    "idx": 185,
+    "style": "heavy"
+  },
+  "struct_photonic_relay_spire": {
+    "atlas": "batch_12",
+    "idx": 186,
+    "style": "heavy"
+  },
+  "struct_golden_reliquary_vault": {
+    "atlas": "batch_12",
+    "idx": 187,
+    "style": "heavy"
+  },
+  "struct_halo_capacitor_pylon": {
+    "atlas": "batch_12",
+    "idx": 188,
+    "style": "heavy"
+  },
+  "struct_ivory_gold_crusade_anvil": {
+    "atlas": "batch_12",
+    "idx": 189,
+    "style": "heavy"
+  },
+  "summon_e14_radiant_seal": {
+    "atlas": "batch_12",
+    "idx": 190,
+    "style": "raised"
+  },
+  "summon_e14_inquisitor_scales": {
+    "atlas": "batch_12",
+    "idx": 191,
+    "style": "raised"
+  },
+  "relic_e14_luxion_halo_crown": {
+    "atlas": "batch_12",
+    "idx": 192,
+    "style": "carry"
+  },
+  "relic_e14_cathedral_aegis_crest": {
+    "atlas": "batch_12",
+    "idx": 193,
+    "style": "carry"
+  },
+  "relic_e14_seraphic_gavel_head": {
+    "atlas": "batch_12",
+    "idx": 194,
+    "style": "heavy"
+  },
+  "relic_e14_radiant_rose_medallion": {
+    "atlas": "batch_12",
+    "idx": 195,
+    "style": "carry"
+  },
+  "relic_e14_templar_vow_codex": {
+    "atlas": "batch_12",
+    "idx": 196,
+    "style": "carry"
+  },
+  "relic_e14_inquisitor_torch_censer": {
+    "atlas": "batch_12",
+    "idx": 197,
+    "style": "heavy"
+  },
+  "relic_e14_golden_judgment_bell": {
+    "atlas": "batch_12",
+    "idx": 198,
+    "style": "heavy"
+  },
+  "relic_e14_seraph_wing_reliquary": {
+    "atlas": "batch_12",
+    "idx": 199,
+    "style": "heavy"
   }
 }

@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "item_count": 2320,
-  "recipe_count": 2163,
+  "item_count": 2520,
+  "recipe_count": 2351,
   "items": {
     "pickaxe_copper": {
       "name": "Cúp Đồng",
@@ -36796,6 +36796,3209 @@
       ],
       "desc": "Thánh tích Đại Tử Linh Pháp Vương Malphas — Cổng vòm tháp chuông hai trụ đá hoa cương mái nhọn đồng treo đại hồng chung rực lửa địa ngục cùng đôi đài lửa hai bên.",
       "icon": "res://assets/items/batches/icons_batch_11.png#idx=199"
+    },
+    "turret_aegis_barrier_gatling": {
+      "name": "Tháp Pháo Liên Thanh Quang Khiên",
+      "kind": "engineer_turret",
+      "weapon_class": "engineer",
+      "damage": 112,
+      "range": 34.0,
+      "proj_speed": 45.0,
+      "knockback": 8.0,
+      "cooldown": 0.44,
+      "mana_cost": 20,
+      "glow": [
+        0.25,
+        0.88,
+        1.0
+      ],
+      "desc": "112 Sát thương Tháp Pháo (20 Pháp Lực) — Bốn nòng liên thanh mạ vàng đặt trên chân kiềng đá ngà tích tụ quang khiên lam bắn tự động xa 34m.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=0"
+    },
+    "turret_cathedral_sun_prism_tower": {
+      "name": "Tháp Quang Trụ Nhật Kính Thánh Đường",
+      "kind": "engineer_turret",
+      "weapon_class": "engineer",
+      "damage": 117,
+      "range": 35.0,
+      "proj_speed": 46.5,
+      "knockback": 8.6,
+      "cooldown": 0.43,
+      "mana_cost": 21,
+      "glow": [
+        1.0,
+        0.85,
+        0.26
+      ],
+      "desc": "117 Sát thương Tháp Pháo (21 Pháp Lực) — Lồng tháp mạ vàng treo tinh thể thái dương hội tụ qua vòng lăng kính chiếu chùm tia quang năng xa 35m.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=1"
+    },
+    "turret_seraph_halo_mortar": {
+      "name": "Pháo Cối Hào Quang Thiên Sứ",
+      "kind": "engineer_turret",
+      "weapon_class": "engineer",
+      "damage": 122,
+      "range": 36.0,
+      "proj_speed": 47.5,
+      "knockback": 9.2,
+      "cooldown": 0.42,
+      "mana_cost": 22,
+      "glow": [
+        1.0,
+        0.58,
+        0.18
+      ],
+      "desc": "122 Sát thương Tháp Pháo (22 Pháp Lực) — Cặp bình nén quang áp dựng sau nòng cối vàng dội đạn cầu nắng hổ phách bùng nổ khắp đội hình địch xa 36m.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=2"
+    },
+    "turret_templar_shield_flak": {
+      "name": "Pháo Phòng Không Khiên Tường Thánh Kỵ",
+      "kind": "engineer_turret",
+      "weapon_class": "engineer",
+      "damage": 127,
+      "range": 37.0,
+      "proj_speed": 50.0,
+      "knockback": 9.8,
+      "cooldown": 0.41,
+      "mana_cost": 23,
+      "glow": [
+        1.0,
+        0.28,
+        0.36
+      ],
+      "desc": "127 Sát thương Tháp Pháo (23 Pháp Lực) — Tấm khiên đá ngà chạm thánh giá vàng che chắn cặp nòng phòng không nã đạn hồng ngọc đánh chặn xa 37m.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=3"
+    },
+    "turret_stained_glass_arc_spire": {
+      "name": "Tháp Hồ Quang Kính Màu Thánh Đường",
+      "kind": "engineer_turret",
+      "weapon_class": "engineer",
+      "damage": 132,
+      "range": 38.0,
+      "proj_speed": 52.0,
+      "knockback": 10.2,
+      "cooldown": 0.4,
+      "mana_cost": 24,
+      "glow": [
+        0.72,
+        0.38,
+        1.0
+      ],
+      "desc": "132 Sát thương Tháp Pháo (24 Pháp Lực) — Bốn vòm đá chống đỡ ba vòng kính màu vàng hồng phóng luồng điện quang thạch anh tím chuẩn xác xa 38m.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=4"
+    },
+    "turret_radiant_marble_rail_pylon": {
+      "name": "Trụ Ray Cẩm Thạch Quang Năng",
+      "kind": "engineer_turret",
+      "weapon_class": "engineer",
+      "damage": 137,
+      "range": 39.0,
+      "proj_speed": 54.0,
+      "knockback": 11.0,
+      "cooldown": 0.39,
+      "mana_cost": 25,
+      "glow": [
+        0.25,
+        0.88,
+        1.0
+      ],
+      "desc": "137 Sát thương Tháp Pháo (25 Pháp Lực) — Đôi tang tụ điện vàng kéo ray cẩm thạch trắng phóng ngọn lao quang khiên lam xuyên thủng hàng giáp xa 39m.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=5"
+    },
+    "turret_luxion_judgement_cannon": {
+      "name": "Đại Pháo Phán Quyết Luxion",
+      "kind": "engineer_turret",
+      "weapon_class": "engineer",
+      "damage": 142,
+      "range": 41.0,
+      "proj_speed": 57.0,
+      "knockback": 12.2,
+      "cooldown": 0.38,
+      "mana_cost": 27,
+      "glow": [
+        1.0,
+        0.85,
+        0.26
+      ],
+      "desc": "142 Sát thương Tháp Pháo (27 Pháp Lực) — Tuyệt tác pháo thành thánh đường vươn đôi cánh cẩm thạch nâng lõi hào quang kép nghiền nát trùm từ xa 41m!",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=6"
+    },
+    "drone_seraphic_halo_recon": {
+      "name": "Phi Cơ Trinh Sát Vòng Hào Quang",
+      "kind": "engineer_drone",
+      "weapon_class": "engineer",
+      "damage": 108,
+      "range": 33.0,
+      "proj_speed": 45.0,
+      "knockback": 7.4,
+      "cooldown": 0.38,
+      "mana_cost": 20,
+      "glow": [
+        0.25,
+        0.88,
+        1.0
+      ],
+      "desc": "108 Sát thương Phi Cơ Hộ Vệ (20 Pháp Lực) — Thân cầu ngà vàng đặt trong vòng cân bằng cơ khí lắp cánh quạt đồng trục và thấu kính lam quét bắn xa 33m.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=7"
+    },
+    "drone_aegis_shield_pod": {
+      "name": "Phi Cơ Phát Quang Khiên Aegis",
+      "kind": "engineer_drone",
+      "weapon_class": "engineer",
+      "damage": 113,
+      "range": 34.0,
+      "proj_speed": 47.0,
+      "knockback": 7.8,
+      "cooldown": 0.37,
+      "mana_cost": 21,
+      "glow": [
+        0.25,
+        0.88,
+        1.0
+      ],
+      "desc": "113 Sát thương Phi Cơ Hộ Vệ (21 Pháp Lực) — Buồng phát quang khiên lam gắn chảo thấu kính lớn cùng cặp động cơ đẩy hai bên hông hộ tống xa 34m.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=8"
+    },
+    "drone_cathedral_cherub_mech": {
+      "name": "Phi Cơ Tiểu Thiên Sứ Cơ Khí",
+      "kind": "engineer_drone",
+      "weapon_class": "engineer",
+      "damage": 119,
+      "range": 35.0,
+      "proj_speed": 48.0,
+      "knockback": 8.2,
+      "cooldown": 0.36,
+      "mana_cost": 22,
+      "glow": [
+        1.0,
+        0.85,
+        0.26
+      ],
+      "desc": "119 Sát thương Phi Cơ Hộ Vệ (22 Pháp Lực) — Bốn quạt lồng mạ vàng nâng thân máy lục giác gắn mắt đo cự ly và đôi nòng quang năng vàng khóa địch xa 35m.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=9"
+    },
+    "drone_solar_lens_interceptor": {
+      "name": "Phi Cơ Thấu Kính Thái Dương",
+      "kind": "engineer_drone",
+      "weapon_class": "engineer",
+      "damage": 124,
+      "range": 36.0,
+      "proj_speed": 50.0,
+      "knockback": 8.6,
+      "cooldown": 0.35,
+      "mana_cost": 23,
+      "glow": [
+        1.0,
+        0.58,
+        0.18
+      ],
+      "desc": "124 Sát thương Phi Cơ Hộ Vệ (23 Pháp Lực) — Đĩa cơ khí viền đồng vàng mang ống kính hội tụ ánh nắng phóng tia laze hổ phách cùng cặp đẩy ion tầm 36m.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=10"
+    },
+    "drone_templar_cross_swarmer": {
+      "name": "Phi Cơ Chữ Thập Thánh Kỵ Đánh Chặn",
+      "kind": "engineer_drone",
+      "weapon_class": "engineer",
+      "damage": 130,
+      "range": 37.5,
+      "proj_speed": 52.0,
+      "knockback": 9.0,
+      "cooldown": 0.34,
+      "mana_cost": 24,
+      "glow": [
+        1.0,
+        0.28,
+        0.36
+      ],
+      "desc": "130 Sát thương Phi Cơ Hộ Vệ (24 Pháp Lực) — Tiêm kích cánh xuôi mạ vàng gắn khoang cảm biến hồng ngọc và đôi pháo dưới cánh lao vào đánh chặn xa 37.5m.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=11"
+    },
+    "drone_radiant_ark_sentinel": {
+      "name": "Phi Cơ Hòm Thánh Quang Hộ Vệ",
+      "kind": "engineer_drone",
+      "weapon_class": "engineer",
+      "damage": 136,
+      "range": 39.5,
+      "proj_speed": 55.0,
+      "knockback": 9.8,
+      "cooldown": 0.33,
+      "mana_cost": 26,
+      "glow": [
+        0.25,
+        0.88,
+        1.0
+      ],
+      "desc": "136 Sát thương Phi Cơ Hộ Vệ (26 Pháp Lực) — Vệ tinh hộ vệ bung đôi cánh kính phản quang gom năng lượng hào quang bắn tia thương lam xuyên trùm xa 39.5m!",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=12"
+    },
+    "railgun_aegis_prism_carbine": {
+      "name": "Súng Trường Quang Khiên Lăng Kính",
+      "kind": "engineer_railgun",
+      "weapon_class": "engineer",
+      "damage": 88,
+      "range": 34.0,
+      "beam_range": 34.0,
+      "proj_speed": 50.0,
+      "knockback": 10.2,
+      "cooldown": 0.5,
+      "mana_cost": 18,
+      "crit_bonus": 0.22,
+      "kin_mode": "accel_lance",
+      "glow": [
+        0.25,
+        0.88,
+        1.0
+      ],
+      "desc": "88 Sát thương Quang Điện (18 Pháp Lực · +22% Chí mạng) — Báng thép lam ghép buồng lăng kính đẩy tia quang khiên qua loa vàng xuyên đội hình địch xa 34m.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=13"
+    },
+    "railgun_templar_rivet_driver": {
+      "name": "Pháo Đinh Vàng Thánh Kỵ",
+      "kind": "engineer_railgun",
+      "weapon_class": "engineer",
+      "damage": 94,
+      "range": 35.0,
+      "beam_range": 35.0,
+      "proj_speed": 52.0,
+      "knockback": 10.8,
+      "cooldown": 0.5,
+      "mana_cost": 19,
+      "crit_bonus": 0.24,
+      "kin_mode": "accel_lance",
+      "glow": [
+        1.0,
+        0.58,
+        0.18
+      ],
+      "desc": "94 Sát thương Quang Điện (19 Pháp Lực · +24% Chí mạng) — Hộp nạp đinh vàng xoay bên hông phóng cọc ánh nắng dọc hai ray bạc xuyên giáp dày xa 35m.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=14"
+    },
+    "railgun_solar_cathedral_sniper": {
+      "name": "Súng Bắn Tỉa Nhật Kính Thánh Đường",
+      "kind": "engineer_railgun",
+      "weapon_class": "engineer",
+      "damage": 100,
+      "range": 37.0,
+      "beam_range": 37.0,
+      "proj_speed": 55.0,
+      "knockback": 11.4,
+      "cooldown": 0.5,
+      "mana_cost": 20,
+      "crit_bonus": 0.26,
+      "kin_mode": "accel_lance",
+      "glow": [
+        1.0,
+        0.85,
+        0.26
+      ],
+      "desc": "100 Sát thương Quang Điện (20 Pháp Lực · +26% Chí mạng) — Ống kính viễn vọng đồng vàng nhiều tầng phối đĩa đo hào quang khóa chuẩn yếu điểm xa 37m.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=15"
+    },
+    "railgun_organ_pipe_cannon": {
+      "name": "Đại Pháo Ống Đàn Thánh Đường",
+      "kind": "engineer_railgun",
+      "weapon_class": "engineer",
+      "damage": 106,
+      "range": 38.0,
+      "beam_range": 38.0,
+      "proj_speed": 57.0,
+      "knockback": 12.0,
+      "cooldown": 0.5,
+      "mana_cost": 21,
+      "crit_bonus": 0.28,
+      "kin_mode": "accel_lance",
+      "glow": [
+        1.0,
+        0.28,
+        0.36
+      ],
+      "desc": "106 Sát thương Quang Điện (21 Pháp Lực · +28% Chí mạng) — Năm ống đàn đồng vàng xếp bậc cộng hưởng quang áp nén chùm tia hồng ngọc phóng thẳng 38m.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=16"
+    },
+    "railgun_seraphic_twin_coil_lance": {
+      "name": "Thương Pháo Cuộn Kép Thiên Sứ",
+      "kind": "engineer_railgun",
+      "weapon_class": "engineer",
+      "damage": 111,
+      "range": 39.0,
+      "beam_range": 39.0,
+      "proj_speed": 59.0,
+      "knockback": 12.6,
+      "cooldown": 0.5,
+      "mana_cost": 23,
+      "crit_bonus": 0.3,
+      "kin_mode": "accel_lance",
+      "glow": [
+        0.72,
+        0.38,
+        1.0
+      ],
+      "desc": "111 Sát thương Quang Điện (23 Pháp Lực · +30% Chí mạng) — Đôi trụ tụ quang thạch anh tím song song nạp năng lượng bắn mũi thương cẩm thạch xa 39m.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=17"
+    },
+    "railgun_stained_glass_gauss_ring": {
+      "name": "Pháo Điện Từ Vòng Kính Màu",
+      "kind": "engineer_railgun",
+      "weapon_class": "engineer",
+      "damage": 117,
+      "range": 40.5,
+      "beam_range": 40.5,
+      "proj_speed": 62.0,
+      "knockback": 13.4,
+      "cooldown": 0.5,
+      "mana_cost": 24,
+      "crit_bonus": 0.32,
+      "kin_mode": "accel_lance",
+      "glow": [
+        0.38,
+        0.96,
+        0.48
+      ],
+      "desc": "117 Sát thương Quang Điện (24 Pháp Lực · +32% Chí mạng) — Vòng gia tốc vàng gắn bốn cánh kính hội tụ tia quang lục bảo cắt nát giáp trụ xa 40.5m.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=18"
+    },
+    "railgun_luxion_judgement_railcannon": {
+      "name": "Đại Pháo Quang Khiên Phán Quyết Luxion",
+      "kind": "engineer_railgun",
+      "weapon_class": "engineer",
+      "damage": 122,
+      "range": 42.5,
+      "beam_range": 42.5,
+      "proj_speed": 65.0,
+      "knockback": 14.4,
+      "cooldown": 0.5,
+      "mana_cost": 26,
+      "crit_bonus": 0.35,
+      "kin_mode": "accel_lance",
+      "glow": [
+        1.0,
+        0.85,
+        0.26
+      ],
+      "desc": "122 Sát thương Quang Điện (26 Pháp Lực · +35% Chí mạng) — Đỉnh cao kỹ nghệ thánh đường vươn đôi cánh ngà vàng bắn chùm tia phán quyết dài 42.5m!",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=19"
+    },
+    "tesla_sun_prism_spire": {
+      "name": "Súng Hồ Quang Trụ Nhật Kính",
+      "kind": "engineer_tesla",
+      "weapon_class": "engineer",
+      "damage": 75,
+      "range": 32.0,
+      "proj_speed": 40.0,
+      "knockback": 7.6,
+      "cooldown": 0.35,
+      "mana_cost": 17,
+      "proj_count": 2,
+      "spread_deg": 11.0,
+      "kin_mode": "zigzag_bolt",
+      "glow": [
+        1.0,
+        0.85,
+        0.26
+      ],
+      "desc": "75 Sát thương Hồ Quang (17 Pháp Lực · 2 Tia) — Trụ nhật kính xoay trong ba vòng hào quang đồng vàng phóng đôi tia sét ánh nắng ziczac xa 32m.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=20"
+    },
+    "tesla_trinity_lantern_inductor": {
+      "name": "Máy Cảm Ứng Quang Đèn Ba Chụm",
+      "kind": "engineer_tesla",
+      "weapon_class": "engineer",
+      "damage": 63,
+      "range": 33.0,
+      "proj_speed": 41.5,
+      "knockback": 8.0,
+      "cooldown": 0.36,
+      "mana_cost": 18,
+      "proj_count": 3,
+      "spread_deg": 13.0,
+      "kin_mode": "zigzag_bolt",
+      "glow": [
+        0.25,
+        0.88,
+        1.0
+      ],
+      "desc": "63 Sát thương Hồ Quang (18 Pháp Lực · 3 Tia) — Bộ ba đèn lăng kính đặt trên ách vàng phóng ba luồng hồ quang khiên lam quét rộng tầm 33m.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=21"
+    },
+    "tesla_aegis_capacitor_rack": {
+      "name": "Cuộn Tụ Quang Khiên Cao Thế Đôi",
+      "kind": "engineer_tesla",
+      "weapon_class": "engineer",
+      "damage": 68,
+      "range": 34.0,
+      "proj_speed": 43.0,
+      "knockback": 8.4,
+      "cooldown": 0.36,
+      "mana_cost": 19,
+      "proj_count": 3,
+      "spread_deg": 14.0,
+      "kin_mode": "zigzag_bolt",
+      "glow": [
+        1.0,
+        0.58,
+        0.18
+      ],
+      "desc": "68 Sát thương Hồ Quang (19 Pháp Lực · 3 Tia) — Cặp ống tụ quang năng cao áp đặt trong vòm thánh đường phóng ba dòng sét hổ phách xa 34m.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=22"
+    },
+    "tesla_seraph_twin_pylon": {
+      "name": "Pháo Hồ Quang Song Trụ Thiên Sứ",
+      "kind": "engineer_tesla",
+      "weapon_class": "engineer",
+      "damage": 67,
+      "range": 35.0,
+      "proj_speed": 44.5,
+      "knockback": 8.8,
+      "cooldown": 0.36,
+      "mana_cost": 21,
+      "proj_count": 4,
+      "spread_deg": 15.0,
+      "kin_mode": "zigzag_bolt",
+      "glow": [
+        0.72,
+        0.38,
+        1.0
+      ],
+      "desc": "67 Sát thương Hồ Quang (21 Pháp Lực · 4 Tia) — Hai trụ cẩm thạch vàng song song phóng tia liên hồi giật bốn luồng sét thạch anh tím tầm 35m.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=23"
+    },
+    "tesla_rose_window_mirror_dish": {
+      "name": "Súng Hội Tụ Hoa Hồng Kính Màu",
+      "kind": "engineer_tesla",
+      "weapon_class": "engineer",
+      "damage": 71,
+      "range": 36.5,
+      "proj_speed": 46.0,
+      "knockback": 9.2,
+      "cooldown": 0.36,
+      "mana_cost": 22,
+      "proj_count": 4,
+      "spread_deg": 14.0,
+      "kin_mode": "zigzag_bolt",
+      "glow": [
+        1.0,
+        0.28,
+        0.36
+      ],
+      "desc": "71 Sát thương Hồ Quang (22 Pháp Lực · 4 Tia) — Chảo gương kính hoa hồng mạ vàng hội tụ quang nhiệt bắn bốn chùm tia hồng ngọc thiêu đốt xa 36.5m.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=24"
+    },
+    "tesla_luxion_halo_arc": {
+      "name": "Pháo Hồ Quang Hào Quang Luxion",
+      "kind": "engineer_tesla",
+      "weapon_class": "engineer",
+      "damage": 66,
+      "range": 38.5,
+      "proj_speed": 49.0,
+      "knockback": 10.0,
+      "cooldown": 0.4,
+      "mana_cost": 24,
+      "proj_count": 5,
+      "spread_deg": 16.0,
+      "kin_mode": "zigzag_bolt",
+      "glow": [
+        0.25,
+        0.88,
+        1.0
+      ],
+      "desc": "66 Sát thương Hồ Quang (24 Pháp Lực · 5 Tia) — Cặp cánh ngà ôm lõi bão quang khiên lam phóng năm dòng sét thánh đường chấn động chiến địa xa 38.5m!",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=25"
+    },
+    "wrench_aegis_prism_spanner": {
+      "name": "Cờ Lê Lăng Kính Quang Khiên",
+      "kind": "engineer_wrench",
+      "weapon_class": "engineer",
+      "damage": 107,
+      "range": 4.5,
+      "knockback": 10.2,
+      "cooldown": 0.32,
+      "mana_cost": 6,
+      "glow": [
+        0.25,
+        0.88,
+        1.0
+      ],
+      "desc": "107 Sát thương Kỹ Sư (6 Pháp Lực) — Cờ lê thân uốn ngà vàng gắn kính soi quang mạch lam đánh bật địch và ép xung toàn bộ Tháp Pháo xung quanh.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=26"
+    },
+    "wrench_templar_cross_socket": {
+      "name": "Cờ Lê Khẩu Chữ Thập Thánh Kỵ",
+      "kind": "engineer_wrench",
+      "weapon_class": "engineer",
+      "damage": 112,
+      "range": 4.6,
+      "knockback": 10.8,
+      "cooldown": 0.31,
+      "mana_cost": 7,
+      "glow": [
+        1.0,
+        0.85,
+        0.26
+      ],
+      "desc": "112 Sát thương Kỹ Sư (7 Pháp Lực) — Đầu khẩu sáu mũi rèn bạc mạ vàng siết chặt tua-bin hào quang đồng thời tăng tốc bắn cho mọi Tháp Pháo.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=27"
+    },
+    "wrench_cathedral_caliper_gauge": {
+      "name": "Cờ Lê Thước Cặp Thánh Đường",
+      "kind": "engineer_wrench",
+      "weapon_class": "engineer",
+      "damage": 116,
+      "range": 4.7,
+      "knockback": 11.4,
+      "cooldown": 0.3,
+      "mana_cost": 8,
+      "glow": [
+        1.0,
+        0.58,
+        0.18
+      ],
+      "desc": "116 Sát thương Kỹ Sư (8 Pháp Lực) — Thước cặp cẩm thạch gắn đồng hồ áp suất ánh nắng cân chỉnh van quang và khuếch đại hỏa lực Tháp Pháo.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=28"
+    },
+    "wrench_seraph_ratchet_wheel": {
+      "name": "Cờ Lê Bánh Cóc Hào Quang",
+      "kind": "engineer_wrench",
+      "weapon_class": "engineer",
+      "damage": 120,
+      "range": 4.8,
+      "knockback": 12.0,
+      "cooldown": 0.29,
+      "mana_cost": 8,
+      "glow": [
+        1.0,
+        0.28,
+        0.36
+      ],
+      "desc": "120 Sát thương Kỹ Sư (8 Pháp Lực) — Đầu bánh cóc mạ vàng ôm ngọc hồng kính màu đập tan giáp địch và truyền xung ép tải cho cả trận địa pháo.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=29"
+    },
+    "wrench_sanctuary_pipe_clamp": {
+      "name": "Cờ Lê Khóa Ống Thánh Điện",
+      "kind": "engineer_wrench",
+      "weapon_class": "engineer",
+      "damage": 123,
+      "range": 5.0,
+      "knockback": 12.8,
+      "cooldown": 0.28,
+      "mana_cost": 9,
+      "glow": [
+        0.72,
+        0.38,
+        1.0
+      ],
+      "desc": "123 Sát thương Kỹ Sư (9 Pháp Lực) — Cờ lê khóa ống hạng nặng có ngàm móc và đe búa vàng hồng giáng đòn chấn động đồng thời gia cố khí tài.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=30"
+    },
+    "wrench_luxion_halo_calibrator": {
+      "name": "Cờ Lê Hiệu Chuẩn Hào Quang Luxion",
+      "kind": "engineer_wrench",
+      "weapon_class": "engineer",
+      "damage": 125,
+      "range": 5.2,
+      "knockback": 13.8,
+      "cooldown": 0.27,
+      "mana_cost": 10,
+      "glow": [
+        0.25,
+        0.88,
+        1.0
+      ],
+      "desc": "125 Sát thương Kỹ Sư (10 Pháp Lực) — Cung hiệu chuẩn cánh ngà mạ vàng ôm tinh thể quang khiên lam đập choáng trùm và ép xung cực hạn toàn bộ Tháp Pháo!",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=31"
+    },
+    "mine_aegis_tripod_beacon": {
+      "name": "Mìn Đèn Hiệu Quang Khiên Ba Chân",
+      "kind": "engineer_mine",
+      "weapon_class": "engineer",
+      "damage": 95,
+      "range": 25.0,
+      "proj_speed": 23.5,
+      "knockback": 10.8,
+      "cooldown": 0.47,
+      "mana_cost": 16,
+      "proj_count": 2,
+      "kin_mode": "lingering_mine",
+      "glow": [
+        0.25,
+        0.88,
+        1.0
+      ],
+      "desc": "95 Sát thương Mìn Nổ (16 Pháp Lực · 2 Quả) — Cặp trụ ba chân cẩm thạch bọc vành quang khiên lam kích nổ sóng năng lượng ngay khi kẻ địch áp sát.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=32"
+    },
+    "mine_prism_octahedron_buoy": {
+      "name": "Mìn Bát Diện Lăng Kính Thái Dương",
+      "kind": "engineer_mine",
+      "weapon_class": "engineer",
+      "damage": 101,
+      "range": 25.5,
+      "proj_speed": 24.0,
+      "knockback": 11.4,
+      "cooldown": 0.46,
+      "mana_cost": 17,
+      "proj_count": 2,
+      "kin_mode": "lingering_mine",
+      "glow": [
+        1.0,
+        0.85,
+        0.26
+      ],
+      "desc": "101 Sát thương Mìn Nổ (17 Pháp Lực · 2 Quả) — Đôi mìn bát diện ngà vàng gắn bốn ngòi chạm nổ phóng luồng xung thái dương chặn đứng mọi đợt tiến công.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=33"
+    },
+    "mine_seraph_halo_disc": {
+      "name": "Mìn Đĩa Xoay Hào Quang Thiên Sứ",
+      "kind": "engineer_mine",
+      "weapon_class": "engineer",
+      "damage": 100,
+      "range": 26.5,
+      "proj_speed": 24.8,
+      "knockback": 12.0,
+      "cooldown": 0.5,
+      "mana_cost": 18,
+      "proj_count": 3,
+      "kin_mode": "lingering_mine",
+      "glow": [
+        0.72,
+        0.38,
+        1.0
+      ],
+      "desc": "100 Sát thương Mìn Nổ (18 Pháp Lực · 3 Quả) — Bộ ba đĩa hào quang sáu cánh vàng xoay lơ lửng kích nổ bắn mảnh kính màu và xung tím khắp chiến trường.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=34"
+    },
+    "mine_sun_capacitor_cylinder": {
+      "name": "Mìn Ống Tụ Quang Thái Dương",
+      "kind": "engineer_mine",
+      "weapon_class": "engineer",
+      "damage": 107,
+      "range": 27.0,
+      "proj_speed": 25.2,
+      "knockback": 12.6,
+      "cooldown": 0.5,
+      "mana_cost": 19,
+      "proj_count": 3,
+      "kin_mode": "lingering_mine",
+      "glow": [
+        1.0,
+        0.58,
+        0.18
+      ],
+      "desc": "107 Sát thương Mìn Nổ (19 Pháp Lực · 3 Quả) — Ba ống tụ quang hổ phách đặt ngang trong lồng đồng vàng bùng nổ cơn bão nhiệt thiêu chảy giáp trụ địch.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=35"
+    },
+    "mine_templar_reliquary_cube": {
+      "name": "Mìn Khối Ấn Thánh Kỵ Cẩm Thạch",
+      "kind": "engineer_mine",
+      "weapon_class": "engineer",
+      "damage": 113,
+      "range": 28.0,
+      "proj_speed": 26.0,
+      "knockback": 13.4,
+      "cooldown": 0.5,
+      "mana_cost": 21,
+      "proj_count": 3,
+      "kin_mode": "lingering_mine",
+      "glow": [
+        1.0,
+        0.28,
+        0.36
+      ],
+      "desc": "113 Sát thương Mìn Nổ (21 Pháp Lực · 3 Quả) — Ba khối cẩm thạch sáu mặt kính hồng ngọc xoay trong vòng con quay vàng phát nổ sóng chấn động uy lực.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=36"
+    },
+    "mine_luxion_judgement_core": {
+      "name": "Mìn Lõi Phán Quyết Luxion",
+      "kind": "engineer_mine",
+      "weapon_class": "engineer",
+      "damage": 116,
+      "range": 29.0,
+      "proj_speed": 27.0,
+      "knockback": 14.4,
+      "cooldown": 0.49,
+      "mana_cost": 23,
+      "proj_count": 3,
+      "kin_mode": "lingering_mine",
+      "glow": [
+        0.25,
+        0.88,
+        1.0
+      ],
+      "desc": "116 Sát thương Mìn Nổ (23 Pháp Lực · 3 Quả) — Bộ ba lõi phán quyết gắn ba cánh ngà vàng kích nổ dây chuyền sóng quang khiên lam nghiền nát trùm!",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=37"
+    },
+    "drill_aegis_prism_auger": {
+      "name": "Mũi Khoan Xoắn Quang Khiên",
+      "kind": "pickaxe",
+      "weapon_class": "engineer",
+      "power": 405,
+      "mine_dps": 1200.0,
+      "damage": 59,
+      "range": 4.4,
+      "knockback": 8.4,
+      "cooldown": 0.2,
+      "glow": [
+        0.25,
+        0.88,
+        1.0
+      ],
+      "desc": "Sức đào 405 (Tốc phá đá 1200 mỗi giây) — Mũi khoan xoắn mạ vàng quấn vòng quang khiên lam xuyên ngọt tầng cẩm thạch và mạch quặng cứng.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=38"
+    },
+    "pickaxe_sanctified_ivory_breaker": {
+      "name": "Cúp Phá Đá Ngà Thánh Vàng",
+      "kind": "pickaxe",
+      "weapon_class": "engineer",
+      "power": 418,
+      "mine_dps": 1270.0,
+      "damage": 62,
+      "range": 4.5,
+      "knockback": 8.8,
+      "cooldown": 0.2,
+      "glow": [
+        1.0,
+        0.85,
+        0.26
+      ],
+      "desc": "Sức đào 418 (Tốc phá đá 1270 mỗi giây) — Đôi lưỡi cúp ngà thánh khảm mạch hào quang vàng bổ vỡ vách đá thánh đường và tinh thể quý trong tích tắc.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=39"
+    },
+    "drill_templar_twin_bore": {
+      "name": "Máy Khoan Đôi Thánh Kỵ",
+      "kind": "pickaxe",
+      "weapon_class": "engineer",
+      "power": 432,
+      "mine_dps": 1340.0,
+      "damage": 66,
+      "range": 4.7,
+      "knockback": 9.4,
+      "cooldown": 0.2,
+      "glow": [
+        1.0,
+        0.28,
+        0.36
+      ],
+      "desc": "Sức đào 432 (Tốc phá đá 1340 mỗi giây) — Cặp mũi xoắn quay ngược chiều kẹp tinh thể hồng ngọc nghiền vụn mọi bức tường đá và mạch quặng cổ!",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=40"
+    },
+    "drill_luxion_solar_cutter": {
+      "name": "Mũi Cắt Nhật Kính Luxion",
+      "kind": "pickaxe",
+      "weapon_class": "engineer",
+      "power": 445,
+      "mine_dps": 1420.0,
+      "damage": 69,
+      "range": 4.9,
+      "knockback": 10.0,
+      "cooldown": 0.2,
+      "glow": [
+        1.0,
+        0.58,
+        0.18
+      ],
+      "desc": "Sức đào 445 (Tốc phá đá 1420 mỗi giây) — Ba vòng hào quang hội tụ mũi cắt tinh thể nắng hổ phách xẻ ngọt mọi tầng địa chất khó nhằn nhất!",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=41"
+    },
+    "sword_templar_radiant_saber": {
+      "name": "Quang Kiếm Cong Thánh Kỵ Sĩ",
+      "kind": "melee_wave",
+      "weapon_class": "melee",
+      "damage": 67,
+      "range": 4.7,
+      "proj_speed": 37.0,
+      "knockback": 11.4,
+      "cooldown": 0.31,
+      "proj_count": 1,
+      "spread_deg": 0.0,
+      "kin_mode": "accel_lance",
+      "glow": [
+        1.0,
+        0.85,
+        0.26
+      ],
+      "desc": "67 Sát thương Cận Chiến (1 Sóng Quang) — Thanh kiếm cong bạc ngà có vòng chắn tay mạ vàng chém vút lên phóng làn sóng ánh nắng gia tốc xuyên giáp.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=42"
+    },
+    "sword_ivory_gold_claymore": {
+      "name": "Trọng Kiếm Ngà Vàng Thánh Đường",
+      "kind": "melee_wave",
+      "weapon_class": "melee",
+      "damage": 61,
+      "range": 4.9,
+      "proj_speed": 39.0,
+      "knockback": 12.2,
+      "cooldown": 0.37,
+      "proj_count": 2,
+      "spread_deg": 13.0,
+      "kin_mode": "straight",
+      "glow": [
+        0.25,
+        0.88,
+        1.0
+      ],
+      "desc": "61 Sát thương Cận Chiến (2 Sóng Kiếm) — Đôi vòng hào quang đặt nơi chắn tay dẫn năng lượng quang khiên dọc lưỡi ngà vàng phóng hai làn sóng lam.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=43"
+    },
+    "glaive_cathedral_pole_halberd": {
+      "name": "Chiến Kích Trường Thương Thánh Đường",
+      "kind": "melee_wave",
+      "weapon_class": "melee",
+      "damage": 65,
+      "range": 5.1,
+      "proj_speed": 41.0,
+      "knockback": 13.2,
+      "cooldown": 0.36,
+      "proj_count": 2,
+      "spread_deg": 11.0,
+      "kin_mode": "accel_lance",
+      "glow": [
+        1.0,
+        0.58,
+        0.18
+      ],
+      "desc": "65 Sát thương Cận Chiến (2 Tia Kiếm) — Cán thép lam lắp lưỡi kích bán nguyệt và mũi giáo nắng hổ phách bổ xuống phóng cặp luồng quang nhiệt xuyên giáp!",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=44"
+    },
+    "sword_luxion_seraph_greatsword": {
+      "name": "Thánh Kiếm Thiên Sứ Luxion",
+      "kind": "melee_wave",
+      "weapon_class": "melee",
+      "damage": 68,
+      "range": 5.3,
+      "proj_speed": 43.0,
+      "knockback": 14.2,
+      "cooldown": 0.36,
+      "proj_count": 2,
+      "spread_deg": 12.0,
+      "kin_mode": "sine_slither",
+      "glow": [
+        0.25,
+        0.88,
+        1.0
+      ],
+      "desc": "68 Sát thương Cận Chiến (2 Sóng Quang Khiên) — Đại kiếm ngà vàng vươn đôi cánh thiên sứ chắn tay phóng cặp sóng lam rực rỡ xé toạc hộ giáp trùm!",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=45"
+    },
+    "bow_seraphic_prism_longbow": {
+      "name": "Trường Cung Lăng Kính Thiên Sứ",
+      "kind": "ranger",
+      "weapon_class": "ranger",
+      "damage": 70,
+      "range": 32.0,
+      "proj_speed": 44.0,
+      "knockback": 7.6,
+      "cooldown": 0.32,
+      "proj_count": 2,
+      "spread_deg": 8.0,
+      "crit_bonus": 0.22,
+      "kin_mode": "straight",
+      "glow": [
+        1.0,
+        0.85,
+        0.26
+      ],
+      "desc": "70 Sát thương Xạ Thủ (2 Mũi Tên · +22% Chí mạng) — Cánh cung ngà vàng gắn cặp ròng rọc mạ vàng bắn đôi mũi tên lăng kính thái dương xa 32m.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=46"
+    },
+    "crossbow_templar_shield_arbalest": {
+      "name": "Nỏ Khiên Thánh Kỵ Hạng Nặng",
+      "kind": "ranger",
+      "weapon_class": "ranger",
+      "damage": 73,
+      "range": 33.5,
+      "proj_speed": 47.0,
+      "knockback": 8.4,
+      "cooldown": 0.3,
+      "proj_count": 2,
+      "spread_deg": 7.0,
+      "crit_bonus": 0.25,
+      "kin_mode": "accel_lance",
+      "glow": [
+        0.25,
+        0.88,
+        1.0
+      ],
+      "desc": "73 Sát thương Xạ Thủ (2 Mũi Tên · +25% Chí mạng) — Tấm khiên ngà gắn đầu nỏ hai tầng cánh vàng phóng cặp mũi tên quang khiên gia tốc xa 33.5m.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=47"
+    },
+    "rifle_solar_lens_sniper": {
+      "name": "Súng Bắn Tỉa Thấu Kính Thái Dương",
+      "kind": "ranger",
+      "weapon_class": "ranger",
+      "damage": 58,
+      "range": 35.5,
+      "proj_speed": 50.0,
+      "knockback": 8.8,
+      "cooldown": 0.32,
+      "proj_count": 3,
+      "spread_deg": 9.0,
+      "crit_bonus": 0.28,
+      "kin_mode": "sine_slither",
+      "glow": [
+        1.0,
+        0.28,
+        0.36
+      ],
+      "desc": "58 Sát thương Xạ Thủ (3 Phát · +28% Chí mạng) — Súng bắn tỉa bạc phối ống ngắm thấu kính đồng vàng nã loạt ba viên hồng ngọc xuyên giáp xa 35.5m.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=48"
+    },
+    "repeater_aegis_halo_carbine": {
+      "name": "Súng Liên Thanh Quang Khiên Aegis",
+      "kind": "ranger",
+      "weapon_class": "ranger",
+      "damage": 63,
+      "range": 38.0,
+      "proj_speed": 54.0,
+      "knockback": 9.4,
+      "cooldown": 0.32,
+      "proj_count": 3,
+      "spread_deg": 8.0,
+      "crit_bonus": 0.32,
+      "kin_mode": "accel_lance",
+      "glow": [
+        0.25,
+        0.88,
+        1.0
+      ],
+      "desc": "63 Sát thương Xạ Thủ (3 Phát · +32% Chí mạng) — Khẩu liên thanh gắn ổ tụ quang xoay tròn bắn loạt ba viên quang khiên lam xuyên thủng trùm xa 38m!",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=49"
+    },
+    "tablet_inquisitor_solar_stele": {
+      "name": "Bia Đá Nhật Quang Thẩm Phán",
+      "kind": "mage",
+      "weapon_class": "mage",
+      "damage": 70,
+      "range": 31.0,
+      "proj_speed": 36.5,
+      "knockback": 8.0,
+      "cooldown": 0.32,
+      "mana_cost": 18,
+      "proj_count": 2,
+      "spread_deg": 12.0,
+      "kin_mode": "homing",
+      "glow": [
+        1.0,
+        0.85,
+        0.26
+      ],
+      "desc": "70 Sát thương Phép (18 Pháp Lực · 2 Cầu Truy Kích) — Tấm bia cẩm thạch nguyên khối nẹp đai vàng khắc ấn mặt trời phóng đôi cầu ánh sáng truy đuổi địch.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=50"
+    },
+    "staff_stained_glass_crozier": {
+      "name": "Trượng Kính Màu Giám Mục Thánh Đường",
+      "kind": "mage",
+      "weapon_class": "mage",
+      "damage": 63,
+      "range": 33.0,
+      "proj_speed": 39.5,
+      "knockback": 8.4,
+      "cooldown": 0.36,
+      "mana_cost": 20,
+      "proj_count": 3,
+      "spread_deg": 13.0,
+      "kin_mode": "zigzag_bolt",
+      "glow": [
+        0.72,
+        0.38,
+        1.0
+      ],
+      "desc": "63 Sát thương Phép (20 Pháp Lực · 3 Tia) — Móc trượng ngà vàng ôm vòng kính màu bát giác khơi dậy ba tia quang điện thạch anh tím giáng xuống địch.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=51"
+    },
+    "staff_cathedral_sun_scepter": {
+      "name": "Quyền Trượng Thái Dương Thánh Đường",
+      "kind": "mage",
+      "weapon_class": "mage",
+      "damage": 71,
+      "range": 35.0,
+      "proj_speed": 42.5,
+      "knockback": 9.2,
+      "cooldown": 0.36,
+      "mana_cost": 23,
+      "proj_count": 3,
+      "spread_deg": 11.0,
+      "kin_mode": "sine_slither",
+      "glow": [
+        0.25,
+        0.88,
+        1.0
+      ],
+      "desc": "71 Sát thương Phép (23 Pháp Lực · 3 Tia) — Quyền trượng vươn đôi cánh ngà ôm vòng hào quang vàng xả ba luồng quang năng lam phá nát giáp trùm!",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=52"
+    },
+    "whip_radiant_light_chain": {
+      "name": "Roi Xích Quang Kim Thánh Đường",
+      "kind": "summoner_whip",
+      "weapon_class": "summoner",
+      "damage": 70,
+      "range": 6.4,
+      "proj_speed": 38.0,
+      "knockback": 8.4,
+      "cooldown": 0.32,
+      "glow": [
+        1.0,
+        0.85,
+        0.26
+      ],
+      "desc": "70 Sát thương Triệu Hồi — Sợi xích vàng gắn mắt lăng kính thái dương quất ngang khắc Ấn Tập Trung tăng hai mươi phần trăm sát thương bầy triệu hồi.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=53"
+    },
+    "whip_seraph_twin_cords": {
+      "name": "Song Roi Xích Hào Quang Thiên Sứ",
+      "kind": "summoner_whip",
+      "weapon_class": "summoner",
+      "damage": 77,
+      "range": 6.8,
+      "proj_speed": 41.0,
+      "knockback": 9.2,
+      "cooldown": 0.3,
+      "glow": [
+        0.25,
+        0.88,
+        1.0
+      ],
+      "desc": "77 Sát thương Triệu Hồi — Chốt thánh giá mạ vàng tách đôi dây xích ngà bạc quất xa 6.8m, dẫn đàn sinh vật triệu hồi và Phi Cơ tập kích dồn dập!",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=54"
+    },
+    "staff_seraphic_dove_automaton": {
+      "name": "Trượng Triệu Hồi Bồ Câu Cơ Khí",
+      "kind": "summoner_bee",
+      "weapon_class": "summoner",
+      "damage": 97,
+      "range": 32.0,
+      "proj_speed": 42.0,
+      "knockback": 7.8,
+      "cooldown": 0.21,
+      "mana_cost": 21,
+      "max_summons": 6,
+      "glow": [
+        0.25,
+        0.88,
+        1.0
+      ],
+      "desc": "97 Sát thương Triệu Hồi (21 Pháp Lực · Tối đa 6 Sinh Vật) — Triệu hồi đàn bồ câu cơ khí ngà vàng tỏa vòng quang khiên lam lao xuống truy kích kẻ địch!",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=55"
+    },
+    "dagger_sanctified_ivory_stiletto": {
+      "name": "Đoản Đao Ngà Thánh Quang Khiên",
+      "kind": "rogue",
+      "weapon_class": "rogue",
+      "damage": 64,
+      "range": 29.0,
+      "proj_speed": 45.0,
+      "knockback": 7.4,
+      "cooldown": 0.27,
+      "proj_count": 2,
+      "spread_deg": 8.0,
+      "crit_bonus": 0.26,
+      "kin_mode": "straight",
+      "glow": [
+        0.25,
+        0.88,
+        1.0
+      ],
+      "desc": "64 Sát thương Sát Thủ (2 Phi Đao · +26% Chí mạng) — Cặp đoản đao chắn cánh vàng khắc rãnh lam phóng cực nhanh, kích hoạt Đòn Ẩn Thân nhân đôi sát thương.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=56"
+    },
+    "chakram_seraphic_halo_disc": {
+      "name": "Luân Đao Vòng Hào Quang Thiên Sứ",
+      "kind": "rogue",
+      "weapon_class": "rogue",
+      "damage": 72,
+      "range": 31.0,
+      "proj_speed": 43.0,
+      "knockback": 8.6,
+      "cooldown": 0.26,
+      "proj_count": 2,
+      "spread_deg": 11.0,
+      "crit_bonus": 0.3,
+      "kin_mode": "boomerang",
+      "glow": [
+        1.0,
+        0.28,
+        0.36
+      ],
+      "desc": "72 Sát thương Sát Thủ (2 Luân Đao · +30% Chí mạng) — Sáu lưỡi cánh ngà gắn quanh vòng vàng nạm lõi hồng ngọc bay vòng cắt xuyên đội hình địch hai lượt.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=57"
+    },
+    "dagger_inquisitor_prism_katar": {
+      "name": "Trảo Đao Lăng Kính Thẩm Phán",
+      "kind": "rogue",
+      "weapon_class": "rogue",
+      "damage": 69,
+      "range": 32.0,
+      "proj_speed": 49.0,
+      "knockback": 8.2,
+      "cooldown": 0.28,
+      "proj_count": 3,
+      "spread_deg": 9.0,
+      "crit_bonus": 0.34,
+      "kin_mode": "zigzag_bolt",
+      "glow": [
+        1.0,
+        0.58,
+        0.18
+      ],
+      "desc": "69 Sát thương Sát Thủ (3 Phi Đao · +34% Chí mạng) — Bộ trảo ba lưỡi khung vàng kẹp lưỡi lăng kính hổ phách phóng ziczac đánh úp chí mạng!",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=58"
+    },
+    "hammer_templar_crusade_greathammer": {
+      "name": "Đại Chùy Thập Tự Cánh Thiên Sứ",
+      "kind": "paladin",
+      "weapon_class": "paladin",
+      "damage": 74,
+      "range": 26.0,
+      "proj_speed": 35.5,
+      "knockback": 14.2,
+      "cooldown": 0.38,
+      "mana_cost": 16,
+      "glow": [
+        1.0,
+        0.85,
+        0.26
+      ],
+      "desc": "74 Sát thương Thánh Kỵ Sĩ (16 Pháp Lực) — Đầu chùy cẩm thạch vươn đôi cánh ngà rực ánh mặt trời khi giáng xuống mở Vòng Thánh Địa hồi sinh lực và thiêu rụi tà khí.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=59"
+    },
+    "lance_seraphic_aegis_jousting": {
+      "name": "Thánh Thương Đấu Kỵ Quang Khiên",
+      "kind": "paladin",
+      "weapon_class": "paladin",
+      "damage": 84,
+      "range": 6.0,
+      "proj_speed": 40.0,
+      "knockback": 15.0,
+      "cooldown": 0.37,
+      "mana_cost": 18,
+      "glow": [
+        0.25,
+        0.88,
+        1.0
+      ],
+      "desc": "84 Sát thương Thánh Kỵ Sĩ (18 Pháp Lực) — Ngọn thương đấu kỵ lắp khiên phễu mạ vàng và đôi cánh ngà đâm xung kích đẩy lùi địch và trải Thánh Địa hộ mệnh.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=60"
+    },
+    "mace_star_flanged_morningstar": {
+      "name": "Chùy Sao Sáu Cánh Phán Quyết",
+      "kind": "paladin",
+      "weapon_class": "paladin",
+      "damage": 94,
+      "range": 28.0,
+      "proj_speed": 40.0,
+      "knockback": 16.0,
+      "cooldown": 0.36,
+      "mana_cost": 20,
+      "glow": [
+        0.25,
+        0.88,
+        1.0
+      ],
+      "desc": "94 Sát thương Thánh Kỵ Sĩ (20 Pháp Lực) — Sáu cánh gai thép bạc mạ vàng bao quanh lõi quang khiên lam giáng đòn phá giáp mở Vòng Thánh Địa bất diệt!",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=61"
+    },
+    "lute_cathedral_harpsichord": {
+      "name": "Đàn Phím Cánh Thánh Đường",
+      "kind": "bard",
+      "weapon_class": "bard",
+      "damage": 72,
+      "range": 30.0,
+      "proj_speed": 35.5,
+      "knockback": 7.8,
+      "cooldown": 0.3,
+      "mana_cost": 16,
+      "proj_count": 2,
+      "spread_deg": 11.0,
+      "glow": [
+        1.0,
+        0.58,
+        0.18
+      ],
+      "desc": "72 Sát thương Nhạc Sư (16 Pháp Lực · 2 Nốt) — Khung đàn phím cánh gỗ ngà nạm hoa hồng kính màu tấu khúc thánh ca xuyên giáp cổ vũ toàn đội.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=62"
+    },
+    "trumpet_seraphic_herald_horn": {
+      "name": "Kèn Đồng Hiệu Lệnh Thiên Sứ",
+      "kind": "bard",
+      "weapon_class": "bard",
+      "damage": 71,
+      "range": 32.0,
+      "proj_speed": 39.0,
+      "knockback": 8.6,
+      "cooldown": 0.36,
+      "mana_cost": 19,
+      "proj_count": 3,
+      "spread_deg": 13.0,
+      "glow": [
+        1.0,
+        0.85,
+        0.26
+      ],
+      "desc": "71 Sát thương Nhạc Sư (19 Pháp Lực · 3 Nốt) — Kèn đồng vàng ba phím treo cờ lụa đỏ thẫm thổi vang hồi kèn xung phong tiếp sức đồng đội và phá giáp trùm!",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=63"
+    },
+    "flask_sanctified_holy_oil": {
+      "name": "Bình Thánh Dầu Quang Năng",
+      "kind": "alchemist",
+      "weapon_class": "alchemist",
+      "damage": 74,
+      "range": 28.0,
+      "proj_speed": 31.5,
+      "knockback": 9.2,
+      "cooldown": 0.31,
+      "proj_count": 2,
+      "glow": [
+        1.0,
+        0.85,
+        0.26
+      ],
+      "desc": "74 Sát thương Giả Kim (2 Bình) — Bình thủy tinh hình thoi nẹp đai vàng chứa thánh dầu và linh dịch mặt trời nảy bật hai lần thiêu đốt giáp kẻ địch.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=64"
+    },
+    "bomb_radiant_prism_censer": {
+      "name": "Bom Lư Lăng Kính Thánh Đường",
+      "kind": "alchemist",
+      "weapon_class": "alchemist",
+      "damage": 77,
+      "range": 29.0,
+      "proj_speed": 33.0,
+      "knockback": 10.2,
+      "cooldown": 0.34,
+      "proj_count": 3,
+      "glow": [
+        0.25,
+        0.88,
+        1.0
+      ],
+      "desc": "77 Sát thương Giả Kim (3 Quả) — Bộ ba trái bom cầu cẩm thạch bọc ba vòng đai vàng nén tinh chất quang khiên lam nổ dây chuyền chấn động đội hình trùm!",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=65"
+    },
+    "scythe_inquisitor_crescent_reaper": {
+      "name": "Lưỡi Hái Trăng Vàng Thẩm Phán",
+      "kind": "reaper",
+      "weapon_class": "reaper",
+      "damage": 76,
+      "range": 5.4,
+      "proj_speed": 35.5,
+      "knockback": 11.2,
+      "cooldown": 0.36,
+      "glow": [
+        0.25,
+        0.88,
+        1.0
+      ],
+      "desc": "76 Sát thương Tử Thần — Cán bạc gắn vòng hào quang ôm lưỡi hái trăng vàng viền quang khiên lam quét tròn và phóng luồng liềm xoay hồi chuyển về tay.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=66"
+    },
+    "scythe_luxion_twin_judgement": {
+      "name": "Song Liêm Phán Quyết Luxion",
+      "kind": "reaper",
+      "weapon_class": "reaper",
+      "damage": 90,
+      "range": 5.6,
+      "proj_speed": 38.5,
+      "knockback": 12.6,
+      "cooldown": 0.35,
+      "glow": [
+        1.0,
+        0.28,
+        0.36
+      ],
+      "desc": "90 Sát thương Tử Thần — Đại liêm hai tầng lưỡi trăng vàng khảm quang mạch hồng ngọc gặt sạch chiến trường và phóng cặp lưỡi hái hồi chuyển hủy diệt!",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=67"
+    },
+    "orb_seraphic_halo_armillary": {
+      "name": "Quả Cầu Thiên Nghi Hào Quang",
+      "kind": "chronomancer",
+      "weapon_class": "chronomancer",
+      "damage": 78,
+      "range": 31.0,
+      "proj_speed": 37.5,
+      "knockback": 8.6,
+      "cooldown": 0.31,
+      "mana_cost": 18,
+      "proj_count": 2,
+      "spread_deg": 10.0,
+      "glow": [
+        0.25,
+        0.88,
+        1.0
+      ],
+      "desc": "78 Sát thương Thời Không (18 Pháp Lực · 2 Tia Truy Kích) — Linh cầu quang khiên lam xoay lơ lửng trong ba vòng thiên nghi vàng làm chậm địch ba giây và hồi nhanh kỹ năng Lướt.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=68"
+    },
+    "orb_cathedral_rose_sphere": {
+      "name": "Hoa Hồng Cầu Kính Màu Thời Không",
+      "kind": "chronomancer",
+      "weapon_class": "chronomancer",
+      "damage": 81,
+      "range": 33.0,
+      "proj_speed": 40.5,
+      "knockback": 9.6,
+      "cooldown": 0.34,
+      "mana_cost": 21,
+      "proj_count": 3,
+      "spread_deg": 12.0,
+      "glow": [
+        1.0,
+        0.85,
+        0.26
+      ],
+      "desc": "81 Sát thương Thời Không (21 Pháp Lực · 3 Tia Truy Kích) — Quả cầu kính hoa hồng tỏa tám cánh lăng kính nắng vàng đóng băng thời gian và phóng ba tia truy sát trùm!",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=69"
+    },
+    "helm_engineer_aegis_cathedral": {
+      "name": "Mũ Vòm Thánh Đường Quang Khiên",
+      "kind": "armor",
+      "slot": "head",
+      "armor_set": "engineer_aegis_cathedral",
+      "glow": [
+        0.36,
+        0.94,
+        1.0
+      ],
+      "desc": "+52 Máu, +46 Mana, +10 Giáp, +13% Tốc đánh · Mũ vòm bạch ngọc nẹp vòm vàng chữ thập, gắn đôi đồng hồ đo áp lực quang khiên hai bên thái dương cùng khe kính lam sáng rực (Trọn bộ: +30% Sát thương, +1 Ô Tháp Pháo & Giảm 7% Sát thương nhận).",
+      "bonus_hp": 52,
+      "bonus_mana": 46,
+      "defense": 10,
+      "haste_bonus": 0.13,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=70"
+    },
+    "chest_engineer_aegis_cathedral": {
+      "name": "Giáp Lò Quang Khiên Thánh Đường",
+      "kind": "armor",
+      "slot": "body",
+      "armor_set": "engineer_aegis_cathedral",
+      "glow": [
+        0.36,
+        0.94,
+        1.0
+      ],
+      "desc": "+76 Máu, +58 Mana, +14 Giáp, +17% Sát thương · Thân giáp bạch ngọc đúc ống xả quang áp sau vai kết nối lõi tụ lam bảo vệ kỹ sư và khuếch đại hỏa lực tháp pháo (Trọn bộ: +30% Sát thương & +1 Ô Tháp Pháo).",
+      "bonus_hp": 76,
+      "bonus_mana": 58,
+      "defense": 14,
+      "dmg_bonus": 0.17,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=71"
+    },
+    "greaves_engineer_aegis_cathedral": {
+      "name": "Ủng Tấm Quang Khiên Thánh Đường",
+      "kind": "armor",
+      "slot": "legs",
+      "armor_set": "engineer_aegis_cathedral",
+      "glow": [
+        0.36,
+        0.94,
+        1.0
+      ],
+      "desc": "+46 Máu, +40 Mana, +9 Giáp, +20% Tốc chạy, +10% Tốc đánh · Ủng giáp tấm bạch ngọc nạm tinh thể quang khiên hai bên ống chân giúp kỹ sư trụ vững trước mưa đạn công thành (Trọn bộ: +1 Ô Tháp Pháo & +9.5 Mana/giây).",
+      "bonus_hp": 46,
+      "bonus_mana": 40,
+      "defense": 9,
+      "move_bonus": 0.2,
+      "haste_bonus": 0.1,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=72"
+    },
+    "helm_engineer_seraph_halo": {
+      "name": "Mũ Quang Ảnh Hào Quang Thiên Sứ",
+      "kind": "armor",
+      "slot": "head",
+      "armor_set": "engineer_seraph_halo",
+      "glow": [
+        1.0,
+        0.86,
+        0.34
+      ],
+      "desc": "+56 Máu, +50 Mana, +11 Giáp, +13% Chí mạng, +12% Tốc đánh · Mũ bạc rèn đôi cánh má vàng mặt trời vuốt ngược, lắp hai ống tụ hào quang sau đỉnh và tấm kính ngắm ánh kim chuẩn xác (Trọn bộ: +32% Sát thương, +2 Ô Tháp Pháo & Giảm 8% Sát thương nhận).",
+      "bonus_hp": 56,
+      "bonus_mana": 50,
+      "defense": 11,
+      "crit_bonus": 0.13,
+      "haste_bonus": 0.12,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=73"
+    },
+    "chest_engineer_seraph_halo": {
+      "name": "Giáp Lõi Hào Quang Thiên Sứ",
+      "kind": "armor",
+      "slot": "body",
+      "armor_set": "engineer_seraph_halo",
+      "glow": [
+        1.0,
+        0.86,
+        0.34
+      ],
+      "desc": "+80 Máu, +62 Mana, +14 Giáp, +18% Sát thương, +11% Chí mạng · Thân giáp bạc đánh bóng nẹp viền vàng ròng bọc lò cộng hưởng hào quang tiếp sức toàn bộ dàn tháp pháo thánh đường (Trọn bộ: +32% Sát thương & +2 Ô Tháp Pháo).",
+      "bonus_hp": 80,
+      "bonus_mana": 62,
+      "defense": 14,
+      "dmg_bonus": 0.18,
+      "crit_bonus": 0.11,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=74"
+    },
+    "greaves_engineer_seraph_halo": {
+      "name": "Ủng Lướt Hào Quang Thiên Sứ",
+      "kind": "armor",
+      "slot": "legs",
+      "armor_set": "engineer_seraph_halo",
+      "glow": [
+        1.0,
+        0.86,
+        0.34
+      ],
+      "desc": "+50 Máu, +9 Giáp, +21% Tốc chạy, +11% Chí mạng · Ủng bạc cơ động gắn cánh lướt quang tử phía cổ chân cho phép kỹ sư xoay trở linh hoạt khắp chiến trường (Trọn bộ: +32% Sát thương & +20% Tốc đánh).",
+      "bonus_hp": 50,
+      "defense": 9,
+      "move_bonus": 0.21,
+      "crit_bonus": 0.11,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=75"
+    },
+    "helm_engineer_judgment_prism": {
+      "name": "Mũ Ba Tròng Lăng Kính Phán Xét",
+      "kind": "armor",
+      "slot": "head",
+      "armor_set": "engineer_judgment_prism",
+      "glow": [
+        0.34,
+        0.68,
+        1.0
+      ],
+      "desc": "+60 Máu, +58 Mana, +11 Giáp, +15% Chí mạng, +14% Tốc đánh · Mũ thép xanh đêm đội vương miện pháo đài vàng bát giác cùng cụm ba thấu kính lam ngọc đo đạc quỹ đạo phán xét (Trọn bộ: +35% Sát thương & +2 Ô Tháp Pháo).",
+      "bonus_hp": 60,
+      "bonus_mana": 58,
+      "defense": 11,
+      "crit_bonus": 0.15,
+      "haste_bonus": 0.14,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=76"
+    },
+    "chest_engineer_judgment_prism": {
+      "name": "Áo Giáp Lăng Kính Phán Xét",
+      "kind": "armor",
+      "slot": "body",
+      "armor_set": "engineer_judgment_prism",
+      "glow": [
+        0.34,
+        0.68,
+        1.0
+      ],
+      "desc": "+84 Máu, +70 Mana, +14 Giáp, +19% Sát thương, +13% Tốc đánh · Áo giáp cổ đứng khảm viên ngọc lam lớn dẫn truyền xung đồng bộ tới toàn đội hình tháp pháo thánh đường (Trọn bộ: +35% Sát thương & Giảm 9% Sát thương nhận).",
+      "bonus_hp": 84,
+      "bonus_mana": 70,
+      "defense": 14,
+      "dmg_bonus": 0.19,
+      "haste_bonus": 0.13,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=77"
+    },
+    "greaves_engineer_judgment_prism": {
+      "name": "Ủng Trợ Lực Lăng Kính Phán Xét",
+      "kind": "armor",
+      "slot": "legs",
+      "armor_set": "engineer_judgment_prism",
+      "glow": [
+        0.34,
+        0.68,
+        1.0
+      ],
+      "desc": "+52 Máu, +48 Mana, +9 Giáp, +21% Tốc chạy, +12% Tốc đánh · Ủng trang bị thanh trợ lực cơ khí mạ vàng ổn định tư thế khi điều phối hỏa lực lăng kính cường độ cao (Trọn bộ: +35% Sát thương & +11.0 Mana/giây).",
+      "bonus_hp": 52,
+      "bonus_mana": 48,
+      "defense": 9,
+      "move_bonus": 0.21,
+      "haste_bonus": 0.12,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=78"
+    },
+    "helm_luxion_aegis_paladin": {
+      "name": "Đại Mũ Thánh Kỵ Sĩ Cánh Vàng Luxion",
+      "kind": "armor",
+      "slot": "head",
+      "armor_set": "luxion_aegis_paladin",
+      "glow": [
+        1.0,
+        0.86,
+        0.34
+      ],
+      "desc": "+78 Máu, +14 Giáp, +5.0 Máu/giây · Đại mũ trụ bằng bạch ngọc rèn đôi cánh vàng thiên sứ hai bên thái dương cùng khe nhìn thập tự phát quang vinh danh Thánh Kỵ Sĩ Luxion (Trọn bộ: +8 Giáp, Giảm 10% Sát thương nhận & Phản đòn 76%).",
+      "bonus_hp": 78,
+      "defense": 14,
+      "hp_regen": 5.0,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=79"
+    },
+    "chest_luxion_aegis_paladin": {
+      "name": "Đại Giáp Quang Khiên Thánh Kỵ Sĩ Luxion",
+      "kind": "armor",
+      "slot": "body",
+      "armor_set": "luxion_aegis_paladin",
+      "glow": [
+        1.0,
+        0.86,
+        0.34
+      ],
+      "desc": "+106 Máu, +17 Giáp, Phản đòn 40%, Giảm 10% Sát thương nhận · Đại giáp tấm bạch ngọc nẹp vàng thái dương siêu dày hóa thành thành lũy ánh sáng bất khả xâm phạm của Thánh Kỵ Sĩ (Trọn bộ: +8 Giáp & +7.2 Máu/giây).",
+      "bonus_hp": 106,
+      "defense": 17,
+      "thorns_pct": 0.4,
+      "dmg_reduction": 0.1,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=80"
+    },
+    "greaves_luxion_aegis_paladin": {
+      "name": "Ủng Đại Giáp Thánh Kỵ Sĩ Luxion",
+      "kind": "armor",
+      "slot": "legs",
+      "armor_set": "luxion_aegis_paladin",
+      "glow": [
+        1.0,
+        0.86,
+        0.34
+      ],
+      "desc": "+68 Máu, +9 Giáp, +18% Tốc chạy, Phản đòn 34% · Ủng tấm bạch ngọc đúc viền vàng khắc ngọc mặt trời nâng bước Thánh Kỵ Sĩ xông pha giữa vòng vây hắc ám (Trọn bộ: +8 Giáp & Phản đòn 76%).",
+      "bonus_hp": 68,
+      "defense": 9,
+      "move_bonus": 0.18,
+      "thorns_pct": 0.34,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=81"
+    },
+    "helm_crusader_bastion_melee": {
+      "name": "Mũ Thẩm Phán Mào Đỏ Thánh Đường",
+      "kind": "armor",
+      "slot": "head",
+      "armor_set": "crusader_bastion_melee",
+      "glow": [
+        1.0,
+        0.38,
+        0.46
+      ],
+      "desc": "+68 Máu, +13 Giáp, +14% Sát thương, Hút 3 Máu · Mũ chiến thép đỏ đuôi gáy dài gắn mào chùm chạm khắc chạy dọc đỉnh đầu và khe nhìn chữ thập rực ánh hồng ngọc (Trọn bộ: +32% Sát thương Cận Chiến, Hút 5 Máu & Giảm 9% Sát thương nhận).",
+      "bonus_hp": 68,
+      "defense": 13,
+      "dmg_bonus": 0.14,
+      "lifesteal": 3,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=82"
+    },
+    "chest_crusader_bastion_melee": {
+      "name": "Trọng Giáp Pháo Đài Thánh Đường",
+      "kind": "armor",
+      "slot": "body",
+      "armor_set": "crusader_bastion_melee",
+      "glow": [
+        1.0,
+        0.38,
+        0.46
+      ],
+      "desc": "+92 Máu, +15 Giáp, +18% Sát thương, +13% Tốc đánh · Trọng giáp thép đỏ rèn gân nổi viền vàng bảo hộ chiến binh càn quét mọi phòng tuyến trước cổng thánh đường (Trọn bộ: +32% Sát thương & Hút 5 Máu).",
+      "bonus_hp": 92,
+      "defense": 15,
+      "dmg_bonus": 0.18,
+      "haste_bonus": 0.13,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=83"
+    },
+    "greaves_crusader_bastion_melee": {
+      "name": "Ủng Trọng Giáp Pháo Đài Thánh Đường",
+      "kind": "armor",
+      "slot": "legs",
+      "armor_set": "crusader_bastion_melee",
+      "glow": [
+        1.0,
+        0.38,
+        0.46
+      ],
+      "desc": "+58 Máu, +9 Giáp, +18% Tốc chạy, +12% Tốc đánh · Ủng tấm rèn dày khảm hồng ngọc phán xét giúp chiến binh xung phong phá tan đội hình kẻ địch (Trọn bộ: +32% Sát thương & +21% Tốc đánh).",
+      "bonus_hp": 58,
+      "defense": 9,
+      "move_bonus": 0.18,
+      "haste_bonus": 0.12,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=84"
+    },
+    "helm_sanctuary_arbalest_ranger": {
+      "name": "Mũ Trùm Ống Ngắm Nỏ Quang Thánh Đường",
+      "kind": "armor",
+      "slot": "head",
+      "armor_set": "sanctuary_arbalest_ranger",
+      "glow": [
+        0.36,
+        0.94,
+        1.0
+      ],
+      "desc": "+48 Máu, +10 Giáp, +17% Chí mạng, +14% Tốc chạy · Mũ trùm vải xanh thiên thanh nẹp vòm vàng gô-tích lắp ống ngắm quang học lệch phải phóng tia lam đo cự ly siêu chuẩn (Trọn bộ: +31% Sát thương Tầm Xa & +24% Chí mạng).",
+      "bonus_hp": 48,
+      "defense": 10,
+      "crit_bonus": 0.17,
+      "move_bonus": 0.14,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=85"
+    },
+    "chest_sanctuary_arbalest_ranger": {
+      "name": "Áo Choàng Xạ Thủ Nỏ Quang Thánh Đường",
+      "kind": "armor",
+      "slot": "body",
+      "armor_set": "sanctuary_arbalest_ranger",
+      "glow": [
+        0.36,
+        0.94,
+        1.0
+      ],
+      "desc": "+64 Máu, +13 Giáp, +18% Sát thương, +13% Chí mạng · Áo choàng xanh thẫm cổ đứng viền vàng gọn nhẹ hỗ trợ xạ thủ bắn liên thanh trên hành lang tháp chuông (Trọn bộ: +31% Sát thương & +22% Tốc chạy).",
+      "bonus_hp": 64,
+      "defense": 13,
+      "dmg_bonus": 0.18,
+      "crit_bonus": 0.13,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=86"
+    },
+    "greaves_sanctuary_arbalest_ranger": {
+      "name": "Ủng Lướt Quang Nỏ Thủ Thánh Đường",
+      "kind": "armor",
+      "slot": "legs",
+      "armor_set": "sanctuary_arbalest_ranger",
+      "glow": [
+        0.36,
+        0.94,
+        1.0
+      ],
+      "desc": "+44 Máu, +9 Giáp, +23% Tốc chạy, +11% Chí mạng · Ủng da ấm nẹp vây vàng giúp xạ thủ dịch chuyển nhanh chóng giữ khoảng cách an toàn khi ngắm bắn (Trọn bộ: +31% Sát thương & +24% Chí mạng).",
+      "bonus_hp": 44,
+      "defense": 9,
+      "move_bonus": 0.23,
+      "crit_bonus": 0.11,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=87"
+    },
+    "helm_stainedglass_archon_mage": {
+      "name": "Mũ Giáo Chủ Kính Màu Thánh Đường",
+      "kind": "armor",
+      "slot": "head",
+      "armor_set": "stainedglass_archon_mage",
+      "glow": [
+        0.74,
+        0.46,
+        1.0
+      ],
+      "desc": "+46 Máu, +98 Mana, +9 Giáp, -17% Hao Mana · Mũ giáo chủ bạch ngọc hai đỉnh nẹp vòm vàng gô-tích khảm ba lăng kính thạch anh tím rực rỡ dẫn truyền pháp lực thánh đường (Trọn bộ: +34% Sát thương Phép & +19.0 Mana/giây).",
+      "bonus_hp": 46,
+      "bonus_mana": 98,
+      "defense": 9,
+      "mana_discount": 0.17,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=88"
+    },
+    "chest_stainedglass_archon_mage": {
+      "name": "Pháp Bào Kính Màu Đại Tư Tế",
+      "kind": "armor",
+      "slot": "body",
+      "armor_set": "stainedglass_archon_mage",
+      "glow": [
+        0.74,
+        0.46,
+        1.0
+      ],
+      "desc": "+64 Máu, +122 Mana, +12 Giáp, +19% Sát thương, +10.5 Mana/giây · Pháp bào bạch ngọc lót nhung tía đính lõi thạch anh tím khơi thông nguồn linh lực sáng rực (Trọn bộ: +34% Sát thương & -27% Hao Mana).",
+      "bonus_hp": 64,
+      "bonus_mana": 122,
+      "defense": 12,
+      "dmg_bonus": 0.19,
+      "mp_regen": 10.5,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=89"
+    },
+    "greaves_stainedglass_archon_mage": {
+      "name": "Giáp Chân Kính Màu Pháp Sư Thánh Đường",
+      "kind": "armor",
+      "slot": "legs",
+      "armor_set": "stainedglass_archon_mage",
+      "glow": [
+        0.74,
+        0.46,
+        1.0
+      ],
+      "desc": "+44 Máu, +84 Mana, +8 Giáp, +20% Tốc chạy, -14% Hao Mana · Giáp chân bạch ngọc nạm viền vàng thạch anh tím nâng bước đại pháp sư dọc đại sảnh thánh đường (Trọn bộ: +34% Sát thương & +19.0 Mana/giây).",
+      "bonus_hp": 44,
+      "bonus_mana": 84,
+      "defense": 8,
+      "move_bonus": 0.2,
+      "mana_discount": 0.14,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=90"
+    },
+    "helm_seraph_choir_summoner": {
+      "name": "Vương Miện Hào Quang Thiên Sứ Triệu Hồi",
+      "kind": "armor",
+      "slot": "head",
+      "armor_set": "seraph_choir_summoner",
+      "glow": [
+        0.28,
+        0.94,
+        0.92
+      ],
+      "desc": "+50 Máu, +82 Mana, +10 Giáp, +1 Ô Linh Thú, +17% Sát thương · Vương miện bạc dựng vòm hào quang năm tia vàng sau gáy cùng chóp tinh thể ngọc bích triệu gọi binh đoàn thiên sứ (Trọn bộ: +33% Sát thương & +2 Ô Linh Thú).",
+      "bonus_hp": 50,
+      "bonus_mana": 82,
+      "defense": 10,
+      "summon_slots": 1,
+      "dmg_bonus": 0.17,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=91"
+    },
+    "chest_seraph_choir_summoner": {
+      "name": "Chiến Giáp Quang Đàn Thiên Sứ",
+      "kind": "armor",
+      "slot": "body",
+      "armor_set": "seraph_choir_summoner",
+      "glow": [
+        0.28,
+        0.94,
+        0.92
+      ],
+      "desc": "+66 Máu, +102 Mana, +13 Giáp, +2 Ô Linh Thú, +19% Sát thương · Chiến giáp bạc gắn lõi cộng hưởng ngọc bích kết nối mạch ánh sáng tới toàn thể linh thú hộ vệ (Trọn bộ: +2 Ô Linh Thú & +16.5 Mana/giây).",
+      "bonus_hp": 66,
+      "bonus_mana": 102,
+      "defense": 13,
+      "summon_slots": 2,
+      "dmg_bonus": 0.19,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=92"
+    },
+    "greaves_seraph_choir_summoner": {
+      "name": "Giáp Chân Quang Đàn Triệu Hồi Sư",
+      "kind": "armor",
+      "slot": "legs",
+      "armor_set": "seraph_choir_summoner",
+      "glow": [
+        0.28,
+        0.94,
+        0.92
+      ],
+      "desc": "+44 Máu, +72 Mana, +9 Giáp, +1 Ô Linh Thú, +20% Tốc chạy · Giáp chân bạc lắp khớp dẫn nhịp vàng đồng bộ bước tiến cùng đội hình thiên sứ (Trọn bộ: +33% Sát thương & +2 Ô Linh Thú).",
+      "bonus_hp": 44,
+      "bonus_mana": 72,
+      "defense": 9,
+      "summon_slots": 1,
+      "move_bonus": 0.2,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=93"
+    },
+    "helm_templar_veiled_rogue": {
+      "name": "Mũ Trùm Ẩn Ảnh Kiểm Giáo Thánh Đường",
+      "kind": "armor",
+      "slot": "head",
+      "armor_set": "templar_veiled_rogue",
+      "glow": [
+        0.34,
+        0.68,
+        1.0
+      ],
+      "desc": "+46 Máu, +10 Giáp, +17% Chí mạng, -21% Hồi lướt · Mũ trùm chàm đêm ghép mặt nạ nửa hàm hắc diện, đôi vây lưỡi bạc sau thái dương và cặp mắt lam ngọc sắc bén (Trọn bộ: +32% Sát thương Ám Sát & -30% Hồi lướt).",
+      "bonus_hp": 46,
+      "defense": 10,
+      "crit_bonus": 0.17,
+      "dash_cdr": 0.21,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=94"
+    },
+    "chest_templar_veiled_rogue": {
+      "name": "Giáp Ảnh Đêm Kiểm Giáo Thánh Đường",
+      "kind": "armor",
+      "slot": "body",
+      "armor_set": "templar_veiled_rogue",
+      "glow": [
+        0.34,
+        0.68,
+        1.0
+      ],
+      "desc": "+60 Máu, +14 Giáp, +18% Sát thương, +14% Chí mạng · Giáp ôm gọn sắc chàm nẹp sống bạc giúp sát thủ ẩn mình giữa cột đá thánh đường rồi tung đòn kết liễu (Trọn bộ: +32% Sát thương & +25% Tốc chạy).",
+      "bonus_hp": 60,
+      "defense": 14,
+      "dmg_bonus": 0.18,
+      "crit_bonus": 0.14,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=95"
+    },
+    "greaves_templar_veiled_rogue": {
+      "name": "Ủng Vô Ảnh Kiểm Giáo Thánh Đường",
+      "kind": "armor",
+      "slot": "legs",
+      "armor_set": "templar_veiled_rogue",
+      "glow": [
+        0.34,
+        0.68,
+        1.0
+      ],
+      "desc": "+42 Máu, +9 Giáp, +25% Tốc chạy, -23% Hồi lướt · Ủng siêu nhẹ nạm tinh thạch lam giúp sát thủ lướt êm không một tiếng động trên nền cẩm thạch (Trọn bộ: +32% Sát thương & -30% Hồi lướt).",
+      "bonus_hp": 42,
+      "defense": 9,
+      "move_bonus": 0.25,
+      "dash_cdr": 0.23,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=96"
+    },
+    "helm_cathedral_hymn_bard": {
+      "name": "Mũ Trùm Hợp Xướng Thánh Ca Quang Âm",
+      "kind": "armor",
+      "slot": "head",
+      "armor_set": "cathedral_hymn_bard",
+      "glow": [
+        1.0,
+        0.48,
+        0.88
+      ],
+      "desc": "+44 Máu, +66 Mana, +9 Giáp, +16% Tốc đánh · Mũ trùm nhung tía cổ xếp nếp bạch ngọc, đội vòng nguyệt quế vàng hồng kèm ba ống sáo thánh ca và viên thạch anh hồng rực rỡ (Trọn bộ: +29% Sát thương, +24% Tốc đánh & +23% Tốc chạy).",
+      "bonus_hp": 44,
+      "bonus_mana": 66,
+      "defense": 9,
+      "haste_bonus": 0.16,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=97"
+    },
+    "chest_cathedral_hymn_bard": {
+      "name": "Lễ Phục Hợp Xướng Thánh Ca Quang Âm",
+      "kind": "armor",
+      "slot": "body",
+      "armor_set": "cathedral_hymn_bard",
+      "glow": [
+        1.0,
+        0.48,
+        0.88
+      ],
+      "desc": "+58 Máu, +90 Mana, +11 Giáp, +17% Sát thương, +14% Tốc đánh · Lễ phục nhung tía viền vàng hồng vang ngân khúc thánh ca khích lệ sĩ khí toàn đội (Trọn bộ: +6.6 Máu/giây & +11.5 Mana/giây).",
+      "bonus_hp": 58,
+      "bonus_mana": 90,
+      "defense": 11,
+      "dmg_bonus": 0.17,
+      "haste_bonus": 0.14,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=98"
+    },
+    "greaves_cathedral_hymn_bard": {
+      "name": "Ủng Vũ Khúc Thánh Ca Quang Âm",
+      "kind": "armor",
+      "slot": "legs",
+      "armor_set": "cathedral_hymn_bard",
+      "glow": [
+        1.0,
+        0.48,
+        0.88
+      ],
+      "desc": "+42 Máu, +64 Mana, +8 Giáp, +22% Tốc chạy, +13% Tốc đánh · Ủng lễ phục lướt nhẹ nhịp nhàng theo từng âm giai vang vọng khắp mái vòm thánh đường (Trọn bộ: +29% Sát thương & +24% Tốc đánh).",
+      "bonus_hp": 42,
+      "bonus_mana": 64,
+      "defense": 8,
+      "move_bonus": 0.22,
+      "haste_bonus": 0.13,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=99"
+    },
+    "helm_sanctum_apoth_alchemist": {
+      "name": "Mũ Kính Lọc Linh Dược Thánh Đường",
+      "kind": "armor",
+      "slot": "head",
+      "armor_set": "sanctum_apoth_alchemist",
+      "glow": [
+        0.56,
+        1.0,
+        0.42
+      ],
+      "desc": "+50 Máu, +56 Mana, +10 Giáp, +26% Hiệu lực Bình Thuốc · Mũ da vành rộng gắn mặt nạ thập tự đồng thau, đôi ống lọc linh dược xanh lá hai bên thái dương và cặp kính sáng lục (Trọn bộ: +31% Sát thương, +48% Hiệu lực Bình Thuốc & Hút 5 Máu).",
+      "bonus_hp": 50,
+      "bonus_mana": 56,
+      "defense": 10,
+      "potion_boost": 0.26,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=100"
+    },
+    "chest_sanctum_apoth_alchemist": {
+      "name": "Giáp Lò Chưng Linh Dược Thánh Đường",
+      "kind": "armor",
+      "slot": "body",
+      "armor_set": "sanctum_apoth_alchemist",
+      "glow": [
+        0.56,
+        1.0,
+        0.42
+      ],
+      "desc": "+68 Máu, +72 Mana, +13 Giáp, +18% Sát thương, +4.4 Máu/giây · Giáp giả kim tích hợp nồi chưng linh dịch thanh khiết hồi phục bền bỉ cho cả giả kim sư lẫn tử thần thánh đường (Trọn bộ: +31% Sát thương & +48% Hiệu lực Bình Thuốc).",
+      "bonus_hp": 68,
+      "bonus_mana": 72,
+      "defense": 13,
+      "dmg_bonus": 0.18,
+      "hp_regen": 4.4,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=101"
+    },
+    "greaves_sanctum_apoth_alchemist": {
+      "name": "Ủng Thanh Lọc Linh Dược Thánh Đường",
+      "kind": "armor",
+      "slot": "legs",
+      "armor_set": "sanctum_apoth_alchemist",
+      "glow": [
+        0.56,
+        1.0,
+        0.42
+      ],
+      "desc": "+46 Máu, +52 Mana, +8 Giáp, +20% Tốc chạy, Hút 3 Máu · Ủng bọc đồng thau dẫn truyền linh dịch hồi sinh khí sau mỗi đòn công kích chính xác (Trọn bộ: +48% Hiệu lực Bình Thuốc & +6.0 Máu/giây).",
+      "bonus_hp": 46,
+      "bonus_mana": 52,
+      "defense": 8,
+      "move_bonus": 0.2,
+      "lifesteal": 3,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=102"
+    },
+    "helm_sundial_sentinel_chrono": {
+      "name": "Mũ Vòm Kinh Tuyến Nhật Quang Thánh Đường",
+      "kind": "armor",
+      "slot": "head",
+      "armor_set": "sundial_sentinel_chrono",
+      "glow": [
+        1.0,
+        0.62,
+        0.24
+      ],
+      "desc": "+52 Máu, +88 Mana, +11 Giáp, +16% Tốc đánh, -16% Hao Mana · Mũ xanh đêm ghép má cẩm thạch trắng, vòm kinh tuyến vàng sau gáy và mặt nhật quỹ tỏa ánh hổ phách rực sáng (Trọn bộ: +32% Sát thương & +25% Tốc đánh).",
+      "bonus_hp": 52,
+      "bonus_mana": 88,
+      "defense": 11,
+      "haste_bonus": 0.16,
+      "mana_discount": 0.16,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=103"
+    },
+    "chest_sundial_sentinel_chrono": {
+      "name": "Chiến Giáp Nhật Quang Thánh Đường",
+      "kind": "armor",
+      "slot": "body",
+      "armor_set": "sundial_sentinel_chrono",
+      "glow": [
+        1.0,
+        0.62,
+        0.24
+      ],
+      "desc": "+70 Máu, +110 Mana, +14 Giáp, +19% Sát thương, +10.0 Mana/giây · Chiến giáp khảm lõi nhật quỹ vàng điều phối nhịp thời gian giúp tung liên hoàn kỹ năng (Trọn bộ: +32% Sát thương & -28% Hồi lướt).",
+      "bonus_hp": 70,
+      "bonus_mana": 110,
+      "defense": 14,
+      "dmg_bonus": 0.19,
+      "mp_regen": 10.0,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=104"
+    },
+    "greaves_sundial_sentinel_chrono": {
+      "name": "Giáp Chân Nhịp Nhật Quang Thánh Đường",
+      "kind": "armor",
+      "slot": "legs",
+      "armor_set": "sundial_sentinel_chrono",
+      "glow": [
+        1.0,
+        0.62,
+        0.24
+      ],
+      "desc": "+48 Máu, +72 Mana, +9 Giáp, +21% Tốc chạy, -20% Hồi lướt · Giáp chân gắn khớp đẩy vàng thái dương rút ngắn rõ rệt thời gian chờ giữa mỗi cú lướt xuyên thời không (Trọn bộ: +25% Tốc đánh & -25% Hao Mana).",
+      "bonus_hp": 48,
+      "bonus_mana": 72,
+      "defense": 9,
+      "move_bonus": 0.21,
+      "dash_cdr": 0.2,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=105"
+    },
+    "acc_solar_prism_goggles": {
+      "name": "Kính Lăng Kính Mặt Trời Kỹ Sư",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        1.0,
+        0.86,
+        0.34
+      ],
+      "desc": "Phụ kiện Kỹ Sư: +1 Ô Tháp Pháo, +21% Sát thương & +19% Chí mạng với cặp kính lăng kính bát giác kết hợp ống ngắm quang học khóa chuẩn điểm yếu mục tiêu!",
+      "turret_slots": 1,
+      "dmg_bonus": 0.21,
+      "crit_bonus": 0.19,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=106"
+    },
+    "acc_aegis_projector_belt": {
+      "name": "Thắt Lưng Chiếu Quang Khiên Thánh Đường",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.36,
+        0.94,
+        1.0
+      ],
+      "desc": "Phụ kiện Kỹ Sư: +1 Ô Tháp Pháo, +23% Tốc đánh & +20% Sát thương từ khóa tròn chữ thập chiếu quang khiên liên kết đôi bình tụ lam tăng tốc nhịp bắn tháp pháo!",
+      "turret_slots": 1,
+      "haste_bonus": 0.23,
+      "dmg_bonus": 0.2,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=107"
+    },
+    "acc_halo_coil_bandolier": {
+      "name": "Dây Đeo Chéo Cuộn Hào Quang Kỹ Sư",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.34,
+        0.68,
+        1.0
+      ],
+      "desc": "Phụ kiện Kỹ Sư: +1 Ô Tháp Pháo, +23% Sát thương & +18% Tốc chạy với dây đeo da ấm gắn ba trụ cuộn hào quang lam ngọc cấp nguồn liên tục cho dàn tháp pháo!",
+      "turret_slots": 1,
+      "dmg_bonus": 0.23,
+      "move_bonus": 0.18,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=108"
+    },
+    "acc_photonic_halo_jetpack": {
+      "name": "Động Cơ Phản Lực Hào Quang Quang Tử",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.36,
+        0.94,
+        1.0
+      ],
+      "desc": "Phụ kiện Bay Tối Thượng (Bậc 4 Thánh Đường): Bộ phản lực đôi bạch ngọc bọc vòng hào quang vàng ròng và luồng đẩy quang tử xanh lam mãnh liệt, Nhảy Đôi, +45% Tốc chạy, +20% Tốc đánh & +11 Giáp!",
+      "wing_tier": 4,
+      "double_jump": 1,
+      "move_bonus": 0.45,
+      "haste_bonus": 0.2,
+      "defense": 11,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=109"
+    },
+    "acc_stained_glass_seraph_wings": {
+      "name": "Đôi Cánh Thiên Sứ Kính Màu Thánh Đường",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.34,
+        0.68,
+        1.0
+      ],
+      "desc": "Phụ kiện Bay Tối Thượng (Bậc 4 Thánh Đường): Đôi cánh lượn khung vòm vàng gô-tích ghép tấm kính màu xanh đêm viền bạc đính cụm tinh thể lam ngọc rực sáng, Nhảy Đôi, +46% Tốc chạy, +21% Sát thương & +19% Chí mạng!",
+      "wing_tier": 4,
+      "double_jump": 1,
+      "move_bonus": 0.46,
+      "dmg_bonus": 0.21,
+      "crit_bonus": 0.19,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=110"
+    },
+    "acc_cathedral_pocket_compass": {
+      "name": "La Bàn Bỏ Túi Thánh Đường Quang Minh",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.34,
+        0.68,
+        1.0
+      ],
+      "desc": "Phụ kiện Kỹ Sư: +25% Chí mạng, +20% Sát thương & +15% Tốc đánh từ chiếc la bàn bỏ túi nắp vàng bật mở lộ mặt tinh thể lam ngọc dẫn hướng chuẩn xác!",
+      "crit_bonus": 0.25,
+      "dmg_bonus": 0.2,
+      "haste_bonus": 0.15,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=111"
+    },
+    "acc_ivory_knight_gauntlet": {
+      "name": "Găng Tay Kỵ Sĩ Bạch Ngọc Mạ Vàng",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.36,
+        0.94,
+        1.0
+      ],
+      "desc": "Phụ kiện Kỹ Sư: +58% Sức đào khoáng sản, +21% Tốc đánh, +16% Tốc chạy & +14% Chí mạng với găng giáp bạch ngọc nạm ba mũi lăng kính lam khoan phá mọi tầng đá!",
+      "mine_bonus": 0.58,
+      "haste_bonus": 0.21,
+      "move_bonus": 0.16,
+      "crit_bonus": 0.14,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=112"
+    },
+    "acc_seraph_greave_spurs": {
+      "name": "Ủng Cựa Vàng Cánh Thiên Sứ",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        1.0,
+        0.86,
+        0.34
+      ],
+      "desc": "Phụ kiện Kỹ Sư: +34% Tốc chạy, Mở khóa Nhảy Đôi nhờ ống đẩy ánh dương sau gót kết hợp đôi cánh vàng cắt gió, -28% Hồi lướt & +11 Giáp!",
+      "move_bonus": 0.34,
+      "double_jump": 1,
+      "dash_cdr": 0.28,
+      "defense": 11,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=113"
+    },
+    "acc_maltese_kite_aegis": {
+      "name": "Khiên Diều Thập Tự Quang Khiên",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.34,
+        0.68,
+        1.0
+      ],
+      "desc": "Phụ kiện Kỹ Sư: +15 Giáp, -30% Hồi lướt, Giảm 6% Sát thương nhận & húc văng kẻ địch bằng mặt khiên thập tự vàng nạm lõi lam ngọc gây 80 Sát thương xung kích!",
+      "defense": 15,
+      "dash_bash": 80,
+      "dash_cdr": 0.3,
+      "dmg_reduction": 0.06,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=114"
+    },
+    "acc_prism_barrier_tower_shield": {
+      "name": "Đại Khiên Vòm Lăng Kính Thánh Đường",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.36,
+        0.94,
+        1.0
+      ],
+      "desc": "Phụ kiện Phòng Thủ Kỹ Sư: +17 Giáp, +96 Máu, Giảm 8% Sát thương nhận & Phản đòn 46% từ bức tường vòm bạch ngọc nẹp trụ vàng tỏa khe quang khiên xanh lam!",
+      "defense": 17,
+      "bonus_hp": 96,
+      "dmg_reduction": 0.08,
+      "thorns_pct": 0.46,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=115"
+    },
+    "acc_templar_rivet_pauldron": {
+      "name": "Giáp Vai Đinh Tán Thánh Kỵ Sĩ",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        1.0,
+        0.86,
+        0.34
+      ],
+      "desc": "Phụ kiện Kỹ Sư: +15 Giáp, +100 Máu, hồi +5.2 Máu/giây & Giảm 6% Sát thương nhận với ba tầng giáp vai bạch ngọc nẹp vàng đính chuỗi ngọc mặt trời hộ thể!",
+      "defense": 15,
+      "bonus_hp": 100,
+      "hp_regen": 5.2,
+      "dmg_reduction": 0.06,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=116"
+    },
+    "acc_aegis_cuff_bracer": {
+      "name": "Vòng Cổ Tay Chữ C Quang Khiên",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.36,
+        0.94,
+        1.0
+      ],
+      "desc": "Phụ kiện Kỹ Sư: +22% Sát thương, Hút 4 Máu, +19% Tốc đánh & hồi +3.8 Máu/giây với vòng cổ tay bạch ngọc hở miệng chữ C nẹp vàng gắn cụm tinh thể quang khiên xanh lam!",
+      "dmg_bonus": 0.22,
+      "lifesteal": 4,
+      "haste_bonus": 0.19,
+      "hp_regen": 3.8,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=117"
+    },
+    "acc_halo_capacitor_pack": {
+      "name": "Bộ Tụ Quang Hào Quang Ba Trụ",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.34,
+        0.68,
+        1.0
+      ],
+      "desc": "Phụ kiện Kỹ Sư: +105 Mana tối đa, +12.5 Mana/giây Hồi Mana, -26% Hao Mana & +15% Tốc đánh từ khung nguồn bạch ngọc ôm ba ống tụ điện lam ngọc rực rỡ!",
+      "bonus_mana": 105,
+      "mp_regen": 12.5,
+      "mana_discount": 0.26,
+      "haste_bonus": 0.15,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=118"
+    },
+    "acc_cathedral_caliper_emblem": {
+      "name": "Thước Kẹp Đo Quang Thánh Đường",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        1.0,
+        0.86,
+        0.34
+      ],
+      "desc": "Phụ kiện Kỹ Sư: +22% Chí mạng, +46% Sức đào khoáng sản, +20% Sát thương & +10 Giáp từ đôi hàm kẹp bạc mạ vàng ôm trọn viên tinh thể ánh dương chuẩn xác!",
+      "crit_bonus": 0.22,
+      "mine_bonus": 0.46,
+      "dmg_bonus": 0.2,
+      "defense": 10,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=119"
+    },
+    "acc_sanctuary_anchor_boots": {
+      "name": "Ủng Móng Sắt Công Trình Thánh Đường",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        1.0,
+        0.62,
+        0.24
+      ],
+      "desc": "Phụ kiện Kỹ Sư: +31% Tốc chạy, -27% Hồi lướt, +44% Sức đào khoáng sản & +12 Giáp với đế đinh neo cẩm thạch cùng trụ đẩy hổ phách phía sau gót!",
+      "move_bonus": 0.31,
+      "dash_cdr": 0.27,
+      "mine_bonus": 0.44,
+      "defense": 12,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=120"
+    },
+    "acc_crusader_flanged_vambrace": {
+      "name": "Hộ Uyển Ngạnh Vàng Thập Tự Quân",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        1.0,
+        0.38,
+        0.46
+      ],
+      "desc": "Phụ kiện Chiến Binh: +25% Sát thương, Hút 5 Máu cận chiến, +18% Tốc đánh & +12 Giáp với hộ uyển thép đỏ dựng bốn mũi ngạnh vàng ôm viên hồng ngọc phán xét!",
+      "dmg_bonus": 0.25,
+      "lifesteal": 5,
+      "haste_bonus": 0.18,
+      "defense": 12,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=121"
+    },
+    "acc_seraph_prism_quiver": {
+      "name": "Ống Tên Lăng Kính Thiên Sứ",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.36,
+        0.94,
+        1.0
+      ],
+      "desc": "Phụ kiện Xạ Thủ: +26% Chí mạng, +22% Sát thương tầm xa & +18% Tốc chạy chứa bốn mũi tên pha lê quang tử xanh lam xuyên phá mọi phòng tuyến!",
+      "crit_bonus": 0.26,
+      "dmg_bonus": 0.22,
+      "move_bonus": 0.18,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=122"
+    },
+    "acc_rosette_stained_medallion": {
+      "name": "Huy Chương Hoa Hồng Kính Màu",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.74,
+        0.46,
+        1.0
+      ],
+      "desc": "Phụ kiện Pháp Sư: +105 Mana tối đa, -27% Hao Mana, +12.5 Mana/giây Hồi Mana & +20% Sát thương phép với tám cánh vàng gô-tích ôm khối thạch anh tím rực rỡ!",
+      "bonus_mana": 105,
+      "mana_discount": 0.27,
+      "mp_regen": 12.5,
+      "dmg_bonus": 0.2,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=123"
+    },
+    "acc_sacred_mantle_clasp": {
+      "name": "Khóa Áo Choàng Thánh Đàn Thiên Sứ",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.28,
+        0.94,
+        0.92
+      ],
+      "desc": "Phụ kiện Triệu Hồi Sư: +2 Ô Linh Thú, +24% Sát thương triệu hồi & +10.5 Mana/giây Hồi Mana với cổ áo lụa xanh thiên thanh cài dây xích vàng nối đôi ngọc bích!",
+      "summon_slots": 2,
+      "dmg_bonus": 0.24,
+      "mp_regen": 10.5,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=124"
+    },
+    "acc_inquisitor_cross_pin": {
+      "name": "Huy Hiệu Tứ Kiếm Kiểm Giáo Sư",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.34,
+        0.68,
+        1.0
+      ],
+      "desc": "Phụ kiện Sát Thủ: +24% Chí mạng, -34% Hồi lướt & +24% Tốc chạy với bốn lưỡi đoản kiếm bạc uốn xoáy quanh viên lam ngọc sắc lạnh!",
+      "crit_bonus": 0.24,
+      "dash_cdr": 0.34,
+      "move_bonus": 0.24,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=125"
+    },
+    "acc_luxion_bulwark_crest": {
+      "name": "Đại Khiên Huy Hiệu Thánh Kỵ Sĩ Luxion",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        1.0,
+        0.86,
+        0.34
+      ],
+      "desc": "Phụ kiện Thánh Kỵ Sĩ: +17 Giáp, +96 Máu, Phản đòn 56% & Giảm 8% Sát thương nhận dưới dấu thập vàng thái dương che chở Thánh Kỵ Sĩ nơi tuyến đầu thánh chiến!",
+      "defense": 17,
+      "bonus_hp": 96,
+      "thorns_pct": 0.56,
+      "dmg_reduction": 0.08,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=126"
+    },
+    "acc_choir_lyre_brooch": {
+      "name": "Trâm Đàn Lyre Hợp Xướng Thánh Đường",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        1.0,
+        0.48,
+        0.88
+      ],
+      "desc": "Phụ kiện Nhạc Sư: +25% Tốc đánh, +22% Sát thương, +21% Tốc chạy & hồi +4.4 Máu/giây với khung đàn vàng hồng căng bốn dây pha lê hồng cộng hưởng thánh ca!",
+      "haste_bonus": 0.25,
+      "dmg_bonus": 0.22,
+      "move_bonus": 0.21,
+      "hp_regen": 4.4,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=127"
+    },
+    "acc_sanctum_elixir_holster": {
+      "name": "Giá Đeo Lọ Linh Dược Thánh Đường",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.56,
+        1.0,
+        0.42
+      ],
+      "desc": "Phụ kiện Giả Kim Sư: +56% Hiệu lực Bình Thuốc, hồi +5.8 Máu/giây, +21% Sát thương & +16% Tốc đánh với giá da đeo hông kẹp bốn lọ tinh chất thanh tẩy xanh lục!",
+      "potion_boost": 0.56,
+      "hp_regen": 5.8,
+      "dmg_bonus": 0.21,
+      "haste_bonus": 0.16,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=128"
+    },
+    "acc_luxion_templar_signet": {
+      "name": "Nhẫn Ấn Phán Xét Thánh Kỵ Sĩ",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.74,
+        0.46,
+        1.0
+      ],
+      "desc": "Phụ kiện Tử Thần: +25% Sát thương, +21% Chí mạng, Hút 5 Máu & +17% Tốc đánh với chiếc nhẫn ấn vàng bạch ngọc dựng đôi móng cánh ôm viên thạch anh tím phán quyết!",
+      "dmg_bonus": 0.25,
+      "crit_bonus": 0.21,
+      "lifesteal": 5,
+      "haste_bonus": 0.17,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=129"
+    },
+    "acc_meridian_sundial_brooch": {
+      "name": "Trâm Nhật Quỹ Bát Giác Thánh Đường",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        1.0,
+        0.62,
+        0.24
+      ],
+      "desc": "Phụ kiện Thời Không: +24% Tốc đánh, -24% Hao Mana, -31% Hồi lướt & +90 Mana tối đa với mặt nhật quỹ bát giác dựng kim vàng cùng sáu tinh thể hổ phách!",
+      "haste_bonus": 0.24,
+      "mana_discount": 0.24,
+      "dash_cdr": 0.31,
+      "bonus_mana": 90,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=130"
+    },
+    "acc_gilded_rowel_spurs": {
+      "name": "Đôi Cựa Sao Vàng Kỵ Sĩ Thánh Đường",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        1.0,
+        0.62,
+        0.24
+      ],
+      "desc": "Phụ kiện Cơ Động: +31% Tốc chạy, -32% Hồi lướt, +11 Giáp & húc văng kẻ địch bằng bánh sao sáu cánh phóng luồng đẩy hổ phách gây 70 Sát thương xung kích!",
+      "move_bonus": 0.31,
+      "dash_cdr": 0.32,
+      "dash_bash": 70,
+      "defense": 11,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=131"
+    },
+    "acc_sanctuary_round_targe": {
+      "name": "Khiên Tròn Mười Hai Cạnh Thánh Đường",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.3,
+        0.96,
+        0.58
+      ],
+      "desc": "Phụ kiện Hộ Vệ: +16 Giáp, +86 Máu, Phản đòn 50% & hồi +4.8 Máu/giây từ tấm khiên bạc viền vàng đinh tán nạm cụm ngọc lục bảo giữa tâm!",
+      "defense": 16,
+      "bonus_hp": 86,
+      "thorns_pct": 0.5,
+      "hp_regen": 4.8,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=132"
+    },
+    "acc_aegis_mana_siphon_drum": {
+      "name": "Ống Nén Quang Lực Hai Van Thánh Đường",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.34,
+        0.68,
+        1.0
+      ],
+      "desc": "Phụ kiện Pháp Lực: +105 Mana tối đa, -26% Hao Mana, +11.0 Mana/giây Hồi Mana & Tự động uống Bình Mana từ bình nén ngang hai van vàng chứa linh dịch lam ngọc!",
+      "bonus_mana": 105,
+      "auto_mana": 1,
+      "mana_discount": 0.26,
+      "mp_regen": 11.0,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=133"
+    },
+    "acc_templar_aegis_thruster_wings": {
+      "name": "Đôi Cánh Phản Lực Quang Khiên Thánh Kỵ Sĩ",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        1.0,
+        0.62,
+        0.24
+      ],
+      "desc": "Phụ kiện Bay Tối Thượng (Bậc 4 Thánh Đường): Đôi cánh khung giáp bạch ngọc lắp sáu ống đẩy đồng vàng phụt luồng phản lực thái dương rực sáng, Nhảy Đôi, +46% Tốc chạy, +21% Tốc đánh, +21% Sát thương & -28% Hồi lướt!",
+      "wing_tier": 4,
+      "double_jump": 1,
+      "move_bonus": 0.46,
+      "haste_bonus": 0.21,
+      "dmg_bonus": 0.21,
+      "dash_cdr": 0.28,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=134"
+    },
+    "acc_luxion_archangel_wings": {
+      "name": "Đôi Cánh Đại Thiên Sứ Quang Minh Luxion",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        1.0,
+        0.86,
+        0.34
+      ],
+      "desc": "Phụ kiện Bay Tối Thượng (Bậc 4 Thánh Đường): Đôi cánh đại thiên sứ năm tầng phiến giáp bạch ngọc và vàng ròng vươn cao nạm các tinh thể ánh dương rực rỡ nơi khớp cánh, Nhảy Đôi, +48% Tốc chạy, +23% Sát thương, +21% Chí mạng & -29% Hồi lướt!",
+      "wing_tier": 4,
+      "double_jump": 1,
+      "move_bonus": 0.48,
+      "dmg_bonus": 0.23,
+      "crit_bonus": 0.21,
+      "dash_cdr": 0.29,
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=135"
+    },
+    "mat_sanctified_ivory_ingot": {
+      "name": "Thỏi Thánh Ngân Ngà Voi",
+      "kind": "material",
+      "glow": [
+        1.0,
+        0.86,
+        0.3
+      ],
+      "desc": "Thỏi hợp kim bạc ngà voi nẹp đai vàng thánh kỵ sĩ nạm viên quang tinh hoàng kim — Nền tảng rèn bánh răng bộ hồi, thanh chống thủy lực và Thánh Ấn Thẩm Phán Triệu Hồi Luxion.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=136"
+    },
+    "mat_cathedral_prism_pane": {
+      "name": "Tấm Kính Quang Phổ Thánh Đường",
+      "kind": "material",
+      "glow": [
+        0.32,
+        0.92,
+        1.0
+      ],
+      "desc": "Ô kính vòm nhọn thánh đường đóng khung đồng mạ vàng giam giữ lõi quang phổ xanh lam thuần khiết dùng chế rơ-le quang khiên, cửa chớp gương thiên sứ và Thánh Ấn Thẩm Phán Triệu Hồi Luxion.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=137"
+    },
+    "mat_seraph_halo_coil": {
+      "name": "Cuộn Cảm Vòng Hào Quang Thiên Sứ",
+      "kind": "material",
+      "glow": [
+        1.0,
+        0.66,
+        0.22
+      ],
+      "desc": "Vòng cảm ứng đồng đỏ gắn đôi cánh thu năng lượng bằng vàng dẫn luồng quang hỏa hổ phách tạo xung động cho ống chia quang dẫn, bánh răng bộ hồi và Cán Cân Quang Minh Thức Tỉnh Thẩm Phán.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=138"
+    },
+    "mat_templar_gold_rivets": {
+      "name": "Đinh Tán Hoàng Kim Thánh Kỵ Sĩ",
+      "kind": "material",
+      "glow": [
+        1.0,
+        0.86,
+        0.3
+      ],
+      "desc": "Thanh nẹp thép bạc đóng ba đinh tán lục giác bằng vàng ròng kẹp viên ấn quang minh dùng ghép thanh chống thủy lực, quả dọi thánh tháp và Thánh Ấn Thẩm Phán Triệu Hồi Luxion.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=139"
+    },
+    "mat_aegis_field_capacitor": {
+      "name": "Tụ Trường Quang Khiên Thánh Bảo",
+      "kind": "material",
+      "glow": [
+        0.32,
+        0.92,
+        1.0
+      ],
+      "desc": "Hộp tụ đá ngà viền đồng vươn đôi cực phóng ngang đội hai vòm quang khiên xanh lam sáng rực dùng chế rơ-le quang phổ, bóng cộng hưởng hào quang và Cán Cân Quang Minh Thức Tỉnh Thẩm Phán.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=140"
+    },
+    "mat_sacred_silk_banner": {
+      "name": "Lụa Cờ Thánh Đường Viền Vàng",
+      "kind": "material",
+      "glow": [
+        1.0,
+        0.86,
+        0.3
+      ],
+      "desc": "Tấm lụa nhung đỏ thẫm viền xanh hoàng gia treo thanh vàng ròng cài khóa mặt trời phát sáng dùng bọc ống bễ quạt lò thánh, ống đồ án quang khiên và Cán Cân Quang Minh Thức Tỉnh Thẩm Phán.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=141"
+    },
+    "mat_radiant_marble_slab": {
+      "name": "Phiến Cẩm Thạch Ánh Sáng",
+      "kind": "material",
+      "glow": [
+        1.0,
+        0.66,
+        0.22
+      ],
+      "desc": "Phiến cẩm thạch trắng ngà nẹp đai đồng thánh đường nạm mạch tinh thể quang hỏa hổ phách làm nền chế phiến mạch thánh ấn, lõi chiếu trường quang khiên và Cán Cân Quang Minh Thức Tỉnh Thẩm Phán.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=142"
+    },
+    "mat_solar_cathedral_lens": {
+      "name": "Thấu Kính Quang Đỉnh Thánh Đường",
+      "kind": "material",
+      "glow": [
+        1.0,
+        0.86,
+        0.3
+      ],
+      "desc": "Thấu kính hội tụ nhiều vòng đóng khung đồng thau tám chấu vàng có quai treo gom luồng thánh quang rực rỡ cho cửa chớp gương thiên sứ, van điều áp và Thánh Ấn Thẩm Phán Triệu Hồi Luxion.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=143"
+    },
+    "mat_luxion_radiant_crystal": {
+      "name": "Tinh Thể Quang Minh Luxion",
+      "kind": "material",
+      "glow": [
+        1.0,
+        0.86,
+        0.3
+      ],
+      "desc": "Cụm bốn mũi pha lê thánh quang hoàng kim mọc từ bệ cẩm thạch ngà kẹp vuốt đồng rơi từ Đại Thẩm Phán Ánh Sáng Luxion — Dùng dựng Tế Đàn Đại Thánh Đường và chế Bình Bùng Nổ Thánh Quang Luxion.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=144"
+    },
+    "mat_seraph_gilded_feather": {
+      "name": "Lông Vũ Thiên Sứ Mạ Vàng Luxion",
+      "kind": "material",
+      "glow": [
+        1.0,
+        0.66,
+        0.22
+      ],
+      "desc": "Cọng lông vũ thiên sứ trắng muốt mạ vàng đầu ngọn đeo vòng cổ ngữ nạm ngọc hổ phách rơi từ Đại Thẩm Phán Ánh Sáng Luxion — Dùng dựng Kho Thánh Tích Hoàng Kim và chế Bình Tụ Quang Thiên Sứ.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=145"
+    },
+    "mat_inquisitor_halo_shard": {
+      "name": "Mảnh Vòng Hào Quang Thẩm Phán",
+      "kind": "material",
+      "glow": [
+        0.32,
+        0.92,
+        1.0
+      ],
+      "desc": "Mảnh cung vòng hào quang bằng vàng năm mũi nhọn cháy rực đường nứt quang điện xanh lam rơi từ Đại Thẩm Phán Ánh Sáng Luxion — Dùng dựng Lò Nung Kính Quang Phổ và chế Ống Tiêm Hào Quang Siêu Tốc.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=146"
+    },
+    "mat_sanctuary_light_essence": {
+      "name": "Tinh Chất Thánh Quang Đại Điện",
+      "kind": "material",
+      "glow": [
+        0.28,
+        0.94,
+        0.88
+      ],
+      "desc": "Ngọn lửa tinh chất thánh quang xanh ngọc bừng sáng trên đài vòm vàng Gothic kèm bốn đốm sao xoay quanh rơi từ Đại Thẩm Phán Ánh Sáng Luxion — Dùng dựng Trụ Tụ Hào Quang và chế Bình Bầu Dòng Chảy Thánh Quang.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=147"
+    },
+    "mat_aegis_prism_relay": {
+      "name": "Rơ-Le Quang Phổ Quang Khiên",
+      "kind": "material",
+      "glow": [
+        0.32,
+        0.92,
+        1.0
+      ],
+      "desc": "Bảng chuyển mạch đồng bạc gắn ba đi-ốt lăng kính quang khiên xanh lam và cần gạt vàng ròng dùng dựng Kho Thánh Tích Hoàng Kim, chế Bình Hộ Thuẫn Thánh Kỵ Sĩ và Linh Dịch Thấu Thị Quang Phổ.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=148"
+    },
+    "mat_sanctum_gear_escapement": {
+      "name": "Bánh Răng Bộ Hồi Thánh Đường",
+      "kind": "material",
+      "glow": [
+        1.0,
+        0.86,
+        0.3
+      ],
+      "desc": "Bánh răng đồng thau tám răng ăn khớp cần ngựa bạc uốn cong quanh trục hoàng kim rực sáng giữ nhịp chuẩn xác cho rô-to quang điện, ống đồ án quang khiên và Ống Tiêm Thánh Huyết Quang Khiên.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=149"
+    },
+    "mat_templar_hydraulic_strut": {
+      "name": "Thanh Chống Thủy Lực Thánh Kỵ Sĩ",
+      "kind": "material",
+      "glow": [
+        0.32,
+        0.92,
+        1.0
+      ],
+      "desc": "Xi-lanh thép bạc bọc đai áp suất quang khiên xanh lam đẩy trục thép ngà lắp khớp vàng chịu tải cực đại cho ống đồ án quang khiên và Đe Rèn Thập Tự Ngà Vàng.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=150"
+    },
+    "mat_cathedral_conduit_manifold": {
+      "name": "Ống Chia Quang Dẫn Thánh Điện",
+      "kind": "material",
+      "glow": [
+        1.0,
+        0.66,
+        0.22
+      ],
+      "desc": "Đoạn ống đồng uốn cong chữ S gắn mặt bích vàng và đồng hồ đo quang áp dẫn luồng hỏa quang hổ phách ổn định cho bình chưng cất thánh quang, bản vẽ lò rèn và Lò Rèn Thánh Đường.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=151"
+    },
+    "mat_seraph_mirror_shutter": {
+      "name": "Cửa Chớp Gương Thiên Sứ",
+      "kind": "material",
+      "glow": [
+        0.42,
+        0.74,
+        1.0
+      ],
+      "desc": "Hộp cửa chớp thép bạc mở đôi cánh vàng ròng để lộ mặt gương cầu lam ngọc hội tụ tia sáng dùng chế bình chưng cất thánh quang, Ống Linh Năng Thiên Sứ và Bàn Thiết Kế Thánh Kỵ Sĩ.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=152"
+    },
+    "mat_radiant_pressure_valve": {
+      "name": "Van Điều Áp Thánh Quang",
+      "kind": "material",
+      "glow": [
+        1.0,
+        0.66,
+        0.22
+      ],
+      "desc": "Cụm ống chữ T bằng thép bạc gắn tay vặn thập tự đỏ thẫm và bầu xả áp hổ phách điều tiết dòng khí quang cho bản vẽ lò rèn, Lò Nung Kính Quang Phổ và Vò Cuồng Nộ Thập Tự Quang.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=153"
+    },
+    "mat_halo_vacuum_resonator": {
+      "name": "Bóng Cộng Hưởng Hào Quang",
+      "kind": "material",
+      "glow": [
+        0.56,
+        0.98,
+        0.32
+      ],
+      "desc": "Bóng chân không thủy tinh trên đế đồng bốn chấu vàng ròng phát vòng sợi đốt xanh lục quang dùng chế rô-to quang điện, Bàn Lắp Ráp Quang Khiên và Ống Tiêm Ép Xung Quang Khiên.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=154"
+    },
+    "mat_sanctuary_bellows_blower": {
+      "name": "Ống Bễ Quạt Quang Lò Thánh",
+      "kind": "material",
+      "glow": [
+        0.32,
+        0.92,
+        1.0
+      ],
+      "desc": "Bễ thổi gỗ bạch dương bọc da ấm nối đầu phun vàng thổi luồng quang khí xanh lam rực sáng dùng chế lõi chiếu trường quang khiên, Lò Rèn Thánh Đường và Bình Khiên Băng Thánh Đường.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=155"
+    },
+    "mat_crusade_circuit_wafer": {
+      "name": "Phiến Mạch Thánh Ấn Quang Học",
+      "kind": "material",
+      "glow": [
+        1.0,
+        0.86,
+        0.3
+      ],
+      "desc": "Phiến mạch bát giác bạc xanh tám chân vàng khắc nổi đường truyền chữ thập hoàng kim điều khiển chuẩn xác sổ đồ án đại thánh đường, Bàn Lắp Ráp Quang Khiên và Ống Tiêm Ép Xung Quang Khiên.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=156"
+    },
+    "mat_cathedral_plumb_regulator": {
+      "name": "Quả Dọi Cân Bằng Thánh Tháp",
+      "kind": "material",
+      "glow": [
+        0.3,
+        0.96,
+        0.6
+      ],
+      "desc": "Quả dọi đồng thau bọc vòng vàng treo dưới thanh vòm kết mũi pha lê ngọc lục bảo giữ thăng bằng cho Bình Đôi Song Quang, Ống Tiêm Hào Quang Siêu Tốc và Bình Thẩm Phán Săn Diệt.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=157"
+    },
+    "mat_aegis_shield_projector_core": {
+      "name": "Lõi Chiếu Trường Quang Khiên",
+      "kind": "material",
+      "glow": [
+        0.98,
+        0.44,
+        0.82
+      ],
+      "desc": "Khối phát trường thép bạc gắn họng tản nhiệt đồng và đôi vòi phóng hồng quang kết nối năng lượng cao áp cho Đài Lửa Trụ Thiên Sứ và Vò Cuồng Nộ Thập Tự Quang.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=158"
+    },
+    "mat_solar_retort_alembic": {
+      "name": "Bình Chưng Cất Thánh Quang",
+      "kind": "material",
+      "glow": [
+        1.0,
+        0.86,
+        0.3
+      ],
+      "desc": "Bầu chưng cất đồng mạ vàng đặt trên kiềng thép vươn ống cổ ngỗng nhỏ từng giọt tinh chất thánh quang hoàng kim để tinh chế bình hồi máu, bình hồi ma năng và giá đôi thánh kỵ sĩ.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=159"
+    },
+    "mat_seraph_dynamo_armature": {
+      "name": "Rô-To Quang Điện Thiên Sứ",
+      "kind": "material",
+      "glow": [
+        0.42,
+        0.74,
+        1.0
+      ],
+      "desc": "Lõi rô-to thép bạc gắn bốn thanh đồng đỏ và đôi chổi quét vàng quấn vòng từ trường xanh lam cấp điện thánh quang cho sổ đồ án đại thánh đường, Tháp Tiếp Dẫn Quang Năng và Trụ Tụ Hào Quang.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=160"
+    },
+    "mat_blueprint_sanctum_kiln": {
+      "name": "Bản Vẽ Lò Rèn Thánh Đường",
+      "kind": "material",
+      "glow": [
+        1.0,
+        0.66,
+        0.22
+      ],
+      "desc": "Bảng vẽ gỗ gụ kẹp thước chữ T đồng thau giữ tờ đồ án lam hiện nổi ống khói và buồng đốt quang hỏa hướng dẫn dựng Lò Rèn Thánh Đường Quang Minh và Lò Nung Kính Quang Phổ.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=161"
+    },
+    "mat_blueprint_aegis_bastion": {
+      "name": "Ống Đồ Án Quang Khiên Thánh Kỵ Sĩ",
+      "kind": "material",
+      "glow": [
+        0.32,
+        0.92,
+        1.0
+      ],
+      "desc": "Ống đựng bản vẽ bọc da ấm bịt nắp vàng ròng đóng dấu quang khiên xanh lam lưu giữ thiết kế Bàn Thiết Kế Thánh Kỵ Sĩ, Bàn Lắp Ráp Quang Khiên và Đe Rèn Thập Tự Ngà Vàng.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=162"
+    },
+    "mat_blueprint_high_sanctuary": {
+      "name": "Sổ Đồ Án Đại Thánh Đường Quang Minh",
+      "kind": "material",
+      "glow": [
+        1.0,
+        0.86,
+        0.3
+      ],
+      "desc": "Cuốn sổ kiến trúc bìa xanh thẫm bọc góc vàng mở rộng trang giấy da chiếu nổi mái vòm thánh đường hoàng kim hướng dẫn dựng Tế Đàn Đại Thánh Đường, Đài Lửa Trụ Thiên Sứ và Tháp Tiếp Dẫn Quang Năng.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=163"
+    },
+    "cons_sanctuary_vital_ampoule": {
+      "name": "Bình Huyết Quang Thánh Đường",
+      "kind": "consumable",
+      "heal": 280,
+      "glow": [
+        1.0,
+        0.28,
+        0.42
+      ],
+      "desc": "Hồi ngay 280 Máu — Bình pha lê tròn ôm đôi cánh sườn vàng nút gỗ sồi chứa linh dịch huyết quang đỏ rực phục hồi sinh lực tức thì giữa chiến trường.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=164"
+    },
+    "cons_templar_vital_injector": {
+      "name": "Ống Tiêm Thánh Huyết Quang Khiên",
+      "kind": "consumable",
+      "heal": 350,
+      "glow": [
+        1.0,
+        0.28,
+        0.42
+      ],
+      "desc": "Hồi ngay 350 Máu — Ống tiêm cơ khí đồng vàng gắn vành cánh ngà bạc và mũi kim tinh luyện truyền thẳng huyết thanh đỏ đậm tái tạo sinh mệnh chớp nhoáng.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=165"
+    },
+    "cons_cathedral_mana_decanter": {
+      "name": "Bình Ma Năng Thánh Quang Lam",
+      "kind": "consumable",
+      "mana": 265,
+      "glow": [
+        0.42,
+        0.74,
+        1.0
+      ],
+      "desc": "Hồi ngay 265 Mana — Bình pha lê lục giác đặt trên đế đồng viền vai vàng ròng chứa linh dịch thánh quang xanh lam nạp đầy ma năng cho kỹ sư thánh đường.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=166"
+    },
+    "cons_seraph_mana_phial": {
+      "name": "Ống Linh Năng Thiên Sứ",
+      "kind": "consumable",
+      "mana": 330,
+      "glow": [
+        0.32,
+        0.92,
+        1.0
+      ],
+      "desc": "Hồi ngay 330 Mana — Ống lăng trụ tam giác kẹp ba thanh bạc cổ vàng cô đặc luồng linh lực xanh lam tinh khiết bổ sung nguồn ma năng dồi dào.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=167"
+    },
+    "cons_dual_sanctum_twinflask": {
+      "name": "Bình Đôi Song Quang Thánh Đường",
+      "kind": "consumable",
+      "heal": 285,
+      "mana": 270,
+      "glow": [
+        0.76,
+        0.56,
+        0.96
+      ],
+      "desc": "Hồi ngay 285 Máu và 270 Mana — Đôi bầu pha lê nối liền dưới vòm tay cầm vàng ròng phát sáng song song huyết thanh đỏ thắm và linh dịch quang khiên xanh lam.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=168"
+    },
+    "cons_dual_templar_reliquary_rack": {
+      "name": "Giá Đôi Song Dược Thánh Kỵ Sĩ",
+      "kind": "consumable",
+      "heal": 355,
+      "mana": 335,
+      "glow": [
+        0.78,
+        0.54,
+        0.96
+      ],
+      "desc": "Hồi ngay 355 Máu và 335 Mana — Giá xách vàng bạc hai quai nâng cặp bình bát giác đỏ rực và lam sáng khôi phục toàn diện sinh lực lẫn ma năng trong chớp mắt.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=169"
+    },
+    "cons_stim_aegis_overdrive": {
+      "name": "Ống Tiêm Ép Xung Quang Khiên",
+      "kind": "consumable",
+      "buff_id": "engineer_overdrive",
+      "buff_duration": 325.0,
+      "mana": 110,
+      "glow": [
+        0.56,
+        0.98,
+        0.32
+      ],
+      "desc": "Hồi 110 Mana và kích hoạt Ép Xung Kỹ Sư (+22% Sát thương, +18% Tốc đánh và +1 Tháp pháo trong 325 giây) đẩy tụ trường quang khiên và dàn pháo thánh đường lên công suất cực đại!",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=170"
+    },
+    "cons_elixir_luxion_solar_surge": {
+      "name": "Bình Bùng Nổ Thánh Quang Luxion",
+      "kind": "consumable",
+      "buff_id": "solar_surge",
+      "buff_duration": 360.0,
+      "heal": 150,
+      "glow": [
+        1.0,
+        0.66,
+        0.22
+      ],
+      "desc": "Hồi 150 Máu và kích hoạt Bùng Nổ Thái Dương (+28% Sát thương, +5 Hút máu và +6 Máu/giây trong 360 giây) — Tinh luyện từ Tinh Thể Quang Minh của Đại Thẩm Phán Ánh Sáng Luxion!",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=171"
+    },
+    "cons_elixir_templar_titan_ward": {
+      "name": "Bình Hộ Thuẫn Thánh Kỵ Sĩ",
+      "kind": "consumable",
+      "buff_id": "titan_ward",
+      "buff_duration": 340.0,
+      "glow": [
+        0.3,
+        0.96,
+        0.6
+      ],
+      "desc": "Kích hoạt Hộ Thuẫn Khổng Lồ (+14 Giáp và giảm 12% sát thương nhận trong 340 giây) từ bình thép bạc nẹp đai vàng chéo kết thành trường quang khiên hộ thể vững chắc!",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=172"
+    },
+    "cons_elixir_seraph_starlight_focus": {
+      "name": "Bình Tụ Quang Thiên Sứ",
+      "kind": "consumable",
+      "buff_id": "starlight_focus",
+      "buff_duration": 355.0,
+      "glow": [
+        0.42,
+        0.74,
+        1.0
+      ],
+      "desc": "Kích hoạt Tập Trung Ánh Sao (+16% Chí mạng, +14 Mana/giây và giảm 16% tiêu hao Mana trong 355 giây) — Chưng cất từ Lông Vũ Thiên Sứ Mạ Vàng của Đại Thẩm Phán Ánh Sáng Luxion!",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=173"
+    },
+    "cons_stim_halo_hyper_haste": {
+      "name": "Ống Tiêm Hào Quang Siêu Tốc",
+      "kind": "consumable",
+      "buff_id": "hyper_haste",
+      "buff_duration": 315.0,
+      "glow": [
+        0.28,
+        0.94,
+        0.88
+      ],
+      "desc": "Kích hoạt Siêu Tốc Cơ Khí (+22% Tốc chạy và +20% Tốc đánh trong 315 giây) — Tinh chế từ Mảnh Vòng Hào Quang Thẩm Phán của Đại Thẩm Phán Ánh Sáng Luxion bứt tốc thần tốc!",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=174"
+    },
+    "cons_elixir_sanctuary_aether_flow": {
+      "name": "Bình Bầu Dòng Chảy Thánh Quang",
+      "kind": "consumable",
+      "buff_id": "aether_flow",
+      "buff_duration": 335.0,
+      "mana": 120,
+      "glow": [
+        0.32,
+        0.92,
+        1.0
+      ],
+      "desc": "Hồi 120 Mana và kích hoạt Dòng Chảy Aether (+8 Mana/giây và giảm 20% tiêu hao Mana trong 335 giây) — Điều chế từ Tinh Chất Thánh Quang Đại Điện của Đại Thẩm Phán Ánh Sáng Luxion!",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=175"
+    },
+    "cons_elixir_prism_instinct": {
+      "name": "Linh Dịch Thấu Thị Quang Phổ",
+      "kind": "consumable",
+      "buff_id": "void_instinct",
+      "buff_duration": 320.0,
+      "glow": [
+        0.98,
+        0.44,
+        0.82
+      ],
+      "desc": "Kích hoạt Bản Năng Hư Không (+20% Chí mạng và +15% Tốc chạy trong 320 giây) khai mở thị giác quang phổ hồng rực nhìn thấu mọi điểm yếu của kẻ thù!",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=176"
+    },
+    "cons_elixir_inquisitor_hunter": {
+      "name": "Bình Thẩm Phán Săn Diệt",
+      "kind": "consumable",
+      "buff_id": "void_hunter",
+      "buff_duration": 350.0,
+      "glow": [
+        0.78,
+        0.46,
+        1.0
+      ],
+      "desc": "Kích hoạt Thợ Săn Hư Không (+30% Sát thương và +18% Chí mạng trong 350 giây) kết tinh thánh lực tím thẩm phán sắc lẹm trừng phạt mọi thế lực tà ác!",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=177"
+    },
+    "cons_elixir_cathedral_cryo_ward": {
+      "name": "Bình Khiên Băng Thánh Đường",
+      "kind": "consumable",
+      "buff_id": "cryo_shield",
+      "buff_duration": 330.0,
+      "glow": [
+        0.32,
+        0.92,
+        1.0
+      ],
+      "desc": "Kích hoạt Khiên Băng Giá (+12 Giáp và +50% Phản sát thương trong 330 giây) kết màn băng tinh quang khiên xanh lạnh phản ngược mọi đòn tấn công!",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=178"
+    },
+    "cons_elixir_crusade_fury": {
+      "name": "Vò Cuồng Nộ Thập Tự Quang",
+      "kind": "consumable",
+      "buff_id": "fury",
+      "buff_duration": 305.0,
+      "glow": [
+        1.0,
+        0.86,
+        0.3
+      ],
+      "desc": "Kích hoạt Cuồng Nộ (+25% Sát thương và +12% Chí mạng trong 305 giây) khuấy động hỏa khí thập tự hoàng kim trong vò đồng kích phát uy lực tiến công mãnh liệt!",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=179"
+    },
+    "struct_cathedral_sanctum_forge": {
+      "name": "Lò Rèn Thánh Đường Quang Minh 3D",
+      "kind": "structure",
+      "struct_id": "furnace",
+      "glow": [
+        1.0,
+        0.66,
+        0.22
+      ],
+      "desc": "Chuột phải đặt lò rèn cẩm thạch ngà mái vòm vàng ống khói cao rực quang hỏa hổ phách — Hoạt động như Lò Nung tinh luyện hợp kim thánh ngân ngà voi.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=180"
+    },
+    "struct_templar_blueprint_desk": {
+      "name": "Bàn Thiết Kế Thánh Kỵ Sĩ 3D",
+      "kind": "structure",
+      "struct_id": "workbench",
+      "glow": [
+        0.32,
+        0.92,
+        1.0
+      ],
+      "desc": "Chuột phải đặt bàn thiết kế gỗ gụ chân bạc trải bản vẽ giấy da kèm thước vòng vàng và đèn cổ ngỗng quang khiên — Hoạt động như Bàn Chế Tạo khí tài thánh kỵ sĩ.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=181"
+    },
+    "struct_aegis_shield_assembly_bench": {
+      "name": "Bàn Lắp Ráp Quang Khiên 3D",
+      "kind": "structure",
+      "struct_id": "workbench",
+      "glow": [
+        0.28,
+        0.94,
+        0.88
+      ],
+      "desc": "Chuột phải đặt bàn lắp ráp thép bạc viền vàng tích hợp màn đo trường quang khiên, đôi ống tụ và cần trục — Hoạt động như Bàn Chế Tạo trang bị kỹ sư thánh đường.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=182"
+    },
+    "struct_radiant_glass_smelter": {
+      "name": "Lò Nung Kính Quang Phổ 3D",
+      "kind": "structure",
+      "struct_id": "furnace",
+      "glow": [
+        1.0,
+        0.86,
+        0.3
+      ],
+      "desc": "Chuột phải đặt lò vòm tròn đồng đỏ gắn đôi ống xả cao rèn từ Mảnh Vòng Hào Quang Thẩm Phán của Đại Thẩm Phán Ánh Sáng Luxion — Hoạt động như Lò Nung quang học.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=183"
+    },
+    "struct_high_sanctuary_altar": {
+      "name": "Tế Đàn Đại Thánh Đường 3D",
+      "kind": "structure",
+      "struct_id": "workbench",
+      "glow": [
+        1.0,
+        0.86,
+        0.3
+      ],
+      "desc": "Chuột phải đặt tế đàn bốn cột cẩm thạch ngà phủ nhung đỏ nâng đôi cánh vàng cùng tinh thể từ Tinh Thể Quang Minh Luxion — Hoạt động như Bàn Chế Tạo thánh tích.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=184"
+    },
+    "struct_seraphic_pillar_brazier": {
+      "name": "Đài Lửa Trụ Thiên Sứ 3D",
+      "kind": "structure",
+      "struct_id": "torch_brazier",
+      "glow": [
+        1.0,
+        0.66,
+        0.22
+      ],
+      "desc": "Chuột phải đặt đài lửa bốn chân đồng cổ viền gai vàng thắp ba ngọn thánh hỏa hổ phách rực rỡ soi sáng đại sảnh thánh đường.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=185"
+    },
+    "struct_photonic_relay_spire": {
+      "name": "Tháp Tiếp Dẫn Quang Năng 3D",
+      "kind": "structure",
+      "struct_id": "torch_brazier",
+      "glow": [
+        0.32,
+        0.92,
+        1.0
+      ],
+      "desc": "Chuột phải đặt tháp cẩm thạch ngà trụ bạc quấn ba vòng hào quang vàng vươn đôi đĩa gương phát tia quang năng xanh lam dẫn truyền khắp căn cứ.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=186"
+    },
+    "struct_golden_reliquary_vault": {
+      "name": "Kho Thánh Tích Hoàng Kim 3D",
+      "kind": "structure",
+      "struct_id": "wall_pillar",
+      "glow": [
+        0.42,
+        0.74,
+        1.0
+      ],
+      "desc": "Chuột phải dựng kho thánh tích hai cánh cẩm thạch mái nhọn vàng gia cố từ Lông Vũ Thiên Sứ Mạ Vàng của Đại Thẩm Phán Ánh Sáng Luxion khóa bằng ấn lam quang.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=187"
+    },
+    "struct_halo_capacitor_pylon": {
+      "name": "Trụ Tụ Hào Quang Thánh Điện 3D",
+      "kind": "structure",
+      "struct_id": "wall_pillar",
+      "glow": [
+        0.98,
+        0.44,
+        0.82
+      ],
+      "desc": "Chuột phải dựng trụ tụ hình trụ thép bạc viền vàng quấn ba vòng quang phổ hồng rèn từ Tinh Chất Thánh Quang Đại Điện Luxion cấp năng lượng dồi dào.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=188"
+    },
+    "struct_ivory_gold_crusade_anvil": {
+      "name": "Đe Rèn Thập Tự Ngà Vàng 3D",
+      "kind": "structure",
+      "struct_id": "workbench",
+      "glow": [
+        0.3,
+        0.96,
+        0.6
+      ],
+      "desc": "Chuột phải đặt đe bạc hai sừng mặt vàng đặt trên gốc sồi khắc cổ ngữ lục bảo kèm búa rèn nặng — Hoạt động như Bàn Chế Tạo giáp trụ và vũ khí thánh kỵ sĩ.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=189"
+    },
+    "summon_e14_radiant_seal": {
+      "name": "Thánh Ấn Thẩm Phán Triệu Hồi Luxion",
+      "kind": "summon_boss",
+      "summon_boss_id": "boss_e14_grand_inquisitor_luxion",
+      "glow": [
+        1.0,
+        0.86,
+        0.3
+      ],
+      "desc": "Chuột phải giơ cao chiếc Thánh Ấn lục giác sáu tia mặt trời cán thập tự vàng rực sáng phá vỡ phong ấn thánh đường triệu hồi Đại Thẩm Phán Ánh Sáng Luxion!",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=190"
+    },
+    "summon_e14_inquisitor_scales": {
+      "name": "Cán Cân Quang Minh Thức Tỉnh Thẩm Phán",
+      "kind": "summon_boss",
+      "summon_boss_id": "boss_e14_grand_inquisitor_luxion",
+      "glow": [
+        1.0,
+        0.78,
+        0.42
+      ],
+      "desc": "Chuột phải nâng cao Cán Cân Quang Minh hai đĩa vàng ròng trên bệ cẩm thạch ngà đong đầy ngọn lửa thẩm phán và tinh thể chân lý đánh thức Đại Thẩm Phán Ánh Sáng Luxion!",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=191"
+    },
+    "relic_e14_luxion_halo_crown": {
+      "name": "Vương Miện Hào Quang Đại Thẩm Phán",
+      "kind": "material",
+      "glow": [
+        1.0,
+        0.86,
+        0.3
+      ],
+      "desc": "Chiến lợi phẩm Đại Thẩm Phán Ánh Sáng Luxion — Vương miện sáu đỉnh hoàng kim gắn vòng hào quang rực nắng nạm chùm bảo thạch thánh quang biểu trưng tối thượng của đại điện.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=192"
+    },
+    "relic_e14_cathedral_aegis_crest": {
+      "name": "Huy Hiệu Quang Khiên Thánh Đường",
+      "kind": "material",
+      "glow": [
+        0.32,
+        0.92,
+        1.0
+      ],
+      "desc": "Thánh tích Đại Thẩm Phán Ánh Sáng Luxion — Tấm huy hiệu hình khiên ngà viền vàng có đôi cánh nâng chữ thập quang khiên xanh lam rực sáng khắp bốn hướng.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=193"
+    },
+    "relic_e14_seraphic_gavel_head": {
+      "name": "Đầu Búa Phán Quyết Thiên Sứ",
+      "kind": "material",
+      "glow": [
+        1.0,
+        0.66,
+        0.22
+      ],
+      "desc": "Chiến lợi phẩm Đại Thẩm Phán Ánh Sáng Luxion — Đầu búa phán quyết bát giác bằng bạc và vàng ròng gắn đôi mặt đóng ấn quang hỏa hổ phách từng tuyên án khắp đại thánh đường.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=194"
+    },
+    "relic_e14_radiant_rose_medallion": {
+      "name": "Huy Chương Cửa Sổ Hoa Hồng Quang Minh",
+      "kind": "material",
+      "glow": [
+        0.42,
+        0.74,
+        1.0
+      ],
+      "desc": "Thánh tích Đại Thẩm Phán Ánh Sáng Luxion — Mặt dây chuyền cửa sổ hoa hồng tám cánh bạc viền vàng treo dây xích chữ V nạm ngôi sao lam quang lấp lánh.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=195"
+    },
+    "relic_e14_templar_vow_codex": {
+      "name": "Thánh Thư Lời Thề Thánh Kỵ Sĩ",
+      "kind": "material",
+      "glow": [
+        0.78,
+        0.46,
+        1.0
+      ],
+      "desc": "Chiến lợi phẩm Đại Thẩm Phán Ánh Sáng Luxion — Cuốn thánh thư dày đóng bìa ngà gáy da ấm bọc bốn góc vàng khóa ấn tím thẩm phán lưu giữ lời thề cổ xưa của đoàn thánh kỵ sĩ.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=196"
+    },
+    "relic_e14_inquisitor_torch_censer": {
+      "name": "Lư Hương Đuốc Lửa Thẩm Phán",
+      "kind": "material",
+      "glow": [
+        1.0,
+        0.66,
+        0.22
+      ],
+      "desc": "Thánh tích Đại Thẩm Phán Ánh Sáng Luxion — Lư hương lục giác chóp nhọn mạ vàng treo ba dây xích bạc giữ ngọn thánh hỏa hổ phách cháy mãi không tắt trong đại điện.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=197"
+    },
+    "relic_e14_golden_judgment_bell": {
+      "name": "Đại Hồng Chung Phán Quyết Hoàng Kim",
+      "kind": "material",
+      "glow": [
+        0.32,
+        0.92,
+        1.0
+      ],
+      "desc": "Chiến lợi phẩm Đại Thẩm Phán Ánh Sáng Luxion — Cổng vòm tháp chuông hai trụ cẩm thạch ngà mái nhọn vàng treo quả đại hồng chung ngân vang tiếng chuông quang khiên xanh lam.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=198"
+    },
+    "relic_e14_seraph_wing_reliquary": {
+      "name": "Hộp Thánh Tích Đôi Cánh Thiên Sứ",
+      "kind": "material",
+      "glow": [
+        0.3,
+        0.96,
+        0.6
+      ],
+      "desc": "Thánh tích Đại Thẩm Phán Ánh Sáng Luxion — Hộp thánh tích lục giác mạ vàng chóp nhọn có đôi cánh thiên sứ trắng muốt ôm lấy lõi pha lê ngọc lục bảo tỏa sáng bất diệt.",
+      "icon": "res://assets/items/batches/icons_batch_12.png#idx=199"
     }
   },
   "recipes": [
@@ -64005,6 +67208,2407 @@
         "mat_necro_capacitor_urn": 2,
         "mat_wraith_shroud_cloth": 1,
         "mat_underworld_obsidian_slab": 2
+      }
+    },
+    {
+      "order": 3200,
+      "result": "turret_aegis_barrier_gatling",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 7,
+        "mat_seraph_halo_coil": 5,
+        "mat_templar_gold_rivets": 4,
+        "mat_blueprint_turret": 1
+      }
+    },
+    {
+      "order": 3201,
+      "result": "turret_cathedral_sun_prism_tower",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_cathedral_prism_pane": 6,
+        "mat_solar_cathedral_lens": 5,
+        "mat_radiant_marble_slab": 4,
+        "mat_blueprint_prism_forge": 1
+      }
+    },
+    {
+      "order": 3202,
+      "result": "turret_seraph_halo_mortar",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 8,
+        "mat_aegis_field_capacitor": 5,
+        "mat_radiant_marble_slab": 4,
+        "mat_cathedral_furnace_grate": 3
+      }
+    },
+    {
+      "order": 3203,
+      "result": "turret_templar_shield_flak",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 9,
+        "mat_templar_gold_rivets": 5,
+        "mat_seraph_halo_coil": 5,
+        "mat_pressure_hull_plate": 3
+      }
+    },
+    {
+      "order": 3204,
+      "result": "turret_stained_glass_arc_spire",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_cathedral_prism_pane": 6,
+        "mat_radiant_marble_slab": 5,
+        "mat_aegis_field_capacitor": 5,
+        "mat_basalt_arch_keystone": 3
+      }
+    },
+    {
+      "order": 3205,
+      "result": "turret_radiant_marble_rail_pylon",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_radiant_marble_slab": 6,
+        "mat_templar_gold_rivets": 6,
+        "mat_aegis_field_capacitor": 5,
+        "mat_gothic_rivet_cassette": 3
+      }
+    },
+    {
+      "order": 3206,
+      "result": "turret_luxion_judgement_cannon",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 12,
+        "mat_cathedral_prism_pane": 6,
+        "mat_aegis_field_capacitor": 6,
+        "mat_blueprint_cathedral_forge": 1
+      }
+    },
+    {
+      "order": 3207,
+      "result": "drone_seraphic_halo_recon",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 6,
+        "mat_solar_cathedral_lens": 4,
+        "mat_seraph_halo_coil": 4,
+        "mat_blueprint_automaton": 1
+      }
+    },
+    {
+      "order": 3208,
+      "result": "drone_aegis_shield_pod",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_seraph_halo_coil": 5,
+        "mat_cathedral_prism_pane": 4,
+        "mat_aegis_field_capacitor": 4,
+        "mat_servo_motor": 3
+      }
+    },
+    {
+      "order": 3209,
+      "result": "drone_cathedral_cherub_mech",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 7,
+        "mat_seraph_halo_coil": 5,
+        "mat_templar_gold_rivets": 4,
+        "mat_turbine_blade": 4
+      }
+    },
+    {
+      "order": 3210,
+      "result": "drone_solar_lens_interceptor",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_solar_cathedral_lens": 6,
+        "mat_cathedral_prism_pane": 5,
+        "mat_aegis_field_capacitor": 4,
+        "mat_nebula_spectro_lens": 3
+      }
+    },
+    {
+      "order": 3211,
+      "result": "drone_templar_cross_swarmer",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_templar_gold_rivets": 6,
+        "mat_sanctified_ivory_ingot": 8,
+        "mat_seraph_halo_coil": 5,
+        "mat_zephyr_wind_turbine": 3
+      }
+    },
+    {
+      "order": 3212,
+      "result": "drone_radiant_ark_sentinel",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_cathedral_prism_pane": 6,
+        "mat_solar_cathedral_lens": 6,
+        "mat_aegis_field_capacitor": 6,
+        "mat_aurora_circuit": 3
+      }
+    },
+    {
+      "order": 3213,
+      "result": "railgun_aegis_prism_carbine",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 7,
+        "mat_seraph_halo_coil": 4,
+        "mat_cathedral_prism_pane": 4,
+        "mat_blueprint_rail_cannon": 1
+      }
+    },
+    {
+      "order": 3214,
+      "result": "railgun_templar_rivet_driver",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_templar_gold_rivets": 6,
+        "mat_sanctified_ivory_ingot": 7,
+        "mat_radiant_marble_slab": 4,
+        "mat_storm_rivet_plate": 3
+      }
+    },
+    {
+      "order": 3215,
+      "result": "railgun_solar_cathedral_sniper",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_solar_cathedral_lens": 6,
+        "mat_sanctified_ivory_ingot": 8,
+        "mat_cathedral_prism_pane": 4,
+        "mat_horizon_glass_optic": 3
+      }
+    },
+    {
+      "order": 3216,
+      "result": "railgun_organ_pipe_cannon",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_radiant_marble_slab": 6,
+        "mat_seraph_halo_coil": 5,
+        "mat_aegis_field_capacitor": 5,
+        "mat_gothic_organ_pipe": 3
+      }
+    },
+    {
+      "order": 3217,
+      "result": "railgun_seraphic_twin_coil_lance",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_cathedral_prism_pane": 6,
+        "mat_aegis_field_capacitor": 6,
+        "mat_sanctified_ivory_ingot": 8,
+        "mat_hv_capacitor": 4
+      }
+    },
+    {
+      "order": 3218,
+      "result": "railgun_stained_glass_gauss_ring",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 9,
+        "mat_seraph_halo_coil": 6,
+        "mat_templar_gold_rivets": 5,
+        "mat_superconductor_ring": 3
+      }
+    },
+    {
+      "order": 3219,
+      "result": "railgun_luxion_judgement_railcannon",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 12,
+        "mat_cathedral_prism_pane": 6,
+        "mat_solar_cathedral_lens": 6,
+        "mat_photon_waveguide_tube": 3
+      }
+    },
+    {
+      "order": 3220,
+      "result": "tesla_sun_prism_spire",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_seraph_halo_coil": 6,
+        "mat_sanctified_ivory_ingot": 6,
+        "mat_aegis_field_capacitor": 4,
+        "mat_blueprint_tesla_coil": 1
+      }
+    },
+    {
+      "order": 3221,
+      "result": "tesla_trinity_lantern_inductor",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_aegis_field_capacitor": 6,
+        "mat_cathedral_prism_pane": 5,
+        "mat_sanctified_ivory_ingot": 6,
+        "mat_copper_coil": 4
+      }
+    },
+    {
+      "order": 3222,
+      "result": "tesla_aegis_capacitor_rack",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_aegis_field_capacitor": 6,
+        "mat_radiant_marble_slab": 5,
+        "mat_seraph_halo_coil": 5,
+        "mat_astral_capacitor_bank": 3
+      }
+    },
+    {
+      "order": 3223,
+      "result": "tesla_seraph_twin_pylon",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 8,
+        "mat_seraph_halo_coil": 6,
+        "mat_templar_gold_rivets": 5,
+        "mat_arc_coil": 4
+      }
+    },
+    {
+      "order": 3224,
+      "result": "tesla_rose_window_mirror_dish",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_solar_cathedral_lens": 6,
+        "mat_cathedral_prism_pane": 6,
+        "mat_radiant_marble_slab": 5,
+        "mat_voltaic_cell": 4
+      }
+    },
+    {
+      "order": 3225,
+      "result": "tesla_luxion_halo_arc",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_aegis_field_capacitor": 6,
+        "mat_seraph_halo_coil": 6,
+        "mat_sanctified_ivory_ingot": 10,
+        "mat_faraday_mesh": 4
+      }
+    },
+    {
+      "order": 3226,
+      "result": "wrench_aegis_prism_spanner",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 6,
+        "mat_solar_cathedral_lens": 4,
+        "mat_templar_gold_rivets": 4,
+        "mat_brass_gear": 4
+      }
+    },
+    {
+      "order": 3227,
+      "result": "wrench_templar_cross_socket",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 7,
+        "mat_templar_gold_rivets": 5,
+        "mat_cathedral_prism_pane": 4,
+        "mat_solder_bar": 4
+      }
+    },
+    {
+      "order": 3228,
+      "result": "wrench_cathedral_caliper_gauge",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_radiant_marble_slab": 5,
+        "mat_sanctified_ivory_ingot": 7,
+        "mat_seraph_halo_coil": 4,
+        "mat_pressure_gauge": 4
+      }
+    },
+    {
+      "order": 3229,
+      "result": "wrench_seraph_ratchet_wheel",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_templar_gold_rivets": 6,
+        "mat_sanctified_ivory_ingot": 8,
+        "mat_aegis_field_capacitor": 4,
+        "mat_flywheel_disc": 3
+      }
+    },
+    {
+      "order": 3230,
+      "result": "wrench_sanctuary_pipe_clamp",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 9,
+        "mat_radiant_marble_slab": 5,
+        "mat_templar_gold_rivets": 5,
+        "mat_copper_piping": 4
+      }
+    },
+    {
+      "order": 3231,
+      "result": "wrench_luxion_halo_calibrator",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_cathedral_prism_pane": 6,
+        "mat_solar_cathedral_lens": 6,
+        "mat_aegis_field_capacitor": 5,
+        "mat_mag_core": 3
+      }
+    },
+    {
+      "order": 3232,
+      "result": "mine_aegis_tripod_beacon",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 6,
+        "mat_seraph_halo_coil": 4,
+        "mat_aegis_field_capacitor": 4,
+        "mat_steam_valve": 4
+      }
+    },
+    {
+      "order": 3233,
+      "result": "mine_prism_octahedron_buoy",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_cathedral_prism_pane": 5,
+        "mat_sanctified_ivory_ingot": 7,
+        "mat_templar_gold_rivets": 4,
+        "mat_pressure_regulator": 3
+      }
+    },
+    {
+      "order": 3234,
+      "result": "mine_seraph_halo_disc",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_templar_gold_rivets": 6,
+        "mat_sanctified_ivory_ingot": 7,
+        "mat_seraph_halo_coil": 4,
+        "mat_diffraction_grating_disc": 3
+      }
+    },
+    {
+      "order": 3235,
+      "result": "mine_sun_capacitor_cylinder",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_aegis_field_capacitor": 6,
+        "mat_radiant_marble_slab": 5,
+        "mat_seraph_halo_coil": 5,
+        "mat_steam_core": 3
+      }
+    },
+    {
+      "order": 3236,
+      "result": "mine_templar_reliquary_cube",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_radiant_marble_slab": 6,
+        "mat_cathedral_prism_pane": 5,
+        "mat_templar_gold_rivets": 5,
+        "mat_neon_tube": 3
+      }
+    },
+    {
+      "order": 3237,
+      "result": "mine_luxion_judgement_core",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 10,
+        "mat_cathedral_prism_pane": 6,
+        "mat_aegis_field_capacitor": 6,
+        "mat_polar_stabilizer": 3
+      }
+    },
+    {
+      "order": 3238,
+      "result": "drill_aegis_prism_auger",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 7,
+        "mat_seraph_halo_coil": 5,
+        "mat_templar_gold_rivets": 4,
+        "mat_boiler_plate": 4
+      }
+    },
+    {
+      "order": 3239,
+      "result": "pickaxe_sanctified_ivory_breaker",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 8,
+        "mat_radiant_marble_slab": 5,
+        "mat_cathedral_prism_pane": 4,
+        "mat_brass_ingot": 4
+      }
+    },
+    {
+      "order": 3240,
+      "result": "drill_templar_twin_bore",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_seraph_halo_coil": 6,
+        "mat_templar_gold_rivets": 6,
+        "mat_sanctified_ivory_ingot": 9,
+        "mat_steam_piston": 3
+      }
+    },
+    {
+      "order": 3241,
+      "result": "drill_luxion_solar_cutter",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_cathedral_prism_pane": 6,
+        "mat_solar_cathedral_lens": 6,
+        "mat_aegis_field_capacitor": 6,
+        "mat_neon_filament": 4
+      }
+    },
+    {
+      "order": 3242,
+      "result": "sword_templar_radiant_saber",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 7,
+        "mat_cathedral_prism_pane": 4,
+        "mat_sacred_silk_banner": 4,
+        "mat_silver_stake_alloy": 4
+      }
+    },
+    {
+      "order": 3243,
+      "result": "sword_ivory_gold_claymore",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 9,
+        "mat_templar_gold_rivets": 5,
+        "mat_radiant_marble_slab": 4,
+        "mat_skyship_brass_ingot": 4
+      }
+    },
+    {
+      "order": 3244,
+      "result": "glaive_cathedral_pole_halberd",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 9,
+        "mat_radiant_marble_slab": 5,
+        "mat_templar_gold_rivets": 5,
+        "mat_bulkhead_rib_frame": 3
+      }
+    },
+    {
+      "order": 3245,
+      "result": "sword_luxion_seraph_greatsword",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 11,
+        "mat_aegis_field_capacitor": 6,
+        "mat_cathedral_prism_pane": 5,
+        "mat_tesla_ingot": 4
+      }
+    },
+    {
+      "order": 3246,
+      "result": "bow_seraphic_prism_longbow",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 6,
+        "mat_seraph_halo_coil": 5,
+        "mat_sacred_silk_banner": 4,
+        "mat_aurora_fiber": 4
+      }
+    },
+    {
+      "order": 3247,
+      "result": "crossbow_templar_shield_arbalest",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_templar_gold_rivets": 6,
+        "mat_sanctified_ivory_ingot": 7,
+        "mat_radiant_marble_slab": 4,
+        "mat_clockwork_spring": 4
+      }
+    },
+    {
+      "order": 3248,
+      "result": "rifle_solar_lens_sniper",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_solar_cathedral_lens": 6,
+        "mat_cathedral_prism_pane": 5,
+        "mat_sanctified_ivory_ingot": 8,
+        "mat_boreal_lens": 3
+      }
+    },
+    {
+      "order": 3249,
+      "result": "repeater_aegis_halo_carbine",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_aegis_field_capacitor": 6,
+        "mat_seraph_halo_coil": 6,
+        "mat_sanctified_ivory_ingot": 9,
+        "mat_aether_boiler_drum": 3
+      }
+    },
+    {
+      "order": 3250,
+      "result": "tablet_inquisitor_solar_stele",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_radiant_marble_slab": 7,
+        "mat_templar_gold_rivets": 5,
+        "mat_cathedral_prism_pane": 4,
+        "mat_crimson_stained_glass": 3
+      }
+    },
+    {
+      "order": 3251,
+      "result": "staff_stained_glass_crozier",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 6,
+        "mat_cathedral_prism_pane": 5,
+        "mat_solar_cathedral_lens": 5,
+        "mat_aether_capacitor": 3
+      }
+    },
+    {
+      "order": 3252,
+      "result": "staff_cathedral_sun_scepter",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_radiant_marble_slab": 6,
+        "mat_aegis_field_capacitor": 6,
+        "mat_cathedral_prism_pane": 6,
+        "mat_blueprint_astral_observatory": 1
+      }
+    },
+    {
+      "order": 3253,
+      "result": "whip_radiant_light_chain",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_templar_gold_rivets": 6,
+        "mat_sacred_silk_banner": 5,
+        "mat_cathedral_prism_pane": 4,
+        "mat_silver_wire_spool": 4
+      }
+    },
+    {
+      "order": 3254,
+      "result": "whip_seraph_twin_cords",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 7,
+        "mat_templar_gold_rivets": 6,
+        "mat_sacred_silk_banner": 5,
+        "mat_spectral_fiber_spool": 4
+      }
+    },
+    {
+      "order": 3255,
+      "result": "staff_seraphic_dove_automaton",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_sacred_silk_banner": 6,
+        "mat_sanctified_ivory_ingot": 8,
+        "mat_aegis_field_capacitor": 5,
+        "mat_storm_cloud_silk": 4
+      }
+    },
+    {
+      "order": 3256,
+      "result": "dagger_sanctified_ivory_stiletto",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 6,
+        "mat_cathedral_prism_pane": 5,
+        "mat_sacred_silk_banner": 4,
+        "mat_vacuum_diode": 4
+      }
+    },
+    {
+      "order": 3257,
+      "result": "chakram_seraphic_halo_disc",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 7,
+        "mat_radiant_marble_slab": 5,
+        "mat_templar_gold_rivets": 5,
+        "mat_spectral_quartz_diode": 3
+      }
+    },
+    {
+      "order": 3258,
+      "result": "dagger_inquisitor_prism_katar",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 8,
+        "mat_sacred_silk_banner": 5,
+        "mat_seraph_halo_coil": 5,
+        "mat_starlight_synthesizer_chip": 3
+      }
+    },
+    {
+      "order": 3259,
+      "result": "hammer_templar_crusade_greathammer",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_radiant_marble_slab": 7,
+        "mat_aegis_field_capacitor": 5,
+        "mat_templar_gold_rivets": 5,
+        "mat_gargoyle_basalt_plate": 3
+      }
+    },
+    {
+      "order": 3260,
+      "result": "lance_seraphic_aegis_jousting",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 9,
+        "mat_cathedral_prism_pane": 5,
+        "mat_solar_cathedral_lens": 5,
+        "mat_lightning_arrestor_rod": 3
+      }
+    },
+    {
+      "order": 3261,
+      "result": "mace_star_flanged_morningstar",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 10,
+        "mat_radiant_marble_slab": 6,
+        "mat_templar_gold_rivets": 6,
+        "mat_glacial_plate": 4
+      }
+    },
+    {
+      "order": 3262,
+      "result": "lute_cathedral_harpsichord",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 6,
+        "mat_radiant_marble_slab": 5,
+        "mat_seraph_halo_coil": 5,
+        "mat_astral_lyre_string": 4
+      }
+    },
+    {
+      "order": 3263,
+      "result": "trumpet_seraphic_herald_horn",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 7,
+        "mat_sacred_silk_banner": 5,
+        "mat_cathedral_prism_pane": 5,
+        "mat_acoustic_brass_reed": 4
+      }
+    },
+    {
+      "order": 3264,
+      "result": "flask_sanctified_holy_oil",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_cathedral_prism_pane": 6,
+        "mat_aegis_field_capacitor": 5,
+        "mat_seraph_halo_coil": 4,
+        "mat_alchemical_valve": 4
+      }
+    },
+    {
+      "order": 3265,
+      "result": "bomb_radiant_prism_censer",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_radiant_marble_slab": 6,
+        "mat_templar_gold_rivets": 5,
+        "mat_aegis_field_capacitor": 5,
+        "mat_electrolyte_salt": 4
+      }
+    },
+    {
+      "order": 3266,
+      "result": "scythe_inquisitor_crescent_reaper",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 9,
+        "mat_sacred_silk_banner": 5,
+        "mat_cathedral_prism_pane": 5,
+        "mat_dynamo_magnet": 3
+      }
+    },
+    {
+      "order": 3267,
+      "result": "scythe_luxion_twin_judgement",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 10,
+        "mat_aegis_field_capacitor": 6,
+        "mat_solar_cathedral_lens": 5,
+        "mat_tesla_transformer": 3
+      }
+    },
+    {
+      "order": 3268,
+      "result": "orb_seraphic_halo_armillary",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_cathedral_prism_pane": 6,
+        "mat_solar_cathedral_lens": 5,
+        "mat_seraph_halo_coil": 5,
+        "mat_celestial_gyro_gimbal": 3
+      }
+    },
+    {
+      "order": 3269,
+      "result": "orb_cathedral_rose_sphere",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_radiant_marble_slab": 6,
+        "mat_aegis_field_capacitor": 6,
+        "mat_cathedral_prism_pane": 5,
+        "mat_cosmic_prism_crystal": 3
+      }
+    },
+    {
+      "order": 3270,
+      "result": "helm_engineer_aegis_cathedral",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 4,
+        "mat_solar_cathedral_lens": 3,
+        "mat_cathedral_prism_pane": 3,
+        "mat_prism_lens": 2
+      }
+    },
+    {
+      "order": 3271,
+      "result": "chest_engineer_aegis_cathedral",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 6,
+        "mat_aegis_field_capacitor": 4,
+        "mat_templar_gold_rivets": 3,
+        "mat_boiler_plate": 3
+      }
+    },
+    {
+      "order": 3272,
+      "result": "greaves_engineer_aegis_cathedral",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 5,
+        "mat_seraph_halo_coil": 3,
+        "mat_templar_gold_rivets": 3,
+        "mat_aether_ballast_valve": 2
+      }
+    },
+    {
+      "order": 3273,
+      "result": "helm_engineer_seraph_halo",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_seraph_halo_coil": 4,
+        "mat_cathedral_prism_pane": 3,
+        "mat_solar_cathedral_lens": 3,
+        "mat_boreal_lens": 2
+      }
+    },
+    {
+      "order": 3274,
+      "result": "chest_engineer_seraph_halo",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_seraph_halo_coil": 6,
+        "mat_sanctified_ivory_ingot": 5,
+        "mat_aegis_field_capacitor": 4,
+        "mat_pressure_hull_plate": 3
+      }
+    },
+    {
+      "order": 3275,
+      "result": "greaves_engineer_seraph_halo",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_seraph_halo_coil": 4,
+        "mat_templar_gold_rivets": 4,
+        "mat_sacred_silk_banner": 3,
+        "mat_frost_piston": 3
+      }
+    },
+    {
+      "order": 3276,
+      "result": "helm_engineer_judgment_prism",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 5,
+        "mat_solar_cathedral_lens": 4,
+        "mat_radiant_marble_slab": 3,
+        "mat_deepsea_lens": 2
+      }
+    },
+    {
+      "order": 3277,
+      "result": "chest_engineer_judgment_prism",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 6,
+        "mat_radiant_marble_slab": 5,
+        "mat_aegis_field_capacitor": 4,
+        "mat_faraday_mesh": 3
+      }
+    },
+    {
+      "order": 3278,
+      "result": "greaves_engineer_judgment_prism",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 5,
+        "mat_seraph_halo_coil": 4,
+        "mat_templar_gold_rivets": 3,
+        "mat_servo_motor": 3
+      }
+    },
+    {
+      "order": 3279,
+      "result": "helm_luxion_aegis_paladin",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 6,
+        "mat_radiant_marble_slab": 4,
+        "mat_cathedral_prism_pane": 4,
+        "mat_horizon_glass_optic": 2
+      }
+    },
+    {
+      "order": 3280,
+      "result": "chest_luxion_aegis_paladin",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 7,
+        "mat_radiant_marble_slab": 5,
+        "mat_templar_gold_rivets": 5,
+        "mat_storm_rivet_plate": 4
+      }
+    },
+    {
+      "order": 3281,
+      "result": "greaves_luxion_aegis_paladin",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 5,
+        "mat_templar_gold_rivets": 4,
+        "mat_seraph_halo_coil": 4,
+        "mat_hydro_piston": 3
+      }
+    },
+    {
+      "order": 3282,
+      "result": "helm_crusader_bastion_melee",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 5,
+        "mat_radiant_marble_slab": 4,
+        "mat_templar_gold_rivets": 3,
+        "mat_nebula_spectro_lens": 2
+      }
+    },
+    {
+      "order": 3283,
+      "result": "chest_crusader_bastion_melee",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 7,
+        "mat_radiant_marble_slab": 5,
+        "mat_templar_gold_rivets": 4,
+        "mat_glacial_plate": 4
+      }
+    },
+    {
+      "order": 3284,
+      "result": "greaves_crusader_bastion_melee",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 5,
+        "mat_radiant_marble_slab": 4,
+        "mat_seraph_halo_coil": 3,
+        "mat_clockwork_spring": 3
+      }
+    },
+    {
+      "order": 3285,
+      "result": "helm_sanctuary_arbalest_ranger",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_sacred_silk_banner": 4,
+        "mat_solar_cathedral_lens": 3,
+        "mat_cathedral_prism_pane": 3,
+        "mat_abyssal_porthole": 2
+      }
+    },
+    {
+      "order": 3286,
+      "result": "chest_sanctuary_arbalest_ranger",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_sacred_silk_banner": 5,
+        "mat_sanctified_ivory_ingot": 5,
+        "mat_templar_gold_rivets": 3,
+        "mat_bulkhead_rib_frame": 3
+      }
+    },
+    {
+      "order": 3287,
+      "result": "greaves_sanctuary_arbalest_ranger",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_sacred_silk_banner": 4,
+        "mat_templar_gold_rivets": 3,
+        "mat_seraph_halo_coil": 3,
+        "mat_superconductor_ring": 2
+      }
+    },
+    {
+      "order": 3288,
+      "result": "helm_stainedglass_archon_mage",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_sacred_silk_banner": 4,
+        "mat_cathedral_prism_pane": 4,
+        "mat_aegis_field_capacitor": 3,
+        "mat_cosmic_prism_crystal": 2
+      }
+    },
+    {
+      "order": 3289,
+      "result": "chest_stainedglass_archon_mage",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_sacred_silk_banner": 6,
+        "mat_cathedral_prism_pane": 4,
+        "mat_aegis_field_capacitor": 4,
+        "mat_nebula_velvet_ribbon": 4
+      }
+    },
+    {
+      "order": 3290,
+      "result": "greaves_stainedglass_archon_mage",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_sacred_silk_banner": 4,
+        "mat_cathedral_prism_pane": 3,
+        "mat_solar_cathedral_lens": 3,
+        "mat_nautilus_servo": 2
+      }
+    },
+    {
+      "order": 3291,
+      "result": "helm_seraph_choir_summoner",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 4,
+        "mat_cathedral_prism_pane": 4,
+        "mat_aegis_field_capacitor": 3,
+        "mat_boreal_prism_core": 2
+      }
+    },
+    {
+      "order": 3292,
+      "result": "chest_seraph_choir_summoner",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 6,
+        "mat_aegis_field_capacitor": 4,
+        "mat_sacred_silk_banner": 4,
+        "mat_aether_capacitor": 3
+      }
+    },
+    {
+      "order": 3293,
+      "result": "greaves_seraph_choir_summoner",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 4,
+        "mat_cathedral_prism_pane": 4,
+        "mat_sacred_silk_banner": 3,
+        "mat_flywheel_disc": 3
+      }
+    },
+    {
+      "order": 3294,
+      "result": "helm_templar_veiled_rogue",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_sacred_silk_banner": 4,
+        "mat_solar_cathedral_lens": 3,
+        "mat_radiant_marble_slab": 3,
+        "mat_spectral_quartz_diode": 2
+      }
+    },
+    {
+      "order": 3295,
+      "result": "chest_templar_veiled_rogue",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_sacred_silk_banner": 5,
+        "mat_radiant_marble_slab": 4,
+        "mat_templar_gold_rivets": 4,
+        "mat_glacial_bulkhead": 2
+      }
+    },
+    {
+      "order": 3296,
+      "result": "greaves_templar_veiled_rogue",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_sacred_silk_banner": 4,
+        "mat_radiant_marble_slab": 3,
+        "mat_seraph_halo_coil": 3,
+        "mat_ballast_valve": 3
+      }
+    },
+    {
+      "order": 3297,
+      "result": "helm_cathedral_hymn_bard",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_sacred_silk_banner": 4,
+        "mat_cathedral_prism_pane": 4,
+        "mat_solar_cathedral_lens": 3,
+        "mat_cyber_sensor": 2
+      }
+    },
+    {
+      "order": 3298,
+      "result": "chest_cathedral_hymn_bard",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_sacred_silk_banner": 5,
+        "mat_seraph_halo_coil": 4,
+        "mat_aegis_field_capacitor": 3,
+        "mat_aurora_fiber": 4
+      }
+    },
+    {
+      "order": 3299,
+      "result": "greaves_cathedral_hymn_bard",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_sacred_silk_banner": 4,
+        "mat_templar_gold_rivets": 3,
+        "mat_cathedral_prism_pane": 3,
+        "mat_coolant_valve": 2
+      }
+    },
+    {
+      "order": 3300,
+      "result": "helm_sanctum_apoth_alchemist",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_aegis_field_capacitor": 4,
+        "mat_solar_cathedral_lens": 3,
+        "mat_cathedral_prism_pane": 3,
+        "mat_pressure_regulator": 2
+      }
+    },
+    {
+      "order": 3301,
+      "result": "chest_sanctum_apoth_alchemist",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_aegis_field_capacitor": 5,
+        "mat_sacred_silk_banner": 4,
+        "mat_seraph_halo_coil": 4,
+        "mat_cryo_condenser": 2
+      }
+    },
+    {
+      "order": 3302,
+      "result": "greaves_sanctum_apoth_alchemist",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_aegis_field_capacitor": 4,
+        "mat_cathedral_prism_pane": 4,
+        "mat_templar_gold_rivets": 3,
+        "mat_alchemical_valve": 2
+      }
+    },
+    {
+      "order": 3303,
+      "result": "helm_sundial_sentinel_chrono",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_solar_cathedral_lens": 4,
+        "mat_radiant_marble_slab": 4,
+        "mat_aegis_field_capacitor": 3,
+        "mat_sky_sextant_arc": 2
+      }
+    },
+    {
+      "order": 3304,
+      "result": "chest_sundial_sentinel_chrono",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_solar_cathedral_lens": 5,
+        "mat_radiant_marble_slab": 5,
+        "mat_cathedral_prism_pane": 4,
+        "mat_aether_coil_bus": 2
+      }
+    },
+    {
+      "order": 3305,
+      "result": "greaves_sundial_sentinel_chrono",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_solar_cathedral_lens": 4,
+        "mat_radiant_marble_slab": 4,
+        "mat_seraph_halo_coil": 3,
+        "mat_cryo_coil": 2
+      }
+    },
+    {
+      "order": 3306,
+      "result": "acc_solar_prism_goggles",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 4,
+        "mat_solar_cathedral_lens": 4,
+        "mat_cathedral_prism_pane": 3,
+        "mat_cyber_circuit": 2
+      }
+    },
+    {
+      "order": 3307,
+      "result": "acc_aegis_projector_belt",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_seraph_halo_coil": 5,
+        "mat_sanctified_ivory_ingot": 4,
+        "mat_templar_gold_rivets": 4,
+        "mat_pressure_gauge": 3
+      }
+    },
+    {
+      "order": 3308,
+      "result": "acc_halo_coil_bandolier",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_aegis_field_capacitor": 5,
+        "mat_templar_gold_rivets": 5,
+        "mat_sanctified_ivory_ingot": 3,
+        "mat_brass_gear": 4
+      }
+    },
+    {
+      "order": 3309,
+      "result": "acc_photonic_halo_jetpack",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_seraph_halo_coil": 7,
+        "mat_sanctified_ivory_ingot": 6,
+        "mat_aegis_field_capacitor": 5,
+        "mat_turbine_blade": 4
+      }
+    },
+    {
+      "order": 3310,
+      "result": "acc_stained_glass_seraph_wings",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_sacred_silk_banner": 6,
+        "mat_sanctified_ivory_ingot": 6,
+        "mat_cathedral_prism_pane": 5,
+        "mat_zephyr_rudder_fin": 3
+      }
+    },
+    {
+      "order": 3311,
+      "result": "acc_cathedral_pocket_compass",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_solar_cathedral_lens": 4,
+        "mat_sanctified_ivory_ingot": 4,
+        "mat_cathedral_prism_pane": 3,
+        "mat_polar_stabilizer": 3
+      }
+    },
+    {
+      "order": 3312,
+      "result": "acc_ivory_knight_gauntlet",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 5,
+        "mat_templar_gold_rivets": 4,
+        "mat_cathedral_prism_pane": 3,
+        "mat_skyship_brass_ingot": 4
+      }
+    },
+    {
+      "order": 3313,
+      "result": "acc_seraph_greave_spurs",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_seraph_halo_coil": 5,
+        "mat_sanctified_ivory_ingot": 4,
+        "mat_sacred_silk_banner": 4,
+        "mat_copper_piping": 4
+      }
+    },
+    {
+      "order": 3314,
+      "result": "acc_maltese_kite_aegis",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_radiant_marble_slab": 5,
+        "mat_sanctified_ivory_ingot": 5,
+        "mat_templar_gold_rivets": 4,
+        "mat_abyssal_ingot": 4
+      }
+    },
+    {
+      "order": 3315,
+      "result": "acc_prism_barrier_tower_shield",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_radiant_marble_slab": 7,
+        "mat_sanctified_ivory_ingot": 5,
+        "mat_templar_gold_rivets": 4,
+        "mat_cryo_ingot": 4
+      }
+    },
+    {
+      "order": 3316,
+      "result": "acc_templar_rivet_pauldron",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_templar_gold_rivets": 5,
+        "mat_sanctified_ivory_ingot": 5,
+        "mat_solar_cathedral_lens": 3,
+        "mat_arc_coil": 3
+      }
+    },
+    {
+      "order": 3317,
+      "result": "acc_aegis_cuff_bracer",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_seraph_halo_coil": 5,
+        "mat_cathedral_prism_pane": 4,
+        "mat_templar_gold_rivets": 3,
+        "mat_hv_capacitor": 3
+      }
+    },
+    {
+      "order": 3318,
+      "result": "acc_halo_capacitor_pack",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_aegis_field_capacitor": 5,
+        "mat_radiant_marble_slab": 4,
+        "mat_cathedral_prism_pane": 4,
+        "mat_astral_capacitor_bank": 3
+      }
+    },
+    {
+      "order": 3319,
+      "result": "acc_cathedral_caliper_emblem",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 4,
+        "mat_templar_gold_rivets": 4,
+        "mat_solar_cathedral_lens": 3,
+        "mat_solder_bar": 3
+      }
+    },
+    {
+      "order": 3320,
+      "result": "acc_sanctuary_anchor_boots",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_radiant_marble_slab": 5,
+        "mat_templar_gold_rivets": 4,
+        "mat_seraph_halo_coil": 4,
+        "item_bar_iron": 6
+      }
+    },
+    {
+      "order": 3321,
+      "result": "acc_crusader_flanged_vambrace",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 5,
+        "mat_radiant_marble_slab": 5,
+        "mat_templar_gold_rivets": 3,
+        "mat_tesla_ingot": 4
+      }
+    },
+    {
+      "order": 3322,
+      "result": "acc_seraph_prism_quiver",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_sacred_silk_banner": 5,
+        "mat_cathedral_prism_pane": 4,
+        "mat_sanctified_ivory_ingot": 4,
+        "mat_neon_filament": 3
+      }
+    },
+    {
+      "order": 3323,
+      "result": "acc_rosette_stained_medallion",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_cathedral_prism_pane": 5,
+        "mat_aegis_field_capacitor": 4,
+        "mat_sacred_silk_banner": 4,
+        "item_crystal_aether": 5
+      }
+    },
+    {
+      "order": 3324,
+      "result": "acc_sacred_mantle_clasp",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_sacred_silk_banner": 5,
+        "mat_templar_gold_rivets": 4,
+        "mat_solar_cathedral_lens": 4,
+        "mat_storm_cloud_silk": 3
+      }
+    },
+    {
+      "order": 3325,
+      "result": "acc_inquisitor_cross_pin",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_radiant_marble_slab": 4,
+        "mat_solar_cathedral_lens": 4,
+        "mat_templar_gold_rivets": 4,
+        "mat_dynamo_magnet": 3
+      }
+    },
+    {
+      "order": 3326,
+      "result": "acc_luxion_bulwark_crest",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 6,
+        "mat_radiant_marble_slab": 5,
+        "mat_cathedral_prism_pane": 4,
+        "mat_mag_core": 3
+      }
+    },
+    {
+      "order": 3327,
+      "result": "acc_choir_lyre_brooch",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_sacred_silk_banner": 4,
+        "mat_seraph_halo_coil": 4,
+        "mat_cathedral_prism_pane": 4,
+        "mat_astral_lyre_string": 3
+      }
+    },
+    {
+      "order": 3328,
+      "result": "acc_sanctum_elixir_holster",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_aegis_field_capacitor": 4,
+        "mat_cathedral_prism_pane": 4,
+        "mat_sacred_silk_banner": 4,
+        "mat_electrolyte_salt": 3
+      }
+    },
+    {
+      "order": 3329,
+      "result": "acc_luxion_templar_signet",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_radiant_marble_slab": 5,
+        "mat_cathedral_prism_pane": 5,
+        "mat_aegis_field_capacitor": 4,
+        "mat_silver_stake_alloy": 3
+      }
+    },
+    {
+      "order": 3330,
+      "result": "acc_meridian_sundial_brooch",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_solar_cathedral_lens": 5,
+        "mat_radiant_marble_slab": 4,
+        "mat_seraph_halo_coil": 4,
+        "mat_sky_barometer_coil": 3
+      }
+    },
+    {
+      "order": 3331,
+      "result": "acc_gilded_rowel_spurs",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 5,
+        "mat_templar_gold_rivets": 4,
+        "mat_seraph_halo_coil": 4,
+        "mat_lightning_arrestor_rod": 3
+      }
+    },
+    {
+      "order": 3332,
+      "result": "acc_sanctuary_round_targe",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_radiant_marble_slab": 5,
+        "mat_templar_gold_rivets": 5,
+        "mat_cathedral_prism_pane": 4,
+        "mat_gargoyle_basalt_plate": 3
+      }
+    },
+    {
+      "order": 3333,
+      "result": "acc_aegis_mana_siphon_drum",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_cathedral_prism_pane": 5,
+        "mat_aegis_field_capacitor": 5,
+        "mat_seraph_halo_coil": 4,
+        "mat_frost_capacitor": 3
+      }
+    },
+    {
+      "order": 3334,
+      "result": "acc_templar_aegis_thruster_wings",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_radiant_marble_slab": 7,
+        "mat_seraph_halo_coil": 6,
+        "mat_templar_gold_rivets": 5,
+        "mat_steam_valve": 4
+      }
+    },
+    {
+      "order": 3335,
+      "result": "acc_luxion_archangel_wings",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 7,
+        "mat_cathedral_prism_pane": 6,
+        "mat_aegis_field_capacitor": 6,
+        "mat_zephyr_wind_turbine": 4
+      }
+    },
+    {
+      "order": 3336,
+      "result": "mat_sanctified_ivory_ingot",
+      "count": 2,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_skyship_brass_ingot": 1,
+        "item_bar_aether": 1,
+        "item_bar_iron": 2
+      }
+    },
+    {
+      "order": 3337,
+      "result": "mat_cathedral_prism_pane",
+      "count": 2,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_prism_lens": 1,
+        "mat_cosmic_prism_crystal": 1,
+        "item_crystal_aether": 2
+      }
+    },
+    {
+      "order": 3338,
+      "result": "mat_seraph_halo_coil",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_harmonic_tuning_coil": 1,
+        "mat_copper_coil": 2,
+        "item_bar_aether": 1
+      }
+    },
+    {
+      "order": 3339,
+      "result": "mat_templar_gold_rivets",
+      "count": 2,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_storm_rivet_plate": 1,
+        "mat_brass_ingot": 2,
+        "item_bar_copper": 2
+      }
+    },
+    {
+      "order": 3340,
+      "result": "mat_aegis_field_capacitor",
+      "count": 2,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_astral_capacitor_bank": 1,
+        "mat_aether_capacitor": 1,
+        "item_bar_iron": 2
+      }
+    },
+    {
+      "order": 3341,
+      "result": "mat_sacred_silk_banner",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_storm_cloud_silk": 2,
+        "mat_brass_ingot": 1,
+        "item_wood": 3
+      }
+    },
+    {
+      "order": 3342,
+      "result": "mat_radiant_marble_slab",
+      "count": 2,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_gargoyle_basalt_plate": 1,
+        "item_brick": 2,
+        "item_crystal_aether": 2
+      }
+    },
+    {
+      "order": 3343,
+      "result": "mat_solar_cathedral_lens",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_horizon_glass_optic": 1,
+        "mat_brass_ingot": 1,
+        "item_crystal_aether": 2
+      }
+    },
+    {
+      "order": 3344,
+      "result": "mat_aegis_prism_relay",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_cathedral_prism_pane": 1,
+        "mat_aegis_field_capacitor": 1,
+        "mat_faraday_mesh": 1
+      }
+    },
+    {
+      "order": 3345,
+      "result": "mat_sanctum_gear_escapement",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 1,
+        "mat_seraph_halo_coil": 1,
+        "mat_brass_gear": 1
+      }
+    },
+    {
+      "order": 3346,
+      "result": "mat_templar_hydraulic_strut",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 1,
+        "mat_templar_gold_rivets": 1,
+        "mat_steam_piston": 1
+      }
+    },
+    {
+      "order": 3347,
+      "result": "mat_cathedral_conduit_manifold",
+      "count": 2,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_seraph_halo_coil": 1,
+        "mat_cathedral_prism_pane": 1,
+        "mat_copper_piping": 1
+      }
+    },
+    {
+      "order": 3348,
+      "result": "mat_seraph_mirror_shutter",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_solar_cathedral_lens": 1,
+        "mat_cathedral_prism_pane": 1,
+        "mat_brass_ingot": 1
+      }
+    },
+    {
+      "order": 3349,
+      "result": "mat_radiant_pressure_valve",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_cathedral_prism_pane": 1,
+        "mat_solar_cathedral_lens": 1,
+        "mat_steam_valve": 1
+      }
+    },
+    {
+      "order": 3350,
+      "result": "mat_halo_vacuum_resonator",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_cathedral_prism_pane": 1,
+        "mat_aegis_field_capacitor": 1,
+        "mat_vacuum_diode": 1
+      }
+    },
+    {
+      "order": 3351,
+      "result": "mat_sanctuary_bellows_blower",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_sacred_silk_banner": 2,
+        "mat_templar_gold_rivets": 1,
+        "item_wood": 3
+      }
+    },
+    {
+      "order": 3352,
+      "result": "mat_crusade_circuit_wafer",
+      "count": 2,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_radiant_marble_slab": 1,
+        "mat_aegis_field_capacitor": 1,
+        "mat_solder_bar": 1
+      }
+    },
+    {
+      "order": 3353,
+      "result": "mat_cathedral_plumb_regulator",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_solar_cathedral_lens": 1,
+        "mat_templar_gold_rivets": 1,
+        "mat_clockwork_spring": 1
+      }
+    },
+    {
+      "order": 3354,
+      "result": "mat_aegis_shield_projector_core",
+      "count": 2,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_sanctuary_bellows_blower": 1,
+        "mat_radiant_marble_slab": 1,
+        "mat_steam_core": 1
+      }
+    },
+    {
+      "order": 3355,
+      "result": "mat_solar_retort_alembic",
+      "count": 3,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_cathedral_conduit_manifold": 1,
+        "mat_seraph_mirror_shutter": 1,
+        "item_gel": 3
+      }
+    },
+    {
+      "order": 3356,
+      "result": "mat_seraph_dynamo_armature",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_sanctum_gear_escapement": 1,
+        "mat_halo_vacuum_resonator": 1,
+        "mat_dynamo_magnet": 1
+      }
+    },
+    {
+      "order": 3357,
+      "result": "mat_blueprint_sanctum_kiln",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_cathedral_conduit_manifold": 1,
+        "mat_radiant_pressure_valve": 1,
+        "mat_radiant_marble_slab": 2
+      }
+    },
+    {
+      "order": 3358,
+      "result": "mat_blueprint_aegis_bastion",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_sanctum_gear_escapement": 1,
+        "mat_templar_hydraulic_strut": 1,
+        "mat_sacred_silk_banner": 2
+      }
+    },
+    {
+      "order": 3359,
+      "result": "mat_blueprint_high_sanctuary",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_crusade_circuit_wafer": 1,
+        "mat_seraph_dynamo_armature": 1,
+        "mat_solar_cathedral_lens": 2
+      }
+    },
+    {
+      "order": 3360,
+      "result": "cons_sanctuary_vital_ampoule",
+      "count": 2,
+      "station": 0,
+      "station_id": "station_anywhere",
+      "ing": {
+        "mat_solar_retort_alembic": 1,
+        "mat_sanctified_ivory_ingot": 1,
+        "item_gel": 3
+      }
+    },
+    {
+      "order": 3361,
+      "result": "cons_templar_vital_injector",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "cons_sanctuary_vital_ampoule": 1,
+        "mat_sanctum_gear_escapement": 1,
+        "mat_templar_gold_rivets": 1
+      }
+    },
+    {
+      "order": 3362,
+      "result": "cons_cathedral_mana_decanter",
+      "count": 2,
+      "station": 0,
+      "station_id": "station_anywhere",
+      "ing": {
+        "mat_solar_retort_alembic": 1,
+        "mat_aegis_field_capacitor": 1,
+        "item_crystal_aether": 2
+      }
+    },
+    {
+      "order": 3363,
+      "result": "cons_seraph_mana_phial",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "cons_cathedral_mana_decanter": 1,
+        "mat_seraph_mirror_shutter": 1,
+        "mat_cathedral_prism_pane": 1
+      }
+    },
+    {
+      "order": 3364,
+      "result": "cons_dual_sanctum_twinflask",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "cons_sanctuary_vital_ampoule": 1,
+        "mat_cathedral_plumb_regulator": 1,
+        "mat_aegis_field_capacitor": 1
+      }
+    },
+    {
+      "order": 3365,
+      "result": "cons_dual_templar_reliquary_rack",
+      "count": 2,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_solar_retort_alembic": 2,
+        "mat_sacred_silk_banner": 1,
+        "item_bar_aether": 1
+      }
+    },
+    {
+      "order": 3366,
+      "result": "cons_stim_aegis_overdrive",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_halo_vacuum_resonator": 1,
+        "mat_crusade_circuit_wafer": 1,
+        "mat_seraph_halo_coil": 1
+      }
+    },
+    {
+      "order": 3367,
+      "result": "cons_elixir_luxion_solar_surge",
+      "count": 2,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_luxion_radiant_crystal": 2,
+        "mat_radiant_marble_slab": 1,
+        "item_gel": 3
+      }
+    },
+    {
+      "order": 3368,
+      "result": "cons_elixir_templar_titan_ward",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_aegis_prism_relay": 1,
+        "mat_sanctified_ivory_ingot": 1,
+        "item_gel": 3
+      }
+    },
+    {
+      "order": 3369,
+      "result": "cons_elixir_seraph_starlight_focus",
+      "count": 2,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_seraph_gilded_feather": 2,
+        "mat_cathedral_conduit_manifold": 1,
+        "item_crystal_aether": 2
+      }
+    },
+    {
+      "order": 3370,
+      "result": "cons_stim_halo_hyper_haste",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_inquisitor_halo_shard": 2,
+        "mat_cathedral_plumb_regulator": 1,
+        "mat_seraph_halo_coil": 1
+      }
+    },
+    {
+      "order": 3371,
+      "result": "cons_elixir_sanctuary_aether_flow",
+      "count": 2,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_sanctuary_light_essence": 2,
+        "mat_solar_retort_alembic": 1,
+        "item_crystal_aether": 2
+      }
+    },
+    {
+      "order": 3372,
+      "result": "cons_elixir_prism_instinct",
+      "count": 2,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_aegis_prism_relay": 1,
+        "mat_solar_cathedral_lens": 1,
+        "item_lens": 2
+      }
+    },
+    {
+      "order": 3373,
+      "result": "cons_elixir_inquisitor_hunter",
+      "count": 2,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_cathedral_plumb_regulator": 1,
+        "mat_sanctified_ivory_ingot": 1,
+        "item_gel": 3
+      }
+    },
+    {
+      "order": 3374,
+      "result": "cons_elixir_cathedral_cryo_ward",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_sanctuary_bellows_blower": 1,
+        "mat_sacred_silk_banner": 1,
+        "item_crystal_aether": 2
+      }
+    },
+    {
+      "order": 3375,
+      "result": "cons_elixir_crusade_fury",
+      "count": 2,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_aegis_shield_projector_core": 1,
+        "mat_radiant_pressure_valve": 1,
+        "item_ore_crimson": 2
+      }
+    },
+    {
+      "order": 3376,
+      "result": "struct_cathedral_sanctum_forge",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "item_furnace": 1,
+        "mat_cathedral_conduit_manifold": 1,
+        "mat_sanctuary_bellows_blower": 1,
+        "mat_blueprint_sanctum_kiln": 1
+      }
+    },
+    {
+      "order": 3377,
+      "result": "struct_templar_blueprint_desk",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "item_workbench": 1,
+        "mat_seraph_mirror_shutter": 1,
+        "mat_sacred_silk_banner": 2,
+        "mat_blueprint_aegis_bastion": 1
+      }
+    },
+    {
+      "order": 3378,
+      "result": "struct_aegis_shield_assembly_bench",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "item_workbench": 1,
+        "mat_halo_vacuum_resonator": 2,
+        "mat_crusade_circuit_wafer": 1,
+        "mat_blueprint_aegis_bastion": 1
+      }
+    },
+    {
+      "order": 3379,
+      "result": "struct_radiant_glass_smelter",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "item_furnace": 1,
+        "mat_inquisitor_halo_shard": 2,
+        "mat_radiant_pressure_valve": 1,
+        "mat_blueprint_sanctum_kiln": 1
+      }
+    },
+    {
+      "order": 3380,
+      "result": "struct_high_sanctuary_altar",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_luxion_radiant_crystal": 2,
+        "mat_radiant_marble_slab": 2,
+        "mat_blueprint_high_sanctuary": 1
+      }
+    },
+    {
+      "order": 3381,
+      "result": "struct_seraphic_pillar_brazier",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "item_torch": 1,
+        "mat_aegis_shield_projector_core": 1,
+        "mat_solar_cathedral_lens": 1,
+        "mat_blueprint_high_sanctuary": 1
+      }
+    },
+    {
+      "order": 3382,
+      "result": "struct_photonic_relay_spire",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "item_torch": 1,
+        "mat_seraph_dynamo_armature": 1,
+        "mat_aegis_field_capacitor": 1,
+        "mat_blueprint_high_sanctuary": 1
+      }
+    },
+    {
+      "order": 3383,
+      "result": "struct_golden_reliquary_vault",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_seraph_gilded_feather": 2,
+        "mat_aegis_prism_relay": 2,
+        "mat_radiant_marble_slab": 2
+      }
+    },
+    {
+      "order": 3384,
+      "result": "struct_halo_capacitor_pylon",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "item_brick": 2,
+        "mat_sanctuary_light_essence": 2,
+        "mat_seraph_dynamo_armature": 2
+      }
+    },
+    {
+      "order": 3385,
+      "result": "struct_ivory_gold_crusade_anvil",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "item_workbench": 1,
+        "mat_sanctified_ivory_ingot": 2,
+        "mat_templar_hydraulic_strut": 1,
+        "mat_blueprint_aegis_bastion": 1
+      }
+    },
+    {
+      "order": 3386,
+      "result": "summon_e14_radiant_seal",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_sanctified_ivory_ingot": 2,
+        "mat_cathedral_prism_pane": 2,
+        "mat_templar_gold_rivets": 1,
+        "mat_solar_cathedral_lens": 1
+      }
+    },
+    {
+      "order": 3387,
+      "result": "summon_e14_inquisitor_scales",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_seraph_halo_coil": 2,
+        "mat_aegis_field_capacitor": 2,
+        "mat_sacred_silk_banner": 1,
+        "mat_radiant_marble_slab": 2
       }
     }
   ]

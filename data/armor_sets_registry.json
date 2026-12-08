@@ -1351,5 +1351,131 @@
     "dash_cdr": 0.27,
     "mp_regen": 12.5,
     "defense": 7
+  },
+  "engineer_aegis_cathedral": {
+    "title": "TRỌN BỘ KỸ SƯ QUANG KHIÊN THÁNH ĐƯỜNG",
+    "desc": "+30% Sát thương · +1 Ô Tháp Pháo · +20% Tốc đánh · +9.5 Mana/giây · +7 Giáp & Giảm 7% Sát thương nhận!",
+    "class_id": "engineer",
+    "dmg_bonus": 0.3,
+    "turret_slots": 1,
+    "haste_bonus": 0.2,
+    "mp_regen": 9.5,
+    "defense": 7,
+    "dmg_reduction": 0.07
+  },
+  "engineer_seraph_halo": {
+    "title": "TRỌN BỘ KỸ SƯ HÀO QUANG THIÊN SỨ",
+    "desc": "+32% Sát thương · +2 Ô Tháp Pháo · +20% Chí mạng · +20% Tốc đánh · +7 Giáp & Giảm 8% Sát thương nhận!",
+    "class_id": "engineer",
+    "dmg_bonus": 0.32,
+    "turret_slots": 2,
+    "crit_bonus": 0.2,
+    "haste_bonus": 0.2,
+    "defense": 7,
+    "dmg_reduction": 0.08
+  },
+  "engineer_judgment_prism": {
+    "title": "TRỌN BỘ KỸ SƯ LĂNG KÍNH PHÁN XÉT",
+    "desc": "+35% Sát thương · +2 Ô Tháp Pháo · +23% Tốc đánh · +20% Chí mạng · +11.0 Mana/giây · +8 Giáp & Giảm 9% Sát thương nhận!",
+    "class_id": "engineer",
+    "dmg_bonus": 0.35,
+    "turret_slots": 2,
+    "haste_bonus": 0.23,
+    "crit_bonus": 0.2,
+    "mp_regen": 11.0,
+    "defense": 8,
+    "dmg_reduction": 0.09
+  },
+  "luxion_aegis_paladin": {
+    "title": "TRỌN BỘ THÁNH KỴ SĨ QUANG KHIÊN LUXION",
+    "desc": "+8 Giáp · Giảm 10% Sát thương nhận · +7.2 Máu/giây · Phản đòn 76% & +24% Sát thương!",
+    "class_id": "paladin",
+    "defense": 8,
+    "dmg_reduction": 0.1,
+    "hp_regen": 7.2,
+    "thorns_pct": 0.76,
+    "dmg_bonus": 0.24
+  },
+  "crusader_bastion_melee": {
+    "title": "TRỌN BỘ CHIẾN BINH PHÁO ĐÀI THÁNH ĐƯỜNG",
+    "desc": "+32% Sát thương Cận Chiến · Hút 5 Máu · +21% Tốc đánh · +8 Giáp & Giảm 9% Sát thương nhận!",
+    "class_id": "melee",
+    "dmg_bonus": 0.32,
+    "lifesteal": 5,
+    "haste_bonus": 0.21,
+    "defense": 8,
+    "dmg_reduction": 0.09
+  },
+  "sanctuary_arbalest_ranger": {
+    "title": "TRỌN BỘ XẠ THỦ NỎ QUANG THÁNH ĐƯỜNG",
+    "desc": "+31% Sát thương Tầm Xa · +24% Chí mạng · +22% Tốc chạy · +19% Tốc đánh & +7 Giáp!",
+    "class_id": "ranger",
+    "dmg_bonus": 0.31,
+    "crit_bonus": 0.24,
+    "move_bonus": 0.22,
+    "haste_bonus": 0.19,
+    "defense": 7
+  },
+  "stainedglass_archon_mage": {
+    "title": "TRỌN BỘ PHÁP SƯ KÍNH MÀU THÁNH ĐƯỜNG",
+    "desc": "+34% Sát thương Phép · +19.0 Mana/giây Hồi Mana · -27% Hao Mana · +20% Tốc đánh & +7 Giáp!",
+    "class_id": "mage",
+    "dmg_bonus": 0.34,
+    "mp_regen": 19.0,
+    "mana_discount": 0.27,
+    "haste_bonus": 0.2,
+    "defense": 7
+  },
+  "seraph_choir_summoner": {
+    "title": "TRỌN BỘ TRIỆU HỒI SƯ THIÊN SỨ QUANG ĐÀN",
+    "desc": "+33% Sát thương Triệu Hồi · +2 Ô Linh Thú · +16.5 Mana/giây Hồi Mana · +19% Tốc chạy & +7 Giáp!",
+    "class_id": "summoner",
+    "dmg_bonus": 0.33,
+    "summon_slots": 2,
+    "mp_regen": 16.5,
+    "move_bonus": 0.19,
+    "defense": 7
+  },
+  "templar_veiled_rogue": {
+    "title": "TRỌN BỘ SÁT THỦ ẨN ẢNH THÁNH ĐƯỜNG",
+    "desc": "+32% Sát thương Ám Sát · +24% Chí mạng · +25% Tốc chạy · -30% Hồi lướt & +7 Giáp!",
+    "class_id": "rogue",
+    "dmg_bonus": 0.32,
+    "crit_bonus": 0.24,
+    "move_bonus": 0.25,
+    "dash_cdr": 0.3,
+    "defense": 7
+  },
+  "cathedral_hymn_bard": {
+    "title": "TRỌN BỘ NHẠC SƯ THÁNH CA QUANG ÂM",
+    "desc": "+29% Sát thương · +24% Tốc đánh · +23% Tốc chạy · +6.6 Máu/giây · +11.5 Mana/giây & +7 Giáp!",
+    "class_id": "bard",
+    "dmg_bonus": 0.29,
+    "haste_bonus": 0.24,
+    "move_bonus": 0.23,
+    "hp_regen": 6.6,
+    "mp_regen": 11.5,
+    "defense": 7
+  },
+  "sanctum_apoth_alchemist": {
+    "title": "TRỌN BỘ GIẢ KIM SƯ LINH DƯỢC THÁNH ĐƯỜNG",
+    "desc": "+31% Sát thương · +48% Hiệu lực Bình Thuốc · Hút 5 Máu · +6.0 Máu/giây & +7 Giáp!",
+    "class_id": "alchemist",
+    "dmg_bonus": 0.31,
+    "potion_boost": 0.48,
+    "lifesteal": 5,
+    "hp_regen": 6.0,
+    "defense": 7
+  },
+  "sundial_sentinel_chrono": {
+    "title": "TRỌN BỘ THỜI KHÔNG SƯ NHẬT QUANG THÁNH ĐƯỜNG",
+    "desc": "+32% Sát thương · +25% Tốc đánh · -25% Hao Mana · -28% Hồi lướt · +13.0 Mana/giây & +7 Giáp!",
+    "class_id": "chronomancer",
+    "dmg_bonus": 0.32,
+    "haste_bonus": 0.25,
+    "mana_discount": 0.25,
+    "dash_cdr": 0.28,
+    "mp_regen": 13.0,
+    "defense": 7
   }
 }
