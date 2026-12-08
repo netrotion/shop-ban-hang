@@ -4998,5 +4998,1005 @@
     "atlas": "batch_05",
     "idx": 199,
     "style": "carry"
+  },
+  "turret_harpoon_depth_sentry": {
+    "atlas": "batch_06",
+    "idx": 0,
+    "style": "heavy"
+  },
+  "turret_sonar_pulse_sentry": {
+    "atlas": "batch_06",
+    "idx": 1,
+    "style": "heavy"
+  },
+  "turret_hydro_jet_gatling": {
+    "atlas": "batch_06",
+    "idx": 2,
+    "style": "heavy"
+  },
+  "turret_depth_charge_mortar": {
+    "atlas": "batch_06",
+    "idx": 3,
+    "style": "heavy"
+  },
+  "turret_coral_beam_pylon": {
+    "atlas": "batch_06",
+    "idx": 4,
+    "style": "heavy"
+  },
+  "turret_bathysphere_quad_cannon": {
+    "atlas": "batch_06",
+    "idx": 5,
+    "style": "heavy"
+  },
+  "turret_charybdis_abyssal_spire": {
+    "atlas": "batch_06",
+    "idx": 6,
+    "style": "heavy"
+  },
+  "railgun_abyssal_harpoon": {
+    "atlas": "batch_06",
+    "idx": 7,
+    "style": "raised"
+  },
+  "railgun_bathysphere_sonar": {
+    "atlas": "batch_06",
+    "idx": 8,
+    "style": "raised"
+  },
+  "railgun_hydro_pressure_lance": {
+    "atlas": "batch_06",
+    "idx": 9,
+    "style": "raised"
+  },
+  "railgun_coral_pulse_gauss": {
+    "atlas": "batch_06",
+    "idx": 10,
+    "style": "raised"
+  },
+  "railgun_trench_sniper_cannon": {
+    "atlas": "batch_06",
+    "idx": 11,
+    "style": "raised"
+  },
+  "railgun_nautilus_vortex_gauss": {
+    "atlas": "batch_06",
+    "idx": 12,
+    "style": "raised"
+  },
+  "railgun_charybdis_abyss_cannon": {
+    "atlas": "batch_06",
+    "idx": 13,
+    "style": "raised"
+  },
+  "drone_mini_submarine_scout": {
+    "atlas": "batch_06",
+    "idx": 14,
+    "style": "heavy"
+  },
+  "drone_jellyfish_shock_orb": {
+    "atlas": "batch_06",
+    "idx": 15,
+    "style": "heavy"
+  },
+  "drone_sonar_gyro_buoy": {
+    "atlas": "batch_06",
+    "idx": 16,
+    "style": "heavy"
+  },
+  "drone_nautilus_interceptor": {
+    "atlas": "batch_06",
+    "idx": 17,
+    "style": "heavy"
+  },
+  "drone_manta_hydro_striker": {
+    "atlas": "batch_06",
+    "idx": 18,
+    "style": "heavy"
+  },
+  "drone_angler_lure_sentinel": {
+    "atlas": "batch_06",
+    "idx": 19,
+    "style": "heavy"
+  },
+  "tesla_electric_eel_arc": {
+    "atlas": "batch_06",
+    "idx": 20,
+    "style": "raised"
+  },
+  "tesla_abyssal_hydro_coil": {
+    "atlas": "batch_06",
+    "idx": 21,
+    "style": "raised"
+  },
+  "tesla_coral_volt_inductor": {
+    "atlas": "batch_06",
+    "idx": 22,
+    "style": "raised"
+  },
+  "tesla_bathysphere_twin_arc": {
+    "atlas": "batch_06",
+    "idx": 23,
+    "style": "raised"
+  },
+  "tesla_biolum_storm_emitter": {
+    "atlas": "batch_06",
+    "idx": 24,
+    "style": "raised"
+  },
+  "tesla_charybdis_maelstrom_coil": {
+    "atlas": "batch_06",
+    "idx": 25,
+    "style": "raised"
+  },
+  "wrench_diving_bell_torque": {
+    "atlas": "batch_06",
+    "idx": 26,
+    "style": "tool"
+  },
+  "wrench_hydro_valve_wheel": {
+    "atlas": "batch_06",
+    "idx": 27,
+    "style": "tool"
+  },
+  "wrench_pressure_hull_ratchet": {
+    "atlas": "batch_06",
+    "idx": 28,
+    "style": "tool"
+  },
+  "wrench_nautilus_claw_spanner": {
+    "atlas": "batch_06",
+    "idx": 29,
+    "style": "tool"
+  },
+  "wrench_double_bulkhead_key": {
+    "atlas": "batch_06",
+    "idx": 30,
+    "style": "tool"
+  },
+  "wrench_sonar_tuning_fork": {
+    "atlas": "batch_06",
+    "idx": 31,
+    "style": "tool"
+  },
+  "mine_naval_depth_charge": {
+    "atlas": "batch_06",
+    "idx": 32,
+    "style": "heavy"
+  },
+  "mine_sonar_proximity_sea": {
+    "atlas": "batch_06",
+    "idx": 33,
+    "style": "heavy"
+  },
+  "mine_coral_shrapnel_buoy": {
+    "atlas": "batch_06",
+    "idx": 34,
+    "style": "heavy"
+  },
+  "mine_electric_jelly_pod": {
+    "atlas": "batch_06",
+    "idx": 35,
+    "style": "heavy"
+  },
+  "mine_kraken_ink_blast": {
+    "atlas": "batch_06",
+    "idx": 36,
+    "style": "heavy"
+  },
+  "mine_charybdis_abyss_detonator": {
+    "atlas": "batch_06",
+    "idx": 37,
+    "style": "heavy"
+  },
+  "drill_bathysphere_trench_auger": {
+    "atlas": "batch_06",
+    "idx": 38,
+    "style": "tool"
+  },
+  "pickaxe_abyssal_coral_breaker": {
+    "atlas": "batch_06",
+    "idx": 39,
+    "style": "tool"
+  },
+  "drill_hydro_twin_trench_bore": {
+    "atlas": "batch_06",
+    "idx": 40,
+    "style": "tool"
+  },
+  "drill_charybdis_sonar_laser": {
+    "atlas": "batch_06",
+    "idx": 41,
+    "style": "tool"
+  },
+  "sword_kraken_fang_sabre": {
+    "atlas": "batch_06",
+    "idx": 42,
+    "style": "tool"
+  },
+  "sword_coral_reef_greatsword": {
+    "atlas": "batch_06",
+    "idx": 43,
+    "style": "tool"
+  },
+  "sword_trench_anchor_claymore": {
+    "atlas": "batch_06",
+    "idx": 44,
+    "style": "tool"
+  },
+  "sword_maelstrom_charybdis_blade": {
+    "atlas": "batch_06",
+    "idx": 45,
+    "style": "tool"
+  },
+  "bow_harpoon_compound": {
+    "atlas": "batch_06",
+    "idx": 46,
+    "style": "raised"
+  },
+  "crossbow_deepsea_repeater": {
+    "atlas": "batch_06",
+    "idx": 47,
+    "style": "raised"
+  },
+  "bow_coral_spine_recurve": {
+    "atlas": "batch_06",
+    "idx": 48,
+    "style": "raised"
+  },
+  "rifle_sonar_hydro_hunter": {
+    "atlas": "batch_06",
+    "idx": 49,
+    "style": "raised"
+  },
+  "tome_sunken_trench_grimoire": {
+    "atlas": "batch_06",
+    "idx": 50,
+    "style": "heavy"
+  },
+  "staff_biolum_coral_reef": {
+    "atlas": "batch_06",
+    "idx": 51,
+    "style": "raised"
+  },
+  "staff_abyssal_pearl_scepter": {
+    "atlas": "batch_06",
+    "idx": 52,
+    "style": "raised"
+  },
+  "whip_kraken_tentacle_lash": {
+    "atlas": "batch_06",
+    "idx": 53,
+    "style": "tool"
+  },
+  "whip_charybdis_twin_tentacle": {
+    "atlas": "batch_06",
+    "idx": 54,
+    "style": "tool"
+  },
+  "staff_electric_jelly_swarm": {
+    "atlas": "batch_06",
+    "idx": 55,
+    "style": "raised"
+  },
+  "dagger_shark_tooth_abyssal": {
+    "atlas": "batch_06",
+    "idx": 56,
+    "style": "tool"
+  },
+  "chakram_nautilus_shell_serrated": {
+    "atlas": "batch_06",
+    "idx": 57,
+    "style": "heavy"
+  },
+  "dagger_megalodon_biolum_fang": {
+    "atlas": "batch_06",
+    "idx": 58,
+    "style": "tool"
+  },
+  "hammer_diving_bell_warhammer": {
+    "atlas": "batch_06",
+    "idx": 59,
+    "style": "tool"
+  },
+  "lance_abyssal_trident": {
+    "atlas": "batch_06",
+    "idx": 60,
+    "style": "tool"
+  },
+  "hammer_coral_bastion_maul": {
+    "atlas": "batch_06",
+    "idx": 61,
+    "style": "tool"
+  },
+  "lute_shell_resonator": {
+    "atlas": "batch_06",
+    "idx": 62,
+    "style": "heavy"
+  },
+  "harp_siren_pearl_symphony": {
+    "atlas": "batch_06",
+    "idx": 63,
+    "style": "heavy"
+  },
+  "flask_pressurized_brine_grenade": {
+    "atlas": "batch_06",
+    "idx": 64,
+    "style": "heavy"
+  },
+  "flask_abyssal_kraken_ink": {
+    "atlas": "batch_06",
+    "idx": 65,
+    "style": "heavy"
+  },
+  "scythe_abyssal_anchor_reaper": {
+    "atlas": "batch_06",
+    "idx": 66,
+    "style": "tool"
+  },
+  "scythe_charybdis_coral_crescent": {
+    "atlas": "batch_06",
+    "idx": 67,
+    "style": "tool"
+  },
+  "orb_maelstrom_tide_compass": {
+    "atlas": "batch_06",
+    "idx": 68,
+    "style": "heavy"
+  },
+  "orb_charybdis_abyssal_astrolabe": {
+    "atlas": "batch_06",
+    "idx": 69,
+    "style": "heavy"
+  },
+  "helm_engineer_bathysphere": {
+    "atlas": "batch_06",
+    "idx": 70,
+    "style": "heavy"
+  },
+  "chest_engineer_bathysphere": {
+    "atlas": "batch_06",
+    "idx": 71,
+    "style": "heavy"
+  },
+  "greaves_engineer_bathysphere": {
+    "atlas": "batch_06",
+    "idx": 72,
+    "style": "carry"
+  },
+  "helm_engineer_sonar_diver": {
+    "atlas": "batch_06",
+    "idx": 73,
+    "style": "carry"
+  },
+  "chest_engineer_sonar_diver": {
+    "atlas": "batch_06",
+    "idx": 74,
+    "style": "heavy"
+  },
+  "greaves_engineer_sonar_diver": {
+    "atlas": "batch_06",
+    "idx": 75,
+    "style": "carry"
+  },
+  "helm_engineer_nautilus_exo": {
+    "atlas": "batch_06",
+    "idx": 76,
+    "style": "heavy"
+  },
+  "chest_engineer_nautilus_exo": {
+    "atlas": "batch_06",
+    "idx": 77,
+    "style": "heavy"
+  },
+  "greaves_engineer_nautilus_exo": {
+    "atlas": "batch_06",
+    "idx": 78,
+    "style": "carry"
+  },
+  "helm_engineer_abyssal_mech": {
+    "atlas": "batch_06",
+    "idx": 79,
+    "style": "heavy"
+  },
+  "chest_engineer_abyssal_mech": {
+    "atlas": "batch_06",
+    "idx": 80,
+    "style": "heavy"
+  },
+  "greaves_engineer_abyssal_mech": {
+    "atlas": "batch_06",
+    "idx": 81,
+    "style": "heavy"
+  },
+  "helm_trench_gladiator_melee": {
+    "atlas": "batch_06",
+    "idx": 82,
+    "style": "heavy"
+  },
+  "chest_trench_gladiator_melee": {
+    "atlas": "batch_06",
+    "idx": 83,
+    "style": "heavy"
+  },
+  "greaves_trench_gladiator_melee": {
+    "atlas": "batch_06",
+    "idx": 84,
+    "style": "heavy"
+  },
+  "helm_harpoon_hunter_ranger": {
+    "atlas": "batch_06",
+    "idx": 85,
+    "style": "carry"
+  },
+  "chest_harpoon_hunter_ranger": {
+    "atlas": "batch_06",
+    "idx": 86,
+    "style": "carry"
+  },
+  "greaves_harpoon_hunter_ranger": {
+    "atlas": "batch_06",
+    "idx": 87,
+    "style": "carry"
+  },
+  "helm_coral_oracle_mage": {
+    "atlas": "batch_06",
+    "idx": 88,
+    "style": "carry"
+  },
+  "chest_coral_oracle_mage": {
+    "atlas": "batch_06",
+    "idx": 89,
+    "style": "heavy"
+  },
+  "greaves_coral_oracle_mage": {
+    "atlas": "batch_06",
+    "idx": 90,
+    "style": "carry"
+  },
+  "helm_kraken_tamer_summoner": {
+    "atlas": "batch_06",
+    "idx": 91,
+    "style": "carry"
+  },
+  "chest_kraken_tamer_summoner": {
+    "atlas": "batch_06",
+    "idx": 92,
+    "style": "heavy"
+  },
+  "greaves_kraken_tamer_summoner": {
+    "atlas": "batch_06",
+    "idx": 93,
+    "style": "carry"
+  },
+  "helm_abyss_fin_rogue": {
+    "atlas": "batch_06",
+    "idx": 94,
+    "style": "carry"
+  },
+  "chest_abyss_fin_rogue": {
+    "atlas": "batch_06",
+    "idx": 95,
+    "style": "carry"
+  },
+  "greaves_abyss_fin_rogue": {
+    "atlas": "batch_06",
+    "idx": 96,
+    "style": "carry"
+  },
+  "helm_leviathan_trident_paladin": {
+    "atlas": "batch_06",
+    "idx": 97,
+    "style": "heavy"
+  },
+  "chest_leviathan_trident_paladin": {
+    "atlas": "batch_06",
+    "idx": 98,
+    "style": "heavy"
+  },
+  "greaves_leviathan_trident_paladin": {
+    "atlas": "batch_06",
+    "idx": 99,
+    "style": "heavy"
+  },
+  "helm_siren_chorus_bard": {
+    "atlas": "batch_06",
+    "idx": 100,
+    "style": "carry"
+  },
+  "chest_siren_chorus_bard": {
+    "atlas": "batch_06",
+    "idx": 101,
+    "style": "carry"
+  },
+  "greaves_siren_chorus_bard": {
+    "atlas": "batch_06",
+    "idx": 102,
+    "style": "carry"
+  },
+  "helm_maelstrom_chrono": {
+    "atlas": "batch_06",
+    "idx": 103,
+    "style": "heavy"
+  },
+  "chest_maelstrom_chrono": {
+    "atlas": "batch_06",
+    "idx": 104,
+    "style": "heavy"
+  },
+  "greaves_maelstrom_chrono": {
+    "atlas": "batch_06",
+    "idx": 105,
+    "style": "carry"
+  },
+  "acc_bathysphere_command_seal": {
+    "atlas": "batch_06",
+    "idx": 106,
+    "style": "carry"
+  },
+  "acc_sonar_echo_goggles": {
+    "atlas": "batch_06",
+    "idx": 107,
+    "style": "carry"
+  },
+  "acc_nautilus_pressure_belt": {
+    "atlas": "batch_06",
+    "idx": 108,
+    "style": "carry"
+  },
+  "acc_hydro_turbine_jetpack": {
+    "atlas": "batch_06",
+    "idx": 109,
+    "style": "heavy"
+  },
+  "acc_abyssal_leviathan_jetpack": {
+    "atlas": "batch_06",
+    "idx": 110,
+    "style": "heavy"
+  },
+  "acc_deepsea_periscope_monocle": {
+    "atlas": "batch_06",
+    "idx": 111,
+    "style": "carry"
+  },
+  "acc_hydro_ballast_pack": {
+    "atlas": "batch_06",
+    "idx": 112,
+    "style": "carry"
+  },
+  "acc_abyssal_claw_gauntlet": {
+    "atlas": "batch_06",
+    "idx": 113,
+    "style": "carry"
+  },
+  "acc_magnetic_hull_boots": {
+    "atlas": "batch_06",
+    "idx": 114,
+    "style": "carry"
+  },
+  "acc_cavitation_jet_fins": {
+    "atlas": "batch_06",
+    "idx": 115,
+    "style": "carry"
+  },
+  "acc_porthole_pressure_buckler": {
+    "atlas": "batch_06",
+    "idx": 116,
+    "style": "heavy"
+  },
+  "acc_bulkhead_hull_aegis": {
+    "atlas": "batch_06",
+    "idx": 117,
+    "style": "heavy"
+  },
+  "acc_coral_scrubber_pauldron": {
+    "atlas": "batch_06",
+    "idx": 118,
+    "style": "heavy"
+  },
+  "acc_thermal_vent_vambrace": {
+    "atlas": "batch_06",
+    "idx": 119,
+    "style": "carry"
+  },
+  "acc_nautilus_gyro_signet": {
+    "atlas": "batch_06",
+    "idx": 120,
+    "style": "carry"
+  },
+  "acc_abyssal_crab_crest": {
+    "atlas": "batch_06",
+    "idx": 121,
+    "style": "carry"
+  },
+  "acc_harpoon_barbed_sight": {
+    "atlas": "batch_06",
+    "idx": 122,
+    "style": "carry"
+  },
+  "acc_coral_pearl_signet": {
+    "atlas": "batch_06",
+    "idx": 123,
+    "style": "carry"
+  },
+  "acc_kraken_tentacle_clasp": {
+    "atlas": "batch_06",
+    "idx": 124,
+    "style": "carry"
+  },
+  "acc_angler_lure_compass": {
+    "atlas": "batch_06",
+    "idx": 125,
+    "style": "carry"
+  },
+  "acc_leviathan_scale_kite": {
+    "atlas": "batch_06",
+    "idx": 126,
+    "style": "heavy"
+  },
+  "acc_siren_conch_necklace": {
+    "atlas": "batch_06",
+    "idx": 127,
+    "style": "carry"
+  },
+  "acc_brine_alembic_sash": {
+    "atlas": "batch_06",
+    "idx": 128,
+    "style": "carry"
+  },
+  "acc_drowned_anchor_signet": {
+    "atlas": "batch_06",
+    "idx": 129,
+    "style": "carry"
+  },
+  "acc_maelstrom_tide_astrolabe": {
+    "atlas": "batch_06",
+    "idx": 130,
+    "style": "carry"
+  },
+  "acc_riptide_fin_greaves": {
+    "atlas": "batch_06",
+    "idx": 131,
+    "style": "carry"
+  },
+  "acc_giant_clam_bulwark": {
+    "atlas": "batch_06",
+    "idx": 132,
+    "style": "heavy"
+  },
+  "acc_abyssal_pearl_chalice": {
+    "atlas": "batch_06",
+    "idx": 133,
+    "style": "carry"
+  },
+  "acc_bioluminescent_manta_wings": {
+    "atlas": "batch_06",
+    "idx": 134,
+    "style": "heavy"
+  },
+  "acc_abyssal_coral_seraph_wings": {
+    "atlas": "batch_06",
+    "idx": 135,
+    "style": "heavy"
+  },
+  "mat_abyssal_ingot": {
+    "atlas": "batch_06",
+    "idx": 136,
+    "style": "carry"
+  },
+  "mat_pressure_hull_plate": {
+    "atlas": "batch_06",
+    "idx": 137,
+    "style": "heavy"
+  },
+  "mat_sonar_crystal": {
+    "atlas": "batch_06",
+    "idx": 138,
+    "style": "carry"
+  },
+  "mat_hydro_turbine": {
+    "atlas": "batch_06",
+    "idx": 139,
+    "style": "carry"
+  },
+  "mat_coral_capacitor": {
+    "atlas": "batch_06",
+    "idx": 140,
+    "style": "carry"
+  },
+  "mat_deepsea_lens": {
+    "atlas": "batch_06",
+    "idx": 141,
+    "style": "carry"
+  },
+  "mat_nautilus_servo": {
+    "atlas": "batch_06",
+    "idx": 142,
+    "style": "carry"
+  },
+  "mat_bathysphere_circuit": {
+    "atlas": "batch_06",
+    "idx": 143,
+    "style": "carry"
+  },
+  "mat_kraken_ink_sac": {
+    "atlas": "batch_06",
+    "idx": 144,
+    "style": "carry"
+  },
+  "mat_abyssal_pearl_ore": {
+    "atlas": "batch_06",
+    "idx": 145,
+    "style": "carry"
+  },
+  "mat_charybdis_tentacle_plate": {
+    "atlas": "batch_06",
+    "idx": 146,
+    "style": "carry"
+  },
+  "mat_bioluminescent_kelp_core": {
+    "atlas": "batch_06",
+    "idx": 147,
+    "style": "carry"
+  },
+  "mat_ballast_valve": {
+    "atlas": "batch_06",
+    "idx": 148,
+    "style": "carry"
+  },
+  "mat_hydro_piston": {
+    "atlas": "batch_06",
+    "idx": 149,
+    "style": "carry"
+  },
+  "mat_sonar_transducer": {
+    "atlas": "batch_06",
+    "idx": 150,
+    "style": "carry"
+  },
+  "mat_abyssal_porthole": {
+    "atlas": "batch_06",
+    "idx": 151,
+    "style": "carry"
+  },
+  "mat_coral_filter_mesh": {
+    "atlas": "batch_06",
+    "idx": 152,
+    "style": "carry"
+  },
+  "mat_pressure_regulator": {
+    "atlas": "batch_06",
+    "idx": 153,
+    "style": "carry"
+  },
+  "mat_nautilus_cogwheel": {
+    "atlas": "batch_06",
+    "idx": 154,
+    "style": "carry"
+  },
+  "mat_trench_cable_reel": {
+    "atlas": "batch_06",
+    "idx": 155,
+    "style": "carry"
+  },
+  "mat_bathysphere_manifold": {
+    "atlas": "batch_06",
+    "idx": 156,
+    "style": "carry"
+  },
+  "mat_hydro_mainspring": {
+    "atlas": "batch_06",
+    "idx": 157,
+    "style": "carry"
+  },
+  "mat_seawater_alembic": {
+    "atlas": "batch_06",
+    "idx": 158,
+    "style": "carry"
+  },
+  "mat_abyssal_gyroscope": {
+    "atlas": "batch_06",
+    "idx": 159,
+    "style": "carry"
+  },
+  "mat_bulkhead_rib_frame": {
+    "atlas": "batch_06",
+    "idx": 160,
+    "style": "heavy"
+  },
+  "mat_blueprint_charybdis_bell": {
+    "atlas": "batch_06",
+    "idx": 161,
+    "style": "carry"
+  },
+  "mat_blueprint_bathysphere_dock": {
+    "atlas": "batch_06",
+    "idx": 162,
+    "style": "carry"
+  },
+  "mat_blueprint_maelstrom_conch": {
+    "atlas": "batch_06",
+    "idx": 163,
+    "style": "carry"
+  },
+  "cons_coral_heal_tonic": {
+    "atlas": "batch_06",
+    "idx": 164,
+    "style": "carry"
+  },
+  "cons_hydro_regen_syringe": {
+    "atlas": "batch_06",
+    "idx": 165,
+    "style": "carry"
+  },
+  "cons_abyssal_mana_flask": {
+    "atlas": "batch_06",
+    "idx": 166,
+    "style": "carry"
+  },
+  "cons_pressure_mana_canister": {
+    "atlas": "batch_06",
+    "idx": 167,
+    "style": "carry"
+  },
+  "cons_dual_bathysphere_vials": {
+    "atlas": "batch_06",
+    "idx": 168,
+    "style": "carry"
+  },
+  "cons_dual_pearl_chalice": {
+    "atlas": "batch_06",
+    "idx": 169,
+    "style": "carry"
+  },
+  "cons_stim_hydro_overdrive": {
+    "atlas": "batch_06",
+    "idx": 170,
+    "style": "carry"
+  },
+  "cons_elixir_pressure_ward": {
+    "atlas": "batch_06",
+    "idx": 171,
+    "style": "carry"
+  },
+  "cons_elixir_pearl_focus": {
+    "atlas": "batch_06",
+    "idx": 172,
+    "style": "carry"
+  },
+  "cons_stim_sonar_haste": {
+    "atlas": "batch_06",
+    "idx": 173,
+    "style": "carry"
+  },
+  "cons_elixir_kelp_surge": {
+    "atlas": "batch_06",
+    "idx": 174,
+    "style": "carry"
+  },
+  "cons_elixir_tide_aether_flow": {
+    "atlas": "batch_06",
+    "idx": 175,
+    "style": "carry"
+  },
+  "cons_elixir_coral_instinct": {
+    "atlas": "batch_06",
+    "idx": 176,
+    "style": "carry"
+  },
+  "cons_elixir_kraken_hunter": {
+    "atlas": "batch_06",
+    "idx": 177,
+    "style": "carry"
+  },
+  "cons_elixir_trench_cryo_shield": {
+    "atlas": "batch_06",
+    "idx": 178,
+    "style": "carry"
+  },
+  "cons_elixir_tentacle_fury": {
+    "atlas": "batch_06",
+    "idx": 179,
+    "style": "carry"
+  },
+  "struct_bathysphere_floodlight": {
+    "atlas": "batch_06",
+    "idx": 180,
+    "style": "heavy"
+  },
+  "struct_coral_beacon_lantern": {
+    "atlas": "batch_06",
+    "idx": 181,
+    "style": "heavy"
+  },
+  "struct_kelp_abyssal_lamp": {
+    "atlas": "batch_06",
+    "idx": 182,
+    "style": "carry"
+  },
+  "struct_submarine_drafting_bench": {
+    "atlas": "batch_06",
+    "idx": 183,
+    "style": "heavy"
+  },
+  "struct_diving_bell_workshop": {
+    "atlas": "batch_06",
+    "idx": 184,
+    "style": "heavy"
+  },
+  "struct_bathysphere_fabricator": {
+    "atlas": "batch_06",
+    "idx": 185,
+    "style": "heavy"
+  },
+  "struct_hydrothermal_forge": {
+    "atlas": "batch_06",
+    "idx": 186,
+    "style": "heavy"
+  },
+  "struct_pearl_pressure_smelter": {
+    "atlas": "batch_06",
+    "idx": 187,
+    "style": "heavy"
+  },
+  "struct_abyssal_sonar_pillar": {
+    "atlas": "batch_06",
+    "idx": 188,
+    "style": "heavy"
+  },
+  "struct_porthole_bulkhead_wall": {
+    "atlas": "batch_06",
+    "idx": 189,
+    "style": "heavy"
+  },
+  "summon_s19_charybdis_bell": {
+    "atlas": "batch_06",
+    "idx": 190,
+    "style": "raised"
+  },
+  "summon_s19_maelstrom_conch": {
+    "atlas": "batch_06",
+    "idx": 191,
+    "style": "raised"
+  },
+  "relic_s19_charybdis_crown": {
+    "atlas": "batch_06",
+    "idx": 192,
+    "style": "carry"
+  },
+  "relic_s19_abyssal_eye": {
+    "atlas": "batch_06",
+    "idx": 193,
+    "style": "carry"
+  },
+  "relic_s19_kraken_beak": {
+    "atlas": "batch_06",
+    "idx": 194,
+    "style": "carry"
+  },
+  "relic_s19_nautilus_codex": {
+    "atlas": "batch_06",
+    "idx": 195,
+    "style": "carry"
+  },
+  "relic_s19_sonar_heart": {
+    "atlas": "batch_06",
+    "idx": 196,
+    "style": "carry"
+  },
+  "relic_s19_coral_trident_crest": {
+    "atlas": "batch_06",
+    "idx": 197,
+    "style": "raised"
+  },
+  "relic_s19_trench_anchor_seal": {
+    "atlas": "batch_06",
+    "idx": 198,
+    "style": "heavy"
+  },
+  "relic_s19_maelstrom_pearl": {
+    "atlas": "batch_06",
+    "idx": 199,
+    "style": "carry"
   }
 }

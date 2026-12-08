@@ -602,5 +602,128 @@
     "hp_regen": 4.6,
     "haste_bonus": 0.12,
     "defense": 6
+  },
+  "engineer_bathysphere": {
+    "title": "TRỌN BỘ GIÁP KỸ SƯ TÀU LẶN ÁP SUẤT",
+    "desc": "+23% Sát thương · +1 Ô Tháp Pháo · +14% Tốc đánh · +6.5 MP/s & +6 Giáp!",
+    "class_id": "engineer",
+    "dmg_bonus": 0.23,
+    "turret_slots": 1,
+    "haste_bonus": 0.14,
+    "mp_regen": 6.5,
+    "defense": 6
+  },
+  "engineer_sonar_diver": {
+    "title": "TRỌN BỘ GIÁP KỸ SƯ SÓNG ÂM BIỂN SÂU",
+    "desc": "+25% Sát thương · +1 Ô Tháp Pháo · +14% Chí mạng · +15% Tốc đánh & +6 Giáp!",
+    "class_id": "engineer",
+    "dmg_bonus": 0.25,
+    "turret_slots": 1,
+    "crit_bonus": 0.14,
+    "haste_bonus": 0.15,
+    "defense": 6
+  },
+  "engineer_nautilus_exo": {
+    "title": "TRỌN BỘ KHUNG XƯƠNG ỐC ANH VŨ VỰC THẲM",
+    "desc": "+27% Sát thương · +2 Ô Tháp Pháo · +17% Tốc đánh · +8.0 MP/s · +7 Giáp & Giảm 5% Sát thương nhận!",
+    "class_id": "engineer",
+    "dmg_bonus": 0.27,
+    "turret_slots": 2,
+    "haste_bonus": 0.17,
+    "mp_regen": 8.0,
+    "defense": 7,
+    "dmg_reduction": 0.05
+  },
+  "engineer_abyssal_mech": {
+    "title": "TRỌN BỘ GIÁP CƠ KHÍ HẢI LONG ĐẠI DƯƠNG",
+    "desc": "+29% Sát thương · +2 Ô Tháp Pháo · +18% Tốc đánh · +14% Chí mạng · +7 Giáp & Giảm 7% Sát thương nhận!",
+    "class_id": "engineer",
+    "dmg_bonus": 0.29,
+    "turret_slots": 2,
+    "haste_bonus": 0.18,
+    "crit_bonus": 0.14,
+    "defense": 7,
+    "dmg_reduction": 0.07
+  },
+  "trench_gladiator_melee": {
+    "title": "TRỌN BỘ TRỌNG GIÁP ĐẤU SĨ VỰC SÂU",
+    "desc": "+24% Sát thương Cận Chiến · +4 HP Hút máu · +15% Tốc đánh & +7 Giáp!",
+    "class_id": "melee",
+    "dmg_bonus": 0.24,
+    "lifesteal": 4,
+    "haste_bonus": 0.15,
+    "defense": 7
+  },
+  "harpoon_hunter_ranger": {
+    "title": "TRỌN BỘ THỢ SĂN LAO MÓC BIỂN ĐEN",
+    "desc": "+25% Sát thương Tầm Xa · +18% Chí mạng · +16% Tốc chạy · +13% Tốc đánh & +6 Giáp!",
+    "class_id": "ranger",
+    "dmg_bonus": 0.25,
+    "crit_bonus": 0.18,
+    "move_bonus": 0.16,
+    "haste_bonus": 0.13,
+    "defense": 6
+  },
+  "coral_oracle_mage": {
+    "title": "TRỌN BỘ TIÊN TRI SAN HÔ ĐẠI DƯƠNG",
+    "desc": "+28% Sát thương Phép · +14.5 MP/s Hồi Mana · -21% Hao Mana · +14% Tốc đánh & +6 Giáp!",
+    "class_id": "mage",
+    "dmg_bonus": 0.28,
+    "mp_regen": 14.5,
+    "mana_discount": 0.21,
+    "haste_bonus": 0.14,
+    "defense": 6
+  },
+  "kraken_tamer_summoner": {
+    "title": "TRỌN BỘ NGỰ THÚ BẠCH TUỘC VỰC ĐEN",
+    "desc": "+27% Sát thương Triệu Hồi · +2 Ô Linh Thú · +12.5 MP/s Hồi Mana · +13% Tốc chạy & +6 Giáp!",
+    "class_id": "summoner",
+    "dmg_bonus": 0.27,
+    "summon_slots": 2,
+    "mp_regen": 12.5,
+    "move_bonus": 0.13,
+    "defense": 6
+  },
+  "abyss_fin_rogue": {
+    "title": "TRỌN BỘ SÁT THỦ VÂY CÁ VỰC THẲM",
+    "desc": "+26% Sát thương Ám Sát · +18% Chí mạng · +19% Tốc chạy · -24% Hồi lướt & +6 Giáp!",
+    "class_id": "rogue",
+    "dmg_bonus": 0.26,
+    "crit_bonus": 0.18,
+    "move_bonus": 0.19,
+    "dash_cdr": 0.24,
+    "defense": 6
+  },
+  "leviathan_trident_paladin": {
+    "title": "TRỌN BỘ THÁNH GIÁP ĐINH BA HẢI THẦN",
+    "desc": "+7 Giáp · Giảm 10% Sát thương nhận · +4.8 HP/s · Phản đòn 50% & +17% Sát thương!",
+    "class_id": "paladin",
+    "defense": 7,
+    "dmg_reduction": 0.1,
+    "hp_regen": 4.8,
+    "thorns_pct": 0.5,
+    "dmg_bonus": 0.17
+  },
+  "siren_chorus_bard": {
+    "title": "TRỌN BỘ HỢP XƯỚNG MỸ NHÂN NGƯ",
+    "desc": "+23% Sát thương · +18% Tốc đánh · +17% Tốc chạy · +4.6 HP/s · +8.5 MP/s & +5 Giáp!",
+    "class_id": "bard",
+    "dmg_bonus": 0.23,
+    "haste_bonus": 0.18,
+    "move_bonus": 0.17,
+    "hp_regen": 4.6,
+    "mp_regen": 8.5,
+    "defense": 5
+  },
+  "maelstrom_chrono": {
+    "title": "TRỌN BỘ THỜI KHÔNG VÒNG XOÁY ĐẠI DƯƠNG",
+    "desc": "+26% Sát thương · +19% Tốc đánh · -19% Hao Mana · -22% Hồi lướt · +10.0 MP/s & +7 Giáp!",
+    "class_id": "chronomancer",
+    "dmg_bonus": 0.26,
+    "haste_bonus": 0.19,
+    "mana_discount": 0.19,
+    "dash_cdr": 0.22,
+    "mp_regen": 10.0,
+    "defense": 7
   }
 }

@@ -343,6 +343,90 @@ def bake_boss_sigil_png(
         m_tent = (np.abs(np.sin(spiral_ang * 4.0)) <= 0.14) & (rr >= 16.0) & (rr <= 45.0)
         m_trident = ((np.abs(dx) <= 2.2) & (np.abs(dy) <= 40.0)) | ((np.abs(dy + 12.0) <= 2.2) & (np.abs(dx) <= 18.0)) | ((np.abs(np.abs(dx) - 18.0) <= 2.1) & (dy >= -32.0) & (dy <= -10.0))
         m_motif = m_tent | m_trident
+    elif sigil_style == "solar_obelisk_sigil":
+        # Pharaoh pyramid triangle + Egyptian Eye-of-Ra almond & 12 razor solar rays!
+        m_pyr_l = (dy >= -34.0) & (dy <= 28.0) & (np.abs(np.abs(dx) - (dy + 34.0) * 0.58) <= 2.3)
+        m_pyr_b = (np.abs(dy - 28.0) <= 2.3) & (np.abs(dx) <= 36.0)
+        m_eye = (np.abs((dy + 2.0) ** 2 * 2.4 + dx ** 2 - 220.0) <= 42.0) & (np.abs(dx) <= 18.0)
+        r_sun = 28.0 + 16.5 * np.power(np.maximum(0.0, np.cos(ang * 6.0)), 3.0)
+        m_sun = (np.abs(rr - r_sun) <= 2.0) & (rr >= 24.0) & (rr <= 45.5)
+        m_motif = m_pyr_l | m_pyr_b | m_eye | m_sun
+    elif sigil_style == "crimson_bat_sigil":
+        # Gothic blood-moon crescent + twin scalloped vampire bat wings + central fanged cross!
+        m_moon = (rr >= 26.0) & (rr <= 42.0) & (np.hypot(dx - 8.0, dy + 6.0) >= 31.0)
+        m_wing_top = (np.abs(dx) >= 8.0) & (np.abs(dx) <= 41.0) & (np.abs(dy + 14.0 - np.abs(dx) * 0.38 - np.sin(np.abs(dx) * 0.25) * 4.5) <= 2.4)
+        m_wing_bot = (np.abs(dx) >= 10.0) & (np.abs(dx) <= 39.0) & (np.abs(dy - 8.0 + np.abs(dx) * 0.16 + np.abs(np.sin(np.abs(dx) * 0.35)) * 5.0) <= 2.2)
+        m_cross = ((np.abs(dx) <= 2.2) & (np.abs(dy) <= 36.0)) | ((np.abs(dy + 10.0) <= 2.2) & (np.abs(dx) <= 22.0))
+        m_motif = m_moon | m_wing_top | m_wing_bot | m_cross
+    elif sigil_style == "storm_compass_sigil":
+        # 8-point nautical skyship compass rose + counter-swirling tempest cyclone arcs!
+        r_comp = 18.0 + 26.0 * np.power(np.maximum(0.0, np.cos(ang * 4.0)), 4.0)
+        r_sub = 16.0 + 18.0 * np.power(np.maximum(0.0, np.cos((ang + math.pi * 0.25) * 4.0)), 4.0)
+        m_comp = ((np.abs(rr - r_comp) <= 2.1) | (np.abs(rr - r_sub) <= 1.8)) & (rr >= 13.0) & (rr <= 45.5)
+        swirl = ang + rr * 0.085
+        m_swirl = (np.abs(np.sin(swirl * 2.0)) <= 0.09) & (rr >= 22.0) & (rr <= 44.0)
+        m_motif = m_comp | m_swirl
+    elif sigil_style == "astral_lyre_sigil":
+        # Celestial golden lyre (curved outer horns, crossbar, 5 strings) + orbital star notes!
+        m_horns = (dy >= -32.0) & (dy <= 26.0) & (np.abs(np.abs(dx) - (16.0 + 9.0 * np.sin((dy + 20.0) * 0.09))) <= 2.4)
+        m_bars = ((np.abs(dy + 26.0) <= 2.3) & (np.abs(dx) <= 26.0)) | ((np.abs(dy - 24.0) <= 2.5) & (np.abs(dx) <= 20.0))
+        m_strings = (dy >= -26.0) & (dy <= 24.0) & (np.abs(dx) <= 13.0) & ((np.round(np.abs(dx)) % 6) <= 1)
+        m_orbs = np.zeros((sz, sz), dtype=bool)
+        for ni in range(8):
+            na = ni * math.tau / 8.0
+            nx, ny = math.cos(na) * 39.0, math.sin(na) * 39.0
+            m_orbs |= ((dx - nx) ** 2 + (dy - ny) ** 2 <= 12.0)
+        m_motif = m_horns | m_bars | m_strings | m_orbs
+    elif sigil_style == "necro_rune_sigil":
+        # Dual inverted necromancer hexagram + twin crossed soul-scythe arcs & 6 phylactery nodes!
+        a_t1 = ((ang + math.pi * 0.5) % (math.tau / 3.0)) - (math.pi / 3.0)
+        a_t2 = ((ang - math.pi * 0.5) % (math.tau / 3.0)) - (math.pi / 3.0)
+        r_t1 = 41.0 * math.cos(math.pi / 3.0) / np.maximum(0.28, np.cos(a_t1))
+        r_t2 = 41.0 * math.cos(math.pi / 3.0) / np.maximum(0.28, np.cos(a_t2))
+        m_hex_star = ((np.abs(rr - r_t1) <= 2.0) | (np.abs(rr - r_t2) <= 2.0)) & (rr <= 44.5)
+        m_scythes = (np.abs(np.abs(dx) - np.abs(dy)) <= 2.0) & (rr >= 10.0) & (rr <= 34.0)
+        m_nodes = np.zeros((sz, sz), dtype=bool)
+        for ni in range(6):
+            na = ni * math.tau / 6.0 + math.pi / 6.0
+            nx, ny = math.cos(na) * 39.0, math.sin(na) * 39.0
+            m_nodes |= ((dx - nx) ** 2 + (dy - ny) ** 2 <= 13.0)
+        m_motif = m_hex_star | m_scythes | m_nodes
+    elif sigil_style == "radiant_cross_sigil":
+        # Flared Templar Maltese cross + twin seraphic wing arcs + 8 cathedral sunburst rays!
+        m_v = (np.abs(dx) <= (2.4 + np.abs(dy) * 0.22)) & (np.abs(dx) >= (np.abs(dy) * 0.22 - 0.8)) & (np.abs(dy) >= 10.0) & (np.abs(dy) <= 42.0)
+        m_h = (np.abs(dy) <= (2.4 + np.abs(dx) * 0.22)) & (np.abs(dy) >= (np.abs(dx) * 0.22 - 0.8)) & (np.abs(dx) >= 10.0) & (np.abs(dx) <= 42.0)
+        m_core_x = ((np.abs(dx) <= 2.5) & (np.abs(dy) <= 42.0)) | ((np.abs(dy) <= 2.5) & (np.abs(dx) <= 42.0))
+        m_diag = (np.abs(np.abs(dx) - np.abs(dy)) <= 1.8) & (rr >= 16.0) & (rr <= 44.0)
+        m_motif = m_v | m_h | m_core_x | m_diag
+    elif sigil_style == "quantum_hourglass_sigil":
+        # Precision chrono-hourglass cone + 3 tilted quantum orbital ellipses!
+        m_hg_diag = (np.abs(dy) <= 34.0) & (np.abs(np.abs(dx) - np.abs(dy) * 0.72) <= 2.2)
+        m_hg_caps = (np.abs(np.abs(dy) - 34.0) <= 2.3) & (np.abs(dx) <= 26.0)
+        m_orbits = np.zeros((sz, sz), dtype=bool)
+        for oa in (0.0, math.pi / 3.0, -math.pi / 3.0):
+            ca, sa = math.cos(oa), math.sin(oa)
+            ex = dx * ca + dy * sa
+            ey = -dx * sa + dy * ca
+            el = np.hypot(ex / 42.0, ey / 16.5)
+            m_orbits |= (np.abs(el - 1.0) <= 0.085) & (rr <= 44.5)
+        m_motif = m_hg_diag | m_hg_caps | m_orbits
+    elif sigil_style == "void_vortex_sigil":
+        # Black-hole accretion spiral arms + cosmic devourer Ouroboros jaws!
+        sp1 = ang + np.log1p(rr * 0.28) * 2.2
+        m_sp = (np.abs(np.sin(sp1 * 3.0)) <= 0.14) & (rr >= 14.0) & (rr <= 45.0)
+        m_jaws = (rr >= 35.0) & (rr <= 42.5 + np.where(np.cos(ang * 12.0) > 0.25, 3.8, 0.0)) & (np.cos(ang * 12.0) > 0.15)
+        m_lens = (np.abs(rr - 24.0) <= 2.2) & (np.abs(np.cos(ang * 2.0)) >= 0.35)
+        m_motif = m_sp | m_jaws | m_lens
+    elif sigil_style == "omega_architect_sigil":
+        # Monumental Omega archway + sacred geometric octagon-star lattice + 12 cosmic gear spokes!
+        m_om_arc = (rr >= 24.0) & (rr <= 29.0) & (dy <= 18.0)
+        m_om_feet = (np.abs(dy - 21.0) <= 2.6) & (np.abs(dx) >= 13.0) & (np.abs(dx) <= 34.0)
+        m_om_legs = (dy >= 14.0) & (dy <= 23.0) & (np.abs(np.abs(dx) - 16.0) <= 2.4)
+        a_oct = ((ang + math.pi) % (math.tau / 8.0)) - (math.pi / 8.0)
+        r_oct = 41.5 * math.cos(math.pi / 8.0) / np.maximum(0.35, np.cos(a_oct))
+        m_oct = (np.abs(rr - r_oct) <= 2.0) & (rr <= 45.0)
+        m_spokes = (np.abs(np.sin(ang * 6.0)) <= 0.055) & (rr >= 30.0) & (rr <= 45.5)
+        m_motif = m_om_arc | m_om_feet | m_om_legs | m_oct | m_spokes
     else:
         eff_pts = max(4, min(8, n_points))
         a_mod = ((ang + math.pi) % (math.tau / eff_pts)) - (math.pi / eff_pts)

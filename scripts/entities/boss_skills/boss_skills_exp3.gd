@@ -38,6 +38,23 @@ const BOSS_CONFIGS: Dictionary = {
 		{"label": "RỪNG TRỤ CỔ MỘC HOÀNG KIM BAO VÂY THIÊN ĐỈNH", "template": "tall_pillar_grid", "kin": "homing", "pillars": 7, "count": 12, "speed": 22.0, "windup": 0.42, "active_dur": 1.40},
 		{"label": "THẦN MỘC CỔ LONG YGGDRAKON — ĐẠI THỨC TỈNH THẾ GIỚI THỤ", "template": "ultimate_cataclysm", "kin": "split_cluster", "count": 14, "speed": 24.0, "windup": 0.48, "active_dur": 1.66},
 	],
+	"boss_s19_abyssal_kraken_charybdis": [
+		# Phase 1 (Skills 1..4)
+		{"label": "LAO MÓC SAN HÔ VỰC THẲM PHÓNG LOẠT", "template": "radial_3d", "kin": "accel_lance", "count": 10, "speed": 20.5, "windup": 0.36, "active_dur": 1.16},
+		{"label": "SÁU XÚC TU BỌC ĐỒNG QUẤT VÒNG HỒI TRIỀU", "template": "radial_3d", "kin": "boomerang", "count": 10, "speed": 20.0, "windup": 0.36, "active_dur": 1.18},
+		{"label": "CỘT MỰC ÁP SUẤT ĐÁY BIỂN PHUN XUYÊN TRỜI", "template": "tall_pillar_grid", "kin": "lingering_mine", "pillars": 5, "count": 9, "speed": 18.5, "windup": 0.40, "active_dur": 1.22},
+		{"label": "ĐẠI BẠCH TUỘC VỰC THẲM LƯỚT SÓNG BỔ NHÀO", "template": "aerial_blitz_dive", "kin": "sine_slither", "count": 10, "speed": 22.0, "windup": 0.38, "active_dur": 1.18},
+		# Phase 2 (Skills 5..8)
+		{"label": "QUANG TIA LÕI SÓNG ÂM QUÉT NGANG ĐỈNH MÂY", "template": "laser_sweep_3d", "kin": "accel_lance", "count": 10, "speed": 24.0, "windup": 0.38, "active_dur": 1.30},
+		{"label": "HẢI XOÁY NUỐT TÀU HÚT CHÌM TẦNG KHÔNG", "template": "vortex_pull_3d", "kin": "spiral_expand", "pull_strength": 13.4, "count": 11, "speed": 20.5, "windup": 0.38, "active_dur": 1.28},
+		{"label": "QUẢ CẦU NGỌC TRAI PHÁT QUANG NỔ MẢNH KHÔNG TRUNG", "template": "aerial_sphere_barrage", "kin": "split_cluster", "spheres": 4, "count": 11, "speed": 21.5, "windup": 0.40, "active_dur": 1.28},
+		{"label": "MỎ HẮC DIỆN ĐẠI BẠCH TUỘC ĐỚP XUYÊN HẢI LƯU", "template": "aerial_blitz_dive", "kin": "zigzag_bolt", "count": 11, "speed": 23.0, "windup": 0.38, "active_dur": 1.26},
+		# Phase 3 Ultimates (Skills 9..12)
+		{"label": "ÁP SUẤT RÃNH ĐẠI DƯƠNG NGƯNG ĐỌNG KHÔNG TRUNG", "template": "tall_pillar_grid", "kin": "time_freeze_resume", "pillars": 7, "count": 12, "speed": 22.5, "windup": 0.42, "active_dur": 1.40},
+		{"label": "SONG VÒI PHUN HUỲNH QUANG QUÉT SẠCH VÒM TRỜI", "template": "laser_sweep_3d", "kin": "homing", "count": 11, "speed": 24.5, "windup": 0.40, "active_dur": 1.38},
+		{"label": "CHÙM MỎ NEO HOÀNG KIM KHÓA TÂM BẮN TỈA TRÊN CAO", "template": "aerial_sphere_barrage", "kin": "halt_and_snipe", "spheres": 5, "count": 12, "speed": 22.5, "windup": 0.42, "active_dur": 1.40},
+		{"label": "ĐẠI HẢI XOÁY CHARYBDIS — VỰC THẲM NUỐT CHỬNG BẦU TRỜI", "template": "ultimate_cataclysm", "kin": "split_cluster", "count": 15, "speed": 24.5, "windup": 0.48, "active_dur": 1.68},
+	],
 }
 
 
