@@ -337,6 +337,12 @@ def bake_boss_sigil_png(
         r_leaf = 26.0 + 16.0 * np.power(np.maximum(0.0, np.cos(ang * 4.0)), 2.2)
         m_leaf = (np.abs(rr - r_leaf) <= 2.0) & (rr >= 18.0) & (rr <= 44.0)
         m_motif = m_trunk | m_branch | m_roots | m_leaf
+    elif sigil_style == "abyssal_kraken_sigil":
+        # 8 curling spiral kraken tentacle arms radiating around a glowing deep-sea anchor-trident compass!
+        spiral_ang = ang - rr * 0.065
+        m_tent = (np.abs(np.sin(spiral_ang * 4.0)) <= 0.14) & (rr >= 16.0) & (rr <= 45.0)
+        m_trident = ((np.abs(dx) <= 2.2) & (np.abs(dy) <= 40.0)) | ((np.abs(dy + 12.0) <= 2.2) & (np.abs(dx) <= 18.0)) | ((np.abs(np.abs(dx) - 18.0) <= 2.1) & (dy >= -32.0) & (dy <= -10.0))
+        m_motif = m_tent | m_trident
     else:
         eff_pts = max(4, min(8, n_points))
         a_mod = ((ang + math.pi) % (math.tau / eff_pts)) - (math.pi / eff_pts)

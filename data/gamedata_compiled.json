@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "item_count": 920,
-  "recipe_count": 847,
+  "item_count": 1120,
+  "recipe_count": 1035,
   "items": {
     "pickaxe_copper": {
       "name": "Cúp Đồng",
@@ -14398,6 +14398,3203 @@
       ],
       "desc": "Thánh tích Boss E10 Phượng Hoàng Tro Tàn Solenne — Ấn chương mặt trời vàng ròng lồng vòng tro ngà buộc dải ruy-băng đỏ lửa.",
       "icon": "res://assets/items/batches/icons_batch_04.png#idx=199"
+    },
+    "turret_toxic_sprayer_sentry": {
+      "name": "Trạm Phun Độc Dịch Sinh Cơ",
+      "kind": "engineer_turret",
+      "weapon_class": "engineer",
+      "damage": 68,
+      "range": 27.0,
+      "proj_speed": 35.0,
+      "knockback": 6.0,
+      "cooldown": 0.5,
+      "mana_cost": 15,
+      "glow": [
+        0.48,
+        0.98,
+        0.24
+      ],
+      "desc": "68 Sát thương Tháp Pháo (15 MP) — Bình độc dịch lắp sau phun luồng axit xanh ăn mòn giáp kẻ địch liên tục trong tầm 27m.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=0"
+    },
+    "turret_bio_chitin_gatling": {
+      "name": "Tháp Liên Thanh Giáp Kitin",
+      "kind": "engineer_turret",
+      "weapon_class": "engineer",
+      "damage": 72,
+      "range": 28.0,
+      "proj_speed": 38.0,
+      "knockback": 6.4,
+      "cooldown": 0.48,
+      "mana_cost": 16,
+      "glow": [
+        0.24,
+        0.94,
+        0.54
+      ],
+      "desc": "72 Sát thương Tháp Pháo (16 MP) — Ba nòng xoay bọc vỏ giáp Kitin xả mưa gai tẩm độc càn quét đám đông quái vật ở cự ly 28m.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=1"
+    },
+    "turret_plague_cauldron_cannon": {
+      "name": "Pháo Đài Vạc Độc Morbus",
+      "kind": "engineer_turret",
+      "weapon_class": "engineer",
+      "damage": 76,
+      "range": 28.0,
+      "proj_speed": 37.0,
+      "knockback": 7.0,
+      "cooldown": 0.48,
+      "mana_cost": 17,
+      "glow": [
+        0.76,
+        0.36,
+        1.0
+      ],
+      "desc": "76 Sát thương Tháp Pháo (17 MP) — Vạc chưng cất độc dược kèm cặp ống dẫn đồng thau rót đợt sóng axit đậm đặc xuyên giáp tầm 28m.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=2"
+    },
+    "turret_spore_mortar_pod": {
+      "name": "Pháo Cối Kén Bào Tử Phát Sáng",
+      "kind": "engineer_turret",
+      "weapon_class": "engineer",
+      "damage": 80,
+      "range": 30.0,
+      "proj_speed": 33.0,
+      "knockback": 9.4,
+      "cooldown": 0.47,
+      "mana_cost": 18,
+      "glow": [
+        0.98,
+        0.38,
+        0.78
+      ],
+      "desc": "80 Sát thương Tháp Pháo (18 MP) — Nòng cối kén ngọc bích bắn bom bào tử phát sáng nổ tung làm tan rã phòng tuyến địch từ xa 30m.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=3"
+    },
+    "turret_plague_acid_pylon": {
+      "name": "Trụ Tia Axit Dịch Hạch",
+      "kind": "engineer_turret",
+      "weapon_class": "engineer",
+      "damage": 84,
+      "range": 30.0,
+      "proj_speed": 41.0,
+      "knockback": 7.4,
+      "cooldown": 0.45,
+      "mana_cost": 19,
+      "glow": [
+        0.74,
+        0.34,
+        1.0
+      ],
+      "desc": "84 Sát thương Tháp Pháo (19 MP) — Cuộn kích hoạt tôi tại Tế Đàn Cổ phóng chùm tia axit dịch hạch xuyên thấu mục tiêu tới 30m.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=4"
+    },
+    "turret_venom_quad_blaster": {
+      "name": "Pháo Đài Bốn Nòng Nọc Độc",
+      "kind": "engineer_turret",
+      "weapon_class": "engineer",
+      "damage": 88,
+      "range": 31.0,
+      "proj_speed": 42.0,
+      "knockback": 7.8,
+      "cooldown": 0.45,
+      "mana_cost": 20,
+      "glow": [
+        1.0,
+        0.78,
+        0.24
+      ],
+      "desc": "88 Sát thương Tháp Pháo (20 MP) — Bốn nòng hổ phách viền ngọc lục đồng loạt khai hỏa loạt đạn nọc độc áp suất cao xa 31m.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=5"
+    },
+    "turret_worldtree_canopy_spire": {
+      "name": "Tháp Tia Laser Cổ Thụ Yggdrakon",
+      "kind": "engineer_turret",
+      "weapon_class": "engineer",
+      "damage": 92,
+      "range": 33.0,
+      "proj_speed": 45.0,
+      "knockback": 8.4,
+      "cooldown": 0.43,
+      "mana_cost": 21,
+      "glow": [
+        0.58,
+        1.0,
+        0.42
+      ],
+      "desc": "92 Sát thương Tháp Pháo (21 MP) — Trụ tán lá bạch kim nạm vàng cổ thụ hội tụ tinh nhựa Yggdrakon bắn tia Laser xuyên giáp 33m!",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=6"
+    },
+    "railgun_bio_venom_injector": {
+      "name": "Súng Tiêm Nọc Độc Sinh Cơ",
+      "kind": "engineer_railgun",
+      "weapon_class": "engineer",
+      "damage": 62,
+      "range": 27.0,
+      "beam_range": 27.0,
+      "proj_speed": 42.0,
+      "knockback": 8.4,
+      "cooldown": 0.52,
+      "mana_cost": 13,
+      "crit_bonus": 0.15,
+      "kin_mode": "accel_lance",
+      "glow": [
+        0.46,
+        0.98,
+        0.26
+      ],
+      "desc": "62 Sát thương Sinh Cơ (13 MP · +15% Chí mạng) — Túi nọc áp cao treo dưới nòng bơm trực tiếp luồng Laser độc tố xuyên thẳng 27m.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=7"
+    },
+    "railgun_chitin_needle_carbine": {
+      "name": "Súng Trường Kim Kitin",
+      "kind": "engineer_railgun",
+      "weapon_class": "engineer",
+      "damage": 67,
+      "range": 28.0,
+      "beam_range": 28.0,
+      "proj_speed": 44.0,
+      "knockback": 8.8,
+      "cooldown": 0.52,
+      "mana_cost": 14,
+      "crit_bonus": 0.17,
+      "kin_mode": "accel_lance",
+      "glow": [
+        1.0,
+        0.8,
+        0.26
+      ],
+      "desc": "67 Sát thương Sinh Cơ (14 MP · +17% Chí mạng) — Bầu đạn giáp Kitin nén khí gia tốc mũi kim hợp kim xuyên hàng ngũ kẻ địch 28m.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=8"
+    },
+    "railgun_spore_flux_gauss": {
+      "name": "Súng Gia Tốc Bào Tử Độc",
+      "kind": "engineer_railgun",
+      "weapon_class": "engineer",
+      "damage": 72,
+      "range": 29.0,
+      "beam_range": 29.0,
+      "proj_speed": 46.0,
+      "knockback": 9.2,
+      "cooldown": 0.52,
+      "mana_cost": 15,
+      "crit_bonus": 0.19,
+      "kin_mode": "accel_lance",
+      "glow": [
+        0.76,
+        0.36,
+        1.0
+      ],
+      "desc": "72 Sát thương Sinh Cơ (15 MP · +19% Chí mạng) — Bốn cầu từ bào tử tím khuếch đại chùm tia độc dịch cắt ngọt lớp giáp dày xa 29m.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=9"
+    },
+    "railgun_chitin_barbed_gauss": {
+      "name": "Pháo Điện Từ Vỏ Giáp Kitin",
+      "kind": "engineer_railgun",
+      "weapon_class": "engineer",
+      "damage": 74,
+      "range": 30.0,
+      "beam_range": 30.0,
+      "proj_speed": 48.0,
+      "knockback": 10.2,
+      "cooldown": 0.5,
+      "mana_cost": 16,
+      "crit_bonus": 0.2,
+      "kin_mode": "accel_lance",
+      "glow": [
+        0.24,
+        0.94,
+        0.86
+      ],
+      "desc": "74 Sát thương Sinh Cơ (16 MP · +20% Chí mạng) — Cặp ngàm vỏ Kitin ngọc bích kẹp luồng huyết tương xanh đẩy bật kẻ thù xa 30m.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=10"
+    },
+    "railgun_worldtree_amber_sniper": {
+      "name": "Súng Bắn Tỉa Hổ Phách Thần Mộc",
+      "kind": "engineer_railgun",
+      "weapon_class": "engineer",
+      "damage": 81,
+      "range": 32.0,
+      "beam_range": 32.0,
+      "proj_speed": 50.0,
+      "knockback": 10.6,
+      "cooldown": 0.5,
+      "mana_cost": 17,
+      "crit_bonus": 0.24,
+      "kin_mode": "accel_lance",
+      "glow": [
+        1.0,
+        0.78,
+        0.24
+      ],
+      "desc": "81 Sát thương Sinh Cơ (17 MP · +24% Chí mạng) — Ống ngắm tinh thể hổ phách khóa điểm yếu Boss và phóng chùm tia xuyên giáp 32m.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=11"
+    },
+    "railgun_spore_lance_cannon": {
+      "name": "Pháo Thương Bào Tử Morbus",
+      "kind": "engineer_railgun",
+      "weapon_class": "engineer",
+      "damage": 87,
+      "range": 33.0,
+      "beam_range": 33.0,
+      "proj_speed": 53.0,
+      "knockback": 11.4,
+      "cooldown": 0.5,
+      "mana_cost": 19,
+      "crit_bonus": 0.25,
+      "kin_mode": "accel_lance",
+      "glow": [
+        0.98,
+        0.38,
+        0.78
+      ],
+      "desc": "87 Sát thương Sinh Cơ (19 MP · +25% Chí mạng) — Mũi thương tinh thể bào tử đầu nòng phóng luồng Laser kịch độc xuyên phá 33m!",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=12"
+    },
+    "railgun_yggdrakon_amber_lance": {
+      "name": "Đại Pháo Thương Hổ Phách Yggdrakon",
+      "kind": "engineer_railgun",
+      "weapon_class": "engineer",
+      "damage": 93,
+      "range": 35.0,
+      "beam_range": 35.0,
+      "proj_speed": 56.0,
+      "knockback": 12.2,
+      "cooldown": 0.5,
+      "mana_cost": 21,
+      "crit_bonus": 0.28,
+      "kin_mode": "accel_lance",
+      "glow": [
+        0.58,
+        1.0,
+        0.44
+      ],
+      "desc": "93 Sát thương Sinh Cơ (21 MP · +28% Chí mạng) — Tuyệt tác cánh cổ thụ bạch kim phóng mũi lao Laser tinh nhựa Yggdrakon xa 35m!",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=13"
+    },
+    "drone_bio_gyro_pollinator": {
+      "name": "Drone Con Quay Phấn Độc",
+      "kind": "engineer_drone",
+      "weapon_class": "engineer",
+      "damage": 64,
+      "range": 26.0,
+      "proj_speed": 37.0,
+      "knockback": 5.6,
+      "cooldown": 0.42,
+      "mana_cost": 15,
+      "glow": [
+        0.46,
+        0.98,
+        0.26
+      ],
+      "desc": "64 Sát thương Drone (15 MP) — Vòng con quay ba cánh ngọc lục bay hộ vệ liên tục và bắn hạt phấn ăn mòn chuẩn xác tầm 26m.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=14"
+    },
+    "drone_plague_mosquito_needle": {
+      "name": "Drone Muỗi Dịch Hạch Chích Nọc",
+      "kind": "engineer_drone",
+      "weapon_class": "engineer",
+      "damage": 69,
+      "range": 27.0,
+      "proj_speed": 39.0,
+      "knockback": 6.0,
+      "cooldown": 0.41,
+      "mana_cost": 16,
+      "glow": [
+        0.96,
+        0.38,
+        0.8
+      ],
+      "desc": "69 Sát thương Drone (16 MP) — Vòi chích sắc bén cùng bụng chứa độc dịch phát sáng bám sát tiêm kịch độc vào mục tiêu.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=15"
+    },
+    "drone_spore_hornet_striker": {
+      "name": "Drone Ong Bắp Cày Bào Tử",
+      "kind": "engineer_drone",
+      "weapon_class": "engineer",
+      "damage": 74,
+      "range": 28.0,
+      "proj_speed": 41.0,
+      "knockback": 6.4,
+      "cooldown": 0.4,
+      "mana_cost": 17,
+      "glow": [
+        0.5,
+        0.98,
+        0.28
+      ],
+      "desc": "74 Sát thương Drone (17 MP) — Bốn Tua-Bin hổ phách đẩy mũi ngòi bào tử lao xuyên lớp giáp cứng của Boss khắp đấu trường.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=16"
+    },
+    "drone_chitin_interceptor": {
+      "name": "Drone Đánh Chặn Giáp Kitin",
+      "kind": "engineer_drone",
+      "weapon_class": "engineer",
+      "damage": 79,
+      "range": 29.0,
+      "proj_speed": 42.0,
+      "knockback": 6.8,
+      "cooldown": 0.4,
+      "mana_cost": 18,
+      "glow": [
+        0.24,
+        0.94,
+        0.88
+      ],
+      "desc": "79 Sát thương Drone (18 MP) — Hai khẩu pháo gai lắp hông tăng tốc đánh chặn mục tiêu cơ động từ khoảng cách 29m.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=17"
+    },
+    "drone_emerald_dryad_wing": {
+      "name": "Drone Cánh Mộc Tinh Ngọc Lục",
+      "kind": "engineer_drone",
+      "weapon_class": "engineer",
+      "damage": 83,
+      "range": 30.0,
+      "proj_speed": 44.0,
+      "knockback": 7.2,
+      "cooldown": 0.38,
+      "mana_cost": 19,
+      "glow": [
+        1.0,
+        0.86,
+        0.32
+      ],
+      "desc": "83 Sát thương Drone (19 MP) — Đôi cánh lá ngọc lục nạm bạch kim lướt gió phóng song tia nhựa thần mộc truy sát tầm 30m.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=18"
+    },
+    "drone_biomech_sentinel_orb": {
+      "name": "Drone Thiên Cầu Sinh Cơ Cổ Thụ",
+      "kind": "engineer_drone",
+      "weapon_class": "engineer",
+      "damage": 88,
+      "range": 32.0,
+      "proj_speed": 46.0,
+      "knockback": 7.6,
+      "cooldown": 0.38,
+      "mana_cost": 21,
+      "glow": [
+        0.56,
+        1.0,
+        0.42
+      ],
+      "desc": "88 Sát thương Drone (21 MP) — Thiên cầu vàng cổ thụ gắn bốn bộ phản lực sinh cơ tự động khóa mục tiêu và bắn Laser độc 32m!",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=19"
+    },
+    "tesla_bio_plasma_arc": {
+      "name": "Súng Hồ Quang Huyết Tương Sinh Cơ",
+      "kind": "engineer_tesla",
+      "weapon_class": "engineer",
+      "damage": 53,
+      "range": 25.0,
+      "proj_speed": 33.0,
+      "knockback": 6.0,
+      "cooldown": 0.36,
+      "mana_cost": 12,
+      "proj_count": 2,
+      "spread_deg": 11.0,
+      "kin_mode": "zigzag_bolt",
+      "glow": [
+        0.48,
+        0.98,
+        0.24
+      ],
+      "desc": "53 Sát thương Hồ Quang (12 MP · 2 Tia) — Ba vòng cuộn đồng ngọc phóng cặp tia sét huyết tương sinh cơ xuyên địch tầm 25m.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=20"
+    },
+    "tesla_venom_storm_coil": {
+      "name": "Máy Phóng Cuộn Bão Nọc Độc",
+      "kind": "engineer_tesla",
+      "weapon_class": "engineer",
+      "damage": 44,
+      "range": 26.0,
+      "proj_speed": 34.0,
+      "knockback": 6.4,
+      "cooldown": 0.36,
+      "mana_cost": 13,
+      "proj_count": 3,
+      "spread_deg": 13.0,
+      "kin_mode": "zigzag_bolt",
+      "glow": [
+        0.46,
+        1.0,
+        0.3
+      ],
+      "desc": "44 Sát thương Hồ Quang (13 MP · 3 Tia) — Hai bầu ngưng tụ nọc độc khuếch đại điện trường xả ba tia hồ quang ăn mòn xa 26m.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=21"
+    },
+    "tesla_spore_surge_inductor": {
+      "name": "Bộ Cảm Ứng Xung Bào Tử",
+      "kind": "engineer_tesla",
+      "weapon_class": "engineer",
+      "damage": 49,
+      "range": 27.0,
+      "proj_speed": 35.0,
+      "knockback": 6.8,
+      "cooldown": 0.36,
+      "mana_cost": 14,
+      "proj_count": 3,
+      "spread_deg": 14.0,
+      "kin_mode": "zigzag_bolt",
+      "glow": [
+        0.96,
+        0.38,
+        0.8
+      ],
+      "desc": "49 Sát thương Hồ Quang (14 MP · 3 Tia) — Bốn tầng cuộn bào tử tím phóng ba luồng sét ziczac phát sáng xuyên qua hàng ngũ địch.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=22"
+    },
+    "tesla_bio_twin_plasma": {
+      "name": "Pháo Song Nòng Huyết Tương Độc",
+      "kind": "engineer_tesla",
+      "weapon_class": "engineer",
+      "damage": 48,
+      "range": 28.0,
+      "proj_speed": 37.0,
+      "knockback": 7.2,
+      "cooldown": 0.36,
+      "mana_cost": 16,
+      "proj_count": 4,
+      "spread_deg": 15.0,
+      "kin_mode": "zigzag_bolt",
+      "glow": [
+        0.24,
+        0.96,
+        0.56
+      ],
+      "desc": "48 Sát thương Hồ Quang (16 MP · 4 Tia) — Hai nòng dẫn độc song song nối cầu điện áp xả chùm bốn tia sét huyết tương xuyên giáp Boss!",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=23"
+    },
+    "tesla_amber_sap_arc": {
+      "name": "Súng Hồ Quang Nhựa Hổ Phách",
+      "kind": "engineer_tesla",
+      "weapon_class": "engineer",
+      "damage": 53,
+      "range": 29.0,
+      "proj_speed": 39.0,
+      "knockback": 7.6,
+      "cooldown": 0.36,
+      "mana_cost": 17,
+      "proj_count": 4,
+      "spread_deg": 16.0,
+      "kin_mode": "zigzag_bolt",
+      "glow": [
+        1.0,
+        0.78,
+        0.24
+      ],
+      "desc": "53 Sát thương Hồ Quang (17 MP · 4 Tia) — Lõi nhựa hổ phách cổ thụ giải phóng lưới bốn tia sét vàng rực cắt ngọt giáp trụ địch.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=24"
+    },
+    "tesla_worldtree_root_lightning": {
+      "name": "Máy Phát Sét Rễ Cổ Thụ",
+      "kind": "engineer_tesla",
+      "weapon_class": "engineer",
+      "damage": 53,
+      "range": 31.0,
+      "proj_speed": 42.0,
+      "knockback": 8.4,
+      "cooldown": 0.43,
+      "mana_cost": 19,
+      "proj_count": 5,
+      "spread_deg": 18.0,
+      "kin_mode": "zigzag_bolt",
+      "glow": [
+        0.58,
+        1.0,
+        0.44
+      ],
+      "desc": "53 Sát thương Hồ Quang (19 MP · 5 Tia) — Chảo gương bạch kim nạm cành vàng cổ thụ hội tụ sấm rễ rừng phóng 5 tia sét hủy diệt!",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=25"
+    },
+    "wrench_bio_hydraulic_spanner": {
+      "name": "Cờ Lê Thủy Lực Sinh Cơ",
+      "kind": "engineer_wrench",
+      "weapon_class": "engineer",
+      "damage": 73,
+      "range": 4.0,
+      "knockback": 8.6,
+      "cooldown": 0.32,
+      "mana_cost": 5,
+      "glow": [
+        0.46,
+        0.98,
+        0.26
+      ],
+      "desc": "73 Sát thương Kỹ Sư (5 MP) — Ngàm hợp kim ngọc lục dẫn ống thủy lực quật văng địch và lập tức ép xung Tháp Pháo (+55% tốc bắn 6 giây).",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=26"
+    },
+    "wrench_alchemical_valve_key": {
+      "name": "Cờ Lê Vô-Lăng Van Giả Kim",
+      "kind": "engineer_wrench",
+      "weapon_class": "engineer",
+      "damage": 78,
+      "range": 4.1,
+      "knockback": 9.2,
+      "cooldown": 0.31,
+      "mana_cost": 6,
+      "glow": [
+        0.76,
+        0.38,
+        1.0
+      ],
+      "desc": "78 Sát thương Kỹ Sư (6 MP) — Cờ lê chữ T gắn vô-lăng tím bốn chấu mở van giả kim cực nhanh và bơm công suất cho toàn bộ Tháp Pháo.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=27"
+    },
+    "wrench_chitin_ratchet_key": {
+      "name": "Cờ Lê Bánh Cóc Giáp Kitin",
+      "kind": "engineer_wrench",
+      "weapon_class": "engineer",
+      "damage": 84,
+      "range": 4.3,
+      "knockback": 9.8,
+      "cooldown": 0.3,
+      "mana_cost": 6,
+      "glow": [
+        1.0,
+        0.8,
+        0.26
+      ],
+      "desc": "84 Sát thương Kỹ Sư (6 MP) — Đầu bánh cóc sáu răng kết hợp Pít-Tông sinh cơ đập vỡ giáp kẻ địch và ép xung dây chuyền Tháp Pháo.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=28"
+    },
+    "wrench_bio_pincer_calibrator": {
+      "name": "Cờ Lê Kẹp Nanh Hiệu Chỉnh",
+      "kind": "engineer_wrench",
+      "weapon_class": "engineer",
+      "damage": 88,
+      "range": 4.4,
+      "knockback": 10.4,
+      "cooldown": 0.29,
+      "mana_cost": 7,
+      "glow": [
+        0.74,
+        0.36,
+        1.0
+      ],
+      "desc": "88 Sát thương Kỹ Sư (7 MP) — Cặp ngàm kẹp Kitin cong ôm tinh thể bào tử tím đập tan phòng tuyến và kích hoạt quá tải Tháp Pháo.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=29"
+    },
+    "wrench_worldtree_sap_spanner": {
+      "name": "Cờ Lê Hai Đầu Nhựa Thần Mộc",
+      "kind": "engineer_wrench",
+      "weapon_class": "engineer",
+      "damage": 92,
+      "range": 4.6,
+      "knockback": 10.8,
+      "cooldown": 0.28,
+      "mana_cost": 8,
+      "glow": [
+        0.54,
+        1.0,
+        0.36
+      ],
+      "desc": "92 Sát thương Kỹ Sư (8 MP) — Cờ lê hai đầu bằng hợp kim hổ phách nạm nhựa thần mộc giáng đòn chấn động và đồng bộ tăng tốc Tháp Pháo.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=30"
+    },
+    "wrench_druid_tuning_wrench": {
+      "name": "Cờ Lê Điều Chỉnh Cổ Thụ Yggdrakon",
+      "kind": "engineer_wrench",
+      "weapon_class": "engineer",
+      "damage": 95,
+      "range": 4.7,
+      "knockback": 11.4,
+      "cooldown": 0.27,
+      "mana_cost": 9,
+      "glow": [
+        1.0,
+        0.88,
+        0.34
+      ],
+      "desc": "95 Sát thương Kỹ Sư (9 MP) — Âm thoa bạch kim viền ngọc lục ôm lõi tinh nhựa Yggdrakon quật ngã Boss và ép xung toàn bộ hỏa lực cơ khí!",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=31"
+    },
+    "mine_plague_spore_sea": {
+      "name": "Thủy Lôi Bào Tử Dịch Hạch",
+      "kind": "engineer_mine",
+      "weapon_class": "engineer",
+      "damage": 67,
+      "range": 20.0,
+      "proj_speed": 20.0,
+      "knockback": 9.0,
+      "cooldown": 0.48,
+      "mana_cost": 11,
+      "proj_count": 2,
+      "kin_mode": "lingering_mine",
+      "glow": [
+        0.46,
+        0.98,
+        0.24
+      ],
+      "desc": "67 Sát thương Mìn Nổ (11 MP · 2 Quả) — Rải đôi thủy lôi sáu gai chứa bào tử dịch hạch nổ tung tạo đám mây độc ăn mòn diện rộng.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=32"
+    },
+    "mine_corrosive_acid_canister": {
+      "name": "Mìn Bình Axit Ăn Mòn",
+      "kind": "engineer_mine",
+      "weapon_class": "engineer",
+      "damage": 73,
+      "range": 21.0,
+      "proj_speed": 21.0,
+      "knockback": 9.6,
+      "cooldown": 0.47,
+      "mana_cost": 12,
+      "proj_count": 2,
+      "kin_mode": "lingering_mine",
+      "glow": [
+        0.56,
+        1.0,
+        0.34
+      ],
+      "desc": "73 Sát thương Mìn Nổ (12 MP · 2 Quả) — Bình trụ nén axit đậm đặc gắn sáu vòi phun phát nổ làm tan chảy lớp giáp của bầy quái vật.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=33"
+    },
+    "mine_chitin_shrapnel_bomb": {
+      "name": "Mìn Mảnh Vỡ Giáp Kitin",
+      "kind": "engineer_mine",
+      "weapon_class": "engineer",
+      "damage": 72,
+      "range": 21.0,
+      "proj_speed": 21.5,
+      "knockback": 10.2,
+      "cooldown": 0.5,
+      "mana_cost": 14,
+      "proj_count": 3,
+      "kin_mode": "lingering_mine",
+      "glow": [
+        1.0,
+        0.8,
+        0.24
+      ],
+      "desc": "72 Sát thương Mìn Nổ (14 MP · 3 Quả) — Chùm ba quả mìn tám gai nhồi mảnh vỏ Kitin sắc nhọn tạo vụ nổ dây chuyền càn quét địch.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=34"
+    },
+    "mine_thorn_snare_pod": {
+      "name": "Mìn Bẫy Gai Rễ Bào Tử",
+      "kind": "engineer_mine",
+      "weapon_class": "engineer",
+      "damage": 78,
+      "range": 22.0,
+      "proj_speed": 22.0,
+      "knockback": 11.0,
+      "cooldown": 0.5,
+      "mana_cost": 15,
+      "proj_count": 3,
+      "kin_mode": "lingering_mine",
+      "glow": [
+        0.96,
+        0.38,
+        0.8
+      ],
+      "desc": "78 Sát thương Mìn Nổ (15 MP · 3 Quả) — Bộ ba kén gai rễ lơ lửng kích nổ cụm dây leo tẩm độc giữ chân và xé toạc đội hình địch.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=35"
+    },
+    "mine_morbus_miasma_orb": {
+      "name": "Thủy Lôi Khí Độc Morbus",
+      "kind": "engineer_mine",
+      "weapon_class": "engineer",
+      "damage": 85,
+      "range": 23.0,
+      "proj_speed": 22.5,
+      "knockback": 11.6,
+      "cooldown": 0.5,
+      "mana_cost": 17,
+      "proj_count": 3,
+      "kin_mode": "lingering_mine",
+      "glow": [
+        0.46,
+        0.98,
+        0.28
+      ],
+      "desc": "85 Sát thương Mìn Nổ (17 MP · 3 Quả) — Ba khối cầu tím năm gai nhồi chướng khí của Morbus phát nổ giải phóng luồng độc xanh hủy diệt.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=36"
+    },
+    "mine_worldtree_amber_burst": {
+      "name": "Thủy Lôi Hổ Phách Thần Mộc",
+      "kind": "engineer_mine",
+      "weapon_class": "engineer",
+      "damage": 88,
+      "range": 24.0,
+      "proj_speed": 23.5,
+      "knockback": 12.4,
+      "cooldown": 0.49,
+      "mana_cost": 18,
+      "proj_count": 3,
+      "kin_mode": "lingering_mine",
+      "glow": [
+        0.58,
+        1.0,
+        0.44
+      ],
+      "desc": "88 Sát thương Mìn Nổ (18 MP · 3 Quả) — Bộ ba thủy lôi mười gai bạch kim nén tinh hoa nhựa thần mộc đánh sập mọi lớp phòng thủ Boss!",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=37"
+    },
+    "drill_biomech_root_auger": {
+      "name": "Mũi Khoan Xoắn Rễ Sinh Cơ",
+      "kind": "pickaxe",
+      "weapon_class": "engineer",
+      "power": 195,
+      "mine_dps": 304.0,
+      "damage": 38,
+      "range": 3.8,
+      "knockback": 6.6,
+      "cooldown": 0.19,
+      "glow": [
+        0.46,
+        0.98,
+        0.26
+      ],
+      "desc": "Sức đào 195 (Tốc phá đá 304/giây) — Mũi khoan bốn rãnh chạy Tua-Bin sinh cơ cắt xuyên tầng rễ hóa thạch và quặng độc nhanh gọn.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=38"
+    },
+    "pickaxe_chitin_root_breaker": {
+      "name": "Cúp Phá Rễ Giáp Kitin",
+      "kind": "pickaxe",
+      "weapon_class": "engineer",
+      "power": 208,
+      "mine_dps": 332.0,
+      "damage": 42,
+      "range": 4.0,
+      "knockback": 7.2,
+      "cooldown": 0.2,
+      "glow": [
+        1.0,
+        0.8,
+        0.26
+      ],
+      "desc": "Sức đào 208 (Tốc phá đá 332/giây) — Lưỡi cúp đôi rèn từ vỏ giáp Kitin bổ vỡ đá mạch cổ thụ và tinh thể hổ phách dễ dàng.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=39"
+    },
+    "drill_worldtree_twin_bore": {
+      "name": "Máy Khoan Đôi Rễ Cổ Thụ",
+      "kind": "pickaxe",
+      "weapon_class": "engineer",
+      "power": 222,
+      "mine_dps": 362.0,
+      "damage": 45,
+      "range": 4.1,
+      "knockback": 7.6,
+      "cooldown": 0.2,
+      "glow": [
+        0.24,
+        0.96,
+        0.56
+      ],
+      "desc": "Sức đào 222 (Tốc phá đá 362/giây) — Cặp mũi xoắn ngược chiều đẩy bằng Pít-Tông sinh cơ nghiền nát mọi tầng khoáng thạch cứng nhất!",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=40"
+    },
+    "drill_yggdrakon_amber_laser": {
+      "name": "Mũi Cắt Laser Hổ Phách Thần Mộc",
+      "kind": "pickaxe",
+      "weapon_class": "engineer",
+      "power": 235,
+      "mine_dps": 396.0,
+      "damage": 48,
+      "range": 4.3,
+      "knockback": 8.0,
+      "cooldown": 0.2,
+      "glow": [
+        0.58,
+        1.0,
+        0.44
+      ],
+      "desc": "Sức đào 235 (Tốc phá đá 396/giây) — Mũi cắt bảy rãnh bạch kim hội tụ tia Laser hổ phách cổ thụ xẻ ngọt mọi tầng địa chất sâu nhất!",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=41"
+    },
+    "sword_plague_alchemist_sabre": {
+      "name": "Quân Đao Độc Dịch Morbus",
+      "kind": "melee_wave",
+      "weapon_class": "melee",
+      "damage": 47,
+      "range": 3.9,
+      "proj_speed": 31.0,
+      "knockback": 8.6,
+      "cooldown": 0.32,
+      "proj_count": 1,
+      "kin_mode": "zigzag_bolt",
+      "glow": [
+        0.48,
+        0.98,
+        0.24
+      ],
+      "desc": "47 Sát thương Cận Chiến — Lưỡi đao cong xanh lục viền thạch anh tím chém chớp nhoáng và phóng luồng sóng độc dịch ziczac xuyên địch.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=42"
+    },
+    "sword_emerald_thorn_blade": {
+      "name": "Kiếm Gai Ngọc Lục Bảo",
+      "kind": "melee_wave",
+      "weapon_class": "melee",
+      "damage": 44,
+      "range": 4.2,
+      "proj_speed": 29.0,
+      "knockback": 10.6,
+      "cooldown": 0.38,
+      "proj_count": 2,
+      "spread_deg": 13.0,
+      "kin_mode": "straight",
+      "glow": [
+        0.24,
+        0.96,
+        0.56
+      ],
+      "desc": "44 Sát thương Cận Chiến (2 Sóng Gai) — Lưỡi kiếm ngọc lục viền vàng ròng tôi trong nhựa cổ thụ quét cặp sóng gai sắc bén càn quét địch.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=43"
+    },
+    "sword_venom_fang_claymore": {
+      "name": "Đại Kiếm Nanh Độc Sinh Cơ",
+      "kind": "melee_wave",
+      "weapon_class": "melee",
+      "damage": 48,
+      "range": 4.3,
+      "proj_speed": 33.0,
+      "knockback": 10.2,
+      "cooldown": 0.36,
+      "proj_count": 2,
+      "spread_deg": 11.0,
+      "kin_mode": "accel_lance",
+      "glow": [
+        0.46,
+        0.98,
+        0.28
+      ],
+      "desc": "48 Sát thương Cận Chiến (2 Tia Kiếm) — Chắn tay nanh độc hổ phách hội tụ axit sinh cơ phóng đôi kiếm khí gia tốc ăn mòn giáp Boss!",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=44"
+    },
+    "sword_worldtree_ancient_greatsword": {
+      "name": "Trọng Kiếm Cổ Thụ Yggdrakon",
+      "kind": "melee_wave",
+      "weapon_class": "melee",
+      "damage": 52,
+      "range": 4.5,
+      "proj_speed": 33.0,
+      "knockback": 11.8,
+      "cooldown": 0.36,
+      "proj_count": 2,
+      "spread_deg": 12.0,
+      "kin_mode": "sine_slither",
+      "glow": [
+        0.58,
+        1.0,
+        0.44
+      ],
+      "desc": "52 Sát thương Cận Chiến (2 Sóng Thần Mộc) — Trọng kiếm bản lớn bạch kim gắn chắn gạc vàng cổ thụ xả đôi sóng tinh nhựa chẻ đôi giáp Boss!",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=45"
+    },
+    "bow_thorn_compound": {
+      "name": "Cung Ròng Rọc Gai Độc",
+      "kind": "ranger",
+      "weapon_class": "ranger",
+      "damage": 48,
+      "range": 25.0,
+      "proj_speed": 34.0,
+      "knockback": 6.2,
+      "cooldown": 0.32,
+      "proj_count": 2,
+      "spread_deg": 8.0,
+      "crit_bonus": 0.15,
+      "kin_mode": "straight",
+      "glow": [
+        0.46,
+        0.98,
+        0.26
+      ],
+      "desc": "48 Sát thương Xạ Thủ (2 Tên · +15% Chí mạng) — Ròng rọc đồng căng dây phóng đôi mũi tên gai độc xuyên phá mục tiêu tầm 25m.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=46"
+    },
+    "crossbow_venom_repeater": {
+      "name": "Nỏ Liên Thanh Nọc Độc",
+      "kind": "ranger",
+      "weapon_class": "ranger",
+      "damage": 53,
+      "range": 26.0,
+      "proj_speed": 37.0,
+      "knockback": 6.8,
+      "cooldown": 0.3,
+      "proj_count": 2,
+      "spread_deg": 7.0,
+      "crit_bonus": 0.17,
+      "kin_mode": "accel_lance",
+      "glow": [
+        0.74,
+        0.38,
+        1.0
+      ],
+      "desc": "53 Sát thương Xạ Thủ (2 Tiễn · +17% Chí mạng) — Cơ cấu tự nạp tinh vi bắn liên thanh hai mũi tiễn tẩm kịch độc gia tốc cực nhanh.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=47"
+    },
+    "bow_worldtree_amber_wood": {
+      "name": "Thần Cung Gỗ Hổ Phách",
+      "kind": "ranger",
+      "weapon_class": "ranger",
+      "damage": 45,
+      "range": 28.0,
+      "proj_speed": 40.0,
+      "knockback": 7.0,
+      "cooldown": 0.32,
+      "proj_count": 3,
+      "spread_deg": 9.0,
+      "crit_bonus": 0.21,
+      "kin_mode": "sine_slither",
+      "glow": [
+        1.0,
+        0.78,
+        0.24
+      ],
+      "desc": "45 Sát thương Xạ Thủ (3 Tên · +21% Chí mạng) — Thân cung gỗ hổ phách cổ thụ nạm ngọc lục bắn ba mũi tên lượn sóng truy sát Boss.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=48"
+    },
+    "rifle_bio_needle_sniper": {
+      "name": "Súng Bắn Tỉa Kim Sinh Cơ",
+      "kind": "ranger",
+      "weapon_class": "ranger",
+      "damage": 48,
+      "range": 31.0,
+      "proj_speed": 44.0,
+      "knockback": 7.4,
+      "cooldown": 0.32,
+      "proj_count": 3,
+      "spread_deg": 8.0,
+      "crit_bonus": 0.25,
+      "kin_mode": "accel_lance",
+      "glow": [
+        0.58,
+        1.0,
+        0.44
+      ],
+      "desc": "48 Sát thương Xạ Thủ (3 Phát · +25% Chí mạng) — Súng săn báng gỗ cổ thụ gắn cánh cung ngọc lục xả loạt ba kim sinh cơ xuyên giáp 31m!",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=49"
+    },
+    "tome_ancient_alchemy_grimoire": {
+      "name": "Cổ Thư Giả Kim Độc Dịch",
+      "kind": "mage",
+      "weapon_class": "mage",
+      "damage": 50,
+      "range": 24.0,
+      "proj_speed": 29.0,
+      "knockback": 6.4,
+      "cooldown": 0.32,
+      "mana_cost": 13,
+      "proj_count": 2,
+      "spread_deg": 12.0,
+      "kin_mode": "homing",
+      "glow": [
+        0.48,
+        0.98,
+        0.26
+      ],
+      "desc": "50 Sát thương Phép (13 MP · 2 Cầu Truy Kích) — Bìa sách thạch anh tím nạm vàng cổ khắc bí chú giả kim phóng cặp cầu độc săn đuổi địch.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=50"
+    },
+    "staff_plague_censer_morbus": {
+      "name": "Trượng Lư Hương Dịch Hạch",
+      "kind": "mage",
+      "weapon_class": "mage",
+      "damage": 44,
+      "range": 26.0,
+      "proj_speed": 32.0,
+      "knockback": 6.8,
+      "cooldown": 0.36,
+      "mana_cost": 15,
+      "proj_count": 3,
+      "spread_deg": 13.0,
+      "kin_mode": "zigzag_bolt",
+      "glow": [
+        0.76,
+        0.36,
+        1.0
+      ],
+      "desc": "44 Sát thương Phép (15 MP · 3 Tia) — Lư hương treo đầu gậy của Morbus tỏa khói độc phóng ba luồng sét dịch hạch sắc lẹm tầm 26m.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=51"
+    },
+    "staff_worldtree_antler": {
+      "name": "Quyền Trượng Gạc Cổ Thụ Yggdrakon",
+      "kind": "mage",
+      "weapon_class": "mage",
+      "damage": 54,
+      "range": 28.0,
+      "proj_speed": 35.0,
+      "knockback": 7.6,
+      "cooldown": 0.36,
+      "mana_cost": 18,
+      "proj_count": 3,
+      "spread_deg": 11.0,
+      "kin_mode": "sine_slither",
+      "glow": [
+        1.0,
+        0.84,
+        0.3
+      ],
+      "desc": "54 Sát thương Phép (18 MP · 3 Tia) — Cặp gạc cổ thụ ôm viên tinh nhựa hổ phách phóng ba luồng quang năng tự nhiên xuyên giáp Boss!",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=52"
+    },
+    "whip_thorn_vine_lash": {
+      "name": "Roi Dây Gai Rừng Cổ Thụ",
+      "kind": "summoner_whip",
+      "weapon_class": "summoner",
+      "damage": 51,
+      "range": 5.6,
+      "proj_speed": 31.0,
+      "knockback": 6.8,
+      "cooldown": 0.32,
+      "glow": [
+        0.24,
+        0.96,
+        0.56
+      ],
+      "desc": "51 Sát thương Triệu Hồi — Quất dây gai ngọc lục khắc Ấn Tập Trung (+20% sát thương Triệu Hồi 5 giây) và phóng tia truy kích.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=53"
+    },
+    "whip_worldtree_barbed_briar": {
+      "name": "Roi Song Dây Gai Bào Tử",
+      "kind": "summoner_whip",
+      "weapon_class": "summoner",
+      "damage": 61,
+      "range": 6.0,
+      "proj_speed": 34.0,
+      "knockback": 7.6,
+      "cooldown": 0.3,
+      "glow": [
+        0.96,
+        0.38,
+        0.8
+      ],
+      "desc": "61 Sát thương Triệu Hồi — Roi hai nhánh nạm gai bào tử phát sáng quất rộng 6.0m, hiệu triệu toàn bộ đàn ong và Drone dồn hỏa lực vào Boss!",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=54"
+    },
+    "staff_toxic_hornet_swarm": {
+      "name": "Gậy Triệu Hồi Đàn Ong Độc",
+      "kind": "summoner_bee",
+      "weapon_class": "summoner",
+      "damage": 70,
+      "range": 25.0,
+      "proj_speed": 33.0,
+      "knockback": 6.2,
+      "cooldown": 0.21,
+      "mana_cost": 15,
+      "max_summons": 6,
+      "glow": [
+        0.54,
+        1.0,
+        0.32
+      ],
+      "desc": "70 Sát thương Triệu Hồi (15 MP · Tối đa 6 Ong) — Triệu hồi đàn ong bắp cày độc cánh ngọc lục bám đuổi châm chích ăn mòn giáp mục tiêu!",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=55"
+    },
+    "dagger_venom_fang": {
+      "name": "Đoản Kiếm Nanh Độc Dịch",
+      "kind": "rogue",
+      "weapon_class": "rogue",
+      "damage": 46,
+      "range": 22.0,
+      "proj_speed": 37.0,
+      "knockback": 5.8,
+      "cooldown": 0.27,
+      "proj_count": 2,
+      "spread_deg": 8.0,
+      "crit_bonus": 0.19,
+      "kin_mode": "straight",
+      "glow": [
+        0.46,
+        0.98,
+        0.26
+      ],
+      "desc": "46 Sát thương Sát Thủ (2 Phi Đao · +19% Chí mạng) — Cặp chủy thủ nanh ngọc rãnh phát quang phóng siêu tốc, kích hoạt Đòn Ẩn Thân nhân đôi sát thương.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=56"
+    },
+    "chakram_bio_leaf_serrated": {
+      "name": "Luân Đao Lá Răng Cưa Sinh Cơ",
+      "kind": "rogue",
+      "weapon_class": "rogue",
+      "damage": 54,
+      "range": 24.0,
+      "proj_speed": 35.0,
+      "knockback": 7.0,
+      "cooldown": 0.28,
+      "proj_count": 2,
+      "spread_deg": 11.0,
+      "crit_bonus": 0.23,
+      "kin_mode": "boomerang",
+      "glow": [
+        0.54,
+        1.0,
+        0.36
+      ],
+      "desc": "54 Sát thương Sát Thủ (2 Luân Đao · +23% Chí mạng) — Vành luân đao lá răng cưa viền hổ phách xoáy quay về cắt xuyên hàng địch hai chiều.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=57"
+    },
+    "dagger_morbus_plague_sai": {
+      "name": "Song Trảo Độc Dược Morbus",
+      "kind": "rogue",
+      "weapon_class": "rogue",
+      "damage": 53,
+      "range": 25.0,
+      "proj_speed": 41.0,
+      "knockback": 6.6,
+      "cooldown": 0.28,
+      "proj_count": 3,
+      "spread_deg": 9.0,
+      "crit_bonus": 0.27,
+      "kin_mode": "zigzag_bolt",
+      "glow": [
+        0.56,
+        1.0,
+        0.34
+      ],
+      "desc": "53 Sát thương Sát Thủ (3 Phi Đao · +27% Chí mạng) — Chủy thủ ba ngạnh ngà trắng viền tím phóng đường ziczac tẩm kịch độc đánh úp chí mạng!",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=58"
+    },
+    "hammer_worldtree_amber": {
+      "name": "Chiến Chùy Hổ Phách Thần Mộc",
+      "kind": "paladin",
+      "weapon_class": "paladin",
+      "damage": 52,
+      "range": 19.0,
+      "proj_speed": 28.0,
+      "knockback": 11.6,
+      "cooldown": 0.38,
+      "mana_cost": 11,
+      "glow": [
+        1.0,
+        0.8,
+        0.24
+      ],
+      "desc": "52 Sát thương Thánh Kỵ Sĩ (11 MP) — Đầu búa hổ phách viền ngọc lục giáng sấm mở Vòng Thánh Địa hồi máu và bắn thương cổ thụ xuyên địch.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=59"
+    },
+    "lance_emerald_druid": {
+      "name": "Mộc Thương Ngọc Lục Bảo",
+      "kind": "paladin",
+      "weapon_class": "paladin",
+      "damage": 59,
+      "range": 5.1,
+      "proj_speed": 32.0,
+      "knockback": 12.4,
+      "cooldown": 0.37,
+      "mana_cost": 13,
+      "glow": [
+        0.24,
+        0.96,
+        0.56
+      ],
+      "desc": "59 Sát thương Thánh Kỵ Sĩ (13 MP) — Mũi thương bạch kim khắc cổ ngữ rừng sâu đâm xung kích hất văng kẻ địch và trải Thánh Địa hồi sinh.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=60"
+    },
+    "hammer_chitin_bastion_maul": {
+      "name": "Thánh Chùy Thành Lũy Giáp Kitin",
+      "kind": "paladin",
+      "weapon_class": "paladin",
+      "damage": 71,
+      "range": 21.0,
+      "proj_speed": 32.0,
+      "knockback": 13.2,
+      "cooldown": 0.36,
+      "mana_cost": 15,
+      "glow": [
+        0.58,
+        1.0,
+        0.44
+      ],
+      "desc": "71 Sát thương Thánh Kỵ Sĩ (15 MP) — Đại chùy thành lũy bọc cánh giáp Kitin ngọc bích giáng đòn phán quyết và triệu hồi Thánh Địa bất diệt!",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=61"
+    },
+    "lute_forest_chime": {
+      "name": "Đàn Tỳ Bà Chuông Rừng Cổ Thụ",
+      "kind": "bard",
+      "weapon_class": "bard",
+      "damage": 54,
+      "range": 23.0,
+      "proj_speed": 28.0,
+      "knockback": 6.2,
+      "cooldown": 0.3,
+      "mana_cost": 11,
+      "proj_count": 2,
+      "spread_deg": 11.0,
+      "glow": [
+        0.46,
+        0.98,
+        0.28
+      ],
+      "desc": "54 Sát thương Nhạc Sư (11 MP · 2 Nốt) — Hộp đàn gỗ cổ thụ viền vàng cộng hưởng ngân vang hai nốt chuông rừng xuyên giáp và xoay vòng 3 hào quang cổ vũ.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=62"
+    },
+    "harp_worldtree_blossom": {
+      "name": "Đàn Hạc Hoa Nở Thần Mộc",
+      "kind": "bard",
+      "weapon_class": "bard",
+      "damage": 54,
+      "range": 25.0,
+      "proj_speed": 31.0,
+      "knockback": 7.0,
+      "cooldown": 0.36,
+      "mana_cost": 14,
+      "proj_count": 3,
+      "spread_deg": 13.0,
+      "glow": [
+        1.0,
+        0.84,
+        0.34
+      ],
+      "desc": "54 Sát thương Nhạc Sư (14 MP · 3 Nốt) — Khung đàn vàng cổ thụ điểm cánh hoa thần mộc tấu khúc giao hưởng sinh mệnh tiếp sức toàn đội!",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=63"
+    },
+    "flask_morbus_plague_grenade": {
+      "name": "Bình Lựu Đạn Dịch Hạch Morbus",
+      "kind": "alchemist",
+      "weapon_class": "alchemist",
+      "damage": 55,
+      "range": 21.0,
+      "proj_speed": 24.0,
+      "knockback": 7.4,
+      "cooldown": 0.31,
+      "proj_count": 2,
+      "glow": [
+        0.46,
+        0.98,
+        0.24
+      ],
+      "desc": "55 Sát thương Giả Kim (2 Bình) — Bình lồng đồng chứa hỗn hợp dịch hạch đậm đặc nảy bật hai lần làm tan chảy giáp kẻ địch diện rộng.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=64"
+    },
+    "flask_morbus_venom_alembic": {
+      "name": "Bình Chưng Cất Kịch Độc Morbus",
+      "kind": "alchemist",
+      "weapon_class": "alchemist",
+      "damage": 59,
+      "range": 22.0,
+      "proj_speed": 25.5,
+      "knockback": 8.2,
+      "cooldown": 0.34,
+      "proj_count": 3,
+      "glow": [
+        0.96,
+        0.38,
+        0.8
+      ],
+      "desc": "59 Sát thương Giả Kim (3 Bình) — Bộ ba bình hình thoi chứa tinh chất kịch độc Morbus nổ nảy dây chuyền nghiền nát đội hình Boss!",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=65"
+    },
+    "scythe_plague_venom_reaper": {
+      "name": "Lưỡi Hái Kịch Độc Dịch Hạch",
+      "kind": "reaper",
+      "weapon_class": "reaper",
+      "damage": 56,
+      "range": 4.7,
+      "proj_speed": 28.0,
+      "knockback": 9.4,
+      "cooldown": 0.36,
+      "glow": [
+        0.46,
+        0.98,
+        0.26
+      ],
+      "desc": "56 Sát thương Tử Thần — Lưỡi liềm xanh lục phát quang viền thạch anh tím quét vòng 360 độ và ném lưỡi hái kịch độc xoay hồi về tay.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=66"
+    },
+    "scythe_worldtree_twin_crescent": {
+      "name": "Song Liêm Cổ Thụ Yggdrakon",
+      "kind": "reaper",
+      "weapon_class": "reaper",
+      "damage": 68,
+      "range": 4.9,
+      "proj_speed": 31.0,
+      "knockback": 10.4,
+      "cooldown": 0.35,
+      "glow": [
+        1.0,
+        0.86,
+        0.34
+      ],
+      "desc": "68 Sát thương Tử Thần — Đại liêm đôi ngọc lục viền vàng ròng gặt sinh lực cổ thụ và phóng vầng trăng hổ phách Yggdrakon hồi chuyển!",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=67"
+    },
+    "orb_worldtree_season_astrolabe": {
+      "name": "Tinh Bàn Luân Hồi Bốn Mùa",
+      "kind": "chronomancer",
+      "weapon_class": "chronomancer",
+      "damage": 57,
+      "range": 24.0,
+      "proj_speed": 30.0,
+      "knockback": 7.0,
+      "cooldown": 0.31,
+      "mana_cost": 13,
+      "proj_count": 2,
+      "spread_deg": 10.0,
+      "glow": [
+        0.24,
+        0.96,
+        0.56
+      ],
+      "desc": "57 Sát thương Thời Không (13 MP · 2 Tia Truy Kích) — Tinh bàn ngọc lục viền vàng bẻ cong vòng tuần hoàn bốn mùa làm chậm địch diện rộng 3 giây và hồi chiêu Lướt.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=68"
+    },
+    "orb_yggdrakon_cycle_hourglass": {
+      "name": "Thiên Cầu Đồng Hồ Mùa Thần Mộc",
+      "kind": "chronomancer",
+      "weapon_class": "chronomancer",
+      "damage": 62,
+      "range": 26.0,
+      "proj_speed": 33.0,
+      "knockback": 8.0,
+      "cooldown": 0.34,
+      "mana_cost": 16,
+      "proj_count": 3,
+      "spread_deg": 12.0,
+      "glow": [
+        1.0,
+        0.86,
+        0.34
+      ],
+      "desc": "62 Sát thương Thời Không (16 MP · 3 Tia Truy Kích) — Đồng hồ cát hổ phách trong vòng bạch kim ngưng đọng thời gian rừng cổ thụ và phóng 3 tia truy sát Boss!",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=69"
+    },
+    "helm_engineer_biomech": {
+      "name": "Mũ Kính Kỹ Sư Sinh Cơ",
+      "kind": "armor",
+      "slot": "head",
+      "armor_set": "engineer_biomech",
+      "glow": [
+        0.44,
+        1.0,
+        0.42
+      ],
+      "desc": "+34 HP, +26 MP, +7 Giáp, +7% Tốc đánh · Mũ kính ngọc lục bảo viền đồng thau liên kết trực tiếp hệ thần kinh thực vật (Trọn bộ: +22% Sát thương, +1 Ô Tháp Pháo & +14% Tốc đánh).",
+      "bonus_hp": 34,
+      "bonus_mana": 26,
+      "defense": 7,
+      "haste_bonus": 0.07,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=70"
+    },
+    "chest_engineer_biomech": {
+      "name": "Giáp Lõi Sinh Cơ Lục Bảo",
+      "kind": "armor",
+      "slot": "body",
+      "armor_set": "engineer_biomech",
+      "glow": [
+        0.44,
+        1.0,
+        0.42
+      ],
+      "desc": "+50 HP, +36 MP, +10 Giáp, +10% Sát thương · Thân giáp vỏ giáp xác sinh học tích hợp lò tuần hoàn nhựa sống (Trọn bộ: +22% Sát thương & +1 Ô Tháp Pháo).",
+      "bonus_hp": 50,
+      "bonus_mana": 36,
+      "defense": 10,
+      "dmg_bonus": 0.1,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=71"
+    },
+    "greaves_engineer_biomech": {
+      "name": "Giáp Chân Trợ Lực Sinh Cơ",
+      "kind": "armor",
+      "slot": "legs",
+      "armor_set": "engineer_biomech",
+      "glow": [
+        0.44,
+        1.0,
+        0.42
+      ],
+      "desc": "+28 HP, +6 Giáp, +13% Tốc chạy, +6% Tốc đánh · Giáp chân thủy lực sinh cơ đàn hồi như rễ cây cổ thụ (Trọn bộ: +22% Sát thương & +6.0 MP/s).",
+      "bonus_hp": 28,
+      "defense": 6,
+      "move_bonus": 0.13,
+      "haste_bonus": 0.06,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=72"
+    },
+    "helm_engineer_plague_tech": {
+      "name": "Mũ Kỵ Sĩ Độc Khí Giả Kim",
+      "kind": "armor",
+      "slot": "head",
+      "armor_set": "engineer_plague_tech",
+      "glow": [
+        0.64,
+        1.0,
+        0.28
+      ],
+      "desc": "+38 HP, +30 MP, +8 Giáp, +9% Chí mạng · Mũ giáp đồng xanh nạm hổ phách lọc sạch sương độc đậm đặc (Trọn bộ: +24% Sát thương, +1 Ô Tháp Pháo & +13% Chí mạng).",
+      "bonus_hp": 38,
+      "bonus_mana": 30,
+      "defense": 8,
+      "crit_bonus": 0.09,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=73"
+    },
+    "chest_engineer_plague_tech": {
+      "name": "Lò Giáp Độc Khí Giả Kim",
+      "kind": "armor",
+      "slot": "body",
+      "armor_set": "engineer_plague_tech",
+      "glow": [
+        0.64,
+        1.0,
+        0.28
+      ],
+      "desc": "+54 HP, +42 MP, +10 Giáp, +11% Sát thương, +6% Chí mạng · Lò giáp giả kim hai ống xả hơi độc ăn mòn áp suất lớn (Trọn bộ: +24% Sát thương & +1 Ô Tháp Pháo).",
+      "bonus_hp": 54,
+      "bonus_mana": 42,
+      "defense": 10,
+      "dmg_bonus": 0.11,
+      "crit_bonus": 0.06,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=74"
+    },
+    "greaves_engineer_plague_tech": {
+      "name": "Ủng Giáp Tấm Độc Khí Giả Kim",
+      "kind": "armor",
+      "slot": "legs",
+      "armor_set": "engineer_plague_tech",
+      "glow": [
+        0.64,
+        1.0,
+        0.28
+      ],
+      "desc": "+30 HP, +7 Giáp, +13% Tốc chạy, +6% Chí mạng · Ủng giáp tấm chống axit sải bước vững vàng qua đầm lầy độc dịch (Trọn bộ: +24% Sát thương & +14% Tốc đánh).",
+      "bonus_hp": 30,
+      "defense": 7,
+      "move_bonus": 0.13,
+      "crit_bonus": 0.06,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=75"
+    },
+    "helm_engineer_spore_exo": {
+      "name": "Vương Miện Bào Tử Huỳnh Quang",
+      "kind": "armor",
+      "slot": "head",
+      "armor_set": "engineer_spore_exo",
+      "glow": [
+        0.84,
+        0.48,
+        1.0
+      ],
+      "desc": "+40 HP, +36 MP, +8 Giáp, +9% Tốc đánh, -8% Hao Mana · Vương miện thạch anh tím phát sáng huỳnh quang điều phối mạng lưới tháp pháo (Trọn bộ: +26% Sát thương & +2 Ô Tháp Pháo).",
+      "bonus_hp": 40,
+      "bonus_mana": 36,
+      "defense": 8,
+      "haste_bonus": 0.09,
+      "mana_discount": 0.08,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=76"
+    },
+    "chest_engineer_spore_exo": {
+      "name": "Khung Choàng Bào Tử Huỳnh Quang",
+      "kind": "armor",
+      "slot": "body",
+      "armor_set": "engineer_spore_exo",
+      "glow": [
+        0.84,
+        0.48,
+        1.0
+      ],
+      "desc": "+58 HP, +46 MP, +11 Giáp, +12% Sát thương, +7% Tốc đánh · Ngoại khung cổ cao phủ tơ nấm phát quang tự phục hồi trước va đập (Trọn bộ: +26% Sát thương & +2 Ô Tháp Pháo).",
+      "bonus_hp": 58,
+      "bonus_mana": 46,
+      "defense": 11,
+      "dmg_bonus": 0.12,
+      "haste_bonus": 0.07,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=77"
+    },
+    "greaves_engineer_spore_exo": {
+      "name": "Ủng Lướt Bào Tử Huỳnh Quang",
+      "kind": "armor",
+      "slot": "legs",
+      "armor_set": "engineer_spore_exo",
+      "glow": [
+        0.84,
+        0.48,
+        1.0
+      ],
+      "desc": "+32 HP, +7 Giáp, +16% Tốc chạy, +7% Tốc đánh · Ủng gắn cánh bào tử huỳnh quang lướt nhẹ giữa tầng tán rừng đêm (Trọn bộ: +26% Sát thương & Giảm 5% Sát thương nhận).",
+      "bonus_hp": 32,
+      "defense": 7,
+      "move_bonus": 0.16,
+      "haste_bonus": 0.07,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=78"
+    },
+    "helm_engineer_worldtree_mech": {
+      "name": "Mũ Sừng Cơ Khí Thần Mộc Cổ Long",
+      "kind": "armor",
+      "slot": "head",
+      "armor_set": "engineer_worldtree_mech",
+      "glow": [
+        1.0,
+        0.88,
+        0.36
+      ],
+      "desc": "+44 HP, +42 MP, +9 Giáp, +10% Chí mạng, +7% Tốc đánh · Mũ sừng vàng ròng khảm ngọc lục bảo kết tinh sức mạnh Thần Mộc Cổ Long (Trọn bộ: +28% Sát thương & +2 Ô Tháp Pháo).",
+      "bonus_hp": 44,
+      "bonus_mana": 42,
+      "defense": 9,
+      "crit_bonus": 0.1,
+      "haste_bonus": 0.07,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=79"
+    },
+    "chest_engineer_worldtree_mech": {
+      "name": "Chiến Giáp Cơ Khí Thần Mộc Cổ Long",
+      "kind": "armor",
+      "slot": "body",
+      "armor_set": "engineer_worldtree_mech",
+      "glow": [
+        1.0,
+        0.88,
+        0.36
+      ],
+      "desc": "+64 HP, +52 MP, +12 Giáp, +13% Sát thương, +7% Chí mạng · Chiến giáp cơ khí vảy cổ long bọc vàng ròng truyền năng lượng nhựa thần mộc (Trọn bộ: +28% Sát thương & Giảm 7% Sát thương nhận).",
+      "bonus_hp": 64,
+      "bonus_mana": 52,
+      "defense": 12,
+      "dmg_bonus": 0.13,
+      "crit_bonus": 0.07,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=80"
+    },
+    "greaves_engineer_worldtree_mech": {
+      "name": "Giáp Chân Cơ Khí Thần Mộc Cổ Long",
+      "kind": "armor",
+      "slot": "legs",
+      "armor_set": "engineer_worldtree_mech",
+      "glow": [
+        1.0,
+        0.88,
+        0.36
+      ],
+      "desc": "+38 HP, +7 Giáp, +16% Tốc chạy, +7% Tốc đánh · Giáp chân cơ khí khắc vảy cổ long đạp rung mặt đất đại ngàn (Trọn bộ: +28% Sát thương & +17% Tốc đánh).",
+      "bonus_hp": 38,
+      "defense": 7,
+      "move_bonus": 0.16,
+      "haste_bonus": 0.07,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=81"
+    },
+    "helm_chitin_juggernaut_melee": {
+      "name": "Mũ Sừng Giáp Xác Cổ Rừng",
+      "kind": "armor",
+      "slot": "head",
+      "armor_set": "chitin_juggernaut_melee",
+      "glow": [
+        0.54,
+        0.96,
+        0.38
+      ],
+      "desc": "+44 HP, +9 Giáp, +9% Sát thương, +6% Tốc đánh · Mũ sừng bọ khổng lồ màu lục diệp viền hổ phách bất khả xâm phạm (Trọn bộ: +23% Sát thương Cận Chiến & +4 HP Hút máu).",
+      "bonus_hp": 44,
+      "defense": 9,
+      "dmg_bonus": 0.09,
+      "haste_bonus": 0.06,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=82"
+    },
+    "chest_chitin_juggernaut_melee": {
+      "name": "Trọng Giáp Giáp Xác Cổ Rừng",
+      "kind": "armor",
+      "slot": "body",
+      "armor_set": "chitin_juggernaut_melee",
+      "glow": [
+        0.54,
+        0.96,
+        0.38
+      ],
+      "desc": "+64 HP, +12 Giáp, +11% Sát thương, +2 HP Hút máu · Đại giáp vỏ giáp xác cứng hơn thép tôi nghiền nát mọi tuyến phòng thủ (Trọn bộ: +23% Sát thương & +4 HP Hút máu).",
+      "bonus_hp": 64,
+      "defense": 12,
+      "dmg_bonus": 0.11,
+      "lifesteal": 2,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=83"
+    },
+    "greaves_chitin_juggernaut_melee": {
+      "name": "Ủng Giáp Giáp Xác Cổ Rừng",
+      "kind": "armor",
+      "slot": "legs",
+      "armor_set": "chitin_juggernaut_melee",
+      "glow": [
+        0.54,
+        0.96,
+        0.38
+      ],
+      "desc": "+36 HP, +7 Giáp, +13% Tốc chạy, +7% Sát thương · Ủng giáp vỏ bọ cổ thụ lao thẳng vào chiến trận không hề chùn bước (Trọn bộ: +23% Sát thương & +14% Tốc đánh).",
+      "bonus_hp": 36,
+      "defense": 7,
+      "move_bonus": 0.13,
+      "dmg_bonus": 0.07,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=84"
+    },
+    "helm_thornwood_stalker_ranger": {
+      "name": "Mũ Trùm Liệp Thủ Gai Rừng",
+      "kind": "armor",
+      "slot": "head",
+      "armor_set": "thornwood_stalker_ranger",
+      "glow": [
+        0.72,
+        0.96,
+        0.38
+      ],
+      "desc": "+32 HP, +7 Giáp, +11% Chí mạng, +7% Sát thương · Mũ trùm lá xanh viền cành sồi vàng ẩn mình săn mồi giữa tán rừng cổ thụ (Trọn bộ: +24% Sát thương Tầm Xa & +17% Chí mạng).",
+      "bonus_hp": 32,
+      "defense": 7,
+      "crit_bonus": 0.11,
+      "dmg_bonus": 0.07,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=85"
+    },
+    "chest_thornwood_stalker_ranger": {
+      "name": "Áo Choàng Liệp Thủ Gai Rừng",
+      "kind": "armor",
+      "slot": "body",
+      "armor_set": "thornwood_stalker_ranger",
+      "glow": [
+        0.72,
+        0.96,
+        0.38
+      ],
+      "desc": "+46 HP, +10 Giáp, +11% Sát thương, +9% Chí mạng · Áo choàng vỏ sồi mềm dẻo khảm lá rừng giúp xạ thủ bắn xuyên tán cổ thụ (Trọn bộ: +24% Sát thương & +16% Tốc chạy).",
+      "bonus_hp": 46,
+      "defense": 10,
+      "dmg_bonus": 0.11,
+      "crit_bonus": 0.09,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=86"
+    },
+    "greaves_thornwood_stalker_ranger": {
+      "name": "Ủng Lướt Liệp Thủ Gai Rừng",
+      "kind": "armor",
+      "slot": "legs",
+      "armor_set": "thornwood_stalker_ranger",
+      "glow": [
+        0.72,
+        0.96,
+        0.38
+      ],
+      "desc": "+28 HP, +6 Giáp, +17% Tốc chạy, +7% Chí mạng · Ủng da sồi gắn lá gió băng qua cành cổ thụ không gây một tiếng động (Trọn bộ: +24% Sát thương & +17% Chí mạng).",
+      "bonus_hp": 28,
+      "defense": 6,
+      "move_bonus": 0.17,
+      "crit_bonus": 0.07,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=87"
+    },
+    "helm_spore_archdruid_mage": {
+      "name": "Vương Miện Đại Đạo Sĩ Bào Tử",
+      "kind": "armor",
+      "slot": "head",
+      "armor_set": "spore_archdruid_mage",
+      "glow": [
+        0.76,
+        0.46,
+        1.0
+      ],
+      "desc": "+32 HP, +68 MP, +7 Giáp, -11% Hao Mana · Vương miện đạo sĩ nạm gỗ bạch dương và vàng khế ước với mạng lưới bào tử cổ đại (Trọn bộ: +27% Sát thương Phép & +14.0 MP/s).",
+      "bonus_hp": 32,
+      "bonus_mana": 68,
+      "defense": 7,
+      "mana_discount": 0.11,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=88"
+    },
+    "chest_spore_archdruid_mage": {
+      "name": "Pháp Bào Đại Đạo Sĩ Bào Tử",
+      "kind": "armor",
+      "slot": "body",
+      "armor_set": "spore_archdruid_mage",
+      "glow": [
+        0.76,
+        0.46,
+        1.0
+      ],
+      "desc": "+46 HP, +88 MP, +10 Giáp, +13% Sát thương, +7.2 MP/s · Pháp bào nhung tía viền vàng dệt từ sợi nấm linh quang dẫn nguồn ma lực đại ngàn vô tận (Trọn bộ: +27% Sát thương & -20% Hao Mana).",
+      "bonus_hp": 46,
+      "bonus_mana": 88,
+      "defense": 10,
+      "dmg_bonus": 0.13,
+      "mp_regen": 7.2,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=89"
+    },
+    "greaves_spore_archdruid_mage": {
+      "name": "Giáp Chân Đại Đạo Sĩ Bào Tử",
+      "kind": "armor",
+      "slot": "legs",
+      "armor_set": "spore_archdruid_mage",
+      "glow": [
+        0.76,
+        0.46,
+        1.0
+      ],
+      "desc": "+28 HP, +56 MP, +6 Giáp, +14% Tốc chạy, -9% Hao Mana · Giáp chân khắc cổ ngữ rừng linh duy trì dòng ma pháp tuần hoàn bất tận (Trọn bộ: +27% Sát thương & +14.0 MP/s).",
+      "bonus_hp": 28,
+      "bonus_mana": 56,
+      "defense": 6,
+      "move_bonus": 0.14,
+      "mana_discount": 0.09,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=90"
+    },
+    "helm_hive_brood_summoner": {
+      "name": "Mũ Râu Mẫu Chúa Tổ Ong",
+      "kind": "armor",
+      "slot": "head",
+      "armor_set": "hive_brood_summoner",
+      "glow": [
+        1.0,
+        0.8,
+        0.24
+      ],
+      "desc": "+32 HP, +54 MP, +7 Giáp, +1 Ô Linh Thú, +10% Sát thương · Mũ râu ong chúa mật hổ phách viền lục bảo phát hiệu lệnh triệu hồi cả đàn ong chúa (Trọn bộ: +26% Sát thương & +2 Ô Linh Thú).",
+      "bonus_hp": 32,
+      "bonus_mana": 54,
+      "defense": 7,
+      "summon_slots": 1,
+      "dmg_bonus": 0.1,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=91"
+    },
+    "chest_hive_brood_summoner": {
+      "name": "Giáp Tổ Mật Mẫu Chúa",
+      "kind": "armor",
+      "slot": "body",
+      "armor_set": "hive_brood_summoner",
+      "glow": [
+        1.0,
+        0.8,
+        0.24
+      ],
+      "desc": "+48 HP, +72 MP, +10 Giáp, +2 Ô Linh Thú, +13% Sát thương · Thân giáp tổ mật hổ phách nuôi dưỡng linh thú ong chúa hùng mạnh (Trọn bộ: +2 Ô Linh Thú & +12.0 MP/s).",
+      "bonus_hp": 48,
+      "bonus_mana": 72,
+      "defense": 10,
+      "summon_slots": 2,
+      "dmg_bonus": 0.13,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=92"
+    },
+    "greaves_hive_brood_summoner": {
+      "name": "Giáp Chân Chỉ Huy Tổ Ong",
+      "kind": "armor",
+      "slot": "legs",
+      "armor_set": "hive_brood_summoner",
+      "glow": [
+        1.0,
+        0.8,
+        0.24
+      ],
+      "desc": "+28 HP, +48 MP, +7 Giáp, +1 Ô Linh Thú, +14% Tốc chạy · Giáp chân trợ lực đồng bộ tốc độ tấn công của toàn bầy ong hộ vệ (Trọn bộ: +26% Sát thương & +2 Ô Linh Thú).",
+      "bonus_hp": 28,
+      "bonus_mana": 48,
+      "defense": 7,
+      "summon_slots": 1,
+      "move_bonus": 0.14,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=93"
+    },
+    "helm_venom_fang_rogue": {
+      "name": "Mũ Trùm Sát Thủ Nanh Độc",
+      "kind": "armor",
+      "slot": "head",
+      "armor_set": "venom_fang_rogue",
+      "glow": [
+        0.42,
+        1.0,
+        0.56
+      ],
+      "desc": "+30 HP, +7 Giáp, +11% Chí mạng, -14% Hồi lướt · Mũ trùm ngọc bích nạm cặp nanh độc huỳnh quang ẩn mình tung đòn kết liễu (Trọn bộ: +25% Sát thương Ám Sát & -22% Hồi lướt).",
+      "bonus_hp": 30,
+      "defense": 7,
+      "crit_bonus": 0.11,
+      "dash_cdr": 0.14,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=94"
+    },
+    "chest_venom_fang_rogue": {
+      "name": "Giáp Vảy Sát Thủ Nanh Độc",
+      "kind": "armor",
+      "slot": "body",
+      "armor_set": "venom_fang_rogue",
+      "glow": [
+        0.42,
+        1.0,
+        0.56
+      ],
+      "desc": "+42 HP, +10 Giáp, +11% Sát thương, +10% Chí mạng · Chiến giáp vảy lục xà ôm sát nhẹ nhàng tẩm kịch độc rừng sâu (Trọn bộ: +25% Sát thương & +18% Tốc chạy).",
+      "bonus_hp": 42,
+      "defense": 10,
+      "dmg_bonus": 0.11,
+      "crit_bonus": 0.1,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=95"
+    },
+    "greaves_venom_fang_rogue": {
+      "name": "Ủng Lướt Bóng Nanh Độc",
+      "kind": "armor",
+      "slot": "legs",
+      "armor_set": "venom_fang_rogue",
+      "glow": [
+        0.42,
+        1.0,
+        0.56
+      ],
+      "desc": "+26 HP, +6 Giáp, +19% Tốc chạy, -16% Hồi lướt · Ủng cánh lục độc biến ảnh chớp nhoáng xuyên màn sương rừng cổ (Trọn bộ: +25% Sát thương & -22% Hồi lướt).",
+      "bonus_hp": 26,
+      "defense": 6,
+      "move_bonus": 0.19,
+      "dash_cdr": 0.16,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=96"
+    },
+    "helm_yggdrakon_warden_paladin": {
+      "name": "Mũ Thánh Giáp Thần Mộc Cổ Long",
+      "kind": "armor",
+      "slot": "head",
+      "armor_set": "yggdrakon_warden_paladin",
+      "glow": [
+        0.86,
+        1.0,
+        0.58
+      ],
+      "desc": "+48 HP, +10 Giáp, +2.8 HP/s · Mũ chiến giáp bạch ngà khảm ngọc lục bảo tôn vinh lời thề hộ vệ Thần Mộc Cổ Long (Trọn bộ: +7 Giáp, Giảm 10% Sát thương nhận & Phản đòn 48%).",
+      "bonus_hp": 48,
+      "defense": 10,
+      "hp_regen": 2.8,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=97"
+    },
+    "chest_yggdrakon_warden_paladin": {
+      "name": "Đại Giáp Hộ Vệ Thần Mộc Cổ Long",
+      "kind": "armor",
+      "slot": "body",
+      "armor_set": "yggdrakon_warden_paladin",
+      "glow": [
+        0.86,
+        1.0,
+        0.58
+      ],
+      "desc": "+72 HP, +13 Giáp, Phản đòn 24%, Giảm 5% Sát thương nhận · Đại giáp tấm bạch ngà viền lục bảo vững như gốc cổ thụ nghìn năm (Trọn bộ: +7 Giáp & +4.5 HP/s).",
+      "bonus_hp": 72,
+      "defense": 13,
+      "thorns_pct": 0.24,
+      "dmg_reduction": 0.05,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=98"
+    },
+    "greaves_yggdrakon_warden_paladin": {
+      "name": "Ủng Giáp Hộ Vệ Thần Mộc Cổ Long",
+      "kind": "armor",
+      "slot": "legs",
+      "armor_set": "yggdrakon_warden_paladin",
+      "glow": [
+        0.86,
+        1.0,
+        0.58
+      ],
+      "desc": "+46 HP, +8 Giáp, +11% Tốc chạy, Phản đòn 18% · Ủng giáp pháo đài bạch ngà cắm rễ vững vàng cản bước đại quân (Trọn bộ: +7 Giáp & Phản đòn 48%).",
+      "bonus_hp": 46,
+      "defense": 8,
+      "move_bonus": 0.11,
+      "thorns_pct": 0.18,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=99"
+    },
+    "helm_forest_symphony_bard": {
+      "name": "Vương Miện Giao Hưởng Rừng Sâu",
+      "kind": "armor",
+      "slot": "head",
+      "armor_set": "forest_symphony_bard",
+      "glow": [
+        1.0,
+        0.72,
+        0.84
+      ],
+      "desc": "+28 HP, +42 MP, +6 Giáp, +9% Tốc đánh · Vương miện cánh hoa anh đào viền lá xanh ngân vang bản giao hưởng đại ngàn (Trọn bộ: +22% Sát thương, +17% Tốc đánh & +17% Tốc chạy).",
+      "bonus_hp": 28,
+      "bonus_mana": 42,
+      "defense": 6,
+      "haste_bonus": 0.09,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=100"
+    },
+    "chest_forest_symphony_bard": {
+      "name": "Lễ Phục Giao Hưởng Rừng Sâu",
+      "kind": "armor",
+      "slot": "body",
+      "armor_set": "forest_symphony_bard",
+      "glow": [
+        1.0,
+        0.72,
+        0.84
+      ],
+      "desc": "+40 HP, +60 MP, +9 Giáp, +10% Sát thương, +10% Tốc đánh · Lễ phục dệt cánh hoa rừng lan tỏa âm hưởng hồi sinh cả đồng đội (Trọn bộ: +4.5 HP/s & +8.0 MP/s).",
+      "bonus_hp": 40,
+      "bonus_mana": 60,
+      "defense": 9,
+      "dmg_bonus": 0.1,
+      "haste_bonus": 0.1,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=101"
+    },
+    "greaves_forest_symphony_bard": {
+      "name": "Ủng Vũ Điệu Giao Hưởng Rừng Sâu",
+      "kind": "armor",
+      "slot": "legs",
+      "armor_set": "forest_symphony_bard",
+      "glow": [
+        1.0,
+        0.72,
+        0.84
+      ],
+      "desc": "+26 HP, +38 MP, +6 Giáp, +16% Tốc chạy, +8% Tốc đánh · Ủng vũ điệu lướt nhẹ rải phấn hoa vàng theo từng giai điệu rừng sâu (Trọn bộ: +22% Sát thương & +17% Tốc đánh).",
+      "bonus_hp": 26,
+      "bonus_mana": 38,
+      "defense": 6,
+      "move_bonus": 0.16,
+      "haste_bonus": 0.08,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=102"
+    },
+    "helm_morbus_plague_alchemist": {
+      "name": "Mặt Nạ Mỏ Chim Độc Dịch Morbus",
+      "kind": "armor",
+      "slot": "head",
+      "armor_set": "morbus_plague_alchemist",
+      "glow": [
+        0.68,
+        1.0,
+        0.34
+      ],
+      "desc": "+36 HP, +36 MP, +8 Giáp, +14% Hiệu lực Bình Thuốc · Mặt nạ mỏ chim ngà trắng tích hợp bộ lọc độc dịch tối tân của Đại Giả Kim Morbus (Trọn bộ: +24% Sát thương & +42% Hiệu lực Bình Thuốc).",
+      "bonus_hp": 36,
+      "bonus_mana": 36,
+      "defense": 8,
+      "potion_boost": 0.14,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=103"
+    },
+    "chest_morbus_plague_alchemist": {
+      "name": "Áo Lò Chưng Độc Dịch Morbus",
+      "kind": "armor",
+      "slot": "body",
+      "armor_set": "morbus_plague_alchemist",
+      "glow": [
+        0.68,
+        1.0,
+        0.34
+      ],
+      "desc": "+52 HP, +48 MP, +11 Giáp, +11% Sát thương, +2.8 HP/s · Áo giáp giả kim tích hợp bình chưng cất đôi tăng cường dược lực cực đại (Trọn bộ: +42% Hiệu lực Bình Thuốc & +4.6 HP/s).",
+      "bonus_hp": 52,
+      "bonus_mana": 48,
+      "defense": 11,
+      "dmg_bonus": 0.11,
+      "hp_regen": 2.8,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=104"
+    },
+    "greaves_morbus_plague_alchemist": {
+      "name": "Giáp Chân Giả Kim Độc Dịch Morbus",
+      "kind": "armor",
+      "slot": "legs",
+      "armor_set": "morbus_plague_alchemist",
+      "glow": [
+        0.68,
+        1.0,
+        0.34
+      ],
+      "desc": "+32 HP, +30 MP, +7 Giáp, +14% Tốc chạy, +7% Tốc đánh · Giáp chân thủy lực chống ăn mòn rải sương dược tính trên từng bước chạy (Trọn bộ: +24% Sát thương & +12% Tốc đánh).",
+      "bonus_hp": 32,
+      "bonus_mana": 30,
+      "defense": 7,
+      "move_bonus": 0.14,
+      "haste_bonus": 0.07,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=105"
+    },
+    "acc_biomech_symbiont_emblem": {
+      "name": "Ấn Cộng Sinh Sinh Cơ",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.44,
+        1.0,
+        0.42
+      ],
+      "desc": "Phụ kiện Kỹ Sư (Biểu tượng): +1 Ô Tháp Pháo, +18% Sát thương & +10% Tốc đánh nhờ ấn lục giác cộng sinh cùng mạch nhựa sống!",
+      "turret_slots": 1,
+      "dmg_bonus": 0.18,
+      "haste_bonus": 0.1,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=106"
+    },
+    "acc_plague_compound_visor": {
+      "name": "Kính Kép Đa Giác Độc Khí",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.64,
+        1.0,
+        0.28
+      ],
+      "desc": "Phụ kiện Kỹ Sư: +1 Ô Tháp Pháo, +14% Sát thương & +12% Chí mạng nhờ kính mắt kép đa giác xuyên màn sương độc!",
+      "turret_slots": 1,
+      "dmg_bonus": 0.14,
+      "crit_bonus": 0.12,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=107"
+    },
+    "acc_spore_overdrive_belt": {
+      "name": "Đai Xung Bào Tử Huỳnh Quang",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.84,
+        0.48,
+        1.0
+      ],
+      "desc": "Phụ kiện Kỹ Sư: +1 Ô Tháp Pháo, +16% Tốc đánh & +13% Sát thương khi tua-bin bào tử phát xung tăng tốc toàn hệ thống!",
+      "turret_slots": 1,
+      "haste_bonus": 0.16,
+      "dmg_bonus": 0.13,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=108"
+    },
+    "acc_biomech_spore_jetpack": {
+      "name": "Ba Lô Phản Lực Bào Tử Sinh Cơ",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.44,
+        1.0,
+        0.42
+      ],
+      "desc": "Phụ kiện Bay Kỹ Sư (Bậc 2): Động cơ phản lực nén khí bào tử sinh học, Nhảy Đôi, +26% Tốc chạy, +11% Tốc đánh & +6 Giáp!",
+      "wing_tier": 2,
+      "double_jump": 1,
+      "move_bonus": 0.26,
+      "haste_bonus": 0.11,
+      "defense": 6,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=109"
+    },
+    "acc_worldtree_mech_jetpack": {
+      "name": "Động Cơ Phản Lực Thần Mộc Cổ Long",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        1.0,
+        0.88,
+        0.36
+      ],
+      "desc": "Phụ kiện Bay Kỹ Sư (Bậc 3 Tế Đàn Cổ): Động cơ phản lực cổ long mạ vàng tối thượng, Nhảy Đôi, +32% Tốc chạy, +13% Tốc đánh & +13% Sát thương!",
+      "wing_tier": 3,
+      "double_jump": 1,
+      "move_bonus": 0.32,
+      "haste_bonus": 0.13,
+      "dmg_bonus": 0.13,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=110"
+    },
+    "acc_druid_botanical_monocle": {
+      "name": "Kính Quét Sinh Học Rừng Cổ",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.52,
+        1.0,
+        0.48
+      ],
+      "desc": "Phụ kiện Kỹ Sư: +18% Chí mạng, +13% Sát thương & +8% Tốc đánh phân tích chính xác điểm yếu sinh học của mục tiêu!",
+      "crit_bonus": 0.18,
+      "dmg_bonus": 0.13,
+      "haste_bonus": 0.08,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=111"
+    },
+    "acc_sap_capacitor_harness": {
+      "name": "Bộ Tích Nhựa Cây Thần Mộc",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        1.0,
+        0.82,
+        0.3
+      ],
+      "desc": "Phụ kiện Kỹ Sư: +70 MP tối đa, +9.0 MP/s Hồi Mana, -19% Hao Mana & +9% Tốc đánh chiết xuất năng lượng từ nhựa cổ thụ!",
+      "bonus_mana": 70,
+      "mp_regen": 9.0,
+      "mana_discount": 0.19,
+      "haste_bonus": 0.09,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=112"
+    },
+    "acc_chitin_drill_gauntlet": {
+      "name": "Găng Khoan Giáp Xác Cổ Thụ",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.54,
+        0.96,
+        0.38
+      ],
+      "desc": "Phụ kiện Kỹ Sư: +44% Sức đào khoáng sản, +14% Tốc đánh, +11% Tốc chạy & +8% Chí mạng khoan thủng lớp rễ hóa thạch!",
+      "mine_bonus": 0.44,
+      "haste_bonus": 0.14,
+      "move_bonus": 0.11,
+      "crit_bonus": 0.08,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=113"
+    },
+    "acc_root_climber_greave_spurs": {
+      "name": "Móng Bám Rễ Cổ Thụ Trợ Lực",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.44,
+        0.98,
+        0.52
+      ],
+      "desc": "Phụ kiện Kỹ Sư: +23% Tốc chạy, -20% Hồi lướt, +30% Sức đào khoáng sản & +6 Giáp bám chặt vách rễ đại ngàn!",
+      "move_bonus": 0.23,
+      "dash_cdr": 0.2,
+      "mine_bonus": 0.3,
+      "defense": 6,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=114"
+    },
+    "acc_spore_impulse_boots": {
+      "name": "Ủng Bật Nhảy Bào Tử Nén",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.84,
+        0.48,
+        1.0
+      ],
+      "desc": "Phụ kiện Kỹ Sư: +26% Tốc chạy, Mở khóa Nhảy Đôi nhờ túi khí bào tử nén, -21% Hồi lướt & +5 Giáp!",
+      "move_bonus": 0.26,
+      "double_jump": 1,
+      "dash_cdr": 0.21,
+      "defense": 5,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=115"
+    },
+    "acc_chitin_carapace_buckler": {
+      "name": "Khiên Giáp Xác Húc Xung Kích",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.44,
+        1.0,
+        0.42
+      ],
+      "desc": "Phụ kiện Kỹ Sư: +8 Giáp, -23% Hồi lướt, Giảm 5% Sát thương nhận & húc văng kẻ địch gây 52 Sát thương!",
+      "defense": 8,
+      "dash_bash": 52,
+      "dash_cdr": 0.23,
+      "dmg_reduction": 0.05,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=116"
+    },
+    "acc_worldtree_bastion_aegis": {
+      "name": "Đại Khiên Thành Lũy Cổ Mộc",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        1.0,
+        0.88,
+        0.36
+      ],
+      "desc": "Phụ kiện Phòng Thủ Kỹ Sư: +10 Giáp, +60 HP, Giảm 8% Sát thương nhận & Phản đòn 30% gai gỗ hóa thạch!",
+      "defense": 10,
+      "bonus_hp": 60,
+      "dmg_reduction": 0.08,
+      "thorns_pct": 0.3,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=117"
+    },
+    "acc_mycelium_filter_pauldron": {
+      "name": "Giáp Vai Lọc Khuẩn Tơ Nấm",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.46,
+        1.0,
+        0.78
+      ],
+      "desc": "Phụ kiện Kỹ Sư: +8 Giáp, +65 HP, hồi +3.8 HP/s & Giảm 6% Sát thương nhận nhờ tầng nấm lọc độc tự tái tạo!",
+      "defense": 8,
+      "bonus_hp": 65,
+      "hp_regen": 3.8,
+      "dmg_reduction": 0.06,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=118"
+    },
+    "acc_venom_leech_vambrace": {
+      "name": "Vòng Tay Hút Độc Sinh Cơ",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.64,
+        1.0,
+        0.28
+      ],
+      "desc": "Phụ kiện Kỹ Sư: +15% Sát thương, +3 HP Hút máu, +12% Tốc đánh & hồi +2.4 HP/s chuyển hóa độc tố thành sinh lực!",
+      "dmg_bonus": 0.15,
+      "lifesteal": 3,
+      "haste_bonus": 0.12,
+      "hp_regen": 2.4,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=119"
+    },
+    "acc_bioservo_pulse_ring": {
+      "name": "Nhẫn Điều Nhịp Sinh Cơ",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.44,
+        0.98,
+        0.56
+      ],
+      "desc": "Phụ kiện Kỹ Sư: +16% Tốc đánh, +7.5 MP/s Hồi Mana, hồi +2.8 HP/s & -14% Hao Mana ổn định xung mạch sinh cơ!",
+      "haste_bonus": 0.16,
+      "mp_regen": 7.5,
+      "hp_regen": 2.8,
+      "mana_discount": 0.14,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=120"
+    },
+    "acc_chitin_mandible_crest": {
+      "name": "Huy Hiệu Hàm Bọ Giáp Xác",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.54,
+        0.96,
+        0.38
+      ],
+      "desc": "Phụ kiện Chiến Binh: +18% Sát thương, +3 HP Hút máu cận chiến, +11% Tốc đánh & +6 Giáp từ cặp hàm bọ kìm hổ phách!",
+      "dmg_bonus": 0.18,
+      "lifesteal": 3,
+      "haste_bonus": 0.11,
+      "defense": 6,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=121"
+    },
+    "acc_thornwood_falcon_sight": {
+      "name": "Ống Ngắm Gai Rừng Ưng Nhãn",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.86,
+        0.96,
+        0.36
+      ],
+      "desc": "Phụ kiện Xạ Thủ: +19% Chí mạng, +15% Sát thương tầm xa & +11% Tốc chạy khóa chuẩn mục tiêu xuyên rừng rậm!",
+      "crit_bonus": 0.19,
+      "dmg_bonus": 0.15,
+      "move_bonus": 0.11,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=122"
+    },
+    "acc_spore_archdruid_band": {
+      "name": "Nhẫn Ấn Bào Tử Đại Đạo Sĩ",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.76,
+        0.46,
+        1.0
+      ],
+      "desc": "Phụ kiện Pháp Sư: +70 MP tối đa, -20% Hao Mana, +9.0 MP/s Hồi Mana & +13% Sát thương phép bào tử linh quang!",
+      "bonus_mana": 70,
+      "mana_discount": 0.2,
+      "mp_regen": 9.0,
+      "dmg_bonus": 0.13,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=123"
+    },
+    "acc_hive_queen_brooch": {
+      "name": "Trâm Cài Mẫu Chúa Tổ Ong",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        1.0,
+        0.8,
+        0.24
+      ],
+      "desc": "Phụ kiện Triệu Hồi Sư: +2 Ô Linh Thú, +17% Sát thương triệu hồi & +7.0 MP/s Hồi Mana thống lĩnh bầy ong hoàng gia!",
+      "summon_slots": 2,
+      "dmg_bonus": 0.17,
+      "mp_regen": 7.0,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=124"
+    },
+    "acc_venom_fang_chronometer": {
+      "name": "Đồng Hồ Nanh Độc Ám Sát",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.42,
+        1.0,
+        0.56
+      ],
+      "desc": "Phụ kiện Sát Thủ: +17% Chí mạng, -27% Hồi lướt & +17% Tốc chạy đo nhịp tim kẻ thù giữa màn sương độc!",
+      "crit_bonus": 0.17,
+      "dash_cdr": 0.27,
+      "move_bonus": 0.17,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=125"
+    },
+    "acc_yggdrakon_scale_kite": {
+      "name": "Khiên Vảy Thần Mộc Cổ Long",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.86,
+        1.0,
+        0.58
+      ],
+      "desc": "Phụ kiện Thánh Kỵ Sĩ: +10 Giáp, +60 HP, Phản đòn 38% & Giảm 8% Sát thương nhận dưới che chở của Cổ Long Yggdrakon!",
+      "defense": 10,
+      "bonus_hp": 60,
+      "thorns_pct": 0.38,
+      "dmg_reduction": 0.08,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=126"
+    },
+    "acc_forest_lyre_collar": {
+      "name": "Vòng Cổ Đàn Hạc Giao Hưởng Rừng",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        1.0,
+        0.72,
+        0.84
+      ],
+      "desc": "Phụ kiện Nhạc Sư: +18% Tốc đánh, +15% Sát thương, +14% Tốc chạy & hồi +3.0 HP/s theo tiếng chuông hoa rừng sâu!",
+      "haste_bonus": 0.18,
+      "dmg_bonus": 0.15,
+      "move_bonus": 0.14,
+      "hp_regen": 3.0,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=127"
+    },
+    "acc_morbus_distiller_sash": {
+      "name": "Đai Lọc Độc Dịch Morbus",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.68,
+        1.0,
+        0.34
+      ],
+      "desc": "Phụ kiện Giả Kim Sư: +42% Hiệu lực Bình Thuốc, hồi +4.2 HP/s, +14% Sát thương & +9% Tốc đánh từ ba ống chưng độc dịch!",
+      "potion_boost": 0.42,
+      "hp_regen": 4.2,
+      "dmg_bonus": 0.14,
+      "haste_bonus": 0.09,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=128"
+    },
+    "acc_blight_reaper_signet": {
+      "name": "Nhẫn Lưỡi Hái Khô Héo",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.44,
+        0.96,
+        1.0
+      ],
+      "desc": "Phụ kiện Tử Thần: +18% Sát thương, +14% Chí mạng, +3 HP Hút máu & +10% Tốc đánh gặt cạn nhựa sống kẻ địch!",
+      "dmg_bonus": 0.18,
+      "crit_bonus": 0.14,
+      "lifesteal": 3,
+      "haste_bonus": 0.1,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=129"
+    },
+    "acc_worldtree_amber_pendulum": {
+      "name": "Quả Lắc Hổ Phách Thần Mộc",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        1.0,
+        0.84,
+        0.34
+      ],
+      "desc": "Phụ kiện Thời Không: +17% Tốc đánh, -17% Hao Mana, -24% Hồi lướt & +55 MP tối đa đóng băng khoảnh khắc trong nhựa hổ phách!",
+      "haste_bonus": 0.17,
+      "mana_discount": 0.17,
+      "dash_cdr": 0.24,
+      "bonus_mana": 55,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=130"
+    },
+    "acc_thorn_stride_greaves": {
+      "name": "Ủng Đạp Gai Rừng Bứt Tốc",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.54,
+        1.0,
+        0.44
+      ],
+      "desc": "Phụ kiện Cơ Động: +24% Tốc chạy, -25% Hồi lướt, +6 Giáp & húc văng kẻ địch gây 42 Sát thương gai xoáy!",
+      "move_bonus": 0.24,
+      "dash_cdr": 0.25,
+      "dash_bash": 42,
+      "defense": 6,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=131"
+    },
+    "acc_bark_thorn_bulwark": {
+      "name": "Khiên Vỏ Cổ Thụ Phản Gai",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.82,
+        0.94,
+        0.36
+      ],
+      "desc": "Phụ kiện Hộ Vệ: +9 Giáp, +50 HP, Phản đòn 35% & hồi +3.4 HP/s nhờ vòng gai lục bảo bao bọc lõi gỗ cổ thụ!",
+      "defense": 9,
+      "bonus_hp": 50,
+      "thorns_pct": 0.35,
+      "hp_regen": 3.4,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=132"
+    },
+    "acc_heartwood_mana_chalice": {
+      "name": "Chén Nhựa Thần Mộc Hút Ma Lực",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.82,
+        0.54,
+        1.0
+      ],
+      "desc": "Phụ kiện Pháp Lực: +70 MP tối đa, -19% Hao Mana, +7.5 MP/s Hồi Mana & Tự động uống Bình Mana khi cạn MP!",
+      "bonus_mana": 70,
+      "auto_mana": 1,
+      "mana_discount": 0.19,
+      "mp_regen": 7.5,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=133"
+    },
+    "acc_bioluminescent_spore_wings": {
+      "name": "Đôi Cánh Bào Tử Huỳnh Quang",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.72,
+        1.0,
+        0.56
+      ],
+      "desc": "Phụ kiện Bay Đa Hệ (Bậc 2): Đôi cánh tơ nấm huỳnh quang vươn cao, Nhảy Đôi, +27% Tốc chạy, +13% Chí mạng & -17% Hồi lướt!",
+      "wing_tier": 2,
+      "double_jump": 1,
+      "move_bonus": 0.27,
+      "crit_bonus": 0.13,
+      "dash_cdr": 0.17,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=134"
+    },
+    "acc_yggdrakon_worldtree_wings": {
+      "name": "Đôi Cánh Cổ Long Thần Mộc Yggdrakon",
+      "kind": "accessory",
+      "slot": "accessory",
+      "glow": [
+        0.86,
+        1.0,
+        0.48
+      ],
+      "desc": "Phụ kiện Bay Đa Hệ (Bậc 3 Tế Đàn Cổ): Đôi cánh rồng cổ thụ lục bảo viền vàng ròng uy nghi, Nhảy Đôi, +33% Tốc chạy, +14% Sát thương, +13% Chí mạng & -20% Hồi lướt!",
+      "wing_tier": 3,
+      "double_jump": 1,
+      "move_bonus": 0.33,
+      "dmg_bonus": 0.14,
+      "crit_bonus": 0.13,
+      "dash_cdr": 0.2,
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=135"
+    },
+    "mat_biomech_ingot": {
+      "name": "Thỏi Hợp Kim Sinh Cơ",
+      "kind": "material",
+      "glow": [
+        0.46,
+        0.96,
+        0.44
+      ],
+      "desc": "Thỏi hợp kim lục bảo-đồng thau pha bạc ngọc tôi bằng tinh chất thiên nhiên — Vật liệu cốt lõi rèn vũ khí sinh cơ, giáp vỏ và tháp pháo.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=136"
+    },
+    "mat_venom_gland": {
+      "name": "Tuyến Nọc Độc Sinh Cơ",
+      "kind": "material",
+      "glow": [
+        0.58,
+        1.0,
+        0.24
+      ],
+      "desc": "Tuyến nọc xanh chanh phập phồng cố định trong vòng kẹp đồng cổ, trích xuất độc dịch ăn mòn cho bình chưng cất, buồng nén và dược tề giả kim.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=137"
+    },
+    "mat_spore_capacitor": {
+      "name": "Tụ Điện Bào Tử Phát Quang",
+      "kind": "material",
+      "glow": [
+        0.48,
+        0.98,
+        0.42
+      ],
+      "desc": "Lõi thủy tinh tích trữ bào tử phát quang màu xanh chanh đặt trong khung ngọc bích-đồng cấp năng lượng sinh học cho ống xúc tác và đèn nấm.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=138"
+    },
+    "mat_chitin_plate": {
+      "name": "Tấm Giáp Vỏ Kiến Lục Bảo",
+      "kind": "material",
+      "glow": [
+        0.34,
+        0.94,
+        0.56
+      ],
+      "desc": "Tấm giáp vỏ sinh cơ lục bảo tán đinh đồng thau dẻo dai nhưng siêu cứng, dùng chế tạo xi-lanh gân thép, lưới lọc nấm, khung rễ và bình hộ thuẫn.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=139"
+    },
+    "mat_alchemical_valve": {
+      "name": "Van Áp Suất Giả Kim",
+      "kind": "material",
+      "glow": [
+        0.76,
+        0.44,
+        1.0
+      ],
+      "desc": "Van đồng-thạch anh tím gắn bánh lái năm chấu điều áp luồng độc dịch và hơi giả kim cho bình cổ ngỗng, tháp chưng cất và đồ án sinh cơ.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=140"
+    },
+    "mat_worldtree_sap": {
+      "name": "Nhựa Cổ Thụ Hổ Phách",
+      "kind": "material",
+      "glow": [
+        1.0,
+        0.78,
+        0.24
+      ],
+      "desc": "Giọt nhựa hổ phách vàng ròng kết tinh trong đài gỗ sồi khắc phù văn — Nguồn sinh lực tinh khiết chế thấu kính, dây leo, thuốc hồi phục và vách rễ.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=141"
+    },
+    "mat_bio_servo": {
+      "name": "Bộ Truyền Động Gân Sinh Cơ",
+      "kind": "material",
+      "glow": [
+        0.36,
+        0.96,
+        0.54
+      ],
+      "desc": "Cơ cấu truyền động gân sinh cơ bọc đồng-lục bảo tạo lực kéo linh hoạt cho xi-lanh gân thép, cánh quạt bào tử, lò xo vỏ và ống tiêm siêu tốc.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=142"
+    },
+    "mat_druid_circuit": {
+      "name": "Vi Mạch Cổ Mộc Cấp V",
+      "kind": "material",
+      "glow": [
+        0.38,
+        0.96,
+        0.62
+      ],
+      "desc": "Bo mạch sinh cơ Cấp V nền ngọc bích khắc đường dẫn vàng-lục bảo điều khiển tự động cho máy chế tạo cổ mộc, la bàn hồi chuyển và dây leo dẫn năng.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=143"
+    },
+    "mat_plague_vial_essence": {
+      "name": "Tinh Chất Lọ Dịch Hạch Morbus",
+      "kind": "material",
+      "glow": [
+        0.6,
+        1.0,
+        0.28
+      ],
+      "desc": "Tinh chất mù sương độc xanh chanh pha tím thạch anh rớt từ Đại Giả Kim Dịch Hạch Morbus (S18) — Chế tháp chưng cất và bình thợ săn.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=144"
+    },
+    "mat_blight_ore": {
+      "name": "Quặng Độc Bích Ngọc Morbus",
+      "kind": "material",
+      "glow": [
+        0.58,
+        1.0,
+        0.34
+      ],
+      "desc": "Khối quặng ngọc bích-sắt sáng rực mạch tinh thể độc xanh chanh và tím thạch anh rớt từ Đại Giả Kim Dịch Hạch Morbus (S18) — Đúc lò luyện và thuốc cuồng nộ.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=145"
+    },
+    "mat_yggdrakon_amber_bark": {
+      "name": "Vỏ Gỗ Hổ Phách Cổ Long",
+      "kind": "material",
+      "glow": [
+        1.0,
+        0.78,
+        0.24
+      ],
+      "desc": "Phiến vỏ gỗ sồi vàng cổ đại rực mạch nhựa hổ phách rớt từ Thần Mộc Cổ Long Yggdrakon (E11) — Dựng vách rễ cổ thụ và chén mật bùng nổ.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=146"
+    },
+    "mat_emerald_root_crystal": {
+      "name": "Tinh Thể Rễ Lục Bảo Yggdrakon",
+      "kind": "material",
+      "glow": [
+        0.34,
+        0.98,
+        0.58
+      ],
+      "desc": "Cụm tinh thể lục bảo-ngọc bích vươn từ chùm rễ sồi vàng rớt từ Thần Mộc Cổ Long Yggdrakon (E11) — Chế trụ đèn cổ thụ và tinh dầu tụ quang.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=147"
+    },
+    "mat_alchemical_retort": {
+      "name": "Bình Chưng Cất Cổ Ngỗng",
+      "kind": "material",
+      "glow": [
+        0.62,
+        1.0,
+        0.3
+      ],
+      "desc": "Bình chưng cất thủy tinh cổ cong đặt trên kiềng đồng thau giúp tinh lọc độc dịch cho lưới lọc nấm, buồng nén nọc, đèn sương và ống kép.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=148"
+    },
+    "mat_bio_catalyst_coil": {
+      "name": "Ống Xoắn Xúc Tác Sinh Cơ",
+      "kind": "material",
+      "glow": [
+        0.46,
+        0.98,
+        0.44
+      ],
+      "desc": "Ống xoắn kép đồng-ngọc bích gia tốc phản ứng xúc tác bào tử cho buồng nén nọc, đèn nấm phát quang và Lư Hương Dịch Hạch Morbus.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=149"
+    },
+    "mat_tendon_piston": {
+      "name": "Xi-Lanh Gân Thép Lục Bảo",
+      "kind": "material",
+      "glow": [
+        1.0,
+        0.78,
+        0.26
+      ],
+      "desc": "Xi-lanh thủy lực gân thép nén nhựa sinh cơ tạo lực đẩy chuẩn xác cho cánh quạt phát tán bào tử và ống tiêm ép xung sinh cơ.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=150"
+    },
+    "mat_living_amber_lens": {
+      "name": "Thấu Kính Hổ Phách Cổ Mộc",
+      "kind": "material",
+      "glow": [
+        1.0,
+        0.8,
+        0.26
+      ],
+      "desc": "Thấu kính hổ phách đa diện viền lá vàng hội tụ ánh sáng rừng cổ thụ dùng chế la bàn hồi chuyển, đèn sương, tinh dầu tụ quang và hạt giống Yggdrakon.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=151"
+    },
+    "mat_spore_bellows_fan": {
+      "name": "Cánh Quạt Phát Tán Bào Tử",
+      "kind": "material",
+      "glow": [
+        0.56,
+        1.0,
+        0.3
+      ],
+      "desc": "Cánh quạt năm lá đồng-ngọc quay êm khuếch tán làn sương bào tử cho bàn chế tác kỹ sư sinh cơ và ống tiêm siêu tốc bào tử.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=152"
+    },
+    "mat_mycelium_filter": {
+      "name": "Lưới Lọc Sợi Nấm Sinh Học",
+      "kind": "material",
+      "glow": [
+        0.34,
+        0.94,
+        0.98
+      ],
+      "desc": "Khung lọc lục giác gỗ-đồng đan sợi nấm phát quang thanh lọc tinh chất cho lồng ấp nuôi cấy sinh cơ, bình mana bào tử và dòng chảy nhựa.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=153"
+    },
+    "mat_herb_mortar_bowl": {
+      "name": "Cối Nghiền Thảo Dược Cổ Thụ",
+      "kind": "material",
+      "glow": [
+        0.38,
+        0.96,
+        0.56
+      ],
+      "desc": "Cối đá ngọc bích kèm chày gỗ sồi nghiền nhuyễn thảo dược phát sáng làm nền bào chế mọi bình thuốc hồi phục sinh cơ và chén thánh cổ thụ.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=154"
+    },
+    "mat_vine_cable_spool": {
+      "name": "Cuộn Dây Leo Dẫn Sinh Năng",
+      "kind": "material",
+      "glow": [
+        0.4,
+        0.96,
+        0.52
+      ],
+      "desc": "Cuộn dây leo phát quang quấn trên trục gỗ sồi-vàng truyền tải ma năng thiên nhiên cho bảng cổ tự, trụ đèn cổ thụ, bình bầu và hạt giống Yggdrakon.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=155"
+    },
+    "mat_venom_injector_chamber": {
+      "name": "Buồng Nén Nọc Giả Kim",
+      "kind": "material",
+      "glow": [
+        0.76,
+        0.44,
+        1.0
+      ],
+      "desc": "Cụm ba xi-lanh hòa trộn độc dịch áp suất cao bằng bạc-đồng phục vụ ống tiêm tái tạo, bình thợ săn dịch hạch, lồng ấp và Lư Hương Morbus.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=156"
+    },
+    "mat_druid_cogwheel": {
+      "name": "Bánh Răng Thần Mộc Mười Chấu",
+      "kind": "material",
+      "glow": [
+        0.38,
+        0.96,
+        0.56
+      ],
+      "desc": "Bánh răng mười chấu chế từ gỗ sồi hóa đá bọc đồng vàng ăn khớp chuẩn xác cho bàn kỹ sư sinh cơ, bản vẽ lư hương và ống tiêm ép xung.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=157"
+    },
+    "mat_amber_gyro_compass": {
+      "name": "La Bàn Hồi Chuyển Hổ Phách",
+      "kind": "material",
+      "glow": [
+        1.0,
+        0.8,
+        0.28
+      ],
+      "desc": "Khí cụ hồi chuyển đa vòng bằng vàng-lục bảo giữ cân bằng linh mạch cho máy chế tạo cổ mộc, huyết thanh bản năng và Hạt Giống Cổ Long Yggdrakon.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=158"
+    },
+    "mat_root_lattice_frame": {
+      "name": "Khung Rễ Mạng Đan Hợp Kim",
+      "kind": "material",
+      "glow": [
+        0.36,
+        0.96,
+        0.56
+      ],
+      "desc": "Khung vòm rễ sồi đan chéo nạm cửa hoa hồng lục bảo cực bền chắc dùng dựng trụ tường ngọc bích, vách rễ Yggdrakon và dược tề phòng hộ.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=159"
+    },
+    "mat_chitin_leaf_spring": {
+      "name": "Lò Xo Đàn Hồi Vỏ Sinh Cơ",
+      "kind": "material",
+      "glow": [
+        1.0,
+        0.78,
+        0.26
+      ],
+      "desc": "Cuộn lò xo đàn hồi chế từ hợp kim vỏ kiến xanh-vàng chịu mỏi vĩnh cửu, dùng lắp cuộn đồ án xưởng sinh cơ, bình khiên sương và bình cuồng nộ.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=160"
+    },
+    "mat_blueprint_morbus_censer": {
+      "name": "Bản Vẽ Lư Hương Dịch Hạch",
+      "kind": "material",
+      "glow": [
+        0.58,
+        1.0,
+        0.28
+      ],
+      "desc": "Bản vẽ giấy da trải rộng trên trục đồng thau khắc họa pháp trận giả kim dùng chế tác Lư Hương Dịch Hạch Morbus.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=161"
+    },
+    "mat_blueprint_biomech_lab": {
+      "name": "Cuộn Đồ Án Xưởng Sinh Cơ",
+      "kind": "material",
+      "glow": [
+        1.0,
+        0.78,
+        0.26
+      ],
+      "desc": "Ống cuộn đồ án vỏ lục bảo bịt nắp đồng thau niêm phong dấu sáp hổ phách chứa thiết kế bàn kỹ sư sinh cơ, lồng ấp, tháp chưng cất và lò luyện độc bích.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=162"
+    },
+    "mat_blueprint_yggdrakon_seed": {
+      "name": "Bảng Cổ Tự Rừng Cổ Thụ",
+      "kind": "material",
+      "glow": [
+        0.4,
+        0.98,
+        0.56
+      ],
+      "desc": "Bảng cổ tự gỗ sồi viền vàng chiếu toàn ảnh tán cây cổ thụ hướng dẫn chế tác Hạt Giống Cổ Long Yggdrakon và Máy Chế Tạo Sinh Cơ Cổ Mộc.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=163"
+    },
+    "cons_biomech_heal_tonic": {
+      "name": "Bình Sinh Lực Nhựa Cổ Thụ",
+      "kind": "consumable",
+      "heal": 165,
+      "glow": [
+        1.0,
+        0.3,
+        0.42
+      ],
+      "desc": "Hồi ngay 165 HP — Bình thủy tinh hình tim pha nhựa cổ thụ và thảo dược nghiền giúp phục hồi thương tổn tức thời.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=164"
+    },
+    "cons_bio_regen_syringe": {
+      "name": "Ống Tiêm Tái Tạo Sinh Cơ",
+      "kind": "consumable",
+      "heal": 215,
+      "glow": [
+        1.0,
+        0.34,
+        0.38
+      ],
+      "desc": "Hồi ngay 215 HP — Ống tiêm sinh cơ áp suất cao bơm thẳng huyết thanh tái tạo tế bào cấp tốc giữa trận chiến sinh tử.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=165"
+    },
+    "cons_spore_mana_flask": {
+      "name": "Bình Nạp Mana Bào Tử Lam",
+      "kind": "consumable",
+      "mana": 150,
+      "glow": [
+        0.34,
+        0.72,
+        1.0
+      ],
+      "desc": "Hồi ngay 150 MP — Bình thủy tinh ôm lá ngọc bích chứa dịch lọc bào tử lam khôi phục nguồn ma năng lập tức.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=166"
+    },
+    "cons_druid_mana_cell": {
+      "name": "Bình Nén Mana Dịch Cổ Thụ",
+      "kind": "consumable",
+      "mana": 195,
+      "glow": [
+        0.34,
+        0.94,
+        1.0
+      ],
+      "desc": "Hồi ngay 195 MP — Bình áp suất lục giác vỏ bạc-vàng nén đầy dịch ma năng tinh khiết duy trì thi triển kỹ năng liên hoàn.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=167"
+    },
+    "cons_dual_alchemy_ampoule": {
+      "name": "Ống Kép Giả Kim Song Dược",
+      "kind": "consumable",
+      "heal": 170,
+      "mana": 155,
+      "glow": [
+        0.84,
+        0.56,
+        0.98
+      ],
+      "desc": "Hồi ngay 170 HP & 155 MP — Cặp ống thủy tinh bắt chéo khóa vòng đồng thau kết hợp hoàn hảo huyết thanh đỏ và tinh dịch lam.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=168"
+    },
+    "cons_dual_worldtree_chalice": {
+      "name": "Chén Thánh Cổ Thụ Song Năng",
+      "kind": "consumable",
+      "heal": 220,
+      "mana": 195,
+      "glow": [
+        1.0,
+        0.8,
+        0.3
+      ],
+      "desc": "Hồi ngay 220 HP & 195 MP — Chén thánh quai dây leo vàng ròng chứa mật cổ thụ tinh túy phục hồi đỉnh cao cả sinh lực lẫn ma năng.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=169"
+    },
+    "cons_stim_biomech_overdrive": {
+      "name": "Ống Tiêm Ép Xung Sinh Cơ",
+      "kind": "consumable",
+      "buff_id": "engineer_overdrive",
+      "buff_duration": 260.0,
+      "mana": 60,
+      "glow": [
+        1.0,
+        0.8,
+        0.28
+      ],
+      "desc": "Hồi 60 MP và kích hoạt Ép Xung Kỹ Sư (+22% Sát thương, +18% Tốc đánh và +1 Ô Tháp Pháo trong 260 giây) kích phát công suất sinh cơ cực đại!",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=170"
+    },
+    "cons_elixir_chitin_ward": {
+      "name": "Bình Hộ Thuẫn Vỏ Giáp Lục Bảo",
+      "kind": "consumable",
+      "buff_id": "titan_ward",
+      "buff_duration": 280.0,
+      "glow": [
+        0.34,
+        0.96,
+        0.6
+      ],
+      "desc": "Kích hoạt Hộ Thuẫn Khổng Lồ (+14 Giáp và giảm 12% sát thương nhận trong 280 giây) bao bọc cơ thể bằng lớp giáp vỏ sinh cơ vững chắc!",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=171"
+    },
+    "cons_elixir_worldtree_focus": {
+      "name": "Tinh Dầu Tụ Quang Rễ Lục Bảo",
+      "kind": "consumable",
+      "buff_id": "starlight_focus",
+      "buff_duration": 300.0,
+      "glow": [
+        0.84,
+        0.6,
+        1.0
+      ],
+      "desc": "Kích hoạt Tập Trung Ánh Sao (+16% Chí mạng, +14 MP/s và giảm 16% tiêu hao MP trong 300 giây) — Chưng cất từ Tinh Thể Rễ Lục Bảo Yggdrakon E11!",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=172"
+    },
+    "cons_stim_spore_haste": {
+      "name": "Ống Tiêm Siêu Tốc Bào Tử",
+      "kind": "consumable",
+      "buff_id": "hyper_haste",
+      "buff_duration": 250.0,
+      "glow": [
+        0.6,
+        1.0,
+        0.3
+      ],
+      "desc": "Kích hoạt Siêu Tốc Cơ Khí (+22% Tốc chạy và +20% Tốc đánh trong 250 giây) nhờ nòng kép bơm xung bào tử kích thích phản xạ thần tốc!",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=173"
+    },
+    "cons_elixir_yggdrakon_surge": {
+      "name": "Chén Mật Nhựa Cổ Long Yggdrakon",
+      "kind": "consumable",
+      "buff_id": "solar_surge",
+      "buff_duration": 300.0,
+      "heal": 80,
+      "glow": [
+        1.0,
+        0.78,
+        0.24
+      ],
+      "desc": "Hồi 80 HP và kích hoạt Bùng Nổ Thái Dương (+28% Sát thương, +5 Hút máu và +6 HP/s trong 300 giây) — Tinh luyện từ Vỏ Gỗ Hổ Phách Cổ Long E11!",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=174"
+    },
+    "cons_elixir_sap_aether_flow": {
+      "name": "Bình Bầu Dòng Chảy Nhựa Thần Mộc",
+      "kind": "consumable",
+      "buff_id": "aether_flow",
+      "buff_duration": 270.0,
+      "mana": 70,
+      "glow": [
+        0.36,
+        0.96,
+        0.98
+      ],
+      "desc": "Hồi 70 MP và kích hoạt Dòng Chảy Aether (+8 MP/s và giảm 20% tiêu hao MP trong 270 giây) dẫn truyền mạch suối ma năng rừng cổ thụ!",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=175"
+    },
+    "cons_elixir_venom_instinct": {
+      "name": "Huyết Thanh Bản Năng Độc Giả Kim",
+      "kind": "consumable",
+      "buff_id": "void_instinct",
+      "buff_duration": 260.0,
+      "glow": [
+        0.96,
+        0.42,
+        0.92
+      ],
+      "desc": "Kích hoạt Bản Năng Hư Không (+20% Chí mạng và +15% Tốc chạy trong 260 giây) đánh thức giác quan săn mồi sắc bén trong làn sương độc!",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=176"
+    },
+    "cons_elixir_morbus_hunter": {
+      "name": "Bình Kim Cương Thợ Săn Dịch Hạch",
+      "kind": "consumable",
+      "buff_id": "void_hunter",
+      "buff_duration": 290.0,
+      "glow": [
+        0.76,
+        0.44,
+        1.0
+      ],
+      "desc": "Kích hoạt Thợ Săn Hư Không (+30% Sát thương và +18% Chí mạng trong 290 giây) — Chưng cất từ Tinh Chất Lọ Dịch Hạch Morbus S18!",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=177"
+    },
+    "cons_elixir_bark_cryo_shield": {
+      "name": "Bình Khiên Sương Nhựa Cổ Mộc",
+      "kind": "consumable",
+      "buff_id": "cryo_shield",
+      "buff_duration": 260.0,
+      "glow": [
+        0.36,
+        0.92,
+        1.0
+      ],
+      "desc": "Kích hoạt Khiên Băng Giá (+12 Giáp và +50% Phản sát thương trong 260 giây) kết tinh giáp gai nhựa sương phản đòn sắc lạnh trước mọi đòn đánh!",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=178"
+    },
+    "cons_elixir_blight_fury": {
+      "name": "Bình Dược Tề Cuồng Nộ Độc Bích",
+      "kind": "consumable",
+      "buff_id": "fury",
+      "buff_duration": 240.0,
+      "glow": [
+        0.6,
+        1.0,
+        0.3
+      ],
+      "desc": "Kích hoạt Cuồng Nộ (+25% Sát thương và +12% Chí mạng trong 240 giây) — Chiết xuất từ Quặng Độc Bích Ngọc Morbus S18!",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=179"
+    },
+    "struct_spore_cap_lantern": {
+      "name": "Đèn Nấm Bào Tử Phát Quang 3D",
+      "kind": "structure",
+      "struct_id": "torch_brazier",
+      "glow": [
+        0.48,
+        0.98,
+        0.44
+      ],
+      "desc": "Chuột phải đặt trụ đèn nấm bào tử khổng lồ tỏa ánh sáng xanh dịu chiếu sáng xưởng sinh cơ và khu vườn thảo dược.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=180"
+    },
+    "struct_worldtree_spore_beacon": {
+      "name": "Trụ Đèn Rễ Lục Bảo Cổ Thụ 3D",
+      "kind": "structure",
+      "struct_id": "torch_brazier",
+      "glow": [
+        0.36,
+        0.98,
+        0.58
+      ],
+      "desc": "Chuột phải đặt trụ đèn rễ sồi xoắn chế tác từ Tinh Thể Rễ Lục Bảo Yggdrakon E11 tỏa hào quang cổ thụ rực rỡ.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=181"
+    },
+    "struct_morbus_miasma_lamp": {
+      "name": "Đèn Lồng Sương Độc Giả Kim 3D",
+      "kind": "structure",
+      "struct_id": "torch_brazier",
+      "glow": [
+        0.76,
+        0.44,
+        1.0
+      ],
+      "desc": "Chuột phải đặt đèn lồng đồng cổ bát giác chứa tinh cầu thạch anh tím soi rõ phòng thí nghiệm giả kim giữa màn đêm.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=182"
+    },
+    "struct_biomech_drafting_bench": {
+      "name": "Bàn Chế Tác Kỹ Sư Sinh Cơ 3D",
+      "kind": "structure",
+      "struct_id": "workbench",
+      "glow": [
+        0.4,
+        0.96,
+        0.56
+      ],
+      "desc": "Chuột phải đặt bàn thiết kế gỗ sồi-lục bảo gắn đèn bào tử — Hoạt động như Bàn Chế Tạo lắp ráp khí tài và giáp sinh cơ.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=183"
+    },
+    "struct_bio_incubator_vat": {
+      "name": "Lồng Ấp Nuôi Cấy Sinh Cơ 3D",
+      "kind": "structure",
+      "struct_id": "workbench",
+      "glow": [
+        0.48,
+        0.98,
+        0.44
+      ],
+      "desc": "Chuột phải đặt lồng ấp ống thủy tinh viền đồng nuôi cấy mô bào tử — Hoạt động như Bàn Chế Tạo điều chế dược tề và linh kiện sinh học.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=184"
+    },
+    "struct_druid_auto_fabricator": {
+      "name": "Máy Chế Tạo Sinh Cơ Cổ Mộc 3D",
+      "kind": "structure",
+      "struct_id": "workbench",
+      "glow": [
+        1.0,
+        0.8,
+        0.28
+      ],
+      "desc": "Chuột phải đặt máy gia công khảm Vi Mạch Cổ Mộc Cấp V — Bàn Chế Tạo tự động tối tân hội tụ tinh hoa cơ khí và rừng cổ thụ.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=185"
+    },
+    "struct_morbus_plague_still": {
+      "name": "Tháp Chưng Cất Giả Kim Morbus 3D",
+      "kind": "structure",
+      "struct_id": "furnace",
+      "glow": [
+        0.58,
+        1.0,
+        0.28
+      ],
+      "desc": "Chuột phải đặt tháp chưng cất đồng-bạc cường hóa từ Tinh Chất Morbus S18 — Hoạt động như Lò Nung chuyên luyện hợp kim và độc dược.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=186"
+    },
+    "struct_blight_alchemical_smelter": {
+      "name": "Lò Luyện Kim Độc Bích Morbus 3D",
+      "kind": "structure",
+      "struct_id": "furnace",
+      "glow": [
+        0.56,
+        1.0,
+        0.32
+      ],
+      "desc": "Chuột phải đặt lò luyện vòm đồng xanh đúc từ Quặng Độc Bích Ngọc Morbus S18 — Hoạt động như Lò Nung tinh luyện hợp kim sinh cơ.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=187"
+    },
+    "struct_biomech_jade_pillar": {
+      "name": "Trụ Tường Ngọc Bích Sinh Cơ 3D",
+      "kind": "structure",
+      "struct_id": "wall_pillar",
+      "glow": [
+        0.36,
+        0.96,
+        0.56
+      ],
+      "desc": "Chuột phải dựng cột tường ngọc bích viền vàng rực mạch dẫn sinh năng bảo vệ tuyến phòng thủ xưởng sinh cơ.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=188"
+    },
+    "struct_yggdrakon_root_bulwark": {
+      "name": "Vách Rễ Cổ Thụ Yggdrakon 3D",
+      "kind": "structure",
+      "struct_id": "wall_pillar",
+      "glow": [
+        1.0,
+        0.78,
+        0.26
+      ],
+      "desc": "Chuột phải dựng vách thành kết từ Vỏ Gỗ Hổ Phách Cổ Long E11 giăng ba tầng dây leo ánh sáng cản phá mọi đợt tấn công.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=189"
+    },
+    "summon_s18_morbus_censer": {
+      "name": "Lư Hương Dịch Hạch Morbus",
+      "kind": "summon_boss",
+      "summon_boss_id": "boss_s18_plague_alchemist_morbus",
+      "glow": [
+        0.58,
+        1.0,
+        0.26
+      ],
+      "desc": "Chuột phải châm khói độc dịch xanh chanh từ lư hương đồng cổ để triệu hồi Boss S18: Đại Giả Kim Dịch Hạch Morbus!",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=190"
+    },
+    "summon_e11_yggdrakon_acorn": {
+      "name": "Hạt Giống Cổ Long Yggdrakon",
+      "kind": "summon_boss",
+      "summon_boss_id": "boss_e11_ancient_treant_yggdrakon",
+      "glow": [
+        1.0,
+        0.8,
+        0.26
+      ],
+      "desc": "Chuột phải đánh thức mầm sống nghìn năm trong hạt sồi hổ phách có gạc rồng để triệu hồi Boss Sự Kiện E11: Thần Mộc Cổ Long Yggdrakon!",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=191"
+    },
+    "relic_s18_morbus_beak_mask": {
+      "name": "Mặt Nạ Mỏ Chim Dịch Hạch Morbus",
+      "kind": "material",
+      "glow": [
+        0.58,
+        1.0,
+        0.26
+      ],
+      "desc": "Chiến lợi phẩm Boss S18 Đại Giả Kim Dịch Hạch Morbus — Mặt nạ mỏ chim đồng cổ pha da thạch anh tím gắn kính lọc sáng rực độc lục.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=192"
+    },
+    "relic_s18_plague_alembic": {
+      "name": "Bình Cất Độc Dịch Morbus",
+      "kind": "material",
+      "glow": [
+        0.56,
+        1.0,
+        0.3
+      ],
+      "desc": "Thánh tích Boss S18 Đại Giả Kim Dịch Hạch Morbus — Khí cụ chưng cất hai bầu khung bạc-đồng cổ cô đặc tinh chất độc xanh và sương tím.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=193"
+    },
+    "relic_s18_blight_censer": {
+      "name": "Quả Cầu Xông Độc Bích Morbus",
+      "kind": "material",
+      "glow": [
+        0.6,
+        1.0,
+        0.28
+      ],
+      "desc": "Thánh tích Boss S18 Đại Giả Kim Dịch Hạch Morbus — Quả cầu xông hương đa vòng bằng đồng cổ và bạc chạm gai thạch anh tím rực lõi độc lục.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=194"
+    },
+    "relic_s18_alchemy_tome": {
+      "name": "Cổ Điển Giả Kim Dịch Hạch Morbus",
+      "kind": "material",
+      "glow": [
+        0.58,
+        1.0,
+        0.3
+      ],
+      "desc": "Thánh tích Boss S18 Đại Giả Kim Dịch Hạch Morbus — Cuốn cổ điển bìa tím thạch anh gáy đồng cổ khóa bạc ghi chép mật thuật độc dịch.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=195"
+    },
+    "relic_e11_yggdrakon_antler": {
+      "name": "Gạc Cổ Long Thần Mộc Yggdrakon",
+      "kind": "material",
+      "glow": [
+        1.0,
+        0.8,
+        0.26
+      ],
+      "desc": "Chiến lợi phẩm Boss E11 Thần Mộc Cổ Long Yggdrakon — Đôi gạc cổ mộc phân nhánh bằng gỗ sồi vàng nảy lộc lục bảo treo giọt hổ phách rực rỡ.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=196"
+    },
+    "relic_e11_worldtree_heart": {
+      "name": "Trái Tim Cổ Thụ Yggdrakon",
+      "kind": "material",
+      "glow": [
+        0.36,
+        0.98,
+        0.58
+      ],
+      "desc": "Thánh tích Boss E11 Thần Mộc Cổ Long Yggdrakon — Trái tim ngọc lục bảo đa diện đập nhịp sinh mệnh vĩnh cửu trong lồng rễ sồi dát vàng.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=197"
+    },
+    "relic_e11_amber_aegis": {
+      "name": "Khiên Hổ Phách Cổ Long Yggdrakon",
+      "kind": "material",
+      "glow": [
+        1.0,
+        0.82,
+        0.28
+      ],
+      "desc": "Chiến lợi phẩm Boss E11 Thần Mộc Cổ Long Yggdrakon — Tấm khiên hộ mệnh ngọc lục bảo viền cành sồi vàng nạm mắt rồng hổ phách tỏa sáng.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=198"
+    },
+    "relic_e11_druid_tablet": {
+      "name": "Thạch Bản Cổ Ngữ Yggdrakon",
+      "kind": "material",
+      "glow": [
+        1.0,
+        0.8,
+        0.28
+      ],
+      "desc": "Thánh tích Boss E11 Thần Mộc Cổ Long Yggdrakon — Bia đá ngọc bích vòm cổ quấn rễ vàng khắc đại thụ cổ ngữ sáng rực ánh hổ phách.",
+      "icon": "res://assets/items/batches/icons_batch_05.png#idx=199"
     }
   },
   "recipes": [
@@ -24864,6 +28061,2372 @@
         "mat_pyro_gyro_ring": 1,
         "mat_cinder_filament_spool": 2,
         "mat_blueprint_solenne_urn": 1
+      }
+    },
+    {
+      "order": 1800,
+      "result": "turret_toxic_sprayer_sentry",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_biomech_ingot": 7,
+        "mat_alchemical_valve": 4,
+        "mat_bio_servo": 2,
+        "mat_venom_gland": 3
+      }
+    },
+    {
+      "order": 1801,
+      "result": "turret_bio_chitin_gatling",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_biomech_ingot": 8,
+        "mat_chitin_plate": 4,
+        "mat_bio_servo": 3,
+        "mat_brass_gear": 4
+      }
+    },
+    {
+      "order": 1802,
+      "result": "turret_plague_cauldron_cannon",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_biomech_ingot": 8,
+        "mat_alchemical_valve": 5,
+        "mat_venom_gland": 4,
+        "mat_spore_capacitor": 3
+      }
+    },
+    {
+      "order": 1803,
+      "result": "turret_spore_mortar_pod",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_biomech_ingot": 9,
+        "mat_spore_capacitor": 5,
+        "mat_chitin_plate": 5,
+        "mat_alchemical_valve": 4
+      }
+    },
+    {
+      "order": 1804,
+      "result": "turret_plague_acid_pylon",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_biomech_ingot": 9,
+        "mat_spore_capacitor": 5,
+        "mat_druid_circuit": 4,
+        "mat_venom_gland": 5,
+        "item_essence_nature": 6
+      }
+    },
+    {
+      "order": 1805,
+      "result": "turret_venom_quad_blaster",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_biomech_ingot": 10,
+        "mat_worldtree_sap": 6,
+        "mat_chitin_plate": 5,
+        "mat_bio_servo": 4,
+        "item_bar_aether": 7
+      }
+    },
+    {
+      "order": 1806,
+      "result": "turret_worldtree_canopy_spire",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_biomech_ingot": 12,
+        "mat_worldtree_sap": 6,
+        "mat_druid_circuit": 6,
+        "mat_spore_capacitor": 5,
+        "item_essence_nature": 8
+      }
+    },
+    {
+      "order": 1807,
+      "result": "railgun_bio_venom_injector",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_biomech_ingot": 6,
+        "mat_alchemical_valve": 4,
+        "mat_venom_gland": 3,
+        "mat_copper_coil": 4
+      }
+    },
+    {
+      "order": 1808,
+      "result": "railgun_chitin_needle_carbine",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_biomech_ingot": 7,
+        "mat_chitin_plate": 4,
+        "mat_bio_servo": 3,
+        "mat_spore_capacitor": 2
+      }
+    },
+    {
+      "order": 1809,
+      "result": "railgun_spore_flux_gauss",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_biomech_ingot": 8,
+        "mat_spore_capacitor": 5,
+        "mat_venom_gland": 4,
+        "item_lens": 3
+      }
+    },
+    {
+      "order": 1810,
+      "result": "railgun_chitin_barbed_gauss",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_biomech_ingot": 8,
+        "mat_chitin_plate": 5,
+        "mat_alchemical_valve": 4,
+        "mat_spore_capacitor": 4
+      }
+    },
+    {
+      "order": 1811,
+      "result": "railgun_worldtree_amber_sniper",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_biomech_ingot": 9,
+        "mat_worldtree_sap": 6,
+        "mat_druid_circuit": 4,
+        "mat_chitin_plate": 4,
+        "item_bar_aether": 6
+      }
+    },
+    {
+      "order": 1812,
+      "result": "railgun_spore_lance_cannon",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_biomech_ingot": 10,
+        "mat_spore_capacitor": 6,
+        "mat_druid_circuit": 5,
+        "mat_venom_gland": 5,
+        "item_essence_nature": 7
+      }
+    },
+    {
+      "order": 1813,
+      "result": "railgun_yggdrakon_amber_lance",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_biomech_ingot": 12,
+        "mat_worldtree_sap": 7,
+        "mat_druid_circuit": 6,
+        "mat_bio_servo": 5,
+        "item_shard_solar": 8
+      }
+    },
+    {
+      "order": 1814,
+      "result": "drone_bio_gyro_pollinator",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_biomech_ingot": 6,
+        "mat_bio_servo": 3,
+        "mat_alchemical_valve": 3,
+        "mat_brass_gear": 4
+      }
+    },
+    {
+      "order": 1815,
+      "result": "drone_plague_mosquito_needle",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_biomech_ingot": 7,
+        "mat_venom_gland": 4,
+        "mat_bio_servo": 3,
+        "mat_clockwork_spring": 3
+      }
+    },
+    {
+      "order": 1816,
+      "result": "drone_spore_hornet_striker",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_biomech_ingot": 8,
+        "mat_chitin_plate": 4,
+        "mat_spore_capacitor": 4,
+        "mat_bio_servo": 3
+      }
+    },
+    {
+      "order": 1817,
+      "result": "drone_chitin_interceptor",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_biomech_ingot": 8,
+        "mat_chitin_plate": 5,
+        "mat_worldtree_sap": 4,
+        "mat_druid_circuit": 4,
+        "item_bar_aether": 6
+      }
+    },
+    {
+      "order": 1818,
+      "result": "drone_emerald_dryad_wing",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_biomech_ingot": 9,
+        "mat_worldtree_sap": 5,
+        "mat_druid_circuit": 5,
+        "mat_bio_servo": 4,
+        "item_essence_nature": 7
+      }
+    },
+    {
+      "order": 1819,
+      "result": "drone_biomech_sentinel_orb",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_worldtree_sap": 6,
+        "mat_spore_capacitor": 6,
+        "mat_druid_circuit": 6,
+        "mat_chitin_plate": 5,
+        "item_shard_solar": 8
+      }
+    },
+    {
+      "order": 1820,
+      "result": "tesla_bio_plasma_arc",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_biomech_ingot": 6,
+        "mat_spore_capacitor": 4,
+        "mat_arc_coil": 4,
+        "mat_alchemical_valve": 2
+      }
+    },
+    {
+      "order": 1821,
+      "result": "tesla_venom_storm_coil",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_biomech_ingot": 7,
+        "mat_venom_gland": 5,
+        "mat_spore_capacitor": 4,
+        "mat_copper_coil": 4
+      }
+    },
+    {
+      "order": 1822,
+      "result": "tesla_spore_surge_inductor",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_biomech_ingot": 8,
+        "mat_spore_capacitor": 5,
+        "mat_alchemical_valve": 4,
+        "mat_aether_capacitor": 2
+      }
+    },
+    {
+      "order": 1823,
+      "result": "tesla_bio_twin_plasma",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_biomech_ingot": 9,
+        "mat_alchemical_valve": 6,
+        "mat_spore_capacitor": 5,
+        "mat_druid_circuit": 4,
+        "item_bar_aether": 6
+      }
+    },
+    {
+      "order": 1824,
+      "result": "tesla_amber_sap_arc",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_biomech_ingot": 10,
+        "mat_druid_circuit": 5,
+        "mat_superconductor_ring": 4,
+        "mat_worldtree_sap": 5,
+        "item_essence_nature": 7
+      }
+    },
+    {
+      "order": 1825,
+      "result": "tesla_worldtree_root_lightning",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_biomech_ingot": 11,
+        "mat_worldtree_sap": 6,
+        "mat_druid_circuit": 6,
+        "mat_spore_capacitor": 6,
+        "item_crystal_aether": 8
+      }
+    },
+    {
+      "order": 1826,
+      "result": "wrench_bio_hydraulic_spanner",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_biomech_ingot": 6,
+        "mat_alchemical_valve": 3,
+        "mat_chitin_plate": 3
+      }
+    },
+    {
+      "order": 1827,
+      "result": "wrench_alchemical_valve_key",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_biomech_ingot": 7,
+        "mat_alchemical_valve": 4,
+        "mat_bio_servo": 2,
+        "mat_brass_gear": 3
+      }
+    },
+    {
+      "order": 1828,
+      "result": "wrench_chitin_ratchet_key",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_biomech_ingot": 8,
+        "mat_chitin_plate": 4,
+        "mat_venom_gland": 4,
+        "mat_steam_piston": 2
+      }
+    },
+    {
+      "order": 1829,
+      "result": "wrench_bio_pincer_calibrator",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_biomech_ingot": 8,
+        "mat_spore_capacitor": 5,
+        "mat_chitin_plate": 4,
+        "mat_druid_circuit": 3,
+        "item_bar_aether": 6
+      }
+    },
+    {
+      "order": 1830,
+      "result": "wrench_worldtree_sap_spanner",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_biomech_ingot": 9,
+        "mat_worldtree_sap": 5,
+        "mat_druid_circuit": 5,
+        "mat_bio_servo": 3,
+        "item_essence_nature": 7
+      }
+    },
+    {
+      "order": 1831,
+      "result": "wrench_druid_tuning_wrench",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_biomech_ingot": 10,
+        "mat_worldtree_sap": 6,
+        "mat_druid_circuit": 6,
+        "mat_spore_capacitor": 5,
+        "item_shard_solar": 8
+      }
+    },
+    {
+      "order": 1832,
+      "result": "mine_plague_spore_sea",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_biomech_ingot": 5,
+        "mat_venom_gland": 4,
+        "mat_spore_capacitor": 2,
+        "mat_sulfur_ash": 6
+      }
+    },
+    {
+      "order": 1833,
+      "result": "mine_corrosive_acid_canister",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_biomech_ingot": 6,
+        "mat_alchemical_valve": 5,
+        "mat_venom_gland": 3,
+        "item_gel": 6
+      }
+    },
+    {
+      "order": 1834,
+      "result": "mine_chitin_shrapnel_bomb",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_biomech_ingot": 7,
+        "mat_chitin_plate": 5,
+        "mat_spore_capacitor": 3,
+        "mat_alchemical_valve": 4
+      }
+    },
+    {
+      "order": 1835,
+      "result": "mine_thorn_snare_pod",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_biomech_ingot": 8,
+        "mat_worldtree_sap": 5,
+        "mat_druid_circuit": 4,
+        "mat_spore_capacitor": 4,
+        "item_bar_aether": 5
+      }
+    },
+    {
+      "order": 1836,
+      "result": "mine_morbus_miasma_orb",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_biomech_ingot": 9,
+        "mat_venom_gland": 6,
+        "mat_spore_capacitor": 5,
+        "mat_druid_circuit": 5,
+        "item_essence_nature": 6
+      }
+    },
+    {
+      "order": 1837,
+      "result": "mine_worldtree_amber_burst",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_biomech_ingot": 10,
+        "mat_worldtree_sap": 6,
+        "mat_druid_circuit": 6,
+        "mat_chitin_plate": 5,
+        "item_shard_solar": 7
+      }
+    },
+    {
+      "order": 1838,
+      "result": "drill_biomech_root_auger",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_biomech_ingot": 7,
+        "mat_alchemical_valve": 4,
+        "mat_bio_servo": 3,
+        "mat_brass_gear": 4
+      }
+    },
+    {
+      "order": 1839,
+      "result": "pickaxe_chitin_root_breaker",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_biomech_ingot": 8,
+        "mat_chitin_plate": 5,
+        "mat_venom_gland": 4,
+        "item_bar_iron": 6
+      }
+    },
+    {
+      "order": 1840,
+      "result": "drill_worldtree_twin_bore",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_biomech_ingot": 9,
+        "mat_worldtree_sap": 5,
+        "mat_bio_servo": 4,
+        "mat_steam_piston": 3
+      }
+    },
+    {
+      "order": 1841,
+      "result": "drill_yggdrakon_amber_laser",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_biomech_ingot": 10,
+        "mat_worldtree_sap": 6,
+        "mat_druid_circuit": 5,
+        "mat_spore_capacitor": 5,
+        "item_essence_nature": 7
+      }
+    },
+    {
+      "order": 1842,
+      "result": "sword_plague_alchemist_sabre",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_biomech_ingot": 7,
+        "mat_venom_gland": 4,
+        "mat_alchemical_valve": 3
+      }
+    },
+    {
+      "order": 1843,
+      "result": "sword_emerald_thorn_blade",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_biomech_ingot": 8,
+        "mat_chitin_plate": 5,
+        "mat_worldtree_sap": 4,
+        "mat_spore_capacitor": 3
+      }
+    },
+    {
+      "order": 1844,
+      "result": "sword_venom_fang_claymore",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_biomech_ingot": 9,
+        "mat_venom_gland": 6,
+        "mat_chitin_plate": 5,
+        "mat_druid_circuit": 4,
+        "item_essence_nature": 6
+      }
+    },
+    {
+      "order": 1845,
+      "result": "sword_worldtree_ancient_greatsword",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_biomech_ingot": 10,
+        "mat_worldtree_sap": 6,
+        "mat_chitin_plate": 6,
+        "mat_druid_circuit": 5,
+        "item_bar_aether": 7
+      }
+    },
+    {
+      "order": 1846,
+      "result": "bow_thorn_compound",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_biomech_ingot": 6,
+        "mat_chitin_plate": 4,
+        "mat_bio_servo": 3,
+        "mat_clockwork_spring": 3
+      }
+    },
+    {
+      "order": 1847,
+      "result": "crossbow_venom_repeater",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_biomech_ingot": 8,
+        "mat_venom_gland": 5,
+        "mat_alchemical_valve": 4,
+        "mat_clockwork_spring": 3
+      }
+    },
+    {
+      "order": 1848,
+      "result": "bow_worldtree_amber_wood",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_biomech_ingot": 8,
+        "mat_worldtree_sap": 6,
+        "mat_chitin_plate": 4,
+        "mat_druid_circuit": 4,
+        "item_essence_nature": 6
+      }
+    },
+    {
+      "order": 1849,
+      "result": "rifle_bio_needle_sniper",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_biomech_ingot": 10,
+        "mat_worldtree_sap": 6,
+        "mat_druid_circuit": 5,
+        "mat_spore_capacitor": 4,
+        "item_bar_aether": 7
+      }
+    },
+    {
+      "order": 1850,
+      "result": "tome_ancient_alchemy_grimoire",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_venom_gland": 5,
+        "mat_spore_capacitor": 4,
+        "mat_alchemical_valve": 3,
+        "item_crystal_aether": 5
+      }
+    },
+    {
+      "order": 1851,
+      "result": "staff_plague_censer_morbus",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_biomech_ingot": 8,
+        "mat_venom_gland": 5,
+        "mat_spore_capacitor": 4,
+        "mat_aether_capacitor": 2
+      }
+    },
+    {
+      "order": 1852,
+      "result": "staff_worldtree_antler",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_worldtree_sap": 6,
+        "mat_spore_capacitor": 5,
+        "mat_druid_circuit": 5,
+        "item_gear_chrono": 4,
+        "item_essence_nature": 7
+      }
+    },
+    {
+      "order": 1853,
+      "result": "whip_thorn_vine_lash",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_biomech_ingot": 6,
+        "mat_worldtree_sap": 5,
+        "mat_alchemical_valve": 3,
+        "mat_copper_coil": 4
+      }
+    },
+    {
+      "order": 1854,
+      "result": "whip_worldtree_barbed_briar",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_biomech_ingot": 9,
+        "mat_worldtree_sap": 6,
+        "mat_druid_circuit": 5,
+        "mat_spore_capacitor": 4,
+        "item_essence_nature": 6
+      }
+    },
+    {
+      "order": 1855,
+      "result": "staff_toxic_hornet_swarm",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_biomech_ingot": 8,
+        "mat_venom_gland": 5,
+        "mat_bio_servo": 4,
+        "mat_druid_circuit": 4,
+        "item_gel": 8
+      }
+    },
+    {
+      "order": 1856,
+      "result": "dagger_venom_fang",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_biomech_ingot": 6,
+        "mat_venom_gland": 4,
+        "mat_alchemical_valve": 2,
+        "mat_clockwork_spring": 2
+      }
+    },
+    {
+      "order": 1857,
+      "result": "chakram_bio_leaf_serrated",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_biomech_ingot": 8,
+        "mat_chitin_plate": 5,
+        "mat_worldtree_sap": 4,
+        "mat_brass_gear": 4
+      }
+    },
+    {
+      "order": 1858,
+      "result": "dagger_morbus_plague_sai",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_biomech_ingot": 9,
+        "mat_venom_gland": 6,
+        "mat_druid_circuit": 5,
+        "mat_alchemical_valve": 5,
+        "item_soul_ectoplasm": 5
+      }
+    },
+    {
+      "order": 1859,
+      "result": "hammer_worldtree_amber",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_biomech_ingot": 8,
+        "mat_worldtree_sap": 5,
+        "mat_chitin_plate": 4,
+        "mat_steam_piston": 2
+      }
+    },
+    {
+      "order": 1860,
+      "result": "lance_emerald_druid",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_biomech_ingot": 9,
+        "mat_worldtree_sap": 5,
+        "mat_chitin_plate": 5,
+        "mat_alchemical_valve": 4
+      }
+    },
+    {
+      "order": 1861,
+      "result": "hammer_chitin_bastion_maul",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_biomech_ingot": 10,
+        "mat_chitin_plate": 6,
+        "mat_druid_circuit": 5,
+        "mat_worldtree_sap": 5,
+        "item_essence_nature": 7
+      }
+    },
+    {
+      "order": 1862,
+      "result": "lute_forest_chime",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_biomech_ingot": 7,
+        "mat_worldtree_sap": 4,
+        "mat_bio_servo": 3,
+        "mat_clockwork_spring": 3
+      }
+    },
+    {
+      "order": 1863,
+      "result": "harp_worldtree_blossom",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_worldtree_sap": 6,
+        "mat_spore_capacitor": 5,
+        "mat_druid_circuit": 5,
+        "mat_bio_servo": 4,
+        "item_essence_nature": 6
+      }
+    },
+    {
+      "order": 1864,
+      "result": "flask_morbus_plague_grenade",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_alchemical_valve": 5,
+        "mat_venom_gland": 5,
+        "mat_sulfur_ash": 8,
+        "item_lens": 3
+      }
+    },
+    {
+      "order": 1865,
+      "result": "flask_morbus_venom_alembic",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_venom_gland": 6,
+        "mat_spore_capacitor": 5,
+        "mat_alchemical_valve": 5,
+        "mat_druid_circuit": 4,
+        "item_essence_nature": 6
+      }
+    },
+    {
+      "order": 1866,
+      "result": "scythe_plague_venom_reaper",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_biomech_ingot": 9,
+        "mat_venom_gland": 5,
+        "mat_chitin_plate": 4,
+        "item_soul_ectoplasm": 4
+      }
+    },
+    {
+      "order": 1867,
+      "result": "scythe_worldtree_twin_crescent",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_biomech_ingot": 10,
+        "mat_worldtree_sap": 6,
+        "mat_chitin_plate": 5,
+        "mat_druid_circuit": 5,
+        "item_essence_nature": 7
+      }
+    },
+    {
+      "order": 1868,
+      "result": "orb_worldtree_season_astrolabe",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_worldtree_sap": 4,
+        "mat_spore_capacitor": 5,
+        "mat_alchemical_valve": 4,
+        "item_gear_chrono": 4
+      }
+    },
+    {
+      "order": 1869,
+      "result": "orb_yggdrakon_cycle_hourglass",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_worldtree_sap": 6,
+        "mat_spore_capacitor": 6,
+        "mat_druid_circuit": 5,
+        "item_gear_chrono": 5,
+        "item_essence_nature": 7
+      }
+    },
+    {
+      "order": 1870,
+      "result": "helm_engineer_biomech",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_biomech_ingot": 4,
+        "mat_alchemical_valve": 2,
+        "mat_spore_capacitor": 2
+      }
+    },
+    {
+      "order": 1871,
+      "result": "chest_engineer_biomech",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_biomech_ingot": 6,
+        "mat_alchemical_valve": 3,
+        "mat_spore_capacitor": 3
+      }
+    },
+    {
+      "order": 1872,
+      "result": "greaves_engineer_biomech",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_biomech_ingot": 5,
+        "mat_bio_servo": 2,
+        "mat_alchemical_valve": 2
+      }
+    },
+    {
+      "order": 1873,
+      "result": "helm_engineer_plague_tech",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_venom_gland": 4,
+        "mat_biomech_ingot": 4,
+        "mat_alchemical_valve": 2
+      }
+    },
+    {
+      "order": 1874,
+      "result": "chest_engineer_plague_tech",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_venom_gland": 6,
+        "mat_chitin_plate": 4,
+        "mat_alchemical_valve": 3
+      }
+    },
+    {
+      "order": 1875,
+      "result": "greaves_engineer_plague_tech",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_venom_gland": 5,
+        "mat_chitin_plate": 3,
+        "mat_bio_servo": 2
+      }
+    },
+    {
+      "order": 1876,
+      "result": "helm_engineer_spore_exo",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_spore_capacitor": 4,
+        "mat_druid_circuit": 2,
+        "mat_worldtree_sap": 2
+      }
+    },
+    {
+      "order": 1877,
+      "result": "chest_engineer_spore_exo",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_spore_capacitor": 5,
+        "mat_druid_circuit": 3,
+        "mat_chitin_plate": 4
+      }
+    },
+    {
+      "order": 1878,
+      "result": "greaves_engineer_spore_exo",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_spore_capacitor": 4,
+        "mat_druid_circuit": 2,
+        "mat_bio_servo": 3
+      }
+    },
+    {
+      "order": 1879,
+      "result": "helm_engineer_worldtree_mech",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_druid_circuit": 3,
+        "mat_worldtree_sap": 4,
+        "mat_chitin_plate": 3
+      }
+    },
+    {
+      "order": 1880,
+      "result": "chest_engineer_worldtree_mech",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_druid_circuit": 5,
+        "mat_worldtree_sap": 6,
+        "mat_chitin_plate": 5
+      }
+    },
+    {
+      "order": 1881,
+      "result": "greaves_engineer_worldtree_mech",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_druid_circuit": 4,
+        "mat_worldtree_sap": 4,
+        "mat_bio_servo": 4
+      }
+    },
+    {
+      "order": 1882,
+      "result": "helm_chitin_juggernaut_melee",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_chitin_plate": 5,
+        "mat_biomech_ingot": 4,
+        "item_bar_iron": 6
+      }
+    },
+    {
+      "order": 1883,
+      "result": "chest_chitin_juggernaut_melee",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_chitin_plate": 7,
+        "mat_biomech_ingot": 6,
+        "mat_worldtree_sap": 3
+      }
+    },
+    {
+      "order": 1884,
+      "result": "greaves_chitin_juggernaut_melee",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_chitin_plate": 5,
+        "mat_biomech_ingot": 5,
+        "mat_bio_servo": 3
+      }
+    },
+    {
+      "order": 1885,
+      "result": "helm_thornwood_stalker_ranger",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_worldtree_sap": 3,
+        "mat_chitin_plate": 3,
+        "item_wood": 12
+      }
+    },
+    {
+      "order": 1886,
+      "result": "chest_thornwood_stalker_ranger",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_worldtree_sap": 5,
+        "mat_chitin_plate": 4,
+        "item_essence_nature": 4
+      }
+    },
+    {
+      "order": 1887,
+      "result": "greaves_thornwood_stalker_ranger",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_worldtree_sap": 4,
+        "mat_bio_servo": 2,
+        "item_wood": 10
+      }
+    },
+    {
+      "order": 1888,
+      "result": "helm_spore_archdruid_mage",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_spore_capacitor": 4,
+        "mat_druid_circuit": 2,
+        "item_bar_aether": 4
+      }
+    },
+    {
+      "order": 1889,
+      "result": "chest_spore_archdruid_mage",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_spore_capacitor": 6,
+        "mat_druid_circuit": 3,
+        "item_bar_aether": 5
+      }
+    },
+    {
+      "order": 1890,
+      "result": "greaves_spore_archdruid_mage",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_spore_capacitor": 4,
+        "mat_worldtree_sap": 3,
+        "item_bar_aether": 4
+      }
+    },
+    {
+      "order": 1891,
+      "result": "helm_hive_brood_summoner",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_worldtree_sap": 4,
+        "mat_druid_circuit": 2,
+        "item_crystal_aether": 4
+      }
+    },
+    {
+      "order": 1892,
+      "result": "chest_hive_brood_summoner",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_worldtree_sap": 5,
+        "mat_druid_circuit": 4,
+        "mat_chitin_plate": 4
+      }
+    },
+    {
+      "order": 1893,
+      "result": "greaves_hive_brood_summoner",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_worldtree_sap": 4,
+        "mat_bio_servo": 3,
+        "mat_chitin_plate": 3
+      }
+    },
+    {
+      "order": 1894,
+      "result": "helm_venom_fang_rogue",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_venom_gland": 4,
+        "mat_chitin_plate": 3,
+        "mat_bio_servo": 1
+      }
+    },
+    {
+      "order": 1895,
+      "result": "chest_venom_fang_rogue",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_venom_gland": 6,
+        "mat_chitin_plate": 4,
+        "mat_druid_circuit": 2
+      }
+    },
+    {
+      "order": 1896,
+      "result": "greaves_venom_fang_rogue",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_venom_gland": 5,
+        "mat_bio_servo": 2,
+        "mat_chitin_plate": 2
+      }
+    },
+    {
+      "order": 1897,
+      "result": "helm_yggdrakon_warden_paladin",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_worldtree_sap": 5,
+        "mat_chitin_plate": 5,
+        "item_shard_solar": 3
+      }
+    },
+    {
+      "order": 1898,
+      "result": "chest_yggdrakon_warden_paladin",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_worldtree_sap": 7,
+        "mat_chitin_plate": 6,
+        "item_shard_solar": 4
+      }
+    },
+    {
+      "order": 1899,
+      "result": "greaves_yggdrakon_warden_paladin",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_worldtree_sap": 5,
+        "mat_biomech_ingot": 6,
+        "item_shard_solar": 3
+      }
+    },
+    {
+      "order": 1900,
+      "result": "helm_forest_symphony_bard",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_worldtree_sap": 3,
+        "mat_spore_capacitor": 3,
+        "item_essence_nature": 3
+      }
+    },
+    {
+      "order": 1901,
+      "result": "chest_forest_symphony_bard",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_worldtree_sap": 5,
+        "mat_spore_capacitor": 4,
+        "item_essence_nature": 5
+      }
+    },
+    {
+      "order": 1902,
+      "result": "greaves_forest_symphony_bard",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_worldtree_sap": 4,
+        "mat_bio_servo": 2,
+        "item_essence_nature": 3
+      }
+    },
+    {
+      "order": 1903,
+      "result": "helm_morbus_plague_alchemist",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_venom_gland": 5,
+        "mat_alchemical_valve": 3,
+        "item_gel": 8
+      }
+    },
+    {
+      "order": 1904,
+      "result": "chest_morbus_plague_alchemist",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_venom_gland": 7,
+        "mat_alchemical_valve": 4,
+        "mat_spore_capacitor": 3
+      }
+    },
+    {
+      "order": 1905,
+      "result": "greaves_morbus_plague_alchemist",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_venom_gland": 5,
+        "mat_alchemical_valve": 3,
+        "mat_bio_servo": 2
+      }
+    },
+    {
+      "order": 1906,
+      "result": "acc_biomech_symbiont_emblem",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_biomech_ingot": 5,
+        "mat_worldtree_sap": 4,
+        "mat_spore_capacitor": 2
+      }
+    },
+    {
+      "order": 1907,
+      "result": "acc_plague_compound_visor",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_venom_gland": 4,
+        "mat_druid_circuit": 3,
+        "item_lens": 3
+      }
+    },
+    {
+      "order": 1908,
+      "result": "acc_spore_overdrive_belt",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_spore_capacitor": 5,
+        "mat_druid_circuit": 3,
+        "mat_bio_servo": 2
+      }
+    },
+    {
+      "order": 1909,
+      "result": "acc_biomech_spore_jetpack",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_biomech_ingot": 6,
+        "mat_alchemical_valve": 4,
+        "mat_spore_capacitor": 4
+      }
+    },
+    {
+      "order": 1910,
+      "result": "acc_worldtree_mech_jetpack",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_druid_circuit": 5,
+        "mat_worldtree_sap": 5,
+        "mat_bio_servo": 4,
+        "item_shard_solar": 4
+      }
+    },
+    {
+      "order": 1911,
+      "result": "acc_druid_botanical_monocle",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_worldtree_sap": 3,
+        "mat_biomech_ingot": 4,
+        "item_lens": 2
+      }
+    },
+    {
+      "order": 1912,
+      "result": "acc_sap_capacitor_harness",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_worldtree_sap": 5,
+        "mat_alchemical_valve": 3,
+        "mat_spore_capacitor": 3
+      }
+    },
+    {
+      "order": 1913,
+      "result": "acc_chitin_drill_gauntlet",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_chitin_plate": 5,
+        "mat_bio_servo": 3,
+        "mat_biomech_ingot": 4
+      }
+    },
+    {
+      "order": 1914,
+      "result": "acc_root_climber_greave_spurs",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_chitin_plate": 4,
+        "mat_bio_servo": 3,
+        "item_wood": 14
+      }
+    },
+    {
+      "order": 1915,
+      "result": "acc_spore_impulse_boots",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_spore_capacitor": 4,
+        "mat_bio_servo": 3,
+        "mat_alchemical_valve": 2
+      }
+    },
+    {
+      "order": 1916,
+      "result": "acc_chitin_carapace_buckler",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_chitin_plate": 5,
+        "mat_biomech_ingot": 4,
+        "mat_alchemical_valve": 2
+      }
+    },
+    {
+      "order": 1917,
+      "result": "acc_worldtree_bastion_aegis",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_chitin_plate": 6,
+        "mat_worldtree_sap": 5,
+        "mat_boiler_plate": 3
+      }
+    },
+    {
+      "order": 1918,
+      "result": "acc_mycelium_filter_pauldron",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_spore_capacitor": 4,
+        "mat_alchemical_valve": 4,
+        "mat_chitin_plate": 4
+      }
+    },
+    {
+      "order": 1919,
+      "result": "acc_venom_leech_vambrace",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_venom_gland": 5,
+        "mat_druid_circuit": 3,
+        "mat_alchemical_valve": 3
+      }
+    },
+    {
+      "order": 1920,
+      "result": "acc_bioservo_pulse_ring",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_bio_servo": 3,
+        "mat_spore_capacitor": 3,
+        "mat_worldtree_sap": 3
+      }
+    },
+    {
+      "order": 1921,
+      "result": "acc_chitin_mandible_crest",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_chitin_plate": 5,
+        "mat_venom_gland": 3,
+        "item_bar_iron": 5
+      }
+    },
+    {
+      "order": 1922,
+      "result": "acc_thornwood_falcon_sight",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_worldtree_sap": 4,
+        "mat_bio_servo": 2,
+        "item_lens": 3,
+        "item_essence_nature": 3
+      }
+    },
+    {
+      "order": 1923,
+      "result": "acc_spore_archdruid_band",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_druid_circuit": 3,
+        "mat_spore_capacitor": 5,
+        "item_bar_aether": 4
+      }
+    },
+    {
+      "order": 1924,
+      "result": "acc_hive_queen_brooch",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_worldtree_sap": 4,
+        "mat_druid_circuit": 3,
+        "item_crystal_aether": 5
+      }
+    },
+    {
+      "order": 1925,
+      "result": "acc_venom_fang_chronometer",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_venom_gland": 4,
+        "mat_chitin_plate": 3,
+        "item_gear_chrono": 1
+      }
+    },
+    {
+      "order": 1926,
+      "result": "acc_yggdrakon_scale_kite",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_worldtree_sap": 6,
+        "mat_chitin_plate": 5,
+        "item_shard_solar": 3
+      }
+    },
+    {
+      "order": 1927,
+      "result": "acc_forest_lyre_collar",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_worldtree_sap": 4,
+        "mat_spore_capacitor": 3,
+        "item_bar_copper": 5
+      }
+    },
+    {
+      "order": 1928,
+      "result": "acc_morbus_distiller_sash",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_venom_gland": 5,
+        "mat_alchemical_valve": 4,
+        "mat_sulfur_ash": 5
+      }
+    },
+    {
+      "order": 1929,
+      "result": "acc_blight_reaper_signet",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_venom_gland": 4,
+        "mat_druid_circuit": 2,
+        "item_soul_ectoplasm": 6
+      }
+    },
+    {
+      "order": 1930,
+      "result": "acc_worldtree_amber_pendulum",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_worldtree_sap": 4,
+        "mat_druid_circuit": 3,
+        "item_gear_chrono": 2
+      }
+    },
+    {
+      "order": 1931,
+      "result": "acc_thorn_stride_greaves",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_biomech_ingot": 5,
+        "mat_bio_servo": 3,
+        "item_essence_nature": 4
+      }
+    },
+    {
+      "order": 1932,
+      "result": "acc_bark_thorn_bulwark",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_chitin_plate": 5,
+        "mat_worldtree_sap": 4,
+        "item_wood": 16
+      }
+    },
+    {
+      "order": 1933,
+      "result": "acc_heartwood_mana_chalice",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_worldtree_sap": 4,
+        "mat_spore_capacitor": 4,
+        "item_crystal_aether": 4
+      }
+    },
+    {
+      "order": 1934,
+      "result": "acc_bioluminescent_spore_wings",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_spore_capacitor": 5,
+        "mat_druid_circuit": 3,
+        "item_essence_nature": 5
+      }
+    },
+    {
+      "order": 1935,
+      "result": "acc_yggdrakon_worldtree_wings",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_worldtree_sap": 6,
+        "mat_druid_circuit": 4,
+        "mat_chitin_plate": 5,
+        "item_shard_solar": 4
+      }
+    },
+    {
+      "order": 1936,
+      "result": "mat_biomech_ingot",
+      "count": 2,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "item_bar_iron": 2,
+        "item_bar_copper": 2,
+        "item_essence_nature": 2
+      }
+    },
+    {
+      "order": 1937,
+      "result": "mat_venom_gland",
+      "count": 2,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "item_essence_nature": 2,
+        "item_gel": 4,
+        "item_crystal_aether": 1
+      }
+    },
+    {
+      "order": 1938,
+      "result": "mat_spore_capacitor",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_aether_capacitor": 1,
+        "item_essence_nature": 2,
+        "item_gel": 2
+      }
+    },
+    {
+      "order": 1939,
+      "result": "mat_chitin_plate",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_boiler_plate": 1,
+        "item_essence_nature": 2,
+        "item_wood": 4
+      }
+    },
+    {
+      "order": 1940,
+      "result": "mat_alchemical_valve",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_steam_valve": 1,
+        "item_bar_copper": 2,
+        "item_crystal_aether": 2
+      }
+    },
+    {
+      "order": 1941,
+      "result": "mat_worldtree_sap",
+      "count": 2,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "item_wood": 6,
+        "item_essence_nature": 3,
+        "item_shard_solar": 1
+      }
+    },
+    {
+      "order": 1942,
+      "result": "mat_bio_servo",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_servo_motor": 1,
+        "item_essence_nature": 2,
+        "item_bar_copper": 2
+      }
+    },
+    {
+      "order": 1943,
+      "result": "mat_druid_circuit",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_volcanic_circuit": 1,
+        "item_essence_nature": 3,
+        "item_crystal_aether": 2
+      }
+    },
+    {
+      "order": 1944,
+      "result": "mat_alchemical_retort",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_alchemical_valve": 1,
+        "mat_venom_gland": 1,
+        "item_lens": 1
+      }
+    },
+    {
+      "order": 1945,
+      "result": "mat_bio_catalyst_coil",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_biomech_ingot": 1,
+        "mat_spore_capacitor": 1,
+        "item_bar_copper": 2
+      }
+    },
+    {
+      "order": 1946,
+      "result": "mat_tendon_piston",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_bio_servo": 1,
+        "mat_chitin_plate": 1,
+        "item_bar_iron": 2
+      }
+    },
+    {
+      "order": 1947,
+      "result": "mat_living_amber_lens",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_worldtree_sap": 2,
+        "item_lens": 1,
+        "item_shard_solar": 1
+      }
+    },
+    {
+      "order": 1948,
+      "result": "mat_spore_bellows_fan",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_bio_servo": 1,
+        "mat_tendon_piston": 1,
+        "mat_biomech_ingot": 1
+      }
+    },
+    {
+      "order": 1949,
+      "result": "mat_mycelium_filter",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_alchemical_retort": 1,
+        "mat_chitin_plate": 1,
+        "item_wood": 4
+      }
+    },
+    {
+      "order": 1950,
+      "result": "mat_herb_mortar_bowl",
+      "count": 3,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_worldtree_sap": 1,
+        "item_essence_nature": 2,
+        "item_stone": 4
+      }
+    },
+    {
+      "order": 1951,
+      "result": "mat_vine_cable_spool",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_worldtree_sap": 1,
+        "mat_druid_circuit": 1,
+        "item_wood": 4
+      }
+    },
+    {
+      "order": 1952,
+      "result": "mat_venom_injector_chamber",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_alchemical_retort": 1,
+        "mat_bio_catalyst_coil": 1,
+        "mat_venom_gland": 1
+      }
+    },
+    {
+      "order": 1953,
+      "result": "mat_druid_cogwheel",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_biomech_ingot": 1,
+        "mat_worldtree_sap": 1,
+        "item_gear_chrono": 1
+      }
+    },
+    {
+      "order": 1954,
+      "result": "mat_amber_gyro_compass",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_living_amber_lens": 1,
+        "mat_druid_circuit": 1,
+        "mat_biomech_ingot": 1
+      }
+    },
+    {
+      "order": 1955,
+      "result": "mat_root_lattice_frame",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_chitin_plate": 2,
+        "mat_biomech_ingot": 1,
+        "item_wood": 6
+      }
+    },
+    {
+      "order": 1956,
+      "result": "mat_chitin_leaf_spring",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_chitin_plate": 1,
+        "mat_bio_servo": 1,
+        "item_bar_copper": 2
+      }
+    },
+    {
+      "order": 1957,
+      "result": "mat_blueprint_morbus_censer",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "item_wood": 4,
+        "mat_alchemical_valve": 1,
+        "mat_venom_gland": 1,
+        "mat_druid_cogwheel": 1
+      }
+    },
+    {
+      "order": 1958,
+      "result": "mat_blueprint_biomech_lab",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "item_wood": 4,
+        "mat_chitin_leaf_spring": 1,
+        "mat_alchemical_valve": 1
+      }
+    },
+    {
+      "order": 1959,
+      "result": "mat_blueprint_yggdrakon_seed",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "item_wood": 4,
+        "mat_vine_cable_spool": 1,
+        "mat_druid_circuit": 1
+      }
+    },
+    {
+      "order": 1960,
+      "result": "cons_biomech_heal_tonic",
+      "count": 2,
+      "station": 0,
+      "station_id": "station_anywhere",
+      "ing": {
+        "mat_herb_mortar_bowl": 1,
+        "mat_worldtree_sap": 1,
+        "item_gel": 3
+      }
+    },
+    {
+      "order": 1961,
+      "result": "cons_bio_regen_syringe",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "cons_biomech_heal_tonic": 1,
+        "mat_venom_injector_chamber": 1,
+        "item_essence_nature": 2
+      }
+    },
+    {
+      "order": 1962,
+      "result": "cons_spore_mana_flask",
+      "count": 2,
+      "station": 0,
+      "station_id": "station_anywhere",
+      "ing": {
+        "mat_herb_mortar_bowl": 1,
+        "mat_mycelium_filter": 1,
+        "item_crystal_aether": 2
+      }
+    },
+    {
+      "order": 1963,
+      "result": "cons_druid_mana_cell",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "cons_spore_mana_flask": 1,
+        "mat_spore_capacitor": 1,
+        "mat_alchemical_retort": 1
+      }
+    },
+    {
+      "order": 1964,
+      "result": "cons_dual_alchemy_ampoule",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "cons_biomech_heal_tonic": 1,
+        "mat_alchemical_retort": 1,
+        "mat_venom_gland": 1
+      }
+    },
+    {
+      "order": 1965,
+      "result": "cons_dual_worldtree_chalice",
+      "count": 2,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_living_amber_lens": 1,
+        "mat_herb_mortar_bowl": 2,
+        "item_bar_aether": 1
+      }
+    },
+    {
+      "order": 1966,
+      "result": "cons_stim_biomech_overdrive",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_tendon_piston": 1,
+        "mat_druid_cogwheel": 1,
+        "item_gel": 3
+      }
+    },
+    {
+      "order": 1967,
+      "result": "cons_elixir_chitin_ward",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_chitin_plate": 2,
+        "mat_root_lattice_frame": 1,
+        "item_gel": 3
+      }
+    },
+    {
+      "order": 1968,
+      "result": "cons_elixir_worldtree_focus",
+      "count": 2,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_emerald_root_crystal": 2,
+        "mat_living_amber_lens": 1,
+        "item_crystal_aether": 2
+      }
+    },
+    {
+      "order": 1969,
+      "result": "cons_stim_spore_haste",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_spore_bellows_fan": 1,
+        "mat_bio_servo": 1,
+        "item_gel": 3
+      }
+    },
+    {
+      "order": 1970,
+      "result": "cons_elixir_yggdrakon_surge",
+      "count": 2,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_yggdrakon_amber_bark": 2,
+        "mat_worldtree_sap": 2,
+        "item_gel": 3
+      }
+    },
+    {
+      "order": 1971,
+      "result": "cons_elixir_sap_aether_flow",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_vine_cable_spool": 1,
+        "mat_mycelium_filter": 1,
+        "item_crystal_aether": 2
+      }
+    },
+    {
+      "order": 1972,
+      "result": "cons_elixir_venom_instinct",
+      "count": 2,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_amber_gyro_compass": 1,
+        "mat_venom_gland": 1,
+        "item_lens": 1
+      }
+    },
+    {
+      "order": 1973,
+      "result": "cons_elixir_morbus_hunter",
+      "count": 2,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_plague_vial_essence": 2,
+        "mat_venom_injector_chamber": 1,
+        "item_gel": 3
+      }
+    },
+    {
+      "order": 1974,
+      "result": "cons_elixir_bark_cryo_shield",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_root_lattice_frame": 1,
+        "mat_chitin_leaf_spring": 1,
+        "item_gel": 3
+      }
+    },
+    {
+      "order": 1975,
+      "result": "cons_elixir_blight_fury",
+      "count": 2,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "mat_blight_ore": 2,
+        "mat_chitin_leaf_spring": 1,
+        "item_gel": 3
+      }
+    },
+    {
+      "order": 1976,
+      "result": "struct_spore_cap_lantern",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_spore_capacitor": 1,
+        "mat_bio_catalyst_coil": 1,
+        "item_torch": 1
+      }
+    },
+    {
+      "order": 1977,
+      "result": "struct_worldtree_spore_beacon",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_emerald_root_crystal": 2,
+        "mat_vine_cable_spool": 1,
+        "item_torch": 1
+      }
+    },
+    {
+      "order": 1978,
+      "result": "struct_morbus_miasma_lamp",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_alchemical_retort": 1,
+        "mat_living_amber_lens": 1,
+        "item_torch": 1
+      }
+    },
+    {
+      "order": 1979,
+      "result": "struct_biomech_drafting_bench",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "item_workbench": 1,
+        "mat_spore_bellows_fan": 1,
+        "mat_druid_cogwheel": 1,
+        "mat_blueprint_biomech_lab": 1
+      }
+    },
+    {
+      "order": 1980,
+      "result": "struct_bio_incubator_vat",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "item_workbench": 1,
+        "mat_mycelium_filter": 1,
+        "mat_venom_injector_chamber": 1,
+        "mat_blueprint_biomech_lab": 1
+      }
+    },
+    {
+      "order": 1981,
+      "result": "struct_druid_auto_fabricator",
+      "count": 1,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_druid_circuit": 2,
+        "mat_amber_gyro_compass": 1,
+        "mat_blueprint_yggdrakon_seed": 1
+      }
+    },
+    {
+      "order": 1982,
+      "result": "struct_morbus_plague_still",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "item_furnace": 1,
+        "mat_plague_vial_essence": 2,
+        "mat_alchemical_valve": 1,
+        "mat_blueprint_biomech_lab": 1
+      }
+    },
+    {
+      "order": 1983,
+      "result": "struct_blight_alchemical_smelter",
+      "count": 1,
+      "station": 2,
+      "station_id": "station_furnace",
+      "ing": {
+        "item_furnace": 1,
+        "mat_blight_ore": 2,
+        "mat_biomech_ingot": 2,
+        "mat_blueprint_biomech_lab": 1
+      }
+    },
+    {
+      "order": 1984,
+      "result": "struct_biomech_jade_pillar",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "item_brick": 2,
+        "mat_root_lattice_frame": 2,
+        "mat_biomech_ingot": 1
+      }
+    },
+    {
+      "order": 1985,
+      "result": "struct_yggdrakon_root_bulwark",
+      "count": 2,
+      "station": 1,
+      "station_id": "station_workbench",
+      "ing": {
+        "mat_root_lattice_frame": 1,
+        "mat_yggdrakon_amber_bark": 2,
+        "mat_worldtree_sap": 1
+      }
+    },
+    {
+      "order": 1986,
+      "result": "summon_s18_morbus_censer",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_venom_injector_chamber": 1,
+        "mat_bio_catalyst_coil": 2,
+        "mat_blueprint_morbus_censer": 1,
+        "mat_biomech_ingot": 2
+      }
+    },
+    {
+      "order": 1987,
+      "result": "summon_e11_yggdrakon_acorn",
+      "count": 1,
+      "station": 3,
+      "station_id": "station_altar",
+      "ing": {
+        "mat_living_amber_lens": 1,
+        "mat_amber_gyro_compass": 1,
+        "mat_vine_cable_spool": 2,
+        "mat_blueprint_yggdrakon_seed": 1
       }
     }
   ]

@@ -480,5 +480,127 @@
     "lifesteal": 3,
     "haste_bonus": 0.12,
     "defense": 6
+  },
+  "engineer_biomech": {
+    "title": "TRỌN BỘ GIÁP KỸ SƯ SINH CƠ",
+    "desc": "+22% Sát thương · +1 Ô Tháp Pháo · +14% Tốc đánh · +6.0 MP/s & +6 Giáp!",
+    "class_id": "engineer",
+    "dmg_bonus": 0.22,
+    "turret_slots": 1,
+    "haste_bonus": 0.14,
+    "mp_regen": 6.0,
+    "defense": 6
+  },
+  "engineer_plague_tech": {
+    "title": "TRỌN BỘ GIÁP KỸ SƯ ĐỘC KHÍ GIẢ KIM",
+    "desc": "+24% Sát thương · +1 Ô Tháp Pháo · +13% Chí mạng · +14% Tốc đánh & +6 Giáp!",
+    "class_id": "engineer",
+    "dmg_bonus": 0.24,
+    "turret_slots": 1,
+    "crit_bonus": 0.13,
+    "haste_bonus": 0.14,
+    "defense": 6
+  },
+  "engineer_spore_exo": {
+    "title": "TRỌN BỘ KHUNG XƯƠNG BÀO TỬ HUỲNH QUANG",
+    "desc": "+26% Sát thương · +2 Ô Tháp Pháo · +16% Tốc đánh · +7.5 MP/s · +7 Giáp & Giảm 5% Sát thương nhận!",
+    "class_id": "engineer",
+    "dmg_bonus": 0.26,
+    "turret_slots": 2,
+    "haste_bonus": 0.16,
+    "mp_regen": 7.5,
+    "defense": 7,
+    "dmg_reduction": 0.05
+  },
+  "engineer_worldtree_mech": {
+    "title": "TRỌN BỘ GIÁP CƠ KHÍ THẦN MỘC CỔ LONG",
+    "desc": "+28% Sát thương · +2 Ô Tháp Pháo · +17% Tốc đánh · +13% Chí mạng · +7 Giáp & Giảm 7% Sát thương nhận!",
+    "class_id": "engineer",
+    "dmg_bonus": 0.28,
+    "turret_slots": 2,
+    "haste_bonus": 0.17,
+    "crit_bonus": 0.13,
+    "defense": 7,
+    "dmg_reduction": 0.07
+  },
+  "chitin_juggernaut_melee": {
+    "title": "TRỌN BỘ TRỌNG GIÁP GIÁP XÁC CỔ RỪNG",
+    "desc": "+23% Sát thương Cận Chiến · +4 HP Hút máu · +14% Tốc đánh & +7 Giáp!",
+    "class_id": "melee",
+    "dmg_bonus": 0.23,
+    "lifesteal": 4,
+    "haste_bonus": 0.14,
+    "defense": 7
+  },
+  "thornwood_stalker_ranger": {
+    "title": "TRỌN BỘ LIỆP THỦ GAI RỪNG CỔ THỤ",
+    "desc": "+24% Sát thương Tầm Xa · +17% Chí mạng · +16% Tốc chạy · +12% Tốc đánh & +6 Giáp!",
+    "class_id": "ranger",
+    "dmg_bonus": 0.24,
+    "crit_bonus": 0.17,
+    "move_bonus": 0.16,
+    "haste_bonus": 0.12,
+    "defense": 6
+  },
+  "spore_archdruid_mage": {
+    "title": "TRỌN BỘ ĐẠI ĐẠO SĨ BÀO TỬ",
+    "desc": "+27% Sát thương Phép · +14.0 MP/s Hồi Mana · -20% Hao Mana · +13% Tốc đánh & +5 Giáp!",
+    "class_id": "mage",
+    "dmg_bonus": 0.27,
+    "mp_regen": 14.0,
+    "mana_discount": 0.2,
+    "haste_bonus": 0.13,
+    "defense": 5
+  },
+  "hive_brood_summoner": {
+    "title": "TRỌN BỘ TRIỆU HỒI MẪU CHÚA TỔ ONG",
+    "desc": "+26% Sát thương Triệu Hồi · +2 Ô Linh Thú · +12.0 MP/s Hồi Mana · +12% Tốc chạy & +6 Giáp!",
+    "class_id": "summoner",
+    "dmg_bonus": 0.26,
+    "summon_slots": 2,
+    "mp_regen": 12.0,
+    "move_bonus": 0.12,
+    "defense": 6
+  },
+  "venom_fang_rogue": {
+    "title": "TRỌN BỘ SÁT THỦ NANH ĐỘC",
+    "desc": "+25% Sát thương Ám Sát · +17% Chí mạng · +18% Tốc chạy · -22% Hồi lướt & +5 Giáp!",
+    "class_id": "rogue",
+    "dmg_bonus": 0.25,
+    "crit_bonus": 0.17,
+    "move_bonus": 0.18,
+    "dash_cdr": 0.22,
+    "defense": 5
+  },
+  "yggdrakon_warden_paladin": {
+    "title": "TRỌN BỘ HỘ VỆ THẦN MỘC CỔ LONG",
+    "desc": "+7 Giáp · Giảm 10% Sát thương nhận · +4.5 HP/s · Phản đòn 48% & +16% Sát thương!",
+    "class_id": "paladin",
+    "defense": 7,
+    "dmg_reduction": 0.1,
+    "hp_regen": 4.5,
+    "thorns_pct": 0.48,
+    "dmg_bonus": 0.16
+  },
+  "forest_symphony_bard": {
+    "title": "TRỌN BỘ GIAO HƯỞNG RỪNG SÂU",
+    "desc": "+22% Sát thương · +17% Tốc đánh · +17% Tốc chạy · +4.5 HP/s · +8.0 MP/s & +5 Giáp!",
+    "class_id": "bard",
+    "dmg_bonus": 0.22,
+    "haste_bonus": 0.17,
+    "move_bonus": 0.17,
+    "hp_regen": 4.5,
+    "mp_regen": 8.0,
+    "defense": 5
+  },
+  "morbus_plague_alchemist": {
+    "title": "TRỌN BỘ ĐẠI GIẢ KIM ĐỘC DỊCH MORBUS",
+    "desc": "+24% Sát thương · +42% Hiệu lực Bình Thuốc · +4.6 HP/s · +12% Tốc đánh & +6 Giáp!",
+    "class_id": "alchemist",
+    "dmg_bonus": 0.24,
+    "potion_boost": 0.42,
+    "hp_regen": 4.6,
+    "haste_bonus": 0.12,
+    "defense": 6
   }
 }

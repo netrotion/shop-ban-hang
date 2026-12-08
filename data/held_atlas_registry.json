@@ -3998,5 +3998,1005 @@
     "atlas": "batch_04",
     "idx": 199,
     "style": "carry"
+  },
+  "turret_toxic_sprayer_sentry": {
+    "atlas": "batch_05",
+    "idx": 0,
+    "style": "heavy"
+  },
+  "turret_bio_chitin_gatling": {
+    "atlas": "batch_05",
+    "idx": 1,
+    "style": "heavy"
+  },
+  "turret_plague_cauldron_cannon": {
+    "atlas": "batch_05",
+    "idx": 2,
+    "style": "heavy"
+  },
+  "turret_spore_mortar_pod": {
+    "atlas": "batch_05",
+    "idx": 3,
+    "style": "heavy"
+  },
+  "turret_plague_acid_pylon": {
+    "atlas": "batch_05",
+    "idx": 4,
+    "style": "heavy"
+  },
+  "turret_venom_quad_blaster": {
+    "atlas": "batch_05",
+    "idx": 5,
+    "style": "heavy"
+  },
+  "turret_worldtree_canopy_spire": {
+    "atlas": "batch_05",
+    "idx": 6,
+    "style": "heavy"
+  },
+  "railgun_bio_venom_injector": {
+    "atlas": "batch_05",
+    "idx": 7,
+    "style": "raised"
+  },
+  "railgun_chitin_needle_carbine": {
+    "atlas": "batch_05",
+    "idx": 8,
+    "style": "raised"
+  },
+  "railgun_spore_flux_gauss": {
+    "atlas": "batch_05",
+    "idx": 9,
+    "style": "raised"
+  },
+  "railgun_chitin_barbed_gauss": {
+    "atlas": "batch_05",
+    "idx": 10,
+    "style": "raised"
+  },
+  "railgun_worldtree_amber_sniper": {
+    "atlas": "batch_05",
+    "idx": 11,
+    "style": "raised"
+  },
+  "railgun_spore_lance_cannon": {
+    "atlas": "batch_05",
+    "idx": 12,
+    "style": "raised"
+  },
+  "railgun_yggdrakon_amber_lance": {
+    "atlas": "batch_05",
+    "idx": 13,
+    "style": "raised"
+  },
+  "drone_bio_gyro_pollinator": {
+    "atlas": "batch_05",
+    "idx": 14,
+    "style": "heavy"
+  },
+  "drone_plague_mosquito_needle": {
+    "atlas": "batch_05",
+    "idx": 15,
+    "style": "heavy"
+  },
+  "drone_spore_hornet_striker": {
+    "atlas": "batch_05",
+    "idx": 16,
+    "style": "heavy"
+  },
+  "drone_chitin_interceptor": {
+    "atlas": "batch_05",
+    "idx": 17,
+    "style": "heavy"
+  },
+  "drone_emerald_dryad_wing": {
+    "atlas": "batch_05",
+    "idx": 18,
+    "style": "heavy"
+  },
+  "drone_biomech_sentinel_orb": {
+    "atlas": "batch_05",
+    "idx": 19,
+    "style": "heavy"
+  },
+  "tesla_bio_plasma_arc": {
+    "atlas": "batch_05",
+    "idx": 20,
+    "style": "raised"
+  },
+  "tesla_venom_storm_coil": {
+    "atlas": "batch_05",
+    "idx": 21,
+    "style": "raised"
+  },
+  "tesla_spore_surge_inductor": {
+    "atlas": "batch_05",
+    "idx": 22,
+    "style": "raised"
+  },
+  "tesla_bio_twin_plasma": {
+    "atlas": "batch_05",
+    "idx": 23,
+    "style": "raised"
+  },
+  "tesla_amber_sap_arc": {
+    "atlas": "batch_05",
+    "idx": 24,
+    "style": "raised"
+  },
+  "tesla_worldtree_root_lightning": {
+    "atlas": "batch_05",
+    "idx": 25,
+    "style": "raised"
+  },
+  "wrench_bio_hydraulic_spanner": {
+    "atlas": "batch_05",
+    "idx": 26,
+    "style": "tool"
+  },
+  "wrench_alchemical_valve_key": {
+    "atlas": "batch_05",
+    "idx": 27,
+    "style": "tool"
+  },
+  "wrench_chitin_ratchet_key": {
+    "atlas": "batch_05",
+    "idx": 28,
+    "style": "tool"
+  },
+  "wrench_bio_pincer_calibrator": {
+    "atlas": "batch_05",
+    "idx": 29,
+    "style": "tool"
+  },
+  "wrench_worldtree_sap_spanner": {
+    "atlas": "batch_05",
+    "idx": 30,
+    "style": "tool"
+  },
+  "wrench_druid_tuning_wrench": {
+    "atlas": "batch_05",
+    "idx": 31,
+    "style": "tool"
+  },
+  "mine_plague_spore_sea": {
+    "atlas": "batch_05",
+    "idx": 32,
+    "style": "heavy"
+  },
+  "mine_corrosive_acid_canister": {
+    "atlas": "batch_05",
+    "idx": 33,
+    "style": "heavy"
+  },
+  "mine_chitin_shrapnel_bomb": {
+    "atlas": "batch_05",
+    "idx": 34,
+    "style": "heavy"
+  },
+  "mine_thorn_snare_pod": {
+    "atlas": "batch_05",
+    "idx": 35,
+    "style": "heavy"
+  },
+  "mine_morbus_miasma_orb": {
+    "atlas": "batch_05",
+    "idx": 36,
+    "style": "heavy"
+  },
+  "mine_worldtree_amber_burst": {
+    "atlas": "batch_05",
+    "idx": 37,
+    "style": "heavy"
+  },
+  "drill_biomech_root_auger": {
+    "atlas": "batch_05",
+    "idx": 38,
+    "style": "tool"
+  },
+  "pickaxe_chitin_root_breaker": {
+    "atlas": "batch_05",
+    "idx": 39,
+    "style": "tool"
+  },
+  "drill_worldtree_twin_bore": {
+    "atlas": "batch_05",
+    "idx": 40,
+    "style": "tool"
+  },
+  "drill_yggdrakon_amber_laser": {
+    "atlas": "batch_05",
+    "idx": 41,
+    "style": "tool"
+  },
+  "sword_plague_alchemist_sabre": {
+    "atlas": "batch_05",
+    "idx": 42,
+    "style": "tool"
+  },
+  "sword_emerald_thorn_blade": {
+    "atlas": "batch_05",
+    "idx": 43,
+    "style": "tool"
+  },
+  "sword_venom_fang_claymore": {
+    "atlas": "batch_05",
+    "idx": 44,
+    "style": "tool"
+  },
+  "sword_worldtree_ancient_greatsword": {
+    "atlas": "batch_05",
+    "idx": 45,
+    "style": "tool"
+  },
+  "bow_thorn_compound": {
+    "atlas": "batch_05",
+    "idx": 46,
+    "style": "raised"
+  },
+  "crossbow_venom_repeater": {
+    "atlas": "batch_05",
+    "idx": 47,
+    "style": "raised"
+  },
+  "bow_worldtree_amber_wood": {
+    "atlas": "batch_05",
+    "idx": 48,
+    "style": "raised"
+  },
+  "rifle_bio_needle_sniper": {
+    "atlas": "batch_05",
+    "idx": 49,
+    "style": "raised"
+  },
+  "tome_ancient_alchemy_grimoire": {
+    "atlas": "batch_05",
+    "idx": 50,
+    "style": "heavy"
+  },
+  "staff_plague_censer_morbus": {
+    "atlas": "batch_05",
+    "idx": 51,
+    "style": "raised"
+  },
+  "staff_worldtree_antler": {
+    "atlas": "batch_05",
+    "idx": 52,
+    "style": "raised"
+  },
+  "whip_thorn_vine_lash": {
+    "atlas": "batch_05",
+    "idx": 53,
+    "style": "tool"
+  },
+  "whip_worldtree_barbed_briar": {
+    "atlas": "batch_05",
+    "idx": 54,
+    "style": "tool"
+  },
+  "staff_toxic_hornet_swarm": {
+    "atlas": "batch_05",
+    "idx": 55,
+    "style": "raised"
+  },
+  "dagger_venom_fang": {
+    "atlas": "batch_05",
+    "idx": 56,
+    "style": "tool"
+  },
+  "chakram_bio_leaf_serrated": {
+    "atlas": "batch_05",
+    "idx": 57,
+    "style": "heavy"
+  },
+  "dagger_morbus_plague_sai": {
+    "atlas": "batch_05",
+    "idx": 58,
+    "style": "tool"
+  },
+  "hammer_worldtree_amber": {
+    "atlas": "batch_05",
+    "idx": 59,
+    "style": "tool"
+  },
+  "lance_emerald_druid": {
+    "atlas": "batch_05",
+    "idx": 60,
+    "style": "tool"
+  },
+  "hammer_chitin_bastion_maul": {
+    "atlas": "batch_05",
+    "idx": 61,
+    "style": "tool"
+  },
+  "lute_forest_chime": {
+    "atlas": "batch_05",
+    "idx": 62,
+    "style": "heavy"
+  },
+  "harp_worldtree_blossom": {
+    "atlas": "batch_05",
+    "idx": 63,
+    "style": "heavy"
+  },
+  "flask_morbus_plague_grenade": {
+    "atlas": "batch_05",
+    "idx": 64,
+    "style": "heavy"
+  },
+  "flask_morbus_venom_alembic": {
+    "atlas": "batch_05",
+    "idx": 65,
+    "style": "heavy"
+  },
+  "scythe_plague_venom_reaper": {
+    "atlas": "batch_05",
+    "idx": 66,
+    "style": "tool"
+  },
+  "scythe_worldtree_twin_crescent": {
+    "atlas": "batch_05",
+    "idx": 67,
+    "style": "tool"
+  },
+  "orb_worldtree_season_astrolabe": {
+    "atlas": "batch_05",
+    "idx": 68,
+    "style": "heavy"
+  },
+  "orb_yggdrakon_cycle_hourglass": {
+    "atlas": "batch_05",
+    "idx": 69,
+    "style": "heavy"
+  },
+  "helm_engineer_biomech": {
+    "atlas": "batch_05",
+    "idx": 70,
+    "style": "carry"
+  },
+  "chest_engineer_biomech": {
+    "atlas": "batch_05",
+    "idx": 71,
+    "style": "heavy"
+  },
+  "greaves_engineer_biomech": {
+    "atlas": "batch_05",
+    "idx": 72,
+    "style": "carry"
+  },
+  "helm_engineer_plague_tech": {
+    "atlas": "batch_05",
+    "idx": 73,
+    "style": "heavy"
+  },
+  "chest_engineer_plague_tech": {
+    "atlas": "batch_05",
+    "idx": 74,
+    "style": "heavy"
+  },
+  "greaves_engineer_plague_tech": {
+    "atlas": "batch_05",
+    "idx": 75,
+    "style": "carry"
+  },
+  "helm_engineer_spore_exo": {
+    "atlas": "batch_05",
+    "idx": 76,
+    "style": "heavy"
+  },
+  "chest_engineer_spore_exo": {
+    "atlas": "batch_05",
+    "idx": 77,
+    "style": "heavy"
+  },
+  "greaves_engineer_spore_exo": {
+    "atlas": "batch_05",
+    "idx": 78,
+    "style": "carry"
+  },
+  "helm_engineer_worldtree_mech": {
+    "atlas": "batch_05",
+    "idx": 79,
+    "style": "heavy"
+  },
+  "chest_engineer_worldtree_mech": {
+    "atlas": "batch_05",
+    "idx": 80,
+    "style": "heavy"
+  },
+  "greaves_engineer_worldtree_mech": {
+    "atlas": "batch_05",
+    "idx": 81,
+    "style": "heavy"
+  },
+  "helm_chitin_juggernaut_melee": {
+    "atlas": "batch_05",
+    "idx": 82,
+    "style": "heavy"
+  },
+  "chest_chitin_juggernaut_melee": {
+    "atlas": "batch_05",
+    "idx": 83,
+    "style": "heavy"
+  },
+  "greaves_chitin_juggernaut_melee": {
+    "atlas": "batch_05",
+    "idx": 84,
+    "style": "heavy"
+  },
+  "helm_thornwood_stalker_ranger": {
+    "atlas": "batch_05",
+    "idx": 85,
+    "style": "carry"
+  },
+  "chest_thornwood_stalker_ranger": {
+    "atlas": "batch_05",
+    "idx": 86,
+    "style": "carry"
+  },
+  "greaves_thornwood_stalker_ranger": {
+    "atlas": "batch_05",
+    "idx": 87,
+    "style": "carry"
+  },
+  "helm_spore_archdruid_mage": {
+    "atlas": "batch_05",
+    "idx": 88,
+    "style": "carry"
+  },
+  "chest_spore_archdruid_mage": {
+    "atlas": "batch_05",
+    "idx": 89,
+    "style": "heavy"
+  },
+  "greaves_spore_archdruid_mage": {
+    "atlas": "batch_05",
+    "idx": 90,
+    "style": "carry"
+  },
+  "helm_hive_brood_summoner": {
+    "atlas": "batch_05",
+    "idx": 91,
+    "style": "carry"
+  },
+  "chest_hive_brood_summoner": {
+    "atlas": "batch_05",
+    "idx": 92,
+    "style": "heavy"
+  },
+  "greaves_hive_brood_summoner": {
+    "atlas": "batch_05",
+    "idx": 93,
+    "style": "carry"
+  },
+  "helm_venom_fang_rogue": {
+    "atlas": "batch_05",
+    "idx": 94,
+    "style": "carry"
+  },
+  "chest_venom_fang_rogue": {
+    "atlas": "batch_05",
+    "idx": 95,
+    "style": "carry"
+  },
+  "greaves_venom_fang_rogue": {
+    "atlas": "batch_05",
+    "idx": 96,
+    "style": "carry"
+  },
+  "helm_yggdrakon_warden_paladin": {
+    "atlas": "batch_05",
+    "idx": 97,
+    "style": "heavy"
+  },
+  "chest_yggdrakon_warden_paladin": {
+    "atlas": "batch_05",
+    "idx": 98,
+    "style": "heavy"
+  },
+  "greaves_yggdrakon_warden_paladin": {
+    "atlas": "batch_05",
+    "idx": 99,
+    "style": "heavy"
+  },
+  "helm_forest_symphony_bard": {
+    "atlas": "batch_05",
+    "idx": 100,
+    "style": "carry"
+  },
+  "chest_forest_symphony_bard": {
+    "atlas": "batch_05",
+    "idx": 101,
+    "style": "carry"
+  },
+  "greaves_forest_symphony_bard": {
+    "atlas": "batch_05",
+    "idx": 102,
+    "style": "carry"
+  },
+  "helm_morbus_plague_alchemist": {
+    "atlas": "batch_05",
+    "idx": 103,
+    "style": "carry"
+  },
+  "chest_morbus_plague_alchemist": {
+    "atlas": "batch_05",
+    "idx": 104,
+    "style": "heavy"
+  },
+  "greaves_morbus_plague_alchemist": {
+    "atlas": "batch_05",
+    "idx": 105,
+    "style": "carry"
+  },
+  "acc_biomech_symbiont_emblem": {
+    "atlas": "batch_05",
+    "idx": 106,
+    "style": "carry"
+  },
+  "acc_plague_compound_visor": {
+    "atlas": "batch_05",
+    "idx": 107,
+    "style": "carry"
+  },
+  "acc_spore_overdrive_belt": {
+    "atlas": "batch_05",
+    "idx": 108,
+    "style": "carry"
+  },
+  "acc_biomech_spore_jetpack": {
+    "atlas": "batch_05",
+    "idx": 109,
+    "style": "heavy"
+  },
+  "acc_worldtree_mech_jetpack": {
+    "atlas": "batch_05",
+    "idx": 110,
+    "style": "heavy"
+  },
+  "acc_druid_botanical_monocle": {
+    "atlas": "batch_05",
+    "idx": 111,
+    "style": "carry"
+  },
+  "acc_sap_capacitor_harness": {
+    "atlas": "batch_05",
+    "idx": 112,
+    "style": "carry"
+  },
+  "acc_chitin_drill_gauntlet": {
+    "atlas": "batch_05",
+    "idx": 113,
+    "style": "carry"
+  },
+  "acc_root_climber_greave_spurs": {
+    "atlas": "batch_05",
+    "idx": 114,
+    "style": "carry"
+  },
+  "acc_spore_impulse_boots": {
+    "atlas": "batch_05",
+    "idx": 115,
+    "style": "carry"
+  },
+  "acc_chitin_carapace_buckler": {
+    "atlas": "batch_05",
+    "idx": 116,
+    "style": "heavy"
+  },
+  "acc_worldtree_bastion_aegis": {
+    "atlas": "batch_05",
+    "idx": 117,
+    "style": "heavy"
+  },
+  "acc_mycelium_filter_pauldron": {
+    "atlas": "batch_05",
+    "idx": 118,
+    "style": "heavy"
+  },
+  "acc_venom_leech_vambrace": {
+    "atlas": "batch_05",
+    "idx": 119,
+    "style": "carry"
+  },
+  "acc_bioservo_pulse_ring": {
+    "atlas": "batch_05",
+    "idx": 120,
+    "style": "carry"
+  },
+  "acc_chitin_mandible_crest": {
+    "atlas": "batch_05",
+    "idx": 121,
+    "style": "carry"
+  },
+  "acc_thornwood_falcon_sight": {
+    "atlas": "batch_05",
+    "idx": 122,
+    "style": "carry"
+  },
+  "acc_spore_archdruid_band": {
+    "atlas": "batch_05",
+    "idx": 123,
+    "style": "carry"
+  },
+  "acc_hive_queen_brooch": {
+    "atlas": "batch_05",
+    "idx": 124,
+    "style": "carry"
+  },
+  "acc_venom_fang_chronometer": {
+    "atlas": "batch_05",
+    "idx": 125,
+    "style": "carry"
+  },
+  "acc_yggdrakon_scale_kite": {
+    "atlas": "batch_05",
+    "idx": 126,
+    "style": "heavy"
+  },
+  "acc_forest_lyre_collar": {
+    "atlas": "batch_05",
+    "idx": 127,
+    "style": "carry"
+  },
+  "acc_morbus_distiller_sash": {
+    "atlas": "batch_05",
+    "idx": 128,
+    "style": "carry"
+  },
+  "acc_blight_reaper_signet": {
+    "atlas": "batch_05",
+    "idx": 129,
+    "style": "carry"
+  },
+  "acc_worldtree_amber_pendulum": {
+    "atlas": "batch_05",
+    "idx": 130,
+    "style": "carry"
+  },
+  "acc_thorn_stride_greaves": {
+    "atlas": "batch_05",
+    "idx": 131,
+    "style": "carry"
+  },
+  "acc_bark_thorn_bulwark": {
+    "atlas": "batch_05",
+    "idx": 132,
+    "style": "heavy"
+  },
+  "acc_heartwood_mana_chalice": {
+    "atlas": "batch_05",
+    "idx": 133,
+    "style": "carry"
+  },
+  "acc_bioluminescent_spore_wings": {
+    "atlas": "batch_05",
+    "idx": 134,
+    "style": "heavy"
+  },
+  "acc_yggdrakon_worldtree_wings": {
+    "atlas": "batch_05",
+    "idx": 135,
+    "style": "heavy"
+  },
+  "mat_biomech_ingot": {
+    "atlas": "batch_05",
+    "idx": 136,
+    "style": "carry"
+  },
+  "mat_venom_gland": {
+    "atlas": "batch_05",
+    "idx": 137,
+    "style": "carry"
+  },
+  "mat_spore_capacitor": {
+    "atlas": "batch_05",
+    "idx": 138,
+    "style": "carry"
+  },
+  "mat_chitin_plate": {
+    "atlas": "batch_05",
+    "idx": 139,
+    "style": "heavy"
+  },
+  "mat_alchemical_valve": {
+    "atlas": "batch_05",
+    "idx": 140,
+    "style": "carry"
+  },
+  "mat_worldtree_sap": {
+    "atlas": "batch_05",
+    "idx": 141,
+    "style": "carry"
+  },
+  "mat_bio_servo": {
+    "atlas": "batch_05",
+    "idx": 142,
+    "style": "carry"
+  },
+  "mat_druid_circuit": {
+    "atlas": "batch_05",
+    "idx": 143,
+    "style": "carry"
+  },
+  "mat_plague_vial_essence": {
+    "atlas": "batch_05",
+    "idx": 144,
+    "style": "carry"
+  },
+  "mat_blight_ore": {
+    "atlas": "batch_05",
+    "idx": 145,
+    "style": "carry"
+  },
+  "mat_yggdrakon_amber_bark": {
+    "atlas": "batch_05",
+    "idx": 146,
+    "style": "carry"
+  },
+  "mat_emerald_root_crystal": {
+    "atlas": "batch_05",
+    "idx": 147,
+    "style": "carry"
+  },
+  "mat_alchemical_retort": {
+    "atlas": "batch_05",
+    "idx": 148,
+    "style": "carry"
+  },
+  "mat_bio_catalyst_coil": {
+    "atlas": "batch_05",
+    "idx": 149,
+    "style": "carry"
+  },
+  "mat_tendon_piston": {
+    "atlas": "batch_05",
+    "idx": 150,
+    "style": "carry"
+  },
+  "mat_living_amber_lens": {
+    "atlas": "batch_05",
+    "idx": 151,
+    "style": "carry"
+  },
+  "mat_spore_bellows_fan": {
+    "atlas": "batch_05",
+    "idx": 152,
+    "style": "carry"
+  },
+  "mat_mycelium_filter": {
+    "atlas": "batch_05",
+    "idx": 153,
+    "style": "carry"
+  },
+  "mat_herb_mortar_bowl": {
+    "atlas": "batch_05",
+    "idx": 154,
+    "style": "carry"
+  },
+  "mat_vine_cable_spool": {
+    "atlas": "batch_05",
+    "idx": 155,
+    "style": "carry"
+  },
+  "mat_venom_injector_chamber": {
+    "atlas": "batch_05",
+    "idx": 156,
+    "style": "carry"
+  },
+  "mat_druid_cogwheel": {
+    "atlas": "batch_05",
+    "idx": 157,
+    "style": "carry"
+  },
+  "mat_amber_gyro_compass": {
+    "atlas": "batch_05",
+    "idx": 158,
+    "style": "carry"
+  },
+  "mat_root_lattice_frame": {
+    "atlas": "batch_05",
+    "idx": 159,
+    "style": "heavy"
+  },
+  "mat_chitin_leaf_spring": {
+    "atlas": "batch_05",
+    "idx": 160,
+    "style": "carry"
+  },
+  "mat_blueprint_morbus_censer": {
+    "atlas": "batch_05",
+    "idx": 161,
+    "style": "carry"
+  },
+  "mat_blueprint_biomech_lab": {
+    "atlas": "batch_05",
+    "idx": 162,
+    "style": "carry"
+  },
+  "mat_blueprint_yggdrakon_seed": {
+    "atlas": "batch_05",
+    "idx": 163,
+    "style": "carry"
+  },
+  "cons_biomech_heal_tonic": {
+    "atlas": "batch_05",
+    "idx": 164,
+    "style": "carry"
+  },
+  "cons_bio_regen_syringe": {
+    "atlas": "batch_05",
+    "idx": 165,
+    "style": "carry"
+  },
+  "cons_spore_mana_flask": {
+    "atlas": "batch_05",
+    "idx": 166,
+    "style": "carry"
+  },
+  "cons_druid_mana_cell": {
+    "atlas": "batch_05",
+    "idx": 167,
+    "style": "carry"
+  },
+  "cons_dual_alchemy_ampoule": {
+    "atlas": "batch_05",
+    "idx": 168,
+    "style": "carry"
+  },
+  "cons_dual_worldtree_chalice": {
+    "atlas": "batch_05",
+    "idx": 169,
+    "style": "carry"
+  },
+  "cons_stim_biomech_overdrive": {
+    "atlas": "batch_05",
+    "idx": 170,
+    "style": "carry"
+  },
+  "cons_elixir_chitin_ward": {
+    "atlas": "batch_05",
+    "idx": 171,
+    "style": "carry"
+  },
+  "cons_elixir_worldtree_focus": {
+    "atlas": "batch_05",
+    "idx": 172,
+    "style": "carry"
+  },
+  "cons_stim_spore_haste": {
+    "atlas": "batch_05",
+    "idx": 173,
+    "style": "carry"
+  },
+  "cons_elixir_yggdrakon_surge": {
+    "atlas": "batch_05",
+    "idx": 174,
+    "style": "carry"
+  },
+  "cons_elixir_sap_aether_flow": {
+    "atlas": "batch_05",
+    "idx": 175,
+    "style": "carry"
+  },
+  "cons_elixir_venom_instinct": {
+    "atlas": "batch_05",
+    "idx": 176,
+    "style": "carry"
+  },
+  "cons_elixir_morbus_hunter": {
+    "atlas": "batch_05",
+    "idx": 177,
+    "style": "carry"
+  },
+  "cons_elixir_bark_cryo_shield": {
+    "atlas": "batch_05",
+    "idx": 178,
+    "style": "carry"
+  },
+  "cons_elixir_blight_fury": {
+    "atlas": "batch_05",
+    "idx": 179,
+    "style": "carry"
+  },
+  "struct_spore_cap_lantern": {
+    "atlas": "batch_05",
+    "idx": 180,
+    "style": "heavy"
+  },
+  "struct_worldtree_spore_beacon": {
+    "atlas": "batch_05",
+    "idx": 181,
+    "style": "heavy"
+  },
+  "struct_morbus_miasma_lamp": {
+    "atlas": "batch_05",
+    "idx": 182,
+    "style": "carry"
+  },
+  "struct_biomech_drafting_bench": {
+    "atlas": "batch_05",
+    "idx": 183,
+    "style": "heavy"
+  },
+  "struct_bio_incubator_vat": {
+    "atlas": "batch_05",
+    "idx": 184,
+    "style": "heavy"
+  },
+  "struct_druid_auto_fabricator": {
+    "atlas": "batch_05",
+    "idx": 185,
+    "style": "heavy"
+  },
+  "struct_morbus_plague_still": {
+    "atlas": "batch_05",
+    "idx": 186,
+    "style": "heavy"
+  },
+  "struct_blight_alchemical_smelter": {
+    "atlas": "batch_05",
+    "idx": 187,
+    "style": "heavy"
+  },
+  "struct_biomech_jade_pillar": {
+    "atlas": "batch_05",
+    "idx": 188,
+    "style": "heavy"
+  },
+  "struct_yggdrakon_root_bulwark": {
+    "atlas": "batch_05",
+    "idx": 189,
+    "style": "heavy"
+  },
+  "summon_s18_morbus_censer": {
+    "atlas": "batch_05",
+    "idx": 190,
+    "style": "raised"
+  },
+  "summon_e11_yggdrakon_acorn": {
+    "atlas": "batch_05",
+    "idx": 191,
+    "style": "raised"
+  },
+  "relic_s18_morbus_beak_mask": {
+    "atlas": "batch_05",
+    "idx": 192,
+    "style": "carry"
+  },
+  "relic_s18_plague_alembic": {
+    "atlas": "batch_05",
+    "idx": 193,
+    "style": "carry"
+  },
+  "relic_s18_blight_censer": {
+    "atlas": "batch_05",
+    "idx": 194,
+    "style": "carry"
+  },
+  "relic_s18_alchemy_tome": {
+    "atlas": "batch_05",
+    "idx": 195,
+    "style": "carry"
+  },
+  "relic_e11_yggdrakon_antler": {
+    "atlas": "batch_05",
+    "idx": 196,
+    "style": "carry"
+  },
+  "relic_e11_worldtree_heart": {
+    "atlas": "batch_05",
+    "idx": 197,
+    "style": "carry"
+  },
+  "relic_e11_amber_aegis": {
+    "atlas": "batch_05",
+    "idx": 198,
+    "style": "heavy"
+  },
+  "relic_e11_druid_tablet": {
+    "atlas": "batch_05",
+    "idx": 199,
+    "style": "carry"
   }
 }
