@@ -1,7 +1,7 @@
 class_name CampaignRoster
 extends RefCounted
 
-## Single-Source Registry of All 6 Sanctuary NPCs & All 20 Campaign/Event Bosses
+## Single-Source Registry of All 6 Sanctuary NPCs & All Campaign/Expansion Bosses
 ## matching vault/00-Brain/03-Campaign-Master-Scenario.md (Obsidian Gameplay Knowledge Graph).
 
 const NPC_ORDER: Array[String] = [
@@ -33,6 +33,7 @@ const BOSS_ORDER: Array[String] = [
 	"boss_s17_magma_hydra_pyroth",
 	"boss_s18_plague_alchemist_morbus",
 	"boss_s19_abyssal_kraken_charybdis",
+	"boss_s20_solar_obelisk_amunra",
 	"boss_e1_sakura_stag_kami",
 	"boss_e2_bloodmoon_jester",
 	"boss_e3_sky_galleon_tempest",
@@ -1297,6 +1298,65 @@ static var BOSSES: Dictionary = {
 			{"id": "mat_bioluminescent_kelp_core", "count": 6},
 			{"id": "item_bar_aether", "count": 8},
 			{"id": "item_crystal_aether", "count": 10},
+		],
+	},
+	"boss_s20_solar_obelisk_amunra": {
+		"id": "boss_s20_solar_obelisk_amunra",
+		"code": "S20",
+		"name": "Cự Tháp Thái Dương Amun-Ra",
+		"short_name": "AMUN-RA",
+		"category": "story",
+		"mode_tag": "M3 Mở Rộng · Cổng #20",
+		"summon_item_id": "summon_s20_solar_ankh",
+		"sheet": "res://assets/creatures/boss_s20_solar_obelisk_amunra",
+		"hframes": 12, "vframes": 24,
+		"quad_size": Vector2(5.3, 5.3), "quad_y": 1.98, "hit_radius": 2.05,
+		"max_hp": 6500, "touch_damage": 37, "move_speed": 6.8, "hover_height": 1.8,
+		"primary_color": Color("#ffba2c"), "secondary_color": Color("#24ebd6"),
+		"proj_sheet": "res://assets/vfx/boss_skills/vfx_boss_s20_solar_ankh_lance",
+		"sigil_tex": "res://assets/vfx/boss_skills/sigil_s20.png",
+		"bgm_track": "boss_empress",
+		"atmosphere": {
+			"domain_label": "Thánh Điện Cự Tháp Thái Dương (Amun-Ra)",
+			"zenith": Color("#101438"), "upper": Color("#2a2c62"), "mid": Color("#8e5226"), "horizon": Color("#f4b23c"),
+			"glow": Color("#ffe484"), "cloud_hi": Color("#fff4cc"), "cloud_lit": Color("#ffd076"), "cloud_mid": Color("#8c5e42"), "cloud_shd": Color("#2a2244"),
+			"mtn_far": Color("#6e462e"), "mtn_mid": Color("#462a1e"), "mtn_near": Color("#241614"),
+			"sun_tint": Color("#ffe082"), "sun_e": 1.38, "amb_e": 0.72, "stars": 0.62, "nebula": 0.88,
+			"nebula_a": Color("#ffba2c"), "nebula_b": Color("#24ebd6"), "disc_hi": Color("#fff29e"), "disc_lo": Color("#9c4e12"), "mote_col": Color("#ffd254"),
+		},
+		"archetype": "aerial_tempest",
+		"pipe_labels": [
+			"THƯƠNG ANKH THÁI DƯƠNG PHÓNG LOẠT",
+			"TỨ TRỤ ĐÁ SA THẠCH QUÉT VÒNG HỒI QUANG",
+			"CỘT THÁP CHỮ TƯỢNG HÌNH TRỒI XUYÊN ĐỈNH MÂY",
+			"CỰ THÁP PHARAOH LƯỚT ÁNH NẮNG BỔ NHÀO",
+			"QUANG LỰC ĐĨA MẶT TRỜI QUÉT CHÁY VÒM TRỜI",
+			"LÕI BỌ HUNG CÓ CÁNH HÚT XOÁY KHÍ QUYỂN",
+			"NHẬT CẦU NGỌC LAM NỔ MẢNH KHÔNG TRUNG",
+			"RẮN VƯƠNG MÃO VÀNG LAO XUYÊN TẦNG NẮNG",
+			"ẤN TRẬN KIM TỰ THÁP NGƯNG ĐỌNG KHÔNG TRUNG",
+			"SONG LĂNG KÍNH THÁI DƯƠNG QUÉT SẠCH THIÊN ĐỈNH",
+			"CHÙM ĐỈNH THÁP VÀNG KHÓA TÂM BẮN TỈA TRÊN CAO",
+			"THIÊN CỰ THÁP AMUN-RA — THÁI DƯƠNG TẬN DIỆT BẦU TRỜI",
+		],
+		"aliases": ["s20", "boss s20", "amunra", "amun-ra", "amun ra", "solar obelisk", "obelisk", "cu thap thai duong", "cu thap", "pharaoh"],
+		"loot": [
+			{"id": "relic_s20_amunra_sun_crown", "count": 1},
+			{"id": "relic_s20_obelisk_capstone", "count": 1},
+			{"id": "relic_s20_scarab_royal_seal", "count": 1},
+			{"id": "relic_s20_eye_of_ra_tablet", "count": 1},
+			{"id": "relic_s20_solar_chariot_wheel", "count": 1},
+			{"id": "relic_s20_mirage_sphinx_idol", "count": 1},
+			{"id": "relic_s20_desert_sundial_disc", "count": 1},
+			{"id": "relic_s20_pharaoh_canopic_urn", "count": 1},
+			{"id": "mat_amunra_sunstone_shard", "count": 8},
+			{"id": "mat_pharaoh_scarab_shell", "count": 8},
+			{"id": "mat_mirage_sand_glass", "count": 8},
+			{"id": "mat_obelisk_solar_filament", "count": 8},
+			{"id": "item_shard_solar", "count": 8},
+			{"id": "item_bar_aether", "count": 8},
+			{"id": "item_crystal_aether", "count": 10},
+			{"id": "item_gear_chrono", "count": 6},
 		],
 	},
 }

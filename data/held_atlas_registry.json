@@ -5998,5 +5998,1005 @@
     "atlas": "batch_06",
     "idx": 199,
     "style": "carry"
+  },
+  "turret_solar_obelisk_pylon": {
+    "atlas": "batch_07",
+    "idx": 0,
+    "style": "heavy"
+  },
+  "turret_scarab_mortar_sentry": {
+    "atlas": "batch_07",
+    "idx": 1,
+    "style": "heavy"
+  },
+  "turret_helios_mirror_beam": {
+    "atlas": "batch_07",
+    "idx": 2,
+    "style": "heavy"
+  },
+  "turret_sandstone_prism_gatling": {
+    "atlas": "batch_07",
+    "idx": 3,
+    "style": "heavy"
+  },
+  "turret_pharaoh_sundisc_cannon": {
+    "atlas": "batch_07",
+    "idx": 4,
+    "style": "heavy"
+  },
+  "turret_ankh_arc_pylon": {
+    "atlas": "batch_07",
+    "idx": 5,
+    "style": "heavy"
+  },
+  "turret_amunra_pyramid_sentinel": {
+    "atlas": "batch_07",
+    "idx": 6,
+    "style": "heavy"
+  },
+  "railgun_sandstone_obelisk_lance": {
+    "atlas": "batch_07",
+    "idx": 7,
+    "style": "raised"
+  },
+  "railgun_scarab_solar_carbine": {
+    "atlas": "batch_07",
+    "idx": 8,
+    "style": "raised"
+  },
+  "railgun_helios_mirror_rifle": {
+    "atlas": "batch_07",
+    "idx": 9,
+    "style": "raised"
+  },
+  "railgun_mirage_quartz_sniper": {
+    "atlas": "batch_07",
+    "idx": 10,
+    "style": "raised"
+  },
+  "railgun_lapis_hieroglyph_gauss": {
+    "atlas": "batch_07",
+    "idx": 11,
+    "style": "raised"
+  },
+  "railgun_pharaoh_ankh_accelerator": {
+    "atlas": "batch_07",
+    "idx": 12,
+    "style": "raised"
+  },
+  "railgun_amunra_obelisk_cannon": {
+    "atlas": "batch_07",
+    "idx": 13,
+    "style": "raised"
+  },
+  "drone_golden_scarab_recon": {
+    "atlas": "batch_07",
+    "idx": 14,
+    "style": "heavy"
+  },
+  "drone_horus_falcon_sun": {
+    "atlas": "batch_07",
+    "idx": 15,
+    "style": "heavy"
+  },
+  "drone_canopic_guardian_pod": {
+    "atlas": "batch_07",
+    "idx": 16,
+    "style": "heavy"
+  },
+  "drone_mirage_prism_swarmer": {
+    "atlas": "batch_07",
+    "idx": 17,
+    "style": "heavy"
+  },
+  "drone_anubis_sand_seeker": {
+    "atlas": "batch_07",
+    "idx": 18,
+    "style": "heavy"
+  },
+  "drone_amunra_solar_eye": {
+    "atlas": "batch_07",
+    "idx": 19,
+    "style": "heavy"
+  },
+  "tesla_amber_sun_arc": {
+    "atlas": "batch_07",
+    "idx": 20,
+    "style": "raised"
+  },
+  "tesla_scarab_voltaic_coil": {
+    "atlas": "batch_07",
+    "idx": 21,
+    "style": "raised"
+  },
+  "tesla_lapis_obelisk_inductor": {
+    "atlas": "batch_07",
+    "idx": 22,
+    "style": "raised"
+  },
+  "tesla_helios_twin_arc": {
+    "atlas": "batch_07",
+    "idx": 23,
+    "style": "raised"
+  },
+  "tesla_mirage_sandstorm_emitter": {
+    "atlas": "batch_07",
+    "idx": 24,
+    "style": "raised"
+  },
+  "tesla_amunra_solar_dish_coil": {
+    "atlas": "batch_07",
+    "idx": 25,
+    "style": "raised"
+  },
+  "wrench_sandstone_caliper": {
+    "atlas": "batch_07",
+    "idx": 26,
+    "style": "tool"
+  },
+  "wrench_solar_sundial_wheel": {
+    "atlas": "batch_07",
+    "idx": 27,
+    "style": "tool"
+  },
+  "wrench_scarab_mandible_ratchet": {
+    "atlas": "batch_07",
+    "idx": 28,
+    "style": "tool"
+  },
+  "wrench_ankh_key_spanner": {
+    "atlas": "batch_07",
+    "idx": 29,
+    "style": "tool"
+  },
+  "wrench_obelisk_twin_socket": {
+    "atlas": "batch_07",
+    "idx": 30,
+    "style": "tool"
+  },
+  "wrench_amunra_tuning_scepter": {
+    "atlas": "batch_07",
+    "idx": 31,
+    "style": "tool"
+  },
+  "mine_sandstone_pressure_jar": {
+    "atlas": "batch_07",
+    "idx": 32,
+    "style": "heavy"
+  },
+  "mine_scarab_burrow_charge": {
+    "atlas": "batch_07",
+    "idx": 33,
+    "style": "heavy"
+  },
+  "mine_amber_solar_cluster": {
+    "atlas": "batch_07",
+    "idx": 34,
+    "style": "heavy"
+  },
+  "mine_mirage_prism_pod": {
+    "atlas": "batch_07",
+    "idx": 35,
+    "style": "heavy"
+  },
+  "mine_anubis_curse_orb": {
+    "atlas": "batch_07",
+    "idx": 36,
+    "style": "heavy"
+  },
+  "mine_amunra_pyramid_detonator": {
+    "atlas": "batch_07",
+    "idx": 37,
+    "style": "heavy"
+  },
+  "drill_sandstone_obelisk_auger": {
+    "atlas": "batch_07",
+    "idx": 38,
+    "style": "tool"
+  },
+  "pickaxe_scarab_gold_breaker": {
+    "atlas": "batch_07",
+    "idx": 39,
+    "style": "tool"
+  },
+  "drill_helios_twin_sandbore": {
+    "atlas": "batch_07",
+    "idx": 40,
+    "style": "tool"
+  },
+  "drill_amunra_prism_laser": {
+    "atlas": "batch_07",
+    "idx": 41,
+    "style": "tool"
+  },
+  "sword_pharaoh_khopesh_blade": {
+    "atlas": "batch_07",
+    "idx": 42,
+    "style": "tool"
+  },
+  "sword_sandstone_obelisk_claymore": {
+    "atlas": "batch_07",
+    "idx": 43,
+    "style": "tool"
+  },
+  "sword_horus_sunwing_greatsword": {
+    "atlas": "batch_07",
+    "idx": 44,
+    "style": "tool"
+  },
+  "sword_amunra_solar_zenith": {
+    "atlas": "batch_07",
+    "idx": 45,
+    "style": "tool"
+  },
+  "bow_sand_viper_compound": {
+    "atlas": "batch_07",
+    "idx": 46,
+    "style": "raised"
+  },
+  "crossbow_scarab_repeater": {
+    "atlas": "batch_07",
+    "idx": 47,
+    "style": "raised"
+  },
+  "bow_horus_gold_recurve": {
+    "atlas": "batch_07",
+    "idx": 48,
+    "style": "raised"
+  },
+  "rifle_helios_sun_hunter": {
+    "atlas": "batch_07",
+    "idx": 49,
+    "style": "raised"
+  },
+  "tome_pyramid_hieroglyph_codex": {
+    "atlas": "batch_07",
+    "idx": 50,
+    "style": "heavy"
+  },
+  "staff_ankh_solar_prism": {
+    "atlas": "batch_07",
+    "idx": 51,
+    "style": "raised"
+  },
+  "staff_amunra_sun_scepter": {
+    "atlas": "batch_07",
+    "idx": 52,
+    "style": "raised"
+  },
+  "whip_cobra_gold_lash": {
+    "atlas": "batch_07",
+    "idx": 53,
+    "style": "tool"
+  },
+  "whip_pharaoh_flail_scourge": {
+    "atlas": "batch_07",
+    "idx": 54,
+    "style": "tool"
+  },
+  "staff_golden_scarab_swarm": {
+    "atlas": "batch_07",
+    "idx": 55,
+    "style": "raised"
+  },
+  "dagger_sand_asp_fang": {
+    "atlas": "batch_07",
+    "idx": 56,
+    "style": "tool"
+  },
+  "chakram_solar_disc_razor": {
+    "atlas": "batch_07",
+    "idx": 57,
+    "style": "heavy"
+  },
+  "dagger_horus_twin_talon": {
+    "atlas": "batch_07",
+    "idx": 58,
+    "style": "tool"
+  },
+  "hammer_obelisk_war_maul": {
+    "atlas": "batch_07",
+    "idx": 59,
+    "style": "tool"
+  },
+  "lance_horus_solar_spear": {
+    "atlas": "batch_07",
+    "idx": 60,
+    "style": "tool"
+  },
+  "hammer_amunra_bastion_maul": {
+    "atlas": "batch_07",
+    "idx": 61,
+    "style": "tool"
+  },
+  "sistrum_hathor_chime": {
+    "atlas": "batch_07",
+    "idx": 62,
+    "style": "heavy"
+  },
+  "harp_nile_sun_symphony": {
+    "atlas": "batch_07",
+    "idx": 63,
+    "style": "heavy"
+  },
+  "flask_solar_naphtha_oil": {
+    "atlas": "batch_07",
+    "idx": 64,
+    "style": "heavy"
+  },
+  "flask_mirage_amber_alembic": {
+    "atlas": "batch_07",
+    "idx": 65,
+    "style": "heavy"
+  },
+  "scythe_mummy_gold_reaper": {
+    "atlas": "batch_07",
+    "idx": 66,
+    "style": "tool"
+  },
+  "scythe_anubis_jackal_crescent": {
+    "atlas": "batch_07",
+    "idx": 67,
+    "style": "tool"
+  },
+  "orb_solar_sundial_ring": {
+    "atlas": "batch_07",
+    "idx": 68,
+    "style": "heavy"
+  },
+  "orb_amunra_sand_hourglass": {
+    "atlas": "batch_07",
+    "idx": 69,
+    "style": "heavy"
+  },
+  "helm_engineer_solar_pyramid": {
+    "atlas": "batch_07",
+    "idx": 70,
+    "style": "heavy"
+  },
+  "chest_engineer_solar_pyramid": {
+    "atlas": "batch_07",
+    "idx": 71,
+    "style": "heavy"
+  },
+  "greaves_engineer_solar_pyramid": {
+    "atlas": "batch_07",
+    "idx": 72,
+    "style": "carry"
+  },
+  "helm_engineer_mirage_prism": {
+    "atlas": "batch_07",
+    "idx": 73,
+    "style": "carry"
+  },
+  "chest_engineer_mirage_prism": {
+    "atlas": "batch_07",
+    "idx": 74,
+    "style": "heavy"
+  },
+  "greaves_engineer_mirage_prism": {
+    "atlas": "batch_07",
+    "idx": 75,
+    "style": "carry"
+  },
+  "helm_engineer_clockwork_scarab": {
+    "atlas": "batch_07",
+    "idx": 76,
+    "style": "heavy"
+  },
+  "chest_engineer_clockwork_scarab": {
+    "atlas": "batch_07",
+    "idx": 77,
+    "style": "heavy"
+  },
+  "greaves_engineer_clockwork_scarab": {
+    "atlas": "batch_07",
+    "idx": 78,
+    "style": "heavy"
+  },
+  "helm_khopesh_pharaoh_melee": {
+    "atlas": "batch_07",
+    "idx": 79,
+    "style": "heavy"
+  },
+  "chest_khopesh_pharaoh_melee": {
+    "atlas": "batch_07",
+    "idx": 80,
+    "style": "heavy"
+  },
+  "greaves_khopesh_pharaoh_melee": {
+    "atlas": "batch_07",
+    "idx": 81,
+    "style": "heavy"
+  },
+  "helm_falcon_dune_ranger": {
+    "atlas": "batch_07",
+    "idx": 82,
+    "style": "carry"
+  },
+  "chest_falcon_dune_ranger": {
+    "atlas": "batch_07",
+    "idx": 83,
+    "style": "carry"
+  },
+  "greaves_falcon_dune_ranger": {
+    "atlas": "batch_07",
+    "idx": 84,
+    "style": "carry"
+  },
+  "helm_helios_hierophant_mage": {
+    "atlas": "batch_07",
+    "idx": 85,
+    "style": "carry"
+  },
+  "chest_helios_hierophant_mage": {
+    "atlas": "batch_07",
+    "idx": 86,
+    "style": "heavy"
+  },
+  "greaves_helios_hierophant_mage": {
+    "atlas": "batch_07",
+    "idx": 87,
+    "style": "carry"
+  },
+  "helm_anubis_automaton_summoner": {
+    "atlas": "batch_07",
+    "idx": 88,
+    "style": "carry"
+  },
+  "chest_anubis_automaton_summoner": {
+    "atlas": "batch_07",
+    "idx": 89,
+    "style": "heavy"
+  },
+  "greaves_anubis_automaton_summoner": {
+    "atlas": "batch_07",
+    "idx": 90,
+    "style": "carry"
+  },
+  "helm_scorpion_mirage_rogue": {
+    "atlas": "batch_07",
+    "idx": 91,
+    "style": "carry"
+  },
+  "chest_scorpion_mirage_rogue": {
+    "atlas": "batch_07",
+    "idx": 92,
+    "style": "carry"
+  },
+  "greaves_scorpion_mirage_rogue": {
+    "atlas": "batch_07",
+    "idx": 93,
+    "style": "carry"
+  },
+  "helm_sphinx_sunshield_paladin": {
+    "atlas": "batch_07",
+    "idx": 94,
+    "style": "heavy"
+  },
+  "chest_sphinx_sunshield_paladin": {
+    "atlas": "batch_07",
+    "idx": 95,
+    "style": "heavy"
+  },
+  "greaves_sphinx_sunshield_paladin": {
+    "atlas": "batch_07",
+    "idx": 96,
+    "style": "heavy"
+  },
+  "helm_sistrum_oasis_bard": {
+    "atlas": "batch_07",
+    "idx": 97,
+    "style": "carry"
+  },
+  "chest_sistrum_oasis_bard": {
+    "atlas": "batch_07",
+    "idx": 98,
+    "style": "carry"
+  },
+  "greaves_sistrum_oasis_bard": {
+    "atlas": "batch_07",
+    "idx": 99,
+    "style": "carry"
+  },
+  "helm_embalmer_canopic_alchemist": {
+    "atlas": "batch_07",
+    "idx": 100,
+    "style": "carry"
+  },
+  "chest_embalmer_canopic_alchemist": {
+    "atlas": "batch_07",
+    "idx": 101,
+    "style": "heavy"
+  },
+  "greaves_embalmer_canopic_alchemist": {
+    "atlas": "batch_07",
+    "idx": 102,
+    "style": "carry"
+  },
+  "helm_sundial_obelisk_chrono": {
+    "atlas": "batch_07",
+    "idx": 103,
+    "style": "heavy"
+  },
+  "chest_sundial_obelisk_chrono": {
+    "atlas": "batch_07",
+    "idx": 104,
+    "style": "heavy"
+  },
+  "greaves_sundial_obelisk_chrono": {
+    "atlas": "batch_07",
+    "idx": 105,
+    "style": "carry"
+  },
+  "acc_pyramid_command_ankh": {
+    "atlas": "batch_07",
+    "idx": 106,
+    "style": "carry"
+  },
+  "acc_scarab_optic_goggles": {
+    "atlas": "batch_07",
+    "idx": 107,
+    "style": "carry"
+  },
+  "acc_obelisk_capacitor_belt": {
+    "atlas": "batch_07",
+    "idx": 108,
+    "style": "carry"
+  },
+  "acc_golden_scarab_jetpack": {
+    "atlas": "batch_07",
+    "idx": 109,
+    "style": "heavy"
+  },
+  "acc_helios_mirror_glider_wings": {
+    "atlas": "batch_07",
+    "idx": 110,
+    "style": "heavy"
+  },
+  "acc_mirage_quartz_sextant": {
+    "atlas": "batch_07",
+    "idx": 111,
+    "style": "carry"
+  },
+  "acc_solar_capacitor_backpack": {
+    "atlas": "batch_07",
+    "idx": 112,
+    "style": "carry"
+  },
+  "acc_sandstone_drill_gauntlet": {
+    "atlas": "batch_07",
+    "idx": 113,
+    "style": "carry"
+  },
+  "acc_dune_piston_boots": {
+    "atlas": "batch_07",
+    "idx": 114,
+    "style": "carry"
+  },
+  "acc_scarab_wing_sandals": {
+    "atlas": "batch_07",
+    "idx": 115,
+    "style": "carry"
+  },
+  "acc_sunbeam_prism_ram_buckler": {
+    "atlas": "batch_07",
+    "idx": 116,
+    "style": "heavy"
+  },
+  "acc_obelisk_monolith_aegis": {
+    "atlas": "batch_07",
+    "idx": 117,
+    "style": "heavy"
+  },
+  "acc_khopesh_barbed_pauldron": {
+    "atlas": "batch_07",
+    "idx": 118,
+    "style": "heavy"
+  },
+  "acc_amber_heat_vambrace": {
+    "atlas": "batch_07",
+    "idx": 119,
+    "style": "carry"
+  },
+  "acc_scarab_royal_signet": {
+    "atlas": "batch_07",
+    "idx": 120,
+    "style": "carry"
+  },
+  "acc_khopesh_war_brooch": {
+    "atlas": "batch_07",
+    "idx": 121,
+    "style": "carry"
+  },
+  "acc_horus_falcon_scope": {
+    "atlas": "batch_07",
+    "idx": 122,
+    "style": "carry"
+  },
+  "acc_helios_lotus_ring": {
+    "atlas": "batch_07",
+    "idx": 123,
+    "style": "carry"
+  },
+  "acc_anubis_jackal_collar": {
+    "atlas": "batch_07",
+    "idx": 124,
+    "style": "carry"
+  },
+  "acc_scorpion_stinger_clasp": {
+    "atlas": "batch_07",
+    "idx": 125,
+    "style": "carry"
+  },
+  "acc_sphinx_wing_kite": {
+    "atlas": "batch_07",
+    "idx": 126,
+    "style": "heavy"
+  },
+  "acc_oasis_sistrum_pendant": {
+    "atlas": "batch_07",
+    "idx": 127,
+    "style": "carry"
+  },
+  "acc_canopic_alembic_sash": {
+    "atlas": "batch_07",
+    "idx": 128,
+    "style": "carry"
+  },
+  "acc_pharaoh_crypt_signet": {
+    "atlas": "batch_07",
+    "idx": 129,
+    "style": "carry"
+  },
+  "acc_sun_pocket_chronometer": {
+    "atlas": "batch_07",
+    "idx": 130,
+    "style": "carry"
+  },
+  "acc_sandskiff_spur_boots": {
+    "atlas": "batch_07",
+    "idx": 131,
+    "style": "carry"
+  },
+  "acc_pyramid_capstone_bulwark": {
+    "atlas": "batch_07",
+    "idx": 132,
+    "style": "heavy"
+  },
+  "acc_oasis_censer_amphora": {
+    "atlas": "batch_07",
+    "idx": 133,
+    "style": "carry"
+  },
+  "acc_pharaoh_falcon_solar_wings": {
+    "atlas": "batch_07",
+    "idx": 134,
+    "style": "heavy"
+  },
+  "acc_mirage_sandstorm_thruster_wings": {
+    "atlas": "batch_07",
+    "idx": 135,
+    "style": "heavy"
+  },
+  "mat_solar_brass_ingot": {
+    "atlas": "batch_07",
+    "idx": 136,
+    "style": "carry"
+  },
+  "mat_sandstone_runestone": {
+    "atlas": "batch_07",
+    "idx": 137,
+    "style": "heavy"
+  },
+  "mat_helios_mirror_prism": {
+    "atlas": "batch_07",
+    "idx": 138,
+    "style": "carry"
+  },
+  "mat_scarab_clockwork_core": {
+    "atlas": "batch_07",
+    "idx": 139,
+    "style": "carry"
+  },
+  "mat_amber_sun_capacitor": {
+    "atlas": "batch_07",
+    "idx": 140,
+    "style": "carry"
+  },
+  "mat_obelisk_circuit_tablet": {
+    "atlas": "batch_07",
+    "idx": 141,
+    "style": "carry"
+  },
+  "mat_pharaoh_gold_foil": {
+    "atlas": "batch_07",
+    "idx": 142,
+    "style": "carry"
+  },
+  "mat_mirage_quartz_lens": {
+    "atlas": "batch_07",
+    "idx": 143,
+    "style": "carry"
+  },
+  "mat_amunra_sunstone_shard": {
+    "atlas": "batch_07",
+    "idx": 144,
+    "style": "carry"
+  },
+  "mat_pharaoh_scarab_shell": {
+    "atlas": "batch_07",
+    "idx": 145,
+    "style": "carry"
+  },
+  "mat_mirage_sand_glass": {
+    "atlas": "batch_07",
+    "idx": 146,
+    "style": "carry"
+  },
+  "mat_obelisk_solar_filament": {
+    "atlas": "batch_07",
+    "idx": 147,
+    "style": "carry"
+  },
+  "mat_heliostat_shutter_hatch": {
+    "atlas": "batch_07",
+    "idx": 148,
+    "style": "carry"
+  },
+  "mat_desert_flywheel_rotor": {
+    "atlas": "batch_07",
+    "idx": 149,
+    "style": "carry"
+  },
+  "mat_sand_hydraulic_ram": {
+    "atlas": "batch_07",
+    "idx": 150,
+    "style": "carry"
+  },
+  "mat_scarab_gear_train": {
+    "atlas": "batch_07",
+    "idx": 151,
+    "style": "carry"
+  },
+  "mat_solar_mirror_vane": {
+    "atlas": "batch_07",
+    "idx": 152,
+    "style": "carry"
+  },
+  "mat_pyramid_capstone_frame": {
+    "atlas": "batch_07",
+    "idx": 153,
+    "style": "heavy"
+  },
+  "mat_oasis_condenser_coil": {
+    "atlas": "batch_07",
+    "idx": 154,
+    "style": "carry"
+  },
+  "mat_hieroglyph_punch_card": {
+    "atlas": "batch_07",
+    "idx": 155,
+    "style": "carry"
+  },
+  "mat_solar_furnace_grate": {
+    "atlas": "batch_07",
+    "idx": 156,
+    "style": "heavy"
+  },
+  "mat_mirage_refractor_bar": {
+    "atlas": "batch_07",
+    "idx": 157,
+    "style": "carry"
+  },
+  "mat_canopic_filter_sieve": {
+    "atlas": "batch_07",
+    "idx": 158,
+    "style": "carry"
+  },
+  "mat_sun_dial_escapement": {
+    "atlas": "batch_07",
+    "idx": 159,
+    "style": "carry"
+  },
+  "mat_sandstone_conduit_block": {
+    "atlas": "batch_07",
+    "idx": 160,
+    "style": "heavy"
+  },
+  "mat_blueprint_pyramid_forge": {
+    "atlas": "batch_07",
+    "idx": 161,
+    "style": "carry"
+  },
+  "mat_blueprint_scarab_assembly": {
+    "atlas": "batch_07",
+    "idx": 162,
+    "style": "carry"
+  },
+  "mat_blueprint_mirage_array": {
+    "atlas": "batch_07",
+    "idx": 163,
+    "style": "carry"
+  },
+  "cons_carnelian_hp_flask": {
+    "atlas": "batch_07",
+    "idx": 164,
+    "style": "carry"
+  },
+  "cons_scarab_hp_injector": {
+    "atlas": "batch_07",
+    "idx": 165,
+    "style": "carry"
+  },
+  "cons_lapis_mp_decanter": {
+    "atlas": "batch_07",
+    "idx": 166,
+    "style": "carry"
+  },
+  "cons_oasis_mp_ampoule": {
+    "atlas": "batch_07",
+    "idx": 167,
+    "style": "carry"
+  },
+  "cons_dual_obelisk_vials": {
+    "atlas": "batch_07",
+    "idx": 168,
+    "style": "carry"
+  },
+  "cons_dual_pharaoh_bowl": {
+    "atlas": "batch_07",
+    "idx": 169,
+    "style": "carry"
+  },
+  "cons_stim_solar_overdrive": {
+    "atlas": "batch_07",
+    "idx": 170,
+    "style": "carry"
+  },
+  "cons_elixir_amunra_surge": {
+    "atlas": "batch_07",
+    "idx": 171,
+    "style": "carry"
+  },
+  "cons_elixir_obelisk_ward": {
+    "atlas": "batch_07",
+    "idx": 172,
+    "style": "carry"
+  },
+  "cons_elixir_mirage_focus": {
+    "atlas": "batch_07",
+    "idx": 173,
+    "style": "carry"
+  },
+  "cons_stim_scarab_haste": {
+    "atlas": "batch_07",
+    "idx": 174,
+    "style": "carry"
+  },
+  "cons_elixir_oasis_aether": {
+    "atlas": "batch_07",
+    "idx": 175,
+    "style": "carry"
+  },
+  "cons_elixir_sphinx_instinct": {
+    "atlas": "batch_07",
+    "idx": 176,
+    "style": "carry"
+  },
+  "cons_elixir_dusk_hunter": {
+    "atlas": "batch_07",
+    "idx": 177,
+    "style": "carry"
+  },
+  "cons_elixir_scarab_ironskin": {
+    "atlas": "batch_07",
+    "idx": 178,
+    "style": "carry"
+  },
+  "cons_elixir_sunburn_fury": {
+    "atlas": "batch_07",
+    "idx": 179,
+    "style": "carry"
+  },
+  "struct_solar_obelisk_forge": {
+    "atlas": "batch_07",
+    "idx": 180,
+    "style": "heavy"
+  },
+  "struct_pyramid_drafting_table": {
+    "atlas": "batch_07",
+    "idx": 181,
+    "style": "heavy"
+  },
+  "struct_scarab_assembly_bench": {
+    "atlas": "batch_07",
+    "idx": 182,
+    "style": "heavy"
+  },
+  "struct_helios_furnace": {
+    "atlas": "batch_07",
+    "idx": 183,
+    "style": "heavy"
+  },
+  "struct_sandstone_altar": {
+    "atlas": "batch_07",
+    "idx": 184,
+    "style": "heavy"
+  },
+  "struct_mirage_beacon": {
+    "atlas": "batch_07",
+    "idx": 185,
+    "style": "heavy"
+  },
+  "struct_sundial_relay": {
+    "atlas": "batch_07",
+    "idx": 186,
+    "style": "heavy"
+  },
+  "struct_canopic_storage_vault": {
+    "atlas": "batch_07",
+    "idx": 187,
+    "style": "heavy"
+  },
+  "struct_solar_battery_pylon": {
+    "atlas": "batch_07",
+    "idx": 188,
+    "style": "heavy"
+  },
+  "struct_pharaoh_anvil": {
+    "atlas": "batch_07",
+    "idx": 189,
+    "style": "heavy"
+  },
+  "summon_s20_solar_ankh": {
+    "atlas": "batch_07",
+    "idx": 190,
+    "style": "raised"
+  },
+  "summon_s20_pharaoh_scarab": {
+    "atlas": "batch_07",
+    "idx": 191,
+    "style": "raised"
+  },
+  "relic_s20_amunra_sun_crown": {
+    "atlas": "batch_07",
+    "idx": 192,
+    "style": "carry"
+  },
+  "relic_s20_obelisk_capstone": {
+    "atlas": "batch_07",
+    "idx": 193,
+    "style": "heavy"
+  },
+  "relic_s20_scarab_royal_seal": {
+    "atlas": "batch_07",
+    "idx": 194,
+    "style": "carry"
+  },
+  "relic_s20_eye_of_ra_tablet": {
+    "atlas": "batch_07",
+    "idx": 195,
+    "style": "carry"
+  },
+  "relic_s20_solar_chariot_wheel": {
+    "atlas": "batch_07",
+    "idx": 196,
+    "style": "heavy"
+  },
+  "relic_s20_mirage_sphinx_idol": {
+    "atlas": "batch_07",
+    "idx": 197,
+    "style": "heavy"
+  },
+  "relic_s20_desert_sundial_disc": {
+    "atlas": "batch_07",
+    "idx": 198,
+    "style": "carry"
+  },
+  "relic_s20_pharaoh_canopic_urn": {
+    "atlas": "batch_07",
+    "idx": 199,
+    "style": "carry"
   }
 }

@@ -55,6 +55,23 @@ const BOSS_CONFIGS: Dictionary = {
 		{"label": "CHÙM MỎ NEO HOÀNG KIM KHÓA TÂM BẮN TỈA TRÊN CAO", "template": "aerial_sphere_barrage", "kin": "halt_and_snipe", "spheres": 5, "count": 12, "speed": 22.5, "windup": 0.42, "active_dur": 1.40},
 		{"label": "ĐẠI HẢI XOÁY CHARYBDIS — VỰC THẲM NUỐT CHỬNG BẦU TRỜI", "template": "ultimate_cataclysm", "kin": "split_cluster", "count": 15, "speed": 24.5, "windup": 0.48, "active_dur": 1.68},
 	],
+	"boss_s20_solar_obelisk_amunra": [
+		# Phase 1 (Skills 1..4)
+		{"label": "THƯƠNG ANKH THÁI DƯƠNG PHÓNG LOẠT", "template": "radial_3d", "kin": "accel_lance", "count": 10, "speed": 21.0, "windup": 0.36, "active_dur": 1.16},
+		{"label": "TỨ TRỤ ĐÁ SA THẠCH QUÉT VÒNG HỒI QUANG", "template": "radial_3d", "kin": "boomerang", "count": 10, "speed": 20.5, "windup": 0.36, "active_dur": 1.18},
+		{"label": "CỘT THÁP CHỮ TƯỢNG HÌNH TRỒI XUYÊN ĐỈNH MÂY", "template": "tall_pillar_grid", "kin": "lingering_mine", "pillars": 5, "count": 9, "speed": 19.0, "windup": 0.40, "active_dur": 1.22},
+		{"label": "CỰ THÁP PHARAOH LƯỚT ÁNH NẮNG BỔ NHÀO", "template": "aerial_blitz_dive", "kin": "sine_slither", "count": 10, "speed": 22.5, "windup": 0.38, "active_dur": 1.18},
+		# Phase 2 (Skills 5..8)
+		{"label": "QUANG LỰC ĐĨA MẶT TRỜI QUÉT CHÁY VÒM TRỜI", "template": "laser_sweep_3d", "kin": "accel_lance", "count": 10, "speed": 24.5, "windup": 0.38, "active_dur": 1.30},
+		{"label": "LÕI BỌ HUNG CÓ CÁNH HÚT XOÁY KHÍ QUYỂN", "template": "vortex_pull_3d", "kin": "spiral_expand", "pull_strength": 13.8, "count": 11, "speed": 21.0, "windup": 0.38, "active_dur": 1.28},
+		{"label": "NHẬT CẦU NGỌC LAM NỔ MẢNH KHÔNG TRUNG", "template": "aerial_sphere_barrage", "kin": "split_cluster", "spheres": 4, "count": 11, "speed": 22.0, "windup": 0.40, "active_dur": 1.28},
+		{"label": "RẮN VƯƠNG MÃO VÀNG LAO XUYÊN TẦNG NẮNG", "template": "aerial_blitz_dive", "kin": "zigzag_bolt", "count": 11, "speed": 23.5, "windup": 0.38, "active_dur": 1.26},
+		# Phase 3 Ultimates (Skills 9..12)
+		{"label": "ẤN TRẬN KIM TỰ THÁP NGƯNG ĐỌNG KHÔNG TRUNG", "template": "tall_pillar_grid", "kin": "time_freeze_resume", "pillars": 7, "count": 12, "speed": 23.0, "windup": 0.42, "active_dur": 1.40},
+		{"label": "SONG LĂNG KÍNH THÁI DƯƠNG QUÉT SẠCH THIÊN ĐỈNH", "template": "laser_sweep_3d", "kin": "homing", "count": 12, "speed": 25.0, "windup": 0.40, "active_dur": 1.38},
+		{"label": "CHÙM ĐỈNH THÁP VÀNG KHÓA TÂM BẮN TỈA TRÊN CAO", "template": "aerial_sphere_barrage", "kin": "halt_and_snipe", "spheres": 5, "count": 12, "speed": 23.0, "windup": 0.42, "active_dur": 1.40},
+		{"label": "THIÊN CỰ THÁP AMUN-RA — THÁI DƯƠNG TẬN DIỆT BẦU TRỜI", "template": "ultimate_cataclysm", "kin": "split_cluster", "count": 16, "speed": 25.0, "windup": 0.48, "active_dur": 1.70},
+	],
 }
 
 
