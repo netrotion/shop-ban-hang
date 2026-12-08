@@ -317,6 +317,26 @@ def bake_boss_sigil_png(
         m_wings = (np.abs(dx) >= 10.0) & (np.abs(dx) <= 40.0) & (np.abs(dy + np.abs(dx) * 0.42 - 8.0) <= 2.3)
         m_wings2 = (np.abs(dx) >= 14.0) & (np.abs(dx) <= 36.0) & (np.abs(dy + np.abs(dx) * 0.25 + 2.0) <= 2.0)
         m_motif = m_flame | m_wings | m_wings2
+    elif sigil_style == "bio_plague_sigil":
+        # Classic 3-lobe alchemical biohazard trefoil + toxic alembic drop ring!
+        m_lobes = np.zeros((sz, sz), dtype=bool)
+        for li in range(3):
+            la = li * math.tau / 3.0 - math.pi * 0.5
+            lx, ly = math.cos(la) * 21.0, math.sin(la) * 21.0
+            lr = np.hypot(dx - lx, dy - ly)
+            m_lobes |= ((lr >= 11.5) & (lr <= 16.5))
+        m_cut = (rr <= 10.5)
+        m_trefoil = m_lobes & (~m_cut)
+        m_tri = (np.abs(np.sin((ang + math.pi * 0.5) * 1.5)) <= 0.06) & (rr >= 24.0) & (rr <= 45.0)
+        m_motif = m_trefoil | m_tri
+    elif sigil_style == "worldtree_root_sigil":
+        # Stylized Worldtree trunk + branching canopy arcs + 8 emerald leaf petals!
+        m_trunk = (np.abs(dx) <= 3.0) & (dy >= -18.0) & (dy <= 34.0)
+        m_branch = ((dy <= 4.0) & (dy >= -36.0) & (np.abs(np.abs(dx) - (4.0 - dy) * 0.72) <= 2.2) & (rr <= 43.0))
+        m_roots = ((dy >= 16.0) & (dy <= 40.0) & (np.abs(np.abs(dx) - (dy - 16.0) * 1.15) <= 2.2) & (rr <= 44.0))
+        r_leaf = 26.0 + 16.0 * np.power(np.maximum(0.0, np.cos(ang * 4.0)), 2.2)
+        m_leaf = (np.abs(rr - r_leaf) <= 2.0) & (rr >= 18.0) & (rr <= 44.0)
+        m_motif = m_trunk | m_branch | m_roots | m_leaf
     else:
         eff_pts = max(4, min(8, n_points))
         a_mod = ((ang + math.pi) % (math.tau / eff_pts)) - (math.pi / eff_pts)

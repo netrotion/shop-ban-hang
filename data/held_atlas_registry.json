@@ -2998,5 +2998,1005 @@
     "atlas": "batch_03",
     "idx": 199,
     "style": "carry"
+  },
+  "turret_molten_slag_sentry": {
+    "atlas": "batch_04",
+    "idx": 0,
+    "style": "heavy"
+  },
+  "turret_hellfire_gatling_pod": {
+    "atlas": "batch_04",
+    "idx": 1,
+    "style": "heavy"
+  },
+  "turret_slag_crucible_cannon": {
+    "atlas": "batch_04",
+    "idx": 2,
+    "style": "heavy"
+  },
+  "turret_volcanic_mortar_battery": {
+    "atlas": "batch_04",
+    "idx": 3,
+    "style": "heavy"
+  },
+  "turret_pyro_arc_pylon": {
+    "atlas": "batch_04",
+    "idx": 4,
+    "style": "heavy"
+  },
+  "turret_foundry_quad_blaster": {
+    "atlas": "batch_04",
+    "idx": 5,
+    "style": "heavy"
+  },
+  "turret_cinder_phoenix_spire": {
+    "atlas": "batch_04",
+    "idx": 6,
+    "style": "heavy"
+  },
+  "railgun_volcanic_slag_carbine": {
+    "atlas": "batch_04",
+    "idx": 7,
+    "style": "raised"
+  },
+  "railgun_magma_flux_gauss": {
+    "atlas": "batch_04",
+    "idx": 8,
+    "style": "raised"
+  },
+  "railgun_cinder_sniper_cannon": {
+    "atlas": "batch_04",
+    "idx": 9,
+    "style": "raised"
+  },
+  "railgun_obsidian_foundry_gauss": {
+    "atlas": "batch_04",
+    "idx": 10,
+    "style": "raised"
+  },
+  "railgun_pyro_slag_carbine": {
+    "atlas": "batch_04",
+    "idx": 11,
+    "style": "raised"
+  },
+  "railgun_thermal_magma_lance": {
+    "atlas": "batch_04",
+    "idx": 12,
+    "style": "raised"
+  },
+  "railgun_phoenix_hellfire_lance": {
+    "atlas": "batch_04",
+    "idx": 13,
+    "style": "raised"
+  },
+  "drone_ember_gyro_scout": {
+    "atlas": "batch_04",
+    "idx": 14,
+    "style": "heavy"
+  },
+  "drone_ember_hornet_stinger": {
+    "atlas": "batch_04",
+    "idx": 15,
+    "style": "heavy"
+  },
+  "drone_magma_interceptor": {
+    "atlas": "batch_04",
+    "idx": 16,
+    "style": "heavy"
+  },
+  "drone_cinder_wasp_hunter": {
+    "atlas": "batch_04",
+    "idx": 17,
+    "style": "heavy"
+  },
+  "drone_phoenix_gyro_wing": {
+    "atlas": "batch_04",
+    "idx": 18,
+    "style": "heavy"
+  },
+  "drone_hellfire_sentinel_orb": {
+    "atlas": "batch_04",
+    "idx": 19,
+    "style": "heavy"
+  },
+  "tesla_thermal_plasma_arc": {
+    "atlas": "batch_04",
+    "idx": 20,
+    "style": "raised"
+  },
+  "tesla_volcanic_coil_projector": {
+    "atlas": "batch_04",
+    "idx": 21,
+    "style": "raised"
+  },
+  "tesla_slag_surge_inductor": {
+    "atlas": "batch_04",
+    "idx": 22,
+    "style": "raised"
+  },
+  "tesla_hellfire_twin_plasma": {
+    "atlas": "batch_04",
+    "idx": 23,
+    "style": "raised"
+  },
+  "tesla_solar_forge_arc": {
+    "atlas": "batch_04",
+    "idx": 24,
+    "style": "raised"
+  },
+  "tesla_cinder_storm_emitter": {
+    "atlas": "batch_04",
+    "idx": 25,
+    "style": "raised"
+  },
+  "wrench_magma_torque_spanner": {
+    "atlas": "batch_04",
+    "idx": 26,
+    "style": "tool"
+  },
+  "wrench_slag_valve_key": {
+    "atlas": "batch_04",
+    "idx": 27,
+    "style": "tool"
+  },
+  "wrench_foundry_hydraulic_ratchet": {
+    "atlas": "batch_04",
+    "idx": 28,
+    "style": "tool"
+  },
+  "wrench_volcanic_overdrive": {
+    "atlas": "batch_04",
+    "idx": 29,
+    "style": "tool"
+  },
+  "wrench_thermal_calibrator": {
+    "atlas": "batch_04",
+    "idx": 30,
+    "style": "tool"
+  },
+  "wrench_phoenix_forge_spanner": {
+    "atlas": "batch_04",
+    "idx": 31,
+    "style": "tool"
+  },
+  "mine_molten_cluster_sea": {
+    "atlas": "batch_04",
+    "idx": 32,
+    "style": "heavy"
+  },
+  "mine_cinder_napalm_canister": {
+    "atlas": "batch_04",
+    "idx": 33,
+    "style": "heavy"
+  },
+  "mine_slag_burst_charge": {
+    "atlas": "batch_04",
+    "idx": 34,
+    "style": "heavy"
+  },
+  "mine_hellfire_shrapnel_orb": {
+    "atlas": "batch_04",
+    "idx": 35,
+    "style": "heavy"
+  },
+  "mine_volcanic_pressure_trap": {
+    "atlas": "batch_04",
+    "idx": 36,
+    "style": "heavy"
+  },
+  "mine_phoenix_supernova_bomb": {
+    "atlas": "batch_04",
+    "idx": 37,
+    "style": "heavy"
+  },
+  "drill_magma_rotary_bore": {
+    "atlas": "batch_04",
+    "idx": 38,
+    "style": "tool"
+  },
+  "pickaxe_volcanic_slag_breaker": {
+    "atlas": "batch_04",
+    "idx": 39,
+    "style": "tool"
+  },
+  "drill_foundry_twin_magma_bore": {
+    "atlas": "batch_04",
+    "idx": 40,
+    "style": "tool"
+  },
+  "drill_phoenix_thermal_laser": {
+    "atlas": "batch_04",
+    "idx": 41,
+    "style": "tool"
+  },
+  "sword_phoenix_flame_sabre": {
+    "atlas": "batch_04",
+    "idx": 42,
+    "style": "tool"
+  },
+  "sword_obsidian_cinder_blade": {
+    "atlas": "batch_04",
+    "idx": 43,
+    "style": "tool"
+  },
+  "sword_magma_hydra_claymore": {
+    "atlas": "batch_04",
+    "idx": 44,
+    "style": "tool"
+  },
+  "sword_molten_foundry_greatsword": {
+    "atlas": "batch_04",
+    "idx": 45,
+    "style": "tool"
+  },
+  "bow_cinder_compound": {
+    "atlas": "batch_04",
+    "idx": 46,
+    "style": "raised"
+  },
+  "crossbow_volcanic_repeater": {
+    "atlas": "batch_04",
+    "idx": 47,
+    "style": "raised"
+  },
+  "bow_phoenix_flame_recurve": {
+    "atlas": "batch_04",
+    "idx": 48,
+    "style": "raised"
+  },
+  "rifle_thermal_magma_hunter": {
+    "atlas": "batch_04",
+    "idx": 49,
+    "style": "raised"
+  },
+  "tome_volcanic_foundry_grimoire": {
+    "atlas": "batch_04",
+    "idx": 50,
+    "style": "heavy"
+  },
+  "staff_magma_condenser": {
+    "atlas": "batch_04",
+    "idx": 51,
+    "style": "raised"
+  },
+  "staff_phoenix_astrolabe": {
+    "atlas": "batch_04",
+    "idx": 52,
+    "style": "raised"
+  },
+  "whip_molten_slag_chain": {
+    "atlas": "batch_04",
+    "idx": 53,
+    "style": "tool"
+  },
+  "whip_hellfire_ember_lash": {
+    "atlas": "batch_04",
+    "idx": 54,
+    "style": "tool"
+  },
+  "staff_ember_hornet_swarm": {
+    "atlas": "batch_04",
+    "idx": 55,
+    "style": "raised"
+  },
+  "dagger_volcanic_slag_fang": {
+    "atlas": "batch_04",
+    "idx": 56,
+    "style": "tool"
+  },
+  "chakram_fiery_phoenix_disc": {
+    "atlas": "batch_04",
+    "idx": 57,
+    "style": "heavy"
+  },
+  "dagger_phoenix_ember_talon": {
+    "atlas": "batch_04",
+    "idx": 58,
+    "style": "tool"
+  },
+  "hammer_magma_forge_warhammer": {
+    "atlas": "batch_04",
+    "idx": 59,
+    "style": "tool"
+  },
+  "lance_cinder_phoenix_spear": {
+    "atlas": "batch_04",
+    "idx": 60,
+    "style": "tool"
+  },
+  "hammer_volcanic_bastion_maul": {
+    "atlas": "batch_04",
+    "idx": 61,
+    "style": "tool"
+  },
+  "lute_ember_horn_resonator": {
+    "atlas": "batch_04",
+    "idx": 62,
+    "style": "heavy"
+  },
+  "harp_phoenix_flame_symphony": {
+    "atlas": "batch_04",
+    "idx": 63,
+    "style": "heavy"
+  },
+  "flask_molten_thermite_grenade": {
+    "atlas": "batch_04",
+    "idx": 64,
+    "style": "heavy"
+  },
+  "flask_phoenix_thermite_alembic": {
+    "atlas": "batch_04",
+    "idx": 65,
+    "style": "heavy"
+  },
+  "scythe_molten_slag_reaper": {
+    "atlas": "batch_04",
+    "idx": 66,
+    "style": "tool"
+  },
+  "scythe_phoenix_hellfire_halberd": {
+    "atlas": "batch_04",
+    "idx": 67,
+    "style": "tool"
+  },
+  "orb_solar_cinder_astrolabe": {
+    "atlas": "batch_04",
+    "idx": 68,
+    "style": "heavy"
+  },
+  "orb_phoenix_cinder_hourglass": {
+    "atlas": "batch_04",
+    "idx": 69,
+    "style": "heavy"
+  },
+  "helm_engineer_magma": {
+    "atlas": "batch_04",
+    "idx": 70,
+    "style": "carry"
+  },
+  "chest_engineer_magma": {
+    "atlas": "batch_04",
+    "idx": 71,
+    "style": "heavy"
+  },
+  "greaves_engineer_magma": {
+    "atlas": "batch_04",
+    "idx": 72,
+    "style": "carry"
+  },
+  "helm_engineer_foundry": {
+    "atlas": "batch_04",
+    "idx": 73,
+    "style": "heavy"
+  },
+  "chest_engineer_foundry": {
+    "atlas": "batch_04",
+    "idx": 74,
+    "style": "heavy"
+  },
+  "greaves_engineer_foundry": {
+    "atlas": "batch_04",
+    "idx": 75,
+    "style": "carry"
+  },
+  "helm_engineer_pyro_exo": {
+    "atlas": "batch_04",
+    "idx": 76,
+    "style": "heavy"
+  },
+  "chest_engineer_pyro_exo": {
+    "atlas": "batch_04",
+    "idx": 77,
+    "style": "heavy"
+  },
+  "greaves_engineer_pyro_exo": {
+    "atlas": "batch_04",
+    "idx": 78,
+    "style": "carry"
+  },
+  "helm_engineer_cinder_mech": {
+    "atlas": "batch_04",
+    "idx": 79,
+    "style": "heavy"
+  },
+  "chest_engineer_cinder_mech": {
+    "atlas": "batch_04",
+    "idx": 80,
+    "style": "heavy"
+  },
+  "greaves_engineer_cinder_mech": {
+    "atlas": "batch_04",
+    "idx": 81,
+    "style": "heavy"
+  },
+  "helm_hydra_magma_warrior": {
+    "atlas": "batch_04",
+    "idx": 82,
+    "style": "heavy"
+  },
+  "chest_hydra_magma_warrior": {
+    "atlas": "batch_04",
+    "idx": 83,
+    "style": "heavy"
+  },
+  "greaves_hydra_magma_warrior": {
+    "atlas": "batch_04",
+    "idx": 84,
+    "style": "heavy"
+  },
+  "helm_cinder_sharpshooter": {
+    "atlas": "batch_04",
+    "idx": 85,
+    "style": "carry"
+  },
+  "chest_cinder_sharpshooter": {
+    "atlas": "batch_04",
+    "idx": 86,
+    "style": "carry"
+  },
+  "greaves_cinder_sharpshooter": {
+    "atlas": "batch_04",
+    "idx": 87,
+    "style": "carry"
+  },
+  "helm_hellfire_pyromancer": {
+    "atlas": "batch_04",
+    "idx": 88,
+    "style": "carry"
+  },
+  "chest_hellfire_pyromancer": {
+    "atlas": "batch_04",
+    "idx": 89,
+    "style": "heavy"
+  },
+  "greaves_hellfire_pyromancer": {
+    "atlas": "batch_04",
+    "idx": 90,
+    "style": "carry"
+  },
+  "helm_ember_swarm_summoner": {
+    "atlas": "batch_04",
+    "idx": 91,
+    "style": "carry"
+  },
+  "chest_ember_swarm_summoner": {
+    "atlas": "batch_04",
+    "idx": 92,
+    "style": "heavy"
+  },
+  "greaves_ember_swarm_summoner": {
+    "atlas": "batch_04",
+    "idx": 93,
+    "style": "carry"
+  },
+  "helm_ashblade_rogue": {
+    "atlas": "batch_04",
+    "idx": 94,
+    "style": "carry"
+  },
+  "chest_ashblade_rogue": {
+    "atlas": "batch_04",
+    "idx": 95,
+    "style": "carry"
+  },
+  "greaves_ashblade_rogue": {
+    "atlas": "batch_04",
+    "idx": 96,
+    "style": "carry"
+  },
+  "helm_solenne_phoenix_paladin": {
+    "atlas": "batch_04",
+    "idx": 97,
+    "style": "heavy"
+  },
+  "chest_solenne_phoenix_paladin": {
+    "atlas": "batch_04",
+    "idx": 98,
+    "style": "heavy"
+  },
+  "greaves_solenne_phoenix_paladin": {
+    "atlas": "batch_04",
+    "idx": 99,
+    "style": "heavy"
+  },
+  "helm_volcanic_choir_bard": {
+    "atlas": "batch_04",
+    "idx": 100,
+    "style": "carry"
+  },
+  "chest_volcanic_choir_bard": {
+    "atlas": "batch_04",
+    "idx": 101,
+    "style": "carry"
+  },
+  "greaves_volcanic_choir_bard": {
+    "atlas": "batch_04",
+    "idx": 102,
+    "style": "carry"
+  },
+  "helm_cinder_reaper": {
+    "atlas": "batch_04",
+    "idx": 103,
+    "style": "carry"
+  },
+  "chest_cinder_reaper": {
+    "atlas": "batch_04",
+    "idx": 104,
+    "style": "heavy"
+  },
+  "greaves_cinder_reaper": {
+    "atlas": "batch_04",
+    "idx": 105,
+    "style": "carry"
+  },
+  "acc_magma_core_emblem": {
+    "atlas": "batch_04",
+    "idx": 106,
+    "style": "carry"
+  },
+  "acc_foundry_optic_visor": {
+    "atlas": "batch_04",
+    "idx": 107,
+    "style": "carry"
+  },
+  "acc_pyro_overclock_belt": {
+    "atlas": "batch_04",
+    "idx": 108,
+    "style": "carry"
+  },
+  "acc_magma_thruster_jetpack": {
+    "atlas": "batch_04",
+    "idx": 109,
+    "style": "heavy"
+  },
+  "acc_cinder_phoenix_jetpack": {
+    "atlas": "batch_04",
+    "idx": 110,
+    "style": "heavy"
+  },
+  "acc_furnace_rangefinder_monocle": {
+    "atlas": "batch_04",
+    "idx": 111,
+    "style": "carry"
+  },
+  "acc_thermal_manifold_harness": {
+    "atlas": "batch_04",
+    "idx": 112,
+    "style": "carry"
+  },
+  "acc_obsidian_bore_gauntlet": {
+    "atlas": "batch_04",
+    "idx": 113,
+    "style": "carry"
+  },
+  "acc_slag_anchor_spurs": {
+    "atlas": "batch_04",
+    "idx": 114,
+    "style": "carry"
+  },
+  "acc_hellfire_rocket_boots": {
+    "atlas": "batch_04",
+    "idx": 115,
+    "style": "carry"
+  },
+  "acc_obsidian_ram_buckler": {
+    "atlas": "batch_04",
+    "idx": 116,
+    "style": "heavy"
+  },
+  "acc_foundry_bulwark_aegis": {
+    "atlas": "batch_04",
+    "idx": 117,
+    "style": "heavy"
+  },
+  "acc_magma_vent_pauldron": {
+    "atlas": "batch_04",
+    "idx": 118,
+    "style": "heavy"
+  },
+  "acc_cinder_siphon_bracer": {
+    "atlas": "batch_04",
+    "idx": 119,
+    "style": "carry"
+  },
+  "acc_pyro_regulator_ring": {
+    "atlas": "batch_04",
+    "idx": 120,
+    "style": "carry"
+  },
+  "acc_hydra_magma_crest": {
+    "atlas": "batch_04",
+    "idx": 121,
+    "style": "carry"
+  },
+  "acc_cinder_hawkeye_monocle": {
+    "atlas": "batch_04",
+    "idx": 122,
+    "style": "carry"
+  },
+  "acc_hellfire_pyro_ring": {
+    "atlas": "batch_04",
+    "idx": 123,
+    "style": "carry"
+  },
+  "acc_ember_hive_brooch": {
+    "atlas": "batch_04",
+    "idx": 124,
+    "style": "carry"
+  },
+  "acc_ashblade_shadow_watch": {
+    "atlas": "batch_04",
+    "idx": 125,
+    "style": "carry"
+  },
+  "acc_solenne_phoenix_kite": {
+    "atlas": "batch_04",
+    "idx": 126,
+    "style": "heavy"
+  },
+  "acc_volcanic_choir_torc": {
+    "atlas": "batch_04",
+    "idx": 127,
+    "style": "carry"
+  },
+  "acc_hellfire_alembic_belt": {
+    "atlas": "batch_04",
+    "idx": 128,
+    "style": "carry"
+  },
+  "acc_cinder_reaper_signet": {
+    "atlas": "batch_04",
+    "idx": 129,
+    "style": "carry"
+  },
+  "acc_magma_hourglass_pendant": {
+    "atlas": "batch_04",
+    "idx": 130,
+    "style": "carry"
+  },
+  "acc_volcanic_stride_boots": {
+    "atlas": "batch_04",
+    "idx": 131,
+    "style": "carry"
+  },
+  "acc_obsidian_mirror_heater": {
+    "atlas": "batch_04",
+    "idx": 132,
+    "style": "heavy"
+  },
+  "acc_furnace_mana_crucible": {
+    "atlas": "batch_04",
+    "idx": 133,
+    "style": "carry"
+  },
+  "acc_molten_ember_wings": {
+    "atlas": "batch_04",
+    "idx": 134,
+    "style": "heavy"
+  },
+  "acc_solenne_phoenix_wings": {
+    "atlas": "batch_04",
+    "idx": 135,
+    "style": "heavy"
+  },
+  "mat_magma_ingot": {
+    "atlas": "batch_04",
+    "idx": 136,
+    "style": "carry"
+  },
+  "mat_cinder_core": {
+    "atlas": "batch_04",
+    "idx": 137,
+    "style": "carry"
+  },
+  "mat_thermal_valve": {
+    "atlas": "batch_04",
+    "idx": 138,
+    "style": "carry"
+  },
+  "mat_obsidian_plate": {
+    "atlas": "batch_04",
+    "idx": 139,
+    "style": "heavy"
+  },
+  "mat_pyro_capacitor": {
+    "atlas": "batch_04",
+    "idx": 140,
+    "style": "carry"
+  },
+  "mat_furnace_lens": {
+    "atlas": "batch_04",
+    "idx": 141,
+    "style": "carry"
+  },
+  "mat_hellfire_servo": {
+    "atlas": "batch_04",
+    "idx": 142,
+    "style": "carry"
+  },
+  "mat_volcanic_circuit": {
+    "atlas": "batch_04",
+    "idx": 143,
+    "style": "carry"
+  },
+  "mat_hydra_magma_scale": {
+    "atlas": "batch_04",
+    "idx": 144,
+    "style": "carry"
+  },
+  "mat_basalt_ember_ore": {
+    "atlas": "batch_04",
+    "idx": 145,
+    "style": "carry"
+  },
+  "mat_phoenix_cinder_plume": {
+    "atlas": "batch_04",
+    "idx": 146,
+    "style": "carry"
+  },
+  "mat_solar_ash_crystal": {
+    "atlas": "batch_04",
+    "idx": 147,
+    "style": "carry"
+  },
+  "mat_magma_fuel_cell": {
+    "atlas": "batch_04",
+    "idx": 148,
+    "style": "carry"
+  },
+  "mat_pyro_heating_coil": {
+    "atlas": "batch_04",
+    "idx": 149,
+    "style": "carry"
+  },
+  "mat_forge_hydraulic_piston": {
+    "atlas": "batch_04",
+    "idx": 150,
+    "style": "carry"
+  },
+  "mat_solar_crucible_core": {
+    "atlas": "batch_04",
+    "idx": 151,
+    "style": "carry"
+  },
+  "mat_magma_blower_turbine": {
+    "atlas": "batch_04",
+    "idx": 152,
+    "style": "carry"
+  },
+  "mat_thermal_heat_sink": {
+    "atlas": "batch_04",
+    "idx": 153,
+    "style": "carry"
+  },
+  "mat_volcanic_sulfur_bowl": {
+    "atlas": "batch_04",
+    "idx": 154,
+    "style": "carry"
+  },
+  "mat_cinder_filament_spool": {
+    "atlas": "batch_04",
+    "idx": 155,
+    "style": "carry"
+  },
+  "mat_lava_pressure_chamber": {
+    "atlas": "batch_04",
+    "idx": 156,
+    "style": "carry"
+  },
+  "mat_hellfire_cogwheel": {
+    "atlas": "batch_04",
+    "idx": 157,
+    "style": "carry"
+  },
+  "mat_pyro_gyro_ring": {
+    "atlas": "batch_04",
+    "idx": 158,
+    "style": "carry"
+  },
+  "mat_obsidian_bulkhead": {
+    "atlas": "batch_04",
+    "idx": 159,
+    "style": "heavy"
+  },
+  "mat_thermal_coil_spring": {
+    "atlas": "batch_04",
+    "idx": 160,
+    "style": "carry"
+  },
+  "mat_blueprint_pyroth_crucible": {
+    "atlas": "batch_04",
+    "idx": 161,
+    "style": "carry"
+  },
+  "mat_blueprint_hellfire_forge": {
+    "atlas": "batch_04",
+    "idx": 162,
+    "style": "carry"
+  },
+  "mat_blueprint_solenne_urn": {
+    "atlas": "batch_04",
+    "idx": 163,
+    "style": "carry"
+  },
+  "cons_magma_heal_tonic": {
+    "atlas": "batch_04",
+    "idx": 164,
+    "style": "carry"
+  },
+  "cons_magma_med_syringe": {
+    "atlas": "batch_04",
+    "idx": 165,
+    "style": "carry"
+  },
+  "cons_thermal_mana_flask": {
+    "atlas": "batch_04",
+    "idx": 166,
+    "style": "carry"
+  },
+  "cons_pyro_mana_cell": {
+    "atlas": "batch_04",
+    "idx": 167,
+    "style": "carry"
+  },
+  "cons_dual_cinder_ampoule": {
+    "atlas": "batch_04",
+    "idx": 168,
+    "style": "carry"
+  },
+  "cons_dual_phoenix_chalice": {
+    "atlas": "batch_04",
+    "idx": 169,
+    "style": "carry"
+  },
+  "cons_elixir_phoenix_surge": {
+    "atlas": "batch_04",
+    "idx": 170,
+    "style": "carry"
+  },
+  "cons_elixir_hydra_fury": {
+    "atlas": "batch_04",
+    "idx": 171,
+    "style": "carry"
+  },
+  "cons_stim_hellfire_overdrive": {
+    "atlas": "batch_04",
+    "idx": 172,
+    "style": "carry"
+  },
+  "cons_elixir_basalt_ward": {
+    "atlas": "batch_04",
+    "idx": 173,
+    "style": "carry"
+  },
+  "cons_elixir_solenne_focus": {
+    "atlas": "batch_04",
+    "idx": 174,
+    "style": "carry"
+  },
+  "cons_stim_cinder_haste": {
+    "atlas": "batch_04",
+    "idx": 175,
+    "style": "carry"
+  },
+  "cons_elixir_magma_aether_flow": {
+    "atlas": "batch_04",
+    "idx": 176,
+    "style": "carry"
+  },
+  "cons_elixir_ember_instinct": {
+    "atlas": "batch_04",
+    "idx": 177,
+    "style": "carry"
+  },
+  "cons_elixir_inferno_hunter": {
+    "atlas": "batch_04",
+    "idx": 178,
+    "style": "carry"
+  },
+  "cons_elixir_slag_ironskin": {
+    "atlas": "batch_04",
+    "idx": 179,
+    "style": "carry"
+  },
+  "struct_magma_tripod_brazier": {
+    "atlas": "batch_04",
+    "idx": 180,
+    "style": "heavy"
+  },
+  "struct_phoenix_cinder_lantern": {
+    "atlas": "batch_04",
+    "idx": 181,
+    "style": "heavy"
+  },
+  "struct_basalt_flame_cresset": {
+    "atlas": "batch_04",
+    "idx": 182,
+    "style": "carry"
+  },
+  "struct_magma_drafting_bench": {
+    "atlas": "batch_04",
+    "idx": 183,
+    "style": "heavy"
+  },
+  "struct_hellfire_foundry_anvil": {
+    "atlas": "batch_04",
+    "idx": 184,
+    "style": "heavy"
+  },
+  "struct_pyro_auto_fabricator": {
+    "atlas": "batch_04",
+    "idx": 185,
+    "style": "heavy"
+  },
+  "struct_magma_crucible_furnace": {
+    "atlas": "batch_04",
+    "idx": 186,
+    "style": "heavy"
+  },
+  "struct_basalt_blast_smelter": {
+    "atlas": "batch_04",
+    "idx": 187,
+    "style": "heavy"
+  },
+  "struct_obsidian_gold_pillar": {
+    "atlas": "batch_04",
+    "idx": 188,
+    "style": "heavy"
+  },
+  "struct_hydra_magma_bulwark": {
+    "atlas": "batch_04",
+    "idx": 189,
+    "style": "heavy"
+  },
+  "summon_s17_pyroth_crucible": {
+    "atlas": "batch_04",
+    "idx": 190,
+    "style": "raised"
+  },
+  "summon_e10_solenne_ash_urn": {
+    "atlas": "batch_04",
+    "idx": 191,
+    "style": "raised"
+  },
+  "relic_s17_pyroth_fang": {
+    "atlas": "batch_04",
+    "idx": 192,
+    "style": "carry"
+  },
+  "relic_s17_magma_heart": {
+    "atlas": "batch_04",
+    "idx": 193,
+    "style": "carry"
+  },
+  "relic_s17_hydra_crown": {
+    "atlas": "batch_04",
+    "idx": 194,
+    "style": "carry"
+  },
+  "relic_s17_basalt_codex": {
+    "atlas": "batch_04",
+    "idx": 195,
+    "style": "carry"
+  },
+  "relic_e10_solenne_crest": {
+    "atlas": "batch_04",
+    "idx": 196,
+    "style": "carry"
+  },
+  "relic_e10_cinder_aegis": {
+    "atlas": "batch_04",
+    "idx": 197,
+    "style": "heavy"
+  },
+  "relic_e10_phoenix_tail_feather": {
+    "atlas": "batch_04",
+    "idx": 198,
+    "style": "carry"
+  },
+  "relic_e10_ember_seal": {
+    "atlas": "batch_04",
+    "idx": 199,
+    "style": "carry"
   }
 }

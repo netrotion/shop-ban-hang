@@ -38,6 +38,40 @@ const BOSS_CONFIGS: Dictionary = {
 		{"label": "TRẬN ĐỒ THÁNH KHIÊN SKADI BAO VÂY TRỜI", "template": "tall_pillar_grid", "kin": "homing", "pillars": 7, "count": 12, "speed": 21.5, "windup": 0.42, "active_dur": 1.40},
 		{"label": "HOÀNG HÔN CHƯ THẦN SKADI — ĐẠI PHÁN QUYẾT BĂNG HÀ", "template": "ultimate_cataclysm", "kin": "pendulum_arc", "count": 14, "speed": 24.0, "windup": 0.48, "active_dur": 1.65},
 	],
+	"boss_s17_magma_hydra_pyroth": [
+		# Phase 1 (Skills 1..4)
+		{"label": "TAM ĐẦU CỰ XÀ PHUN NANH DUNG NHAM", "template": "radial_3d", "kin": "accel_lance", "count": 9, "speed": 19.5, "windup": 0.36, "active_dur": 1.14},
+		{"label": "XÀ VƯƠNG HỎA NGỤC BỔ NHÀO XUYÊN KHÍ", "template": "aerial_blitz_dive", "kin": "sine_slither", "count": 8, "speed": 21.0, "windup": 0.38, "active_dur": 1.16},
+		{"label": "CỘT NHAM THẠCH BAZAN TRỒI ĐỈNH TRỜI", "template": "tall_pillar_grid", "kin": "lingering_mine", "pillars": 5, "count": 8, "speed": 17.0, "windup": 0.40, "active_dur": 1.20},
+		{"label": "CUỘN THÂN ĐỒNG ĐỎ QUẤT VÒNG LỬA", "template": "radial_3d", "kin": "boomerang", "count": 9, "speed": 18.5, "windup": 0.36, "active_dur": 1.18},
+		# Phase 2 (Skills 5..8)
+		{"label": "TAM LIÊN DUNG NHAM QUÉT CHÁY BẦU TRỜI", "template": "laser_sweep_3d", "kin": "accel_lance", "count": 9, "speed": 23.0, "windup": 0.38, "active_dur": 1.28},
+		{"label": "MIỆNG HỎA SƠN HÚT XOÁY KHÍ QUYỂN", "template": "vortex_pull_3d", "kin": "spiral_expand", "pull_strength": 12.6, "count": 10, "speed": 19.0, "windup": 0.38, "active_dur": 1.26},
+		{"label": "QUẢ CẦU NÓNG CHẢY NỔ MẢNH KHÔNG TRUNG", "template": "aerial_sphere_barrage", "kin": "split_cluster", "spheres": 4, "count": 10, "speed": 20.0, "windup": 0.40, "active_dur": 1.26},
+		{"label": "HÀM RỒNG HẮC DIỆN LAO TẤP LIÊN HOÀN", "template": "aerial_blitz_dive", "kin": "zigzag_bolt", "count": 10, "speed": 22.0, "windup": 0.38, "active_dur": 1.24},
+		# Phase 3 Ultimates (Skills 9..12)
+		{"label": "MẠCH DUNG NHAM NGƯNG KẾT KHÔNG TRUNG", "template": "tall_pillar_grid", "kin": "time_freeze_resume", "pillars": 7, "count": 12, "speed": 21.5, "windup": 0.42, "active_dur": 1.38},
+		{"label": "TAM HỎA LONG QUANG XUYÊN TẦNG MÂY ĐỎ", "template": "laser_sweep_3d", "kin": "homing", "count": 10, "speed": 23.5, "windup": 0.40, "active_dur": 1.36},
+		{"label": "THIÊN THẠCH VẢY ĐỎ KHÓA BẮN TRÊN CAO", "template": "aerial_sphere_barrage", "kin": "halt_and_snipe", "spheres": 5, "count": 12, "speed": 21.5, "windup": 0.42, "active_dur": 1.38},
+		{"label": "TAM ĐẦU HỎA XÀ PYROTH — ĐẠI HỦY DIỆT HỎA NGỤC", "template": "ultimate_cataclysm", "kin": "split_cluster", "count": 14, "speed": 23.5, "windup": 0.48, "active_dur": 1.65},
+	],
+	"boss_e10_cinder_phoenix_solenne": [
+		# Phase 1 (Skills 1..4)
+		{"label": "VŨ TIỄN PHƯỢNG HOÀNG BÙNG CHÁY KHÔNG TRUNG", "template": "radial_3d", "kin": "accel_lance", "count": 9, "speed": 20.5, "windup": 0.36, "active_dur": 1.14},
+		{"label": "CHIM LỬA BẤT TỬ LAO XUYÊN TẦNG MÂY", "template": "aerial_blitz_dive", "kin": "sine_slither", "count": 9, "speed": 22.5, "windup": 0.38, "active_dur": 1.16},
+		{"label": "ĐUÔI LỤA TRO TÀN QUẤT VÒNG HỒI CHUYỂN", "template": "radial_3d", "kin": "boomerang", "count": 10, "speed": 20.0, "windup": 0.36, "active_dur": 1.16},
+		{"label": "TRỤ HỎA DIỆM TÁI SINH PHONG TỎA BẦU TRỜI", "template": "tall_pillar_grid", "kin": "lingering_mine", "pillars": 5, "count": 8, "speed": 18.0, "windup": 0.38, "active_dur": 1.20},
+		# Phase 2 (Skills 5..8)
+		{"label": "SÓNG CÁNH HOÀNG KIM QUÉT RỰC THIÊN KHÔNG", "template": "laser_sweep_3d", "kin": "accel_lance", "count": 9, "speed": 24.0, "windup": 0.38, "active_dur": 1.26},
+		{"label": "NHÃN LỬA ĐUÔI PHƯỢNG KHÓA ĐỈNH KHÔNG TRUNG", "template": "aerial_sphere_barrage", "kin": "halt_and_snipe", "spheres": 4, "count": 10, "speed": 22.0, "windup": 0.38, "active_dur": 1.25},
+		{"label": "XOÁY BÃO TRO TÀN CUỐN VỀ LÕI NẮNG", "template": "vortex_pull_3d", "kin": "spiral_expand", "pull_strength": 12.4, "count": 10, "speed": 20.0, "windup": 0.38, "active_dur": 1.26},
+		{"label": "LIÊN KÍCH MỎ VÀNG PHƯỢNG LỬA CỰC TỐC", "template": "aerial_blitz_dive", "kin": "zigzag_bolt", "count": 10, "speed": 23.5, "windup": 0.38, "active_dur": 1.24},
+		# Phase 3 Ultimates (Skills 9..12)
+		{"label": "CHÉN THÁNH THÁI DƯƠNG NGƯNG ĐỌNG HỎA QUANG", "template": "radial_3d", "kin": "time_freeze_resume", "count": 12, "speed": 23.0, "windup": 0.40, "active_dur": 1.36},
+		{"label": "CHÙM LÔNG HỒNG DIỆM NỞ HOA PHÂN MẢNH", "template": "aerial_sphere_barrage", "kin": "split_cluster", "spheres": 5, "count": 12, "speed": 22.5, "windup": 0.42, "active_dur": 1.38},
+		{"label": "VÒNG HÀO QUANG VƯƠNG MIỆN THIÊU RỤI VÒM TRỜI", "template": "tall_pillar_grid", "kin": "homing", "pillars": 7, "count": 12, "speed": 22.0, "windup": 0.42, "active_dur": 1.40},
+		{"label": "NIẾT BÀN TRO TÀN SOLENNE — SIÊU TÂN TINH BẤT TỬ", "template": "ultimate_cataclysm", "kin": "pendulum_arc", "count": 14, "speed": 24.5, "windup": 0.48, "active_dur": 1.65},
+	],
 }
 
 

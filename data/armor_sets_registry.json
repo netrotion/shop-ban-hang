@@ -358,5 +358,127 @@
     "hp_regen": 4.0,
     "haste_bonus": 0.1,
     "defense": 5
+  },
+  "engineer_magma": {
+    "title": "TRỌN BỘ KỸ SƯ DUNG NHAM",
+    "desc": "+20% Sát thương · +1 Ô Tháp Pháo · +13% Tốc đánh · +5.5 MP/s & +5 Giáp!",
+    "class_id": "engineer",
+    "dmg_bonus": 0.2,
+    "turret_slots": 1,
+    "haste_bonus": 0.13,
+    "mp_regen": 5.5,
+    "defense": 5
+  },
+  "engineer_foundry": {
+    "title": "TRỌN BỘ KỸ SƯ LÒ RÈN NHIỆT HẠCH",
+    "desc": "+22% Sát thương · +1 Ô Tháp Pháo · +12% Chí mạng · +13% Tốc đánh & +6 Giáp!",
+    "class_id": "engineer",
+    "dmg_bonus": 0.22,
+    "turret_slots": 1,
+    "crit_bonus": 0.12,
+    "haste_bonus": 0.13,
+    "defense": 6
+  },
+  "engineer_pyro_exo": {
+    "title": "TRỌN BỘ KHUNG XƯƠNG HỎA LỰC ĐỊA NHIỆT",
+    "desc": "+24% Sát thương · +2 Ô Tháp Pháo · +15% Tốc đánh · +7.0 MP/s · +6 Giáp & Giảm 5% Sát thương nhận!",
+    "class_id": "engineer",
+    "dmg_bonus": 0.24,
+    "turret_slots": 2,
+    "haste_bonus": 0.15,
+    "mp_regen": 7.0,
+    "defense": 6,
+    "dmg_reduction": 0.05
+  },
+  "engineer_cinder_mech": {
+    "title": "TRỌN BỘ GIÁP CƠ KHÍ PHƯỢNG HOÀNG TRO TÀN",
+    "desc": "+26% Sát thương · +2 Ô Tháp Pháo · +16% Tốc đánh · +12% Chí mạng · +7 Giáp & Giảm 7% Sát thương nhận!",
+    "class_id": "engineer",
+    "dmg_bonus": 0.26,
+    "turret_slots": 2,
+    "haste_bonus": 0.16,
+    "crit_bonus": 0.12,
+    "defense": 7,
+    "dmg_reduction": 0.07
+  },
+  "hydra_magma_warrior": {
+    "title": "TRỌN BỘ CHIẾN BINH MÃNG XÀ DUNG NHAM",
+    "desc": "+21% Sát thương Cận Chiến · +3 HP Hút máu · +13% Tốc đánh & +6 Giáp!",
+    "class_id": "melee",
+    "dmg_bonus": 0.21,
+    "lifesteal": 3,
+    "haste_bonus": 0.13,
+    "defense": 6
+  },
+  "cinder_sharpshooter": {
+    "title": "TRỌN BỘ XẠ THỦ HỎA TIỄN TRO TÀN",
+    "desc": "+22% Sát thương Tầm Xa · +16% Chí mạng · +15% Tốc chạy · +11% Tốc đánh & +5 Giáp!",
+    "class_id": "ranger",
+    "dmg_bonus": 0.22,
+    "crit_bonus": 0.16,
+    "move_bonus": 0.15,
+    "haste_bonus": 0.11,
+    "defense": 5
+  },
+  "hellfire_pyromancer": {
+    "title": "TRỌN BỘ ĐẠI HỎA PHÁP SƯ ĐỊA NGỤC",
+    "desc": "+25% Sát thương Phép · +13.0 MP/s Hồi Mana · -19% Hao Mana · +12% Tốc đánh & +5 Giáp!",
+    "class_id": "mage",
+    "dmg_bonus": 0.25,
+    "mp_regen": 13.0,
+    "mana_discount": 0.19,
+    "haste_bonus": 0.12,
+    "defense": 5
+  },
+  "ember_swarm_summoner": {
+    "title": "TRỌN BỘ TRIỆU HỒI BẦY HỎA TRÙNG TRO TÀN",
+    "desc": "+24% Sát thương Triệu Hồi · +2 Ô Linh Thú · +11.0 MP/s Hồi Mana · +11% Tốc chạy & +5 Giáp!",
+    "class_id": "summoner",
+    "dmg_bonus": 0.24,
+    "summon_slots": 2,
+    "mp_regen": 11.0,
+    "move_bonus": 0.11,
+    "defense": 5
+  },
+  "ashblade_rogue": {
+    "title": "TRỌN BỘ SÁT THỦ LƯỠI TRO TÀN",
+    "desc": "+23% Sát thương Ám Sát · +16% Chí mạng · +17% Tốc chạy · -20% Hồi lướt & +5 Giáp!",
+    "class_id": "rogue",
+    "dmg_bonus": 0.23,
+    "crit_bonus": 0.16,
+    "move_bonus": 0.17,
+    "dash_cdr": 0.2,
+    "defense": 5
+  },
+  "solenne_phoenix_paladin": {
+    "title": "TRỌN BỘ THÁNH KỴ PHƯỢNG HOÀNG SOLENNE",
+    "desc": "+7 Giáp · Giảm 9% Sát thương nhận · +4.0 HP/s · Phản đòn 45% & +15% Sát thương!",
+    "class_id": "paladin",
+    "defense": 7,
+    "dmg_reduction": 0.09,
+    "hp_regen": 4.0,
+    "thorns_pct": 0.45,
+    "dmg_bonus": 0.15
+  },
+  "volcanic_choir_bard": {
+    "title": "TRỌN BỘ NHẠC SƯ HỢP XƯỚNG NÚI LỬA",
+    "desc": "+20% Sát thương · +16% Tốc đánh · +16% Tốc chạy · +4.2 HP/s · +7.5 MP/s & +5 Giáp!",
+    "class_id": "bard",
+    "dmg_bonus": 0.2,
+    "haste_bonus": 0.16,
+    "move_bonus": 0.16,
+    "hp_regen": 4.2,
+    "mp_regen": 7.5,
+    "defense": 5
+  },
+  "cinder_reaper": {
+    "title": "TRỌN BỘ TỬ THẦN LÒ HỎA TRO TÀN",
+    "desc": "+24% Sát thương · +14% Chí mạng · +3 HP Hút máu · +12% Tốc đánh & +6 Giáp!",
+    "class_id": "reaper",
+    "dmg_bonus": 0.24,
+    "crit_bonus": 0.14,
+    "lifesteal": 3,
+    "haste_bonus": 0.12,
+    "defense": 6
   }
 }
