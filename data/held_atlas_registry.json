@@ -7998,5 +7998,1005 @@
     "atlas": "batch_08",
     "idx": 199,
     "style": "carry"
+  },
+  "turret_skyship_brass_flak": {
+    "atlas": "batch_09",
+    "idx": 0,
+    "style": "heavy"
+  },
+  "turret_wind_turbine_vortex": {
+    "atlas": "batch_09",
+    "idx": 1,
+    "style": "heavy"
+  },
+  "turret_cloud_harpoon_ballista": {
+    "atlas": "batch_09",
+    "idx": 2,
+    "style": "heavy"
+  },
+  "turret_lightning_rod_pylon": {
+    "atlas": "batch_09",
+    "idx": 3,
+    "style": "heavy"
+  },
+  "turret_aether_propeller_gatling": {
+    "atlas": "batch_09",
+    "idx": 4,
+    "style": "heavy"
+  },
+  "turret_cyclone_mortar_battery": {
+    "atlas": "batch_09",
+    "idx": 5,
+    "style": "heavy"
+  },
+  "turret_zephyrus_broadside_cannon": {
+    "atlas": "batch_09",
+    "idx": 6,
+    "style": "heavy"
+  },
+  "drone_clockwork_albatross_glider": {
+    "atlas": "batch_09",
+    "idx": 7,
+    "style": "heavy"
+  },
+  "drone_brass_zephyr_biplane": {
+    "atlas": "batch_09",
+    "idx": 8,
+    "style": "heavy"
+  },
+  "drone_storm_balloon_scout": {
+    "atlas": "batch_09",
+    "idx": 9,
+    "style": "heavy"
+  },
+  "drone_thunder_vane_swarmer": {
+    "atlas": "batch_09",
+    "idx": 10,
+    "style": "heavy"
+  },
+  "drone_cloud_anchor_shield": {
+    "atlas": "batch_09",
+    "idx": 11,
+    "style": "heavy"
+  },
+  "drone_tempest_dragonet_interceptor": {
+    "atlas": "batch_09",
+    "idx": 12,
+    "style": "heavy"
+  },
+  "railgun_skyship_deck_harquebus": {
+    "atlas": "batch_09",
+    "idx": 13,
+    "style": "raised"
+  },
+  "railgun_lightning_harpoon_gun": {
+    "atlas": "batch_09",
+    "idx": 14,
+    "style": "raised"
+  },
+  "railgun_wind_turbine_accelerator": {
+    "atlas": "batch_09",
+    "idx": 15,
+    "style": "raised"
+  },
+  "railgun_horizon_spyglass_sniper": {
+    "atlas": "batch_09",
+    "idx": 16,
+    "style": "raised"
+  },
+  "railgun_barometer_pressure_lance": {
+    "atlas": "batch_09",
+    "idx": 17,
+    "style": "raised"
+  },
+  "railgun_aether_propeller_gauss": {
+    "atlas": "batch_09",
+    "idx": 18,
+    "style": "raised"
+  },
+  "railgun_zephyrus_tempest_cannon": {
+    "atlas": "batch_09",
+    "idx": 19,
+    "style": "raised"
+  },
+  "tesla_copper_lightning_rod": {
+    "atlas": "batch_09",
+    "idx": 20,
+    "style": "raised"
+  },
+  "tesla_wind_vane_inductor": {
+    "atlas": "batch_09",
+    "idx": 21,
+    "style": "raised"
+  },
+  "tesla_tempest_amber_capacitor": {
+    "atlas": "batch_09",
+    "idx": 22,
+    "style": "raised"
+  },
+  "tesla_skyship_mast_coil": {
+    "atlas": "batch_09",
+    "idx": 23,
+    "style": "raised"
+  },
+  "tesla_barometer_arc_fork": {
+    "atlas": "batch_09",
+    "idx": 24,
+    "style": "raised"
+  },
+  "tesla_zephyrus_cyclone_dish": {
+    "atlas": "batch_09",
+    "idx": 25,
+    "style": "raised"
+  },
+  "wrench_skyship_rigging_spanner": {
+    "atlas": "batch_09",
+    "idx": 26,
+    "style": "tool"
+  },
+  "wrench_propeller_hub_wrench": {
+    "atlas": "batch_09",
+    "idx": 27,
+    "style": "tool"
+  },
+  "wrench_barometer_caliper_ratchet": {
+    "atlas": "batch_09",
+    "idx": 28,
+    "style": "tool"
+  },
+  "wrench_aether_turbine_ratchet": {
+    "atlas": "batch_09",
+    "idx": 29,
+    "style": "tool"
+  },
+  "wrench_cloud_anchor_hammer_wrench": {
+    "atlas": "batch_09",
+    "idx": 30,
+    "style": "tool"
+  },
+  "wrench_zephyrus_storm_tuner": {
+    "atlas": "batch_09",
+    "idx": 31,
+    "style": "tool"
+  },
+  "mine_brass_pressure_canister": {
+    "atlas": "batch_09",
+    "idx": 32,
+    "style": "heavy"
+  },
+  "mine_sky_anchor_flak_buoy": {
+    "atlas": "batch_09",
+    "idx": 33,
+    "style": "heavy"
+  },
+  "mine_wind_turbine_shrapnel_pod": {
+    "atlas": "batch_09",
+    "idx": 34,
+    "style": "heavy"
+  },
+  "mine_thunder_coil_charge": {
+    "atlas": "batch_09",
+    "idx": 35,
+    "style": "heavy"
+  },
+  "mine_barometer_prism_cube": {
+    "atlas": "batch_09",
+    "idx": 36,
+    "style": "heavy"
+  },
+  "mine_zephyrus_cyclone_core": {
+    "atlas": "batch_09",
+    "idx": 37,
+    "style": "heavy"
+  },
+  "drill_brass_propeller_auger": {
+    "atlas": "batch_09",
+    "idx": 38,
+    "style": "tool"
+  },
+  "pickaxe_sky_anchor_breaker": {
+    "atlas": "batch_09",
+    "idx": 39,
+    "style": "tool"
+  },
+  "drill_zephyr_twin_turbine": {
+    "atlas": "batch_09",
+    "idx": 40,
+    "style": "tool"
+  },
+  "drill_tempest_prism_cutter": {
+    "atlas": "batch_09",
+    "idx": 41,
+    "style": "tool"
+  },
+  "sword_skyship_corsair_cutlass": {
+    "atlas": "batch_09",
+    "idx": 42,
+    "style": "tool"
+  },
+  "sword_gale_turbine_greatsword": {
+    "atlas": "batch_09",
+    "idx": 43,
+    "style": "tool"
+  },
+  "halberd_storm_sail_glaive": {
+    "atlas": "batch_09",
+    "idx": 44,
+    "style": "tool"
+  },
+  "sword_zephyrus_tempest_blade": {
+    "atlas": "batch_09",
+    "idx": 45,
+    "style": "tool"
+  },
+  "bow_skysail_gale_longbow": {
+    "atlas": "batch_09",
+    "idx": 46,
+    "style": "raised"
+  },
+  "crossbow_cloud_harpoon_arbalest": {
+    "atlas": "batch_09",
+    "idx": 47,
+    "style": "raised"
+  },
+  "rifle_barometer_wind_carbine": {
+    "atlas": "batch_09",
+    "idx": 48,
+    "style": "raised"
+  },
+  "bow_zephyrus_lightning_compound": {
+    "atlas": "batch_09",
+    "idx": 49,
+    "style": "raised"
+  },
+  "tome_cyclone_navigation_codex": {
+    "atlas": "batch_09",
+    "idx": 50,
+    "style": "heavy"
+  },
+  "staff_weathervane_storm_rod": {
+    "atlas": "batch_09",
+    "idx": 51,
+    "style": "raised"
+  },
+  "staff_zephyrus_tempest_scepter": {
+    "atlas": "batch_09",
+    "idx": 52,
+    "style": "raised"
+  },
+  "whip_thunder_copper_chain": {
+    "atlas": "batch_09",
+    "idx": 53,
+    "style": "tool"
+  },
+  "whip_zephyr_gale_lash": {
+    "atlas": "batch_09",
+    "idx": 54,
+    "style": "tool"
+  },
+  "staff_storm_wasp_cloud_drake": {
+    "atlas": "batch_09",
+    "idx": 55,
+    "style": "raised"
+  },
+  "dagger_gale_fan_stiletto": {
+    "atlas": "batch_09",
+    "idx": 56,
+    "style": "tool"
+  },
+  "chakram_aether_propeller_disc": {
+    "atlas": "batch_09",
+    "idx": 57,
+    "style": "heavy"
+  },
+  "dagger_zephyr_twin_talons": {
+    "atlas": "batch_09",
+    "idx": 58,
+    "style": "tool"
+  },
+  "hammer_skyship_anchor_maul": {
+    "atlas": "batch_09",
+    "idx": 59,
+    "style": "tool"
+  },
+  "lance_tempest_sky_joust": {
+    "atlas": "batch_09",
+    "idx": 60,
+    "style": "tool"
+  },
+  "hammer_zephyrus_thunder_bell": {
+    "atlas": "batch_09",
+    "idx": 61,
+    "style": "tool"
+  },
+  "lute_brass_accordion_chord": {
+    "atlas": "batch_09",
+    "idx": 62,
+    "style": "heavy"
+  },
+  "flute_storm_pipe_panflute": {
+    "atlas": "batch_09",
+    "idx": 63,
+    "style": "heavy"
+  },
+  "flask_pressurized_cloud_bomb": {
+    "atlas": "batch_09",
+    "idx": 64,
+    "style": "heavy"
+  },
+  "bomb_thunder_bottle_grenade": {
+    "atlas": "batch_09",
+    "idx": 65,
+    "style": "heavy"
+  },
+  "scythe_cyclone_wing_reaper": {
+    "atlas": "batch_09",
+    "idx": 66,
+    "style": "tool"
+  },
+  "scythe_zephyrus_storm_pinion": {
+    "atlas": "batch_09",
+    "idx": 67,
+    "style": "tool"
+  },
+  "orb_barometer_sky_compass": {
+    "atlas": "batch_09",
+    "idx": 68,
+    "style": "heavy"
+  },
+  "orb_eye_of_tempest_astrolabe": {
+    "atlas": "batch_09",
+    "idx": 69,
+    "style": "heavy"
+  },
+  "helm_engineer_brass_skyship": {
+    "atlas": "batch_09",
+    "idx": 70,
+    "style": "heavy"
+  },
+  "chest_engineer_brass_skyship": {
+    "atlas": "batch_09",
+    "idx": 71,
+    "style": "heavy"
+  },
+  "greaves_engineer_brass_skyship": {
+    "atlas": "batch_09",
+    "idx": 72,
+    "style": "carry"
+  },
+  "helm_engineer_tempest_turbine": {
+    "atlas": "batch_09",
+    "idx": 73,
+    "style": "heavy"
+  },
+  "chest_engineer_tempest_turbine": {
+    "atlas": "batch_09",
+    "idx": 74,
+    "style": "heavy"
+  },
+  "greaves_engineer_tempest_turbine": {
+    "atlas": "batch_09",
+    "idx": 75,
+    "style": "carry"
+  },
+  "helm_engineer_sky_lightningrod": {
+    "atlas": "batch_09",
+    "idx": 76,
+    "style": "heavy"
+  },
+  "chest_engineer_sky_lightningrod": {
+    "atlas": "batch_09",
+    "idx": 77,
+    "style": "heavy"
+  },
+  "greaves_engineer_sky_lightningrod": {
+    "atlas": "batch_09",
+    "idx": 78,
+    "style": "carry"
+  },
+  "helm_storm_dragon_melee": {
+    "atlas": "batch_09",
+    "idx": 79,
+    "style": "heavy"
+  },
+  "chest_storm_dragon_melee": {
+    "atlas": "batch_09",
+    "idx": 80,
+    "style": "heavy"
+  },
+  "greaves_storm_dragon_melee": {
+    "atlas": "batch_09",
+    "idx": 81,
+    "style": "heavy"
+  },
+  "helm_sky_corsair_ranger": {
+    "atlas": "batch_09",
+    "idx": 82,
+    "style": "carry"
+  },
+  "chest_sky_corsair_ranger": {
+    "atlas": "batch_09",
+    "idx": 83,
+    "style": "carry"
+  },
+  "greaves_sky_corsair_ranger": {
+    "atlas": "batch_09",
+    "idx": 84,
+    "style": "carry"
+  },
+  "helm_cumulus_archmage_mage": {
+    "atlas": "batch_09",
+    "idx": 85,
+    "style": "carry"
+  },
+  "chest_cumulus_archmage_mage": {
+    "atlas": "batch_09",
+    "idx": 86,
+    "style": "heavy"
+  },
+  "greaves_cumulus_archmage_mage": {
+    "atlas": "batch_09",
+    "idx": 87,
+    "style": "carry"
+  },
+  "helm_zephyr_falconer_summoner": {
+    "atlas": "batch_09",
+    "idx": 88,
+    "style": "carry"
+  },
+  "chest_zephyr_falconer_summoner": {
+    "atlas": "batch_09",
+    "idx": 89,
+    "style": "heavy"
+  },
+  "greaves_zephyr_falconer_summoner": {
+    "atlas": "batch_09",
+    "idx": 90,
+    "style": "carry"
+  },
+  "helm_gale_glider_rogue": {
+    "atlas": "batch_09",
+    "idx": 91,
+    "style": "carry"
+  },
+  "chest_gale_glider_rogue": {
+    "atlas": "batch_09",
+    "idx": 92,
+    "style": "carry"
+  },
+  "greaves_gale_glider_rogue": {
+    "atlas": "batch_09",
+    "idx": 93,
+    "style": "carry"
+  },
+  "helm_aegis_skybastion_paladin": {
+    "atlas": "batch_09",
+    "idx": 94,
+    "style": "heavy"
+  },
+  "chest_aegis_skybastion_paladin": {
+    "atlas": "batch_09",
+    "idx": 95,
+    "style": "heavy"
+  },
+  "greaves_aegis_skybastion_paladin": {
+    "atlas": "batch_09",
+    "idx": 96,
+    "style": "heavy"
+  },
+  "helm_windchime_maestro_bard": {
+    "atlas": "batch_09",
+    "idx": 97,
+    "style": "carry"
+  },
+  "chest_windchime_maestro_bard": {
+    "atlas": "batch_09",
+    "idx": 98,
+    "style": "carry"
+  },
+  "greaves_windchime_maestro_bard": {
+    "atlas": "batch_09",
+    "idx": 99,
+    "style": "carry"
+  },
+  "helm_barometer_reaper_alchemist": {
+    "atlas": "batch_09",
+    "idx": 100,
+    "style": "carry"
+  },
+  "chest_barometer_reaper_alchemist": {
+    "atlas": "batch_09",
+    "idx": 101,
+    "style": "heavy"
+  },
+  "greaves_barometer_reaper_alchemist": {
+    "atlas": "batch_09",
+    "idx": 102,
+    "style": "carry"
+  },
+  "helm_horizon_astrolabe_chrono": {
+    "atlas": "batch_09",
+    "idx": 103,
+    "style": "heavy"
+  },
+  "chest_horizon_astrolabe_chrono": {
+    "atlas": "batch_09",
+    "idx": 104,
+    "style": "heavy"
+  },
+  "greaves_horizon_astrolabe_chrono": {
+    "atlas": "batch_09",
+    "idx": 105,
+    "style": "carry"
+  },
+  "acc_brass_aviator_goggles": {
+    "atlas": "batch_09",
+    "idx": 106,
+    "style": "carry"
+  },
+  "acc_twin_turbine_rigger_belt": {
+    "atlas": "batch_09",
+    "idx": 107,
+    "style": "carry"
+  },
+  "acc_skyship_grappling_winch": {
+    "atlas": "batch_09",
+    "idx": 108,
+    "style": "carry"
+  },
+  "acc_brass_propeller_glider_wings": {
+    "atlas": "batch_09",
+    "idx": 109,
+    "style": "heavy"
+  },
+  "acc_cloud_sail_paraglider_pack": {
+    "atlas": "batch_09",
+    "idx": 110,
+    "style": "heavy"
+  },
+  "acc_sky_sextant_compass": {
+    "atlas": "batch_09",
+    "idx": 111,
+    "style": "carry"
+  },
+  "acc_pocket_barometer_watch": {
+    "atlas": "batch_09",
+    "idx": 112,
+    "style": "carry"
+  },
+  "acc_riveted_brass_skygauntlet": {
+    "atlas": "batch_09",
+    "idx": 113,
+    "style": "carry"
+  },
+  "acc_propeller_spur_skyboots": {
+    "atlas": "batch_09",
+    "idx": 114,
+    "style": "carry"
+  },
+  "acc_storm_anchor_heels": {
+    "atlas": "batch_09",
+    "idx": 115,
+    "style": "carry"
+  },
+  "acc_hullplate_ram_buckler": {
+    "atlas": "batch_09",
+    "idx": 116,
+    "style": "heavy"
+  },
+  "acc_tempest_bulkhead_aegis": {
+    "atlas": "batch_09",
+    "idx": 117,
+    "style": "heavy"
+  },
+  "acc_copper_arrester_pauldron": {
+    "atlas": "batch_09",
+    "idx": 118,
+    "style": "heavy"
+  },
+  "acc_storm_capacitor_bracer": {
+    "atlas": "batch_09",
+    "idx": 119,
+    "style": "carry"
+  },
+  "acc_altitude_manifold_pack": {
+    "atlas": "batch_09",
+    "idx": 120,
+    "style": "carry"
+  },
+  "acc_stormdragon_claw_emblem": {
+    "atlas": "batch_09",
+    "idx": 121,
+    "style": "carry"
+  },
+  "acc_horizon_spyglass_sight": {
+    "atlas": "batch_09",
+    "idx": 122,
+    "style": "carry"
+  },
+  "acc_cumulus_prism_codex_clasp": {
+    "atlas": "batch_09",
+    "idx": 123,
+    "style": "carry"
+  },
+  "acc_zephyr_falcon_mantle_clasp": {
+    "atlas": "batch_09",
+    "idx": 124,
+    "style": "carry"
+  },
+  "acc_cloud_hook_karambit_badge": {
+    "atlas": "batch_09",
+    "idx": 125,
+    "style": "carry"
+  },
+  "acc_skybastion_sun_kite": {
+    "atlas": "batch_09",
+    "idx": 126,
+    "style": "heavy"
+  },
+  "acc_brass_windchime_brooch": {
+    "atlas": "batch_09",
+    "idx": 127,
+    "style": "carry"
+  },
+  "acc_barometer_elixir_satchel": {
+    "atlas": "batch_09",
+    "idx": 128,
+    "style": "carry"
+  },
+  "acc_thunder_coil_signet": {
+    "atlas": "batch_09",
+    "idx": 129,
+    "style": "carry"
+  },
+  "acc_horizon_sundial_chronometer": {
+    "atlas": "batch_09",
+    "idx": 130,
+    "style": "carry"
+  },
+  "acc_gale_jet_spurs": {
+    "atlas": "batch_09",
+    "idx": 131,
+    "style": "carry"
+  },
+  "acc_hull_rivet_bulwark": {
+    "atlas": "batch_09",
+    "idx": 132,
+    "style": "heavy"
+  },
+  "acc_aether_condenser_flask_charm": {
+    "atlas": "batch_09",
+    "idx": 133,
+    "style": "carry"
+  },
+  "acc_aether_jet_turbine_wings": {
+    "atlas": "batch_09",
+    "idx": 134,
+    "style": "heavy"
+  },
+  "acc_zephyrus_stormdragon_wings": {
+    "atlas": "batch_09",
+    "idx": 135,
+    "style": "heavy"
+  },
+  "mat_skyship_brass_ingot": {
+    "atlas": "batch_09",
+    "idx": 136,
+    "style": "carry"
+  },
+  "mat_storm_cloud_silk": {
+    "atlas": "batch_09",
+    "idx": 137,
+    "style": "carry"
+  },
+  "mat_zephyr_wind_turbine": {
+    "atlas": "batch_09",
+    "idx": 138,
+    "style": "heavy"
+  },
+  "mat_tempest_amber_crystal": {
+    "atlas": "batch_09",
+    "idx": 139,
+    "style": "carry"
+  },
+  "mat_aether_propeller_hub": {
+    "atlas": "batch_09",
+    "idx": 140,
+    "style": "heavy"
+  },
+  "mat_sky_barometer_coil": {
+    "atlas": "batch_09",
+    "idx": 141,
+    "style": "carry"
+  },
+  "mat_thunder_copper_cable": {
+    "atlas": "batch_09",
+    "idx": 142,
+    "style": "carry"
+  },
+  "mat_horizon_glass_optic": {
+    "atlas": "batch_09",
+    "idx": 143,
+    "style": "carry"
+  },
+  "mat_zephyrus_storm_scale": {
+    "atlas": "batch_09",
+    "idx": 144,
+    "style": "carry"
+  },
+  "mat_cyclone_feather_plume": {
+    "atlas": "batch_09",
+    "idx": 145,
+    "style": "carry"
+  },
+  "mat_lightning_fulgurite_core": {
+    "atlas": "batch_09",
+    "idx": 146,
+    "style": "carry"
+  },
+  "mat_tempest_gale_essence": {
+    "atlas": "batch_09",
+    "idx": 147,
+    "style": "carry"
+  },
+  "mat_aether_ballast_valve": {
+    "atlas": "batch_09",
+    "idx": 148,
+    "style": "carry"
+  },
+  "mat_skyship_gyro_compass": {
+    "atlas": "batch_09",
+    "idx": 149,
+    "style": "carry"
+  },
+  "mat_cloud_condenser_coil": {
+    "atlas": "batch_09",
+    "idx": 150,
+    "style": "carry"
+  },
+  "mat_zephyr_rudder_fin": {
+    "atlas": "batch_09",
+    "idx": 151,
+    "style": "heavy"
+  },
+  "mat_storm_rivet_plate": {
+    "atlas": "batch_09",
+    "idx": 152,
+    "style": "heavy"
+  },
+  "mat_lightning_arrestor_rod": {
+    "atlas": "batch_09",
+    "idx": 153,
+    "style": "carry"
+  },
+  "mat_aether_boiler_drum": {
+    "atlas": "batch_09",
+    "idx": 154,
+    "style": "heavy"
+  },
+  "mat_sky_sextant_arc": {
+    "atlas": "batch_09",
+    "idx": 155,
+    "style": "carry"
+  },
+  "mat_gale_bellows_duct": {
+    "atlas": "batch_09",
+    "idx": 156,
+    "style": "carry"
+  },
+  "mat_tempest_transformer_cell": {
+    "atlas": "batch_09",
+    "idx": 157,
+    "style": "carry"
+  },
+  "mat_cloud_distiller_alembic": {
+    "atlas": "batch_09",
+    "idx": 158,
+    "style": "carry"
+  },
+  "mat_aether_cargo_winch": {
+    "atlas": "batch_09",
+    "idx": 159,
+    "style": "heavy"
+  },
+  "mat_barometric_filter_sieve": {
+    "atlas": "batch_09",
+    "idx": 160,
+    "style": "carry"
+  },
+  "mat_blueprint_skyship_drydock": {
+    "atlas": "batch_09",
+    "idx": 161,
+    "style": "carry"
+  },
+  "mat_blueprint_propeller_rig": {
+    "atlas": "batch_09",
+    "idx": 162,
+    "style": "carry"
+  },
+  "mat_blueprint_tempest_beacon": {
+    "atlas": "batch_09",
+    "idx": 163,
+    "style": "carry"
+  },
+  "cons_skyship_vitality_flask": {
+    "atlas": "batch_09",
+    "idx": 164,
+    "style": "carry"
+  },
+  "cons_zephyr_vital_injector": {
+    "atlas": "batch_09",
+    "idx": 165,
+    "style": "carry"
+  },
+  "cons_cloud_mana_decanter": {
+    "atlas": "batch_09",
+    "idx": 166,
+    "style": "carry"
+  },
+  "cons_barometer_mana_ampoule": {
+    "atlas": "batch_09",
+    "idx": 167,
+    "style": "carry"
+  },
+  "cons_dual_skyship_vials": {
+    "atlas": "batch_09",
+    "idx": 168,
+    "style": "carry"
+  },
+  "cons_dual_horizon_thermos": {
+    "atlas": "batch_09",
+    "idx": 169,
+    "style": "carry"
+  },
+  "cons_stim_turbine_overdrive": {
+    "atlas": "batch_09",
+    "idx": 170,
+    "style": "carry"
+  },
+  "cons_elixir_zephyrus_surge": {
+    "atlas": "batch_09",
+    "idx": 171,
+    "style": "carry"
+  },
+  "cons_elixir_skyhull_ward": {
+    "atlas": "batch_09",
+    "idx": 172,
+    "style": "carry"
+  },
+  "cons_elixir_horizon_focus": {
+    "atlas": "batch_09",
+    "idx": 173,
+    "style": "carry"
+  },
+  "cons_stim_cyclone_haste": {
+    "atlas": "batch_09",
+    "idx": 174,
+    "style": "carry"
+  },
+  "cons_elixir_gale_aether": {
+    "atlas": "batch_09",
+    "idx": 175,
+    "style": "carry"
+  },
+  "cons_elixir_storm_instinct": {
+    "atlas": "batch_09",
+    "idx": 176,
+    "style": "carry"
+  },
+  "cons_elixir_tempest_hunter": {
+    "atlas": "batch_09",
+    "idx": 177,
+    "style": "carry"
+  },
+  "cons_elixir_frostcloud_shield": {
+    "atlas": "batch_09",
+    "idx": 178,
+    "style": "carry"
+  },
+  "cons_elixir_thunder_fury": {
+    "atlas": "batch_09",
+    "idx": 179,
+    "style": "carry"
+  },
+  "struct_skyship_drydock_forge": {
+    "atlas": "batch_09",
+    "idx": 180,
+    "style": "heavy"
+  },
+  "struct_aero_drafting_bench": {
+    "atlas": "batch_09",
+    "idx": 181,
+    "style": "heavy"
+  },
+  "struct_propeller_assembly_table": {
+    "atlas": "batch_09",
+    "idx": 182,
+    "style": "heavy"
+  },
+  "struct_windblast_furnace": {
+    "atlas": "batch_09",
+    "idx": 183,
+    "style": "heavy"
+  },
+  "struct_tempest_sky_altar": {
+    "atlas": "batch_09",
+    "idx": 184,
+    "style": "heavy"
+  },
+  "struct_cloud_lighthouse_beacon": {
+    "atlas": "batch_09",
+    "idx": 185,
+    "style": "heavy"
+  },
+  "struct_lightning_arrestor_spire": {
+    "atlas": "batch_09",
+    "idx": 186,
+    "style": "heavy"
+  },
+  "struct_airship_cargo_vault": {
+    "atlas": "batch_09",
+    "idx": 187,
+    "style": "heavy"
+  },
+  "struct_gale_turbine_generator": {
+    "atlas": "batch_09",
+    "idx": 188,
+    "style": "heavy"
+  },
+  "struct_brass_rivet_anvil": {
+    "atlas": "batch_09",
+    "idx": 189,
+    "style": "heavy"
+  },
+  "summon_s21_tempest_horn": {
+    "atlas": "batch_09",
+    "idx": 190,
+    "style": "raised"
+  },
+  "summon_s21_skyship_beacon": {
+    "atlas": "batch_09",
+    "idx": 191,
+    "style": "raised"
+  },
+  "relic_s21_zephyrus_storm_crown": {
+    "atlas": "batch_09",
+    "idx": 192,
+    "style": "carry"
+  },
+  "relic_s21_skyship_golden_helm": {
+    "atlas": "batch_09",
+    "idx": 193,
+    "style": "heavy"
+  },
+  "relic_s21_cyclone_dragon_heart": {
+    "atlas": "batch_09",
+    "idx": 194,
+    "style": "carry"
+  },
+  "relic_s21_tempest_weathervane": {
+    "atlas": "batch_09",
+    "idx": 195,
+    "style": "heavy"
+  },
+  "relic_s21_cloud_anchor_crest": {
+    "atlas": "batch_09",
+    "idx": 196,
+    "style": "heavy"
+  },
+  "relic_s21_aether_anemometer": {
+    "atlas": "batch_09",
+    "idx": 197,
+    "style": "carry"
+  },
+  "relic_s21_thunder_wing_emblem": {
+    "atlas": "batch_09",
+    "idx": 198,
+    "style": "carry"
+  },
+  "relic_s21_sky_chart_scroll": {
+    "atlas": "batch_09",
+    "idx": 199,
+    "style": "carry"
   }
 }

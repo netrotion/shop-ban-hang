@@ -21,6 +21,23 @@ const BOSS_CONFIGS: Dictionary = {
 		{"label": "TRÁI TIM HUYẾT TÂM KHÓA MỤC TIÊU BẮN TỈA ĐỈNH MÂY", "template": "aerial_sphere_barrage", "kin": "halt_and_snipe", "spheres": 5, "count": 12, "speed": 23.5, "windup": 0.42, "active_dur": 1.40},
 		{"label": "BÁ TƯỚC HUYẾT NGUYỆT NOSFERATU — ĐẠI NHẬT THỰC ĐÊM VĨNH HẰNG", "template": "ultimate_cataclysm", "kin": "split_cluster", "count": 16, "speed": 25.5, "windup": 0.48, "active_dur": 1.72},
 	],
+	"boss_s21_storm_dragon_zephyrus": [
+		# Phase 1 (Skills 1..4)
+		{"label": "LAO MÓC SẤM SÉT KHÔNG HẠM PHÓNG LOẠT TRÊN CAO", "template": "radial_3d", "kin": "accel_lance", "count": 10, "speed": 22.0, "windup": 0.36, "active_dur": 1.16},
+		{"label": "CÁNH BUỒM ĐỒNG THAU QUẠT LỐC CUỒNG PHONG HỒI XOÁY", "template": "radial_3d", "kin": "boomerang", "count": 10, "speed": 21.5, "windup": 0.36, "active_dur": 1.18},
+		{"label": "VÒI RỒNG MÂY SẤM TRỒI XOÁY XUYÊN TẦNG MÂY", "template": "tall_pillar_grid", "kin": "lingering_mine", "pillars": 5, "count": 9, "speed": 20.0, "windup": 0.40, "active_dur": 1.22},
+		{"label": "THIÊN LONG BÃO TỐ LƯỚT GIÓ BỔ NHÀO XÉ MÂY", "template": "aerial_blitz_dive", "kin": "sine_slither", "count": 10, "speed": 23.5, "windup": 0.38, "active_dur": 1.18},
+		# Phase 2 (Skills 5..8)
+		{"label": "QUANG LÔI TUA-BIN CÁNH QUÉT CHÁY VÒM MÂY XANH", "template": "laser_sweep_3d", "kin": "accel_lance", "count": 10, "speed": 25.5, "windup": 0.38, "active_dur": 1.30},
+		{"label": "TRÁI TIM LA BÀN BÃO TỐ HÚT XOÁY KHÍ LƯU KHÔNG TRUNG", "template": "vortex_pull_3d", "kin": "spiral_expand", "pull_strength": 14.5, "count": 11, "speed": 22.0, "windup": 0.38, "active_dur": 1.28},
+		{"label": "QUẢ CẦU SẤM HỔ PHÁCH NỔ MẢNH CHỚP LAM ĐỈNH TRỜI", "template": "aerial_sphere_barrage", "kin": "split_cluster", "spheres": 4, "count": 11, "speed": 23.0, "windup": 0.40, "active_dur": 1.28},
+		{"label": "HÀM RỒNG ĐỒNG THAU PHÓNG LƯỠI LIỀM BÃO ĐIỆN ZICZAC", "template": "aerial_blitz_dive", "kin": "zigzag_bolt", "count": 11, "speed": 24.5, "windup": 0.38, "active_dur": 1.26},
+		# Phase 3 Ultimates (Skills 9..12)
+		{"label": "MẮT BÃO BÁT PHƯƠNG NGƯNG ĐỌNG ÁP SUẤT KHÔNG TRUNG", "template": "tall_pillar_grid", "kin": "time_freeze_resume", "pillars": 7, "count": 12, "speed": 24.0, "windup": 0.42, "active_dur": 1.40},
+		{"label": "SONG THƯƠNG SẤM TUA-BIN ĐỒNG THAU QUÉT SẠCH VÒM TRỜI", "template": "laser_sweep_3d", "kin": "homing", "count": 12, "speed": 26.0, "windup": 0.40, "active_dur": 1.38},
+		{"label": "HẢI ĐỒ LÔI ĐÌNH KHÓA TÂM BẮN TỈA TẦNG BÌNH LƯU", "template": "aerial_sphere_barrage", "kin": "halt_and_snipe", "spheres": 5, "count": 12, "speed": 24.0, "windup": 0.42, "active_dur": 1.40},
+		{"label": "THIÊN LONG BÃO TỐ ZEPHYRUS — ĐẠI CUỒNG PHONG SẤM SÉT HỦY DIỆT BẦU TRỜI", "template": "ultimate_cataclysm", "kin": "split_cluster", "count": 16, "speed": 26.0, "windup": 0.48, "active_dur": 1.72},
+	],
 }
 
 
