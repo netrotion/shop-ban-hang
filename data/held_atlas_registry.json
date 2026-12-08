@@ -9998,5 +9998,1005 @@
     "atlas": "batch_10",
     "idx": 199,
     "style": "carry"
+  },
+  "turret_soul_furnace_gatling": {
+    "atlas": "batch_11",
+    "idx": 0,
+    "style": "heavy"
+  },
+  "turret_ectoplasm_mortar_sentry": {
+    "atlas": "batch_11",
+    "idx": 1,
+    "style": "heavy"
+  },
+  "turret_phylactery_beam_spire": {
+    "atlas": "batch_11",
+    "idx": 2,
+    "style": "heavy"
+  },
+  "turret_bone_piston_flak": {
+    "atlas": "batch_11",
+    "idx": 3,
+    "style": "heavy"
+  },
+  "turret_grave_chain_harpoon": {
+    "atlas": "batch_11",
+    "idx": 4,
+    "style": "heavy"
+  },
+  "turret_underworld_rune_pylon": {
+    "atlas": "batch_11",
+    "idx": 5,
+    "style": "heavy"
+  },
+  "turret_malphas_lich_siege": {
+    "atlas": "batch_11",
+    "idx": 6,
+    "style": "heavy"
+  },
+  "drone_servo_skull_automaton": {
+    "atlas": "batch_11",
+    "idx": 7,
+    "style": "heavy"
+  },
+  "drone_ectoplasm_thruster_pod": {
+    "atlas": "batch_11",
+    "idx": 8,
+    "style": "heavy"
+  },
+  "drone_bone_rotor_recon": {
+    "atlas": "batch_11",
+    "idx": 9,
+    "style": "heavy"
+  },
+  "drone_soul_lantern_laser": {
+    "atlas": "batch_11",
+    "idx": 10,
+    "style": "heavy"
+  },
+  "drone_grave_chain_swarmer": {
+    "atlas": "batch_11",
+    "idx": 11,
+    "style": "heavy"
+  },
+  "drone_phylactery_shield_interceptor": {
+    "atlas": "batch_11",
+    "idx": 12,
+    "style": "heavy"
+  },
+  "railgun_ectoplasm_carbine": {
+    "atlas": "batch_11",
+    "idx": 13,
+    "style": "raised"
+  },
+  "railgun_grave_chain_riveter": {
+    "atlas": "batch_11",
+    "idx": 14,
+    "style": "raised"
+  },
+  "railgun_soul_optic_sniper": {
+    "atlas": "batch_11",
+    "idx": 15,
+    "style": "raised"
+  },
+  "railgun_hellfurnace_bellows": {
+    "atlas": "batch_11",
+    "idx": 16,
+    "style": "raised"
+  },
+  "railgun_phylactery_lance": {
+    "atlas": "batch_11",
+    "idx": 17,
+    "style": "raised"
+  },
+  "railgun_ossuary_gauss_ring": {
+    "atlas": "batch_11",
+    "idx": 18,
+    "style": "raised"
+  },
+  "railgun_malphas_lich_cannon": {
+    "atlas": "batch_11",
+    "idx": 19,
+    "style": "raised"
+  },
+  "tesla_ectoplasm_spire_coil": {
+    "atlas": "batch_11",
+    "idx": 20,
+    "style": "raised"
+  },
+  "tesla_phylactery_urn_inductor": {
+    "atlas": "batch_11",
+    "idx": 21,
+    "style": "raised"
+  },
+  "tesla_necro_capacitor_rack": {
+    "atlas": "batch_11",
+    "idx": 22,
+    "style": "raised"
+  },
+  "tesla_ribcage_arc_twin": {
+    "atlas": "batch_11",
+    "idx": 23,
+    "style": "raised"
+  },
+  "tesla_soul_mirror_dish": {
+    "atlas": "batch_11",
+    "idx": 24,
+    "style": "raised"
+  },
+  "tesla_malphas_lich_arc": {
+    "atlas": "batch_11",
+    "idx": 25,
+    "style": "raised"
+  },
+  "wrench_soul_optic_spanner": {
+    "atlas": "batch_11",
+    "idx": 26,
+    "style": "tool"
+  },
+  "wrench_bone_hex_socket": {
+    "atlas": "batch_11",
+    "idx": 27,
+    "style": "tool"
+  },
+  "wrench_furnace_caliper": {
+    "atlas": "batch_11",
+    "idx": 28,
+    "style": "tool"
+  },
+  "wrench_grave_ratchet_gear": {
+    "atlas": "batch_11",
+    "idx": 29,
+    "style": "tool"
+  },
+  "wrench_ossuary_pipe_wrench": {
+    "atlas": "batch_11",
+    "idx": 30,
+    "style": "tool"
+  },
+  "wrench_malphas_phylactery_calibrator": {
+    "atlas": "batch_11",
+    "idx": 31,
+    "style": "tool"
+  },
+  "mine_ectoplasm_tripod_pod": {
+    "atlas": "batch_11",
+    "idx": 32,
+    "style": "heavy"
+  },
+  "mine_phylactery_spike_buoy": {
+    "atlas": "batch_11",
+    "idx": 33,
+    "style": "heavy"
+  },
+  "mine_grave_saw_disc": {
+    "atlas": "batch_11",
+    "idx": 34,
+    "style": "heavy"
+  },
+  "mine_soul_furnace_canister": {
+    "atlas": "batch_11",
+    "idx": 35,
+    "style": "heavy"
+  },
+  "mine_runic_ossuary_cube": {
+    "atlas": "batch_11",
+    "idx": 36,
+    "style": "heavy"
+  },
+  "mine_malphas_soul_core": {
+    "atlas": "batch_11",
+    "idx": 37,
+    "style": "heavy"
+  },
+  "drill_ectoplasm_auger": {
+    "atlas": "batch_11",
+    "idx": 38,
+    "style": "tool"
+  },
+  "pickaxe_soulsteel_bone_breaker": {
+    "atlas": "batch_11",
+    "idx": 39,
+    "style": "tool"
+  },
+  "drill_grave_twin_bore": {
+    "atlas": "batch_11",
+    "idx": 40,
+    "style": "tool"
+  },
+  "drill_malphas_phylactery_cutter": {
+    "atlas": "batch_11",
+    "idx": 41,
+    "style": "tool"
+  },
+  "sword_soulsteel_reaver_saber": {
+    "atlas": "batch_11",
+    "idx": 42,
+    "style": "tool"
+  },
+  "sword_bone_edge_claymore": {
+    "atlas": "batch_11",
+    "idx": 43,
+    "style": "tool"
+  },
+  "halberd_underworld_grave_glaive": {
+    "atlas": "batch_11",
+    "idx": 44,
+    "style": "tool"
+  },
+  "sword_malphas_sovereign_greatsword": {
+    "atlas": "batch_11",
+    "idx": 45,
+    "style": "tool"
+  },
+  "bow_bone_compound_longbow": {
+    "atlas": "batch_11",
+    "idx": 46,
+    "style": "raised"
+  },
+  "crossbow_grave_chain_arbalest": {
+    "atlas": "batch_11",
+    "idx": 47,
+    "style": "raised"
+  },
+  "rifle_ectoplasm_sniper": {
+    "atlas": "batch_11",
+    "idx": 48,
+    "style": "raised"
+  },
+  "repeater_soul_furnace_carbine": {
+    "atlas": "batch_11",
+    "idx": 49,
+    "style": "raised"
+  },
+  "tablet_chained_obsidian_rune": {
+    "atlas": "batch_11",
+    "idx": 50,
+    "style": "heavy"
+  },
+  "staff_bone_phylactery_crozier": {
+    "atlas": "batch_11",
+    "idx": 51,
+    "style": "raised"
+  },
+  "staff_malphas_necropolis_scepter": {
+    "atlas": "batch_11",
+    "idx": 52,
+    "style": "raised"
+  },
+  "whip_grave_chain_soul_lash": {
+    "atlas": "batch_11",
+    "idx": 53,
+    "style": "tool"
+  },
+  "whip_bone_spine_twin_chain": {
+    "atlas": "batch_11",
+    "idx": 54,
+    "style": "tool"
+  },
+  "staff_wraith_moth_swarm": {
+    "atlas": "batch_11",
+    "idx": 55,
+    "style": "raised"
+  },
+  "dagger_spectral_fang_stiletto": {
+    "atlas": "batch_11",
+    "idx": 56,
+    "style": "tool"
+  },
+  "chakram_bone_saw_disc": {
+    "atlas": "batch_11",
+    "idx": 57,
+    "style": "heavy"
+  },
+  "dagger_wraith_claw_katar": {
+    "atlas": "batch_11",
+    "idx": 58,
+    "style": "tool"
+  },
+  "hammer_underworld_censer_maul": {
+    "atlas": "batch_11",
+    "idx": 59,
+    "style": "tool"
+  },
+  "lance_underworld_soul_pike": {
+    "atlas": "batch_11",
+    "idx": 60,
+    "style": "tool"
+  },
+  "hammer_raven_beak_warhammer": {
+    "atlas": "batch_11",
+    "idx": 61,
+    "style": "tool"
+  },
+  "lute_bone_xylophone_marimba": {
+    "atlas": "batch_11",
+    "idx": 62,
+    "style": "heavy"
+  },
+  "harp_spectral_cello_dirge": {
+    "atlas": "batch_11",
+    "idx": 63,
+    "style": "heavy"
+  },
+  "flask_ectoplasm_pressure_vial": {
+    "atlas": "batch_11",
+    "idx": 64,
+    "style": "heavy"
+  },
+  "bomb_bone_ash_mortar_shell": {
+    "atlas": "batch_11",
+    "idx": 65,
+    "style": "heavy"
+  },
+  "scythe_phylactery_lich_reaver": {
+    "atlas": "batch_11",
+    "idx": 66,
+    "style": "tool"
+  },
+  "scythe_malphas_twin_sovereign": {
+    "atlas": "batch_11",
+    "idx": 67,
+    "style": "tool"
+  },
+  "orb_soul_vortex_chronos": {
+    "atlas": "batch_11",
+    "idx": 68,
+    "style": "heavy"
+  },
+  "orb_underworld_eclipse_sphere": {
+    "atlas": "batch_11",
+    "idx": 69,
+    "style": "heavy"
+  },
+  "helm_engineer_soul_engine": {
+    "atlas": "batch_11",
+    "idx": 70,
+    "style": "heavy"
+  },
+  "chest_engineer_soul_engine": {
+    "atlas": "batch_11",
+    "idx": 71,
+    "style": "heavy"
+  },
+  "greaves_engineer_soul_engine": {
+    "atlas": "batch_11",
+    "idx": 72,
+    "style": "carry"
+  },
+  "helm_engineer_ectoplasm_autoclave": {
+    "atlas": "batch_11",
+    "idx": 73,
+    "style": "heavy"
+  },
+  "chest_engineer_ectoplasm_autoclave": {
+    "atlas": "batch_11",
+    "idx": 74,
+    "style": "heavy"
+  },
+  "greaves_engineer_ectoplasm_autoclave": {
+    "atlas": "batch_11",
+    "idx": 75,
+    "style": "carry"
+  },
+  "helm_engineer_soulsteel_exoskeleton": {
+    "atlas": "batch_11",
+    "idx": 76,
+    "style": "heavy"
+  },
+  "chest_engineer_soulsteel_exoskeleton": {
+    "atlas": "batch_11",
+    "idx": 77,
+    "style": "heavy"
+  },
+  "greaves_engineer_soulsteel_exoskeleton": {
+    "atlas": "batch_11",
+    "idx": 78,
+    "style": "carry"
+  },
+  "helm_hellbone_dreadnought_melee": {
+    "atlas": "batch_11",
+    "idx": 79,
+    "style": "heavy"
+  },
+  "chest_hellbone_dreadnought_melee": {
+    "atlas": "batch_11",
+    "idx": 80,
+    "style": "heavy"
+  },
+  "greaves_hellbone_dreadnought_melee": {
+    "atlas": "batch_11",
+    "idx": 81,
+    "style": "heavy"
+  },
+  "helm_soulhunter_wraith_ranger": {
+    "atlas": "batch_11",
+    "idx": 82,
+    "style": "carry"
+  },
+  "chest_soulhunter_wraith_ranger": {
+    "atlas": "batch_11",
+    "idx": 83,
+    "style": "carry"
+  },
+  "greaves_soulhunter_wraith_ranger": {
+    "atlas": "batch_11",
+    "idx": 84,
+    "style": "carry"
+  },
+  "helm_malphas_phylactery_mage": {
+    "atlas": "batch_11",
+    "idx": 85,
+    "style": "carry"
+  },
+  "chest_malphas_phylactery_mage": {
+    "atlas": "batch_11",
+    "idx": 86,
+    "style": "heavy"
+  },
+  "greaves_malphas_phylactery_mage": {
+    "atlas": "batch_11",
+    "idx": 87,
+    "style": "carry"
+  },
+  "helm_ossuary_necrolord_summoner": {
+    "atlas": "batch_11",
+    "idx": 88,
+    "style": "carry"
+  },
+  "chest_ossuary_necrolord_summoner": {
+    "atlas": "batch_11",
+    "idx": 89,
+    "style": "heavy"
+  },
+  "greaves_ossuary_necrolord_summoner": {
+    "atlas": "batch_11",
+    "idx": 90,
+    "style": "carry"
+  },
+  "helm_styx_phantom_rogue": {
+    "atlas": "batch_11",
+    "idx": 91,
+    "style": "carry"
+  },
+  "chest_styx_phantom_rogue": {
+    "atlas": "batch_11",
+    "idx": 92,
+    "style": "carry"
+  },
+  "greaves_styx_phantom_rogue": {
+    "atlas": "batch_11",
+    "idx": 93,
+    "style": "carry"
+  },
+  "helm_underworld_aegis_paladin": {
+    "atlas": "batch_11",
+    "idx": 94,
+    "style": "heavy"
+  },
+  "chest_underworld_aegis_paladin": {
+    "atlas": "batch_11",
+    "idx": 95,
+    "style": "heavy"
+  },
+  "greaves_underworld_aegis_paladin": {
+    "atlas": "batch_11",
+    "idx": 96,
+    "style": "heavy"
+  },
+  "helm_requiem_wraith_bard": {
+    "atlas": "batch_11",
+    "idx": 97,
+    "style": "carry"
+  },
+  "chest_requiem_wraith_bard": {
+    "atlas": "batch_11",
+    "idx": 98,
+    "style": "carry"
+  },
+  "greaves_requiem_wraith_bard": {
+    "atlas": "batch_11",
+    "idx": 99,
+    "style": "carry"
+  },
+  "helm_embalmer_reaper_alchemist": {
+    "atlas": "batch_11",
+    "idx": 100,
+    "style": "carry"
+  },
+  "chest_embalmer_reaper_alchemist": {
+    "atlas": "batch_11",
+    "idx": 101,
+    "style": "heavy"
+  },
+  "greaves_embalmer_reaper_alchemist": {
+    "atlas": "batch_11",
+    "idx": 102,
+    "style": "carry"
+  },
+  "helm_chronocrypt_warden_chrono": {
+    "atlas": "batch_11",
+    "idx": 103,
+    "style": "heavy"
+  },
+  "chest_chronocrypt_warden_chrono": {
+    "atlas": "batch_11",
+    "idx": 104,
+    "style": "heavy"
+  },
+  "greaves_chronocrypt_warden_chrono": {
+    "atlas": "batch_11",
+    "idx": 105,
+    "style": "carry"
+  },
+  "acc_ectoplasm_optic_goggles": {
+    "atlas": "batch_11",
+    "idx": 106,
+    "style": "carry"
+  },
+  "acc_soul_pressure_gauge_belt": {
+    "atlas": "batch_11",
+    "idx": 107,
+    "style": "carry"
+  },
+  "acc_necro_capacitor_bandolier": {
+    "atlas": "batch_11",
+    "idx": 108,
+    "style": "carry"
+  },
+  "acc_ectoplasm_bone_turbine_jetpack": {
+    "atlas": "batch_11",
+    "idx": 109,
+    "style": "heavy"
+  },
+  "acc_wraith_rib_glider_wings": {
+    "atlas": "batch_11",
+    "idx": 110,
+    "style": "heavy"
+  },
+  "acc_soul_compass_pocket_watch": {
+    "atlas": "batch_11",
+    "idx": 111,
+    "style": "carry"
+  },
+  "acc_skeletal_steel_gauntlet": {
+    "atlas": "batch_11",
+    "idx": 112,
+    "style": "carry"
+  },
+  "acc_spectral_spur_boots": {
+    "atlas": "batch_11",
+    "idx": 113,
+    "style": "carry"
+  },
+  "acc_bone_rib_tower_shield": {
+    "atlas": "batch_11",
+    "idx": 114,
+    "style": "heavy"
+  },
+  "acc_underworld_obsidian_bulwark": {
+    "atlas": "batch_11",
+    "idx": 115,
+    "style": "heavy"
+  },
+  "acc_grave_rivet_pauldron": {
+    "atlas": "batch_11",
+    "idx": 116,
+    "style": "heavy"
+  },
+  "acc_ectoplasm_manifold_bracer": {
+    "atlas": "batch_11",
+    "idx": 117,
+    "style": "carry"
+  },
+  "acc_necro_cell_backpack": {
+    "atlas": "batch_11",
+    "idx": 118,
+    "style": "carry"
+  },
+  "acc_soulsteel_torque_wrench_badge": {
+    "atlas": "batch_11",
+    "idx": 119,
+    "style": "carry"
+  },
+  "acc_catacomb_cleat_boots": {
+    "atlas": "batch_11",
+    "idx": 120,
+    "style": "carry"
+  },
+  "acc_hellbone_spiked_vambrace": {
+    "atlas": "batch_11",
+    "idx": 121,
+    "style": "carry"
+  },
+  "acc_wraith_fang_quiver": {
+    "atlas": "batch_11",
+    "idx": 122,
+    "style": "carry"
+  },
+  "acc_phylactery_star_medallion": {
+    "atlas": "batch_11",
+    "idx": 123,
+    "style": "carry"
+  },
+  "acc_grave_chain_cloak_clasp": {
+    "atlas": "batch_11",
+    "idx": 124,
+    "style": "carry"
+  },
+  "acc_styx_crescent_glaive_pin": {
+    "atlas": "batch_11",
+    "idx": 125,
+    "style": "carry"
+  },
+  "acc_sanctified_tomb_kite_shield": {
+    "atlas": "batch_11",
+    "idx": 126,
+    "style": "heavy"
+  },
+  "acc_requiem_bone_cuff": {
+    "atlas": "batch_11",
+    "idx": 127,
+    "style": "carry"
+  },
+  "acc_embalmer_vial_holster": {
+    "atlas": "batch_11",
+    "idx": 128,
+    "style": "carry"
+  },
+  "acc_malphas_skull_signet": {
+    "atlas": "batch_11",
+    "idx": 129,
+    "style": "carry"
+  },
+  "acc_chronocrypt_sundial_clasp": {
+    "atlas": "batch_11",
+    "idx": 130,
+    "style": "carry"
+  },
+  "acc_hellfire_heel_spurs": {
+    "atlas": "batch_11",
+    "idx": 131,
+    "style": "carry"
+  },
+  "acc_catacomb_round_buckler": {
+    "atlas": "batch_11",
+    "idx": 132,
+    "style": "heavy"
+  },
+  "acc_phylactery_siphon_vial": {
+    "atlas": "batch_11",
+    "idx": 133,
+    "style": "carry"
+  },
+  "acc_soul_furnace_exhaust_wings": {
+    "atlas": "batch_11",
+    "idx": 134,
+    "style": "heavy"
+  },
+  "acc_malphas_lich_sovereign_wings": {
+    "atlas": "batch_11",
+    "idx": 135,
+    "style": "heavy"
+  },
+  "mat_soulsteel_bone_ingot": {
+    "atlas": "batch_11",
+    "idx": 136,
+    "style": "carry"
+  },
+  "mat_phylactery_jade_glass": {
+    "atlas": "batch_11",
+    "idx": 137,
+    "style": "carry"
+  },
+  "mat_ectoplasm_turbine_coil": {
+    "atlas": "batch_11",
+    "idx": 138,
+    "style": "carry"
+  },
+  "mat_grave_chain_rivets": {
+    "atlas": "batch_11",
+    "idx": 139,
+    "style": "carry"
+  },
+  "mat_necro_capacitor_urn": {
+    "atlas": "batch_11",
+    "idx": 140,
+    "style": "carry"
+  },
+  "mat_wraith_shroud_cloth": {
+    "atlas": "batch_11",
+    "idx": 141,
+    "style": "carry"
+  },
+  "mat_underworld_obsidian_slab": {
+    "atlas": "batch_11",
+    "idx": 142,
+    "style": "heavy"
+  },
+  "mat_soul_lantern_optic": {
+    "atlas": "batch_11",
+    "idx": 143,
+    "style": "carry"
+  },
+  "mat_malphas_soul_crystal": {
+    "atlas": "batch_11",
+    "idx": 144,
+    "style": "carry"
+  },
+  "mat_lich_marrow_ash": {
+    "atlas": "batch_11",
+    "idx": 145,
+    "style": "carry"
+  },
+  "mat_spectral_ectoplasm_core": {
+    "atlas": "batch_11",
+    "idx": 146,
+    "style": "carry"
+  },
+  "mat_underworld_rune_shard": {
+    "atlas": "batch_11",
+    "idx": 147,
+    "style": "carry"
+  },
+  "mat_soul_gear_ratchet": {
+    "atlas": "batch_11",
+    "idx": 148,
+    "style": "carry"
+  },
+  "mat_ectoplasm_condenser_pipe": {
+    "atlas": "batch_11",
+    "idx": 149,
+    "style": "carry"
+  },
+  "mat_bone_piston_rod": {
+    "atlas": "batch_11",
+    "idx": 150,
+    "style": "carry"
+  },
+  "mat_phylactery_relay_valve": {
+    "atlas": "batch_11",
+    "idx": 151,
+    "style": "carry"
+  },
+  "mat_necro_diode_tube": {
+    "atlas": "batch_11",
+    "idx": 152,
+    "style": "carry"
+  },
+  "mat_wraith_bellows_duct": {
+    "atlas": "batch_11",
+    "idx": 153,
+    "style": "carry"
+  },
+  "mat_ossuary_circuit_tablet": {
+    "atlas": "batch_11",
+    "idx": 154,
+    "style": "carry"
+  },
+  "mat_grave_pendulum_weight": {
+    "atlas": "batch_11",
+    "idx": 155,
+    "style": "carry"
+  },
+  "mat_hellfire_carburetor_core": {
+    "atlas": "batch_11",
+    "idx": 156,
+    "style": "heavy"
+  },
+  "mat_spirit_filter_cartridge": {
+    "atlas": "batch_11",
+    "idx": 157,
+    "style": "carry"
+  },
+  "mat_soul_distiller_alembic": {
+    "atlas": "batch_11",
+    "idx": 158,
+    "style": "carry"
+  },
+  "mat_crypt_dynamo_rotor": {
+    "atlas": "batch_11",
+    "idx": 159,
+    "style": "heavy"
+  },
+  "mat_underworld_chain_pulley": {
+    "atlas": "batch_11",
+    "idx": 160,
+    "style": "carry"
+  },
+  "mat_blueprint_soul_crematorium": {
+    "atlas": "batch_11",
+    "idx": 161,
+    "style": "carry"
+  },
+  "mat_blueprint_necro_engine": {
+    "atlas": "batch_11",
+    "idx": 162,
+    "style": "carry"
+  },
+  "mat_blueprint_ossuary_sanctum": {
+    "atlas": "batch_11",
+    "idx": 163,
+    "style": "carry"
+  },
+  "cons_soul_marrow_vital_flask": {
+    "atlas": "batch_11",
+    "idx": 164,
+    "style": "carry"
+  },
+  "cons_necro_vital_injector": {
+    "atlas": "batch_11",
+    "idx": 165,
+    "style": "carry"
+  },
+  "cons_ectoplasm_mana_phial": {
+    "atlas": "batch_11",
+    "idx": 166,
+    "style": "carry"
+  },
+  "cons_phylactery_mana_ampoule": {
+    "atlas": "batch_11",
+    "idx": 167,
+    "style": "carry"
+  },
+  "cons_dual_soul_twinflask": {
+    "atlas": "batch_11",
+    "idx": 168,
+    "style": "carry"
+  },
+  "cons_dual_phylactery_rack": {
+    "atlas": "batch_11",
+    "idx": 169,
+    "style": "carry"
+  },
+  "cons_stim_necro_overdrive": {
+    "atlas": "batch_11",
+    "idx": 170,
+    "style": "carry"
+  },
+  "cons_elixir_malphas_hellfire": {
+    "atlas": "batch_11",
+    "idx": 171,
+    "style": "carry"
+  },
+  "cons_elixir_ossuary_bastion": {
+    "atlas": "batch_11",
+    "idx": 172,
+    "style": "carry"
+  },
+  "cons_elixir_lich_starlight_focus": {
+    "atlas": "batch_11",
+    "idx": 173,
+    "style": "carry"
+  },
+  "cons_stim_wraith_hyper_haste": {
+    "atlas": "batch_11",
+    "idx": 174,
+    "style": "carry"
+  },
+  "cons_elixir_ectoplasm_flow": {
+    "atlas": "batch_11",
+    "idx": 175,
+    "style": "carry"
+  },
+  "cons_elixir_banshee_instinct": {
+    "atlas": "batch_11",
+    "idx": 176,
+    "style": "carry"
+  },
+  "cons_elixir_reaper_hunter": {
+    "atlas": "batch_11",
+    "idx": 177,
+    "style": "carry"
+  },
+  "cons_elixir_crypt_frost_ward": {
+    "atlas": "batch_11",
+    "idx": 178,
+    "style": "carry"
+  },
+  "cons_elixir_underworld_fury": {
+    "atlas": "batch_11",
+    "idx": 179,
+    "style": "carry"
+  },
+  "struct_soul_crematorium_forge": {
+    "atlas": "batch_11",
+    "idx": 180,
+    "style": "heavy"
+  },
+  "struct_necro_drafting_table": {
+    "atlas": "batch_11",
+    "idx": 181,
+    "style": "heavy"
+  },
+  "struct_phylactery_assembly_bench": {
+    "atlas": "batch_11",
+    "idx": 182,
+    "style": "heavy"
+  },
+  "struct_ectoplasm_boiler_kiln": {
+    "atlas": "batch_11",
+    "idx": 183,
+    "style": "heavy"
+  },
+  "struct_underworld_bone_altar": {
+    "atlas": "batch_11",
+    "idx": 184,
+    "style": "heavy"
+  },
+  "struct_spectral_crypt_brazier": {
+    "atlas": "batch_11",
+    "idx": 185,
+    "style": "heavy"
+  },
+  "struct_soul_relay_pylon": {
+    "atlas": "batch_11",
+    "idx": 186,
+    "style": "heavy"
+  },
+  "struct_ossuary_reliquary_vault": {
+    "atlas": "batch_11",
+    "idx": 187,
+    "style": "heavy"
+  },
+  "struct_necro_condenser_tower": {
+    "atlas": "batch_11",
+    "idx": 188,
+    "style": "heavy"
+  },
+  "struct_soulsteel_grave_anvil": {
+    "atlas": "batch_11",
+    "idx": 189,
+    "style": "heavy"
+  },
+  "summon_s22_phylactery_key": {
+    "atlas": "batch_11",
+    "idx": 190,
+    "style": "raised"
+  },
+  "summon_s22_soul_censer_bell": {
+    "atlas": "batch_11",
+    "idx": 191,
+    "style": "raised"
+  },
+  "relic_s22_malphas_lich_crown": {
+    "atlas": "batch_11",
+    "idx": 192,
+    "style": "carry"
+  },
+  "relic_s22_soul_engine_phylactery": {
+    "atlas": "batch_11",
+    "idx": 193,
+    "style": "heavy"
+  },
+  "relic_s22_underworld_ferry_lantern": {
+    "atlas": "batch_11",
+    "idx": 194,
+    "style": "heavy"
+  },
+  "relic_s22_necro_grimoire_codex": {
+    "atlas": "batch_11",
+    "idx": 195,
+    "style": "carry"
+  },
+  "relic_s22_bone_hourglass_seal": {
+    "atlas": "batch_11",
+    "idx": 196,
+    "style": "carry"
+  },
+  "relic_s22_wraith_chain_medallion": {
+    "atlas": "batch_11",
+    "idx": 197,
+    "style": "carry"
+  },
+  "relic_s22_spectral_skull_chalice": {
+    "atlas": "batch_11",
+    "idx": 198,
+    "style": "carry"
+  },
+  "relic_s22_graveyard_bell_totem": {
+    "atlas": "batch_11",
+    "idx": 199,
+    "style": "heavy"
   }
 }

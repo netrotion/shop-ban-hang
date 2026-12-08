@@ -11,6 +11,8 @@ touch_damage: 28
 move_speed: 5.4
 hover_height: 0.4
 drops:
+- mat_brass_ore
+- mat_slag_scrap
 - item_gear_chrono
 - item_bar_iron
 - item_bar_aether

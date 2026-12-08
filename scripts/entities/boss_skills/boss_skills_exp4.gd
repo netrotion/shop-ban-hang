@@ -55,6 +55,23 @@ const BOSS_CONFIGS: Dictionary = {
 		{"label": "VƯƠNG MIỆN NGUYỆT QUẾ CHÒM SAO KHÓA TÂM BẮN TỈA HỢP XƯỚNG", "template": "aerial_sphere_barrage", "kin": "halt_and_snipe", "spheres": 5, "count": 12, "speed": 24.5, "windup": 0.42, "active_dur": 1.40},
 		{"label": "NHẠC TRƯỞNG THIÊN CẦU ORPHEUS — ĐẠI HỢP XƯỚNG TINH TÚ HỦY DIỆT THIÊN HÀ", "template": "ultimate_cataclysm", "kin": "split_cluster", "count": 16, "speed": 26.5, "windup": 0.48, "active_dur": 1.72},
 	],
+	"boss_s22_necro_lich_malphas": [
+		# Phase 1 (Skills 1..4)
+		{"label": "SONG NGUYỆT LƯỠI HÁI LINH HỒN PHÓNG LOẠT TRÊN KHÔNG", "template": "radial_3d", "kin": "accel_lance", "count": 10, "speed": 23.0, "windup": 0.36, "active_dur": 1.16},
+		{"label": "CÁNH XƯƠNG ĐÈN HỒN QUẠT VÒNG LỬA NGỌC HỒI XOÁY", "template": "radial_3d", "kin": "boomerang", "count": 10, "speed": 22.5, "windup": 0.36, "active_dur": 1.18},
+		{"label": "HỎA LÒ LINH HỒN DỰNG TRỤ NGỌC LỤC XUYÊN TẦNG MÂY", "template": "tall_pillar_grid", "kin": "lingering_mine", "pillars": 5, "count": 10, "speed": 21.0, "windup": 0.40, "active_dur": 1.22},
+		{"label": "ĐẠI TỬ LINH PHÁP VƯƠNG LƯỚT BÓNG ĐÊM CHÉM BỔ NHÀO", "template": "aerial_blitz_dive", "kin": "sine_slither", "count": 10, "speed": 24.5, "windup": 0.38, "active_dur": 1.18},
+		# Phase 2 (Skills 5..8)
+		{"label": "QUANG LỰC LÒ HỘP HỒN QUÉT CHÁY VÒM TRỜI U MINH", "template": "laser_sweep_3d", "kin": "accel_lance", "count": 11, "speed": 26.5, "windup": 0.38, "active_dur": 1.30},
+		{"label": "XIỀNG MỘ SẮT ĐEN HÚT XOÁY HỒN PHÁCH KHÔNG TRUNG", "template": "vortex_pull_3d", "kin": "spiral_expand", "pull_strength": 15.0, "count": 11, "speed": 23.0, "windup": 0.38, "active_dur": 1.28},
+		{"label": "MA ĐIỂN LỤC GIÁC NỔ CẦU OAN HỒN TỬ SẮC ĐỈNH TRỜI", "template": "aerial_sphere_barrage", "kin": "split_cluster", "spheres": 4, "count": 11, "speed": 24.0, "windup": 0.40, "active_dur": 1.28},
+		{"label": "LƯỠI HÁI BẠCH CỐT QUẤT SÓNG TỬ KHÍ ZICZAC", "template": "aerial_blitz_dive", "kin": "zigzag_bolt", "count": 11, "speed": 25.5, "windup": 0.38, "active_dur": 1.26},
+		# Phase 3 Ultimates (Skills 9..12)
+		{"label": "NGHĨA TRANG CỔ ẤN NGƯNG ĐỌNG HƠI THỞ KHÔNG GIAN", "template": "tall_pillar_grid", "kin": "time_freeze_resume", "pillars": 7, "count": 12, "speed": 25.0, "windup": 0.42, "active_dur": 1.40},
+		{"label": "SONG TRỤ HỎA LÒ NGỌC LỤC QUÉT SẠCH THIÊN ĐỈNH", "template": "laser_sweep_3d", "kin": "homing", "count": 12, "speed": 27.0, "windup": 0.40, "active_dur": 1.38},
+		{"label": "VƯƠNG MIỆN BẢY SỪNG CỐT THÉP KHÓA HỒN BẮN TỈA TẦNG MÂY", "template": "aerial_sphere_barrage", "kin": "halt_and_snipe", "spheres": 5, "count": 12, "speed": 25.0, "windup": 0.42, "active_dur": 1.40},
+		{"label": "ĐẠI TỬ LINH PHÁP VƯƠNG MALPHAS — SIÊU TÂN TINH HỘP HỒN HỦY DIỆT ÂM DƯƠNG", "template": "ultimate_cataclysm", "kin": "split_cluster", "count": 16, "speed": 27.0, "windup": 0.48, "active_dur": 1.72},
+	],
 }
 
 

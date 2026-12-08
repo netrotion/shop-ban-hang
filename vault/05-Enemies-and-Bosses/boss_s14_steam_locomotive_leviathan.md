@@ -11,6 +11,8 @@ touch_damage: 34
 move_speed: 7.2
 hover_height: 1.8
 drops:
+- mat_sulfur_ash
+- mat_aether_quartz_cell
 - item_gear_chrono
 - item_bar_iron
 - item_bar_aether
