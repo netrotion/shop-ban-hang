@@ -8998,5 +8998,1005 @@
     "atlas": "batch_09",
     "idx": 199,
     "style": "carry"
+  },
+  "turret_spectral_prism_beam": {
+    "atlas": "batch_10",
+    "idx": 0,
+    "style": "heavy"
+  },
+  "turret_nebula_subwoofer_sentry": {
+    "atlas": "batch_10",
+    "idx": 1,
+    "style": "heavy"
+  },
+  "turret_starlight_diode_gatling": {
+    "atlas": "batch_10",
+    "idx": 2,
+    "style": "heavy"
+  },
+  "turret_harmonic_resonator_mortar": {
+    "atlas": "batch_10",
+    "idx": 3,
+    "style": "heavy"
+  },
+  "turret_astral_optics_flak": {
+    "atlas": "batch_10",
+    "idx": 4,
+    "style": "heavy"
+  },
+  "turret_constellation_pulse_tower": {
+    "atlas": "batch_10",
+    "idx": 5,
+    "style": "heavy"
+  },
+  "turret_orpheus_symphony_array": {
+    "atlas": "batch_10",
+    "idx": 6,
+    "style": "heavy"
+  },
+  "drone_prismatic_speaker_pod": {
+    "atlas": "batch_10",
+    "idx": 7,
+    "style": "heavy"
+  },
+  "drone_starlight_prism_interceptor": {
+    "atlas": "batch_10",
+    "idx": 8,
+    "style": "heavy"
+  },
+  "drone_acoustic_chord_swarmer": {
+    "atlas": "batch_10",
+    "idx": 9,
+    "style": "heavy"
+  },
+  "drone_nebula_observatory_recon": {
+    "atlas": "batch_10",
+    "idx": 10,
+    "style": "heavy"
+  },
+  "drone_celestial_bell_chime": {
+    "atlas": "batch_10",
+    "idx": 11,
+    "style": "heavy"
+  },
+  "drone_symphony_satellite_laser": {
+    "atlas": "batch_10",
+    "idx": 12,
+    "style": "heavy"
+  },
+  "railgun_spectral_prism_carbine": {
+    "atlas": "batch_10",
+    "idx": 13,
+    "style": "raised"
+  },
+  "railgun_stardust_synth_launcher": {
+    "atlas": "batch_10",
+    "idx": 14,
+    "style": "raised"
+  },
+  "railgun_astral_telescope_sniper": {
+    "atlas": "batch_10",
+    "idx": 15,
+    "style": "raised"
+  },
+  "railgun_harmonic_organ_cannon": {
+    "atlas": "batch_10",
+    "idx": 16,
+    "style": "raised"
+  },
+  "railgun_constellation_diode_lance": {
+    "atlas": "batch_10",
+    "idx": 17,
+    "style": "raised"
+  },
+  "railgun_nebula_diffraction_gauss": {
+    "atlas": "batch_10",
+    "idx": 18,
+    "style": "raised"
+  },
+  "railgun_orpheus_overture_cannon": {
+    "atlas": "batch_10",
+    "idx": 19,
+    "style": "raised"
+  },
+  "tesla_quartz_diode_emitter": {
+    "atlas": "batch_10",
+    "idx": 20,
+    "style": "raised"
+  },
+  "tesla_acoustic_bell_inductor": {
+    "atlas": "batch_10",
+    "idx": 21,
+    "style": "raised"
+  },
+  "tesla_nebula_capacitor_rack": {
+    "atlas": "batch_10",
+    "idx": 22,
+    "style": "raised"
+  },
+  "tesla_harmonic_pipe_resonator": {
+    "atlas": "batch_10",
+    "idx": 23,
+    "style": "raised"
+  },
+  "tesla_starlight_parabolic_mirror": {
+    "atlas": "batch_10",
+    "idx": 24,
+    "style": "raised"
+  },
+  "tesla_orpheus_crescent_choir": {
+    "atlas": "batch_10",
+    "idx": 25,
+    "style": "raised"
+  },
+  "wrench_spectral_lens_spanner": {
+    "atlas": "batch_10",
+    "idx": 26,
+    "style": "tool"
+  },
+  "wrench_star_alloy_hex_key": {
+    "atlas": "batch_10",
+    "idx": 27,
+    "style": "tool"
+  },
+  "wrench_harmonic_caliper_ratchet": {
+    "atlas": "batch_10",
+    "idx": 28,
+    "style": "tool"
+  },
+  "wrench_astrolabe_gear_ratchet": {
+    "atlas": "batch_10",
+    "idx": 29,
+    "style": "tool"
+  },
+  "wrench_observatory_mallet_spanner": {
+    "atlas": "batch_10",
+    "idx": 30,
+    "style": "tool"
+  },
+  "wrench_orpheus_prism_calibrator": {
+    "atlas": "batch_10",
+    "idx": 31,
+    "style": "tool"
+  },
+  "mine_prism_refraction_pod": {
+    "atlas": "batch_10",
+    "idx": 32,
+    "style": "heavy"
+  },
+  "mine_nebula_sonar_buoy": {
+    "atlas": "batch_10",
+    "idx": 33,
+    "style": "heavy"
+  },
+  "mine_starlight_shrapnel_disc": {
+    "atlas": "batch_10",
+    "idx": 34,
+    "style": "heavy"
+  },
+  "mine_quartz_diode_charge": {
+    "atlas": "batch_10",
+    "idx": 35,
+    "style": "heavy"
+  },
+  "mine_harmonic_tesseract_cube": {
+    "atlas": "batch_10",
+    "idx": 36,
+    "style": "heavy"
+  },
+  "mine_orpheus_supernova_core": {
+    "atlas": "batch_10",
+    "idx": 37,
+    "style": "heavy"
+  },
+  "drill_spectral_quartz_auger": {
+    "atlas": "batch_10",
+    "idx": 38,
+    "style": "tool"
+  },
+  "pickaxe_star_alloy_breaker": {
+    "atlas": "batch_10",
+    "idx": 39,
+    "style": "tool"
+  },
+  "drill_harmonic_twin_resonator": {
+    "atlas": "batch_10",
+    "idx": 40,
+    "style": "tool"
+  },
+  "drill_nebula_prism_cutter": {
+    "atlas": "batch_10",
+    "idx": 41,
+    "style": "tool"
+  },
+  "sword_star_alloy_prism_saber": {
+    "atlas": "batch_10",
+    "idx": 42,
+    "style": "tool"
+  },
+  "sword_nebula_harmonic_greatsword": {
+    "atlas": "batch_10",
+    "idx": 43,
+    "style": "tool"
+  },
+  "halberd_constellation_star_glaive": {
+    "atlas": "batch_10",
+    "idx": 44,
+    "style": "tool"
+  },
+  "sword_orpheus_astral_finale": {
+    "atlas": "batch_10",
+    "idx": 45,
+    "style": "tool"
+  },
+  "bow_spectral_prism_longbow": {
+    "atlas": "batch_10",
+    "idx": 46,
+    "style": "raised"
+  },
+  "crossbow_harmonic_chord_arbalest": {
+    "atlas": "batch_10",
+    "idx": 47,
+    "style": "raised"
+  },
+  "rifle_starlight_lens_sniper": {
+    "atlas": "batch_10",
+    "idx": 48,
+    "style": "raised"
+  },
+  "bow_orpheus_constellation_compound": {
+    "atlas": "batch_10",
+    "idx": 49,
+    "style": "raised"
+  },
+  "tome_nebula_symphony_score": {
+    "atlas": "batch_10",
+    "idx": 50,
+    "style": "heavy"
+  },
+  "staff_prismatic_lens_crozier": {
+    "atlas": "batch_10",
+    "idx": 51,
+    "style": "raised"
+  },
+  "staff_orpheus_celestial_scepter": {
+    "atlas": "batch_10",
+    "idx": 52,
+    "style": "raised"
+  },
+  "whip_nebula_ribbon_lash": {
+    "atlas": "batch_10",
+    "idx": 53,
+    "style": "tool"
+  },
+  "whip_constellation_chord_twin": {
+    "atlas": "batch_10",
+    "idx": 54,
+    "style": "tool"
+  },
+  "staff_astral_songbird_summon": {
+    "atlas": "batch_10",
+    "idx": 55,
+    "style": "raised"
+  },
+  "dagger_spectral_prism_stiletto": {
+    "atlas": "batch_10",
+    "idx": 56,
+    "style": "tool"
+  },
+  "chakram_constellation_star_disc": {
+    "atlas": "batch_10",
+    "idx": 57,
+    "style": "heavy"
+  },
+  "dagger_nebula_eclipse_katar": {
+    "atlas": "batch_10",
+    "idx": 58,
+    "style": "tool"
+  },
+  "hammer_celestial_bell_maul": {
+    "atlas": "batch_10",
+    "idx": 59,
+    "style": "tool"
+  },
+  "lance_constellation_star_joust": {
+    "atlas": "batch_10",
+    "idx": 60,
+    "style": "tool"
+  },
+  "hammer_orpheus_chime_judgement": {
+    "atlas": "batch_10",
+    "idx": 61,
+    "style": "tool"
+  },
+  "lute_astral_keytar_synth": {
+    "atlas": "batch_10",
+    "idx": 62,
+    "style": "heavy"
+  },
+  "cello_cosmic_nebula_electric": {
+    "atlas": "batch_10",
+    "idx": 63,
+    "style": "heavy"
+  },
+  "flask_nebula_ink_prism": {
+    "atlas": "batch_10",
+    "idx": 64,
+    "style": "heavy"
+  },
+  "bomb_harmonic_chime_grenade": {
+    "atlas": "batch_10",
+    "idx": 65,
+    "style": "heavy"
+  },
+  "scythe_eclipse_crescent_astral": {
+    "atlas": "batch_10",
+    "idx": 66,
+    "style": "tool"
+  },
+  "scythe_nebula_dual_eclipse": {
+    "atlas": "batch_10",
+    "idx": 67,
+    "style": "tool"
+  },
+  "orb_constellation_celestial_sphere": {
+    "atlas": "batch_10",
+    "idx": 68,
+    "style": "heavy"
+  },
+  "orb_nebula_armillary_chronos": {
+    "atlas": "batch_10",
+    "idx": 69,
+    "style": "heavy"
+  },
+  "helm_engineer_nebula_spectrum": {
+    "atlas": "batch_10",
+    "idx": 70,
+    "style": "heavy"
+  },
+  "chest_engineer_nebula_spectrum": {
+    "atlas": "batch_10",
+    "idx": 71,
+    "style": "heavy"
+  },
+  "greaves_engineer_nebula_spectrum": {
+    "atlas": "batch_10",
+    "idx": 72,
+    "style": "carry"
+  },
+  "helm_engineer_harmonic_wave": {
+    "atlas": "batch_10",
+    "idx": 73,
+    "style": "heavy"
+  },
+  "chest_engineer_harmonic_wave": {
+    "atlas": "batch_10",
+    "idx": 74,
+    "style": "heavy"
+  },
+  "greaves_engineer_harmonic_wave": {
+    "atlas": "batch_10",
+    "idx": 75,
+    "style": "carry"
+  },
+  "helm_engineer_starlight_observatory": {
+    "atlas": "batch_10",
+    "idx": 76,
+    "style": "heavy"
+  },
+  "chest_engineer_starlight_observatory": {
+    "atlas": "batch_10",
+    "idx": 77,
+    "style": "heavy"
+  },
+  "greaves_engineer_starlight_observatory": {
+    "atlas": "batch_10",
+    "idx": 78,
+    "style": "carry"
+  },
+  "helm_constellation_vanguard_melee": {
+    "atlas": "batch_10",
+    "idx": 79,
+    "style": "heavy"
+  },
+  "chest_constellation_vanguard_melee": {
+    "atlas": "batch_10",
+    "idx": 80,
+    "style": "heavy"
+  },
+  "greaves_constellation_vanguard_melee": {
+    "atlas": "batch_10",
+    "idx": 81,
+    "style": "heavy"
+  },
+  "helm_quasar_marksman_ranger": {
+    "atlas": "batch_10",
+    "idx": 82,
+    "style": "carry"
+  },
+  "chest_quasar_marksman_ranger": {
+    "atlas": "batch_10",
+    "idx": 83,
+    "style": "carry"
+  },
+  "greaves_quasar_marksman_ranger": {
+    "atlas": "batch_10",
+    "idx": 84,
+    "style": "carry"
+  },
+  "helm_nebula_archmage_mage": {
+    "atlas": "batch_10",
+    "idx": 85,
+    "style": "carry"
+  },
+  "chest_nebula_archmage_mage": {
+    "atlas": "batch_10",
+    "idx": 86,
+    "style": "heavy"
+  },
+  "greaves_nebula_archmage_mage": {
+    "atlas": "batch_10",
+    "idx": 87,
+    "style": "carry"
+  },
+  "helm_constellation_choir_summoner": {
+    "atlas": "batch_10",
+    "idx": 88,
+    "style": "carry"
+  },
+  "chest_constellation_choir_summoner": {
+    "atlas": "batch_10",
+    "idx": 89,
+    "style": "heavy"
+  },
+  "greaves_constellation_choir_summoner": {
+    "atlas": "batch_10",
+    "idx": 90,
+    "style": "carry"
+  },
+  "helm_eclipse_sonata_rogue": {
+    "atlas": "batch_10",
+    "idx": 91,
+    "style": "carry"
+  },
+  "chest_eclipse_sonata_rogue": {
+    "atlas": "batch_10",
+    "idx": 92,
+    "style": "carry"
+  },
+  "greaves_eclipse_sonata_rogue": {
+    "atlas": "batch_10",
+    "idx": 93,
+    "style": "carry"
+  },
+  "helm_celestial_aegis_paladin": {
+    "atlas": "batch_10",
+    "idx": 94,
+    "style": "heavy"
+  },
+  "chest_celestial_aegis_paladin": {
+    "atlas": "batch_10",
+    "idx": 95,
+    "style": "heavy"
+  },
+  "greaves_celestial_aegis_paladin": {
+    "atlas": "batch_10",
+    "idx": 96,
+    "style": "heavy"
+  },
+  "helm_orpheus_symphony_bard": {
+    "atlas": "batch_10",
+    "idx": 97,
+    "style": "carry"
+  },
+  "chest_orpheus_symphony_bard": {
+    "atlas": "batch_10",
+    "idx": 98,
+    "style": "carry"
+  },
+  "greaves_orpheus_symphony_bard": {
+    "atlas": "batch_10",
+    "idx": 99,
+    "style": "carry"
+  },
+  "helm_stardust_alchemist_reaper": {
+    "atlas": "batch_10",
+    "idx": 100,
+    "style": "carry"
+  },
+  "chest_stardust_alchemist_reaper": {
+    "atlas": "batch_10",
+    "idx": 101,
+    "style": "heavy"
+  },
+  "greaves_stardust_alchemist_reaper": {
+    "atlas": "batch_10",
+    "idx": 102,
+    "style": "carry"
+  },
+  "helm_astral_meridian_chrono": {
+    "atlas": "batch_10",
+    "idx": 103,
+    "style": "heavy"
+  },
+  "chest_astral_meridian_chrono": {
+    "atlas": "batch_10",
+    "idx": 104,
+    "style": "heavy"
+  },
+  "greaves_astral_meridian_chrono": {
+    "atlas": "batch_10",
+    "idx": 105,
+    "style": "carry"
+  },
+  "acc_spectral_spectrometer_goggles": {
+    "atlas": "batch_10",
+    "idx": 106,
+    "style": "carry"
+  },
+  "acc_harmonic_equalizer_belt": {
+    "atlas": "batch_10",
+    "idx": 107,
+    "style": "carry"
+  },
+  "acc_nebula_relay_bandolier": {
+    "atlas": "batch_10",
+    "idx": 108,
+    "style": "carry"
+  },
+  "acc_prismatic_acoustic_glider_wings": {
+    "atlas": "batch_10",
+    "idx": 109,
+    "style": "heavy"
+  },
+  "acc_nebula_synth_jetpack": {
+    "atlas": "batch_10",
+    "idx": 110,
+    "style": "heavy"
+  },
+  "acc_constellation_pocket_astrolabe": {
+    "atlas": "batch_10",
+    "idx": 111,
+    "style": "carry"
+  },
+  "acc_prism_array_gauntlet": {
+    "atlas": "batch_10",
+    "idx": 112,
+    "style": "carry"
+  },
+  "acc_star_stride_boots": {
+    "atlas": "batch_10",
+    "idx": 113,
+    "style": "carry"
+  },
+  "acc_angled_prism_plate_shield": {
+    "atlas": "batch_10",
+    "idx": 114,
+    "style": "heavy"
+  },
+  "acc_observatory_bulwark_dome": {
+    "atlas": "batch_10",
+    "idx": 115,
+    "style": "heavy"
+  },
+  "acc_acoustic_resonator_pauldron": {
+    "atlas": "batch_10",
+    "idx": 116,
+    "style": "heavy"
+  },
+  "acc_waveform_amp_bracer": {
+    "atlas": "batch_10",
+    "idx": 117,
+    "style": "carry"
+  },
+  "acc_spectral_battery_pack": {
+    "atlas": "batch_10",
+    "idx": 118,
+    "style": "carry"
+  },
+  "acc_quasar_calibration_caliper": {
+    "atlas": "batch_10",
+    "idx": 119,
+    "style": "carry"
+  },
+  "acc_starlight_anchor_greaves": {
+    "atlas": "batch_10",
+    "idx": 120,
+    "style": "carry"
+  },
+  "acc_constellation_gauntlet_crest": {
+    "atlas": "batch_10",
+    "idx": 121,
+    "style": "carry"
+  },
+  "acc_quasar_prism_quiver": {
+    "atlas": "batch_10",
+    "idx": 122,
+    "style": "carry"
+  },
+  "acc_nebula_star_brooch": {
+    "atlas": "batch_10",
+    "idx": 123,
+    "style": "carry"
+  },
+  "acc_nebula_velvet_cape_clasp": {
+    "atlas": "batch_10",
+    "idx": 124,
+    "style": "carry"
+  },
+  "acc_eclipse_twin_shuriken_pin": {
+    "atlas": "batch_10",
+    "idx": 125,
+    "style": "carry"
+  },
+  "acc_celestial_star_kite_shield": {
+    "atlas": "batch_10",
+    "idx": 126,
+    "style": "heavy"
+  },
+  "acc_harmonic_chord_wristlet": {
+    "atlas": "batch_10",
+    "idx": 127,
+    "style": "carry"
+  },
+  "acc_stardust_alembic_bandolier": {
+    "atlas": "batch_10",
+    "idx": 128,
+    "style": "carry"
+  },
+  "acc_eclipse_reaper_signet": {
+    "atlas": "batch_10",
+    "idx": 129,
+    "style": "carry"
+  },
+  "acc_pulsar_hourglass_pendant": {
+    "atlas": "batch_10",
+    "idx": 130,
+    "style": "carry"
+  },
+  "acc_nova_propulsion_spurs": {
+    "atlas": "batch_10",
+    "idx": 131,
+    "style": "carry"
+  },
+  "acc_starplate_buckler_core": {
+    "atlas": "batch_10",
+    "idx": 132,
+    "style": "heavy"
+  },
+  "acc_astral_siphon_ampoule": {
+    "atlas": "batch_10",
+    "idx": 133,
+    "style": "carry"
+  },
+  "acc_starlight_symphony_seraph_wings": {
+    "atlas": "batch_10",
+    "idx": 134,
+    "style": "heavy"
+  },
+  "acc_orpheus_aurora_constellation_wings": {
+    "atlas": "batch_10",
+    "idx": 135,
+    "style": "heavy"
+  },
+  "mat_nebula_star_ingot": {
+    "atlas": "batch_10",
+    "idx": 136,
+    "style": "carry"
+  },
+  "mat_astral_lyre_string": {
+    "atlas": "batch_10",
+    "idx": 137,
+    "style": "carry"
+  },
+  "mat_cosmic_prism_crystal": {
+    "atlas": "batch_10",
+    "idx": 138,
+    "style": "carry"
+  },
+  "mat_harmonic_tuning_coil": {
+    "atlas": "batch_10",
+    "idx": 139,
+    "style": "carry"
+  },
+  "mat_celestial_sheet_parchment": {
+    "atlas": "batch_10",
+    "idx": 140,
+    "style": "carry"
+  },
+  "mat_stardust_resonator_core": {
+    "atlas": "batch_10",
+    "idx": 141,
+    "style": "carry"
+  },
+  "mat_nebula_velvet_ribbon": {
+    "atlas": "batch_10",
+    "idx": 142,
+    "style": "carry"
+  },
+  "mat_spectral_quartz_diode": {
+    "atlas": "batch_10",
+    "idx": 143,
+    "style": "carry"
+  },
+  "mat_orpheus_astral_chord": {
+    "atlas": "batch_10",
+    "idx": 144,
+    "style": "carry"
+  },
+  "mat_nebula_prism_shard": {
+    "atlas": "batch_10",
+    "idx": 145,
+    "style": "carry"
+  },
+  "mat_celestial_symphony_dust": {
+    "atlas": "batch_10",
+    "idx": 146,
+    "style": "carry"
+  },
+  "mat_harmonic_star_filament": {
+    "atlas": "batch_10",
+    "idx": 147,
+    "style": "carry"
+  },
+  "mat_diffraction_grating_disc": {
+    "atlas": "batch_10",
+    "idx": 148,
+    "style": "carry"
+  },
+  "mat_celestial_metronome_pendulum": {
+    "atlas": "batch_10",
+    "idx": 149,
+    "style": "carry"
+  },
+  "mat_nebula_spectro_lens": {
+    "atlas": "batch_10",
+    "idx": 150,
+    "style": "carry"
+  },
+  "mat_acoustic_brass_reed": {
+    "atlas": "batch_10",
+    "idx": 151,
+    "style": "carry"
+  },
+  "mat_photon_waveguide_tube": {
+    "atlas": "batch_10",
+    "idx": 152,
+    "style": "carry"
+  },
+  "mat_astral_capacitor_bank": {
+    "atlas": "batch_10",
+    "idx": 153,
+    "style": "heavy"
+  },
+  "mat_symphony_peg_bridge": {
+    "atlas": "batch_10",
+    "idx": 154,
+    "style": "carry"
+  },
+  "mat_constellation_aperture_iris": {
+    "atlas": "batch_10",
+    "idx": 155,
+    "style": "carry"
+  },
+  "mat_starlight_synthesizer_chip": {
+    "atlas": "batch_10",
+    "idx": 156,
+    "style": "carry"
+  },
+  "mat_harmonic_baffle_plate": {
+    "atlas": "batch_10",
+    "idx": 157,
+    "style": "heavy"
+  },
+  "mat_nebula_distillation_coil": {
+    "atlas": "batch_10",
+    "idx": 158,
+    "style": "carry"
+  },
+  "mat_celestial_gyro_gimbal": {
+    "atlas": "batch_10",
+    "idx": 159,
+    "style": "carry"
+  },
+  "mat_spectral_fiber_spool": {
+    "atlas": "batch_10",
+    "idx": 160,
+    "style": "heavy"
+  },
+  "mat_blueprint_prism_forge": {
+    "atlas": "batch_10",
+    "idx": 161,
+    "style": "carry"
+  },
+  "mat_blueprint_symphony_console": {
+    "atlas": "batch_10",
+    "idx": 162,
+    "style": "carry"
+  },
+  "mat_blueprint_astral_observatory": {
+    "atlas": "batch_10",
+    "idx": 163,
+    "style": "carry"
+  },
+  "cons_nebula_vital_decanter": {
+    "atlas": "batch_10",
+    "idx": 164,
+    "style": "carry"
+  },
+  "cons_symphony_vital_ampoule": {
+    "atlas": "batch_10",
+    "idx": 165,
+    "style": "carry"
+  },
+  "cons_astral_mana_flagon": {
+    "atlas": "batch_10",
+    "idx": 166,
+    "style": "carry"
+  },
+  "cons_prism_mana_vial": {
+    "atlas": "batch_10",
+    "idx": 167,
+    "style": "carry"
+  },
+  "cons_dual_harmonic_twinflask": {
+    "atlas": "batch_10",
+    "idx": 168,
+    "style": "carry"
+  },
+  "cons_dual_nebula_carafe_set": {
+    "atlas": "batch_10",
+    "idx": 169,
+    "style": "carry"
+  },
+  "cons_stim_spectral_overdrive": {
+    "atlas": "batch_10",
+    "idx": 170,
+    "style": "carry"
+  },
+  "cons_elixir_orpheus_crescendo": {
+    "atlas": "batch_10",
+    "idx": 171,
+    "style": "carry"
+  },
+  "cons_elixir_prism_bastion": {
+    "atlas": "batch_10",
+    "idx": 172,
+    "style": "carry"
+  },
+  "cons_elixir_constellation_focus": {
+    "atlas": "batch_10",
+    "idx": 173,
+    "style": "carry"
+  },
+  "cons_stim_allegro_haste": {
+    "atlas": "batch_10",
+    "idx": 174,
+    "style": "carry"
+  },
+  "cons_elixir_nebula_aether": {
+    "atlas": "batch_10",
+    "idx": 175,
+    "style": "carry"
+  },
+  "cons_elixir_harmonic_instinct": {
+    "atlas": "batch_10",
+    "idx": 176,
+    "style": "carry"
+  },
+  "cons_elixir_astral_hunter": {
+    "atlas": "batch_10",
+    "idx": 177,
+    "style": "carry"
+  },
+  "cons_elixir_quasar_frost_shield": {
+    "atlas": "batch_10",
+    "idx": 178,
+    "style": "carry"
+  },
+  "cons_elixir_fortissimo_fury": {
+    "atlas": "batch_10",
+    "idx": 179,
+    "style": "carry"
+  },
+  "struct_spectral_prism_forge": {
+    "atlas": "batch_10",
+    "idx": 180,
+    "style": "heavy"
+  },
+  "struct_celestial_acoustic_desk": {
+    "atlas": "batch_10",
+    "idx": 181,
+    "style": "heavy"
+  },
+  "struct_synthesizer_assembly_bench": {
+    "atlas": "batch_10",
+    "idx": 182,
+    "style": "heavy"
+  },
+  "struct_starlight_glass_kiln": {
+    "atlas": "batch_10",
+    "idx": 183,
+    "style": "heavy"
+  },
+  "struct_symphony_astral_altar": {
+    "atlas": "batch_10",
+    "idx": 184,
+    "style": "heavy"
+  },
+  "struct_nebula_conservatory_lamp": {
+    "atlas": "batch_10",
+    "idx": 185,
+    "style": "heavy"
+  },
+  "struct_harmonic_relay_spire": {
+    "atlas": "batch_10",
+    "idx": 186,
+    "style": "heavy"
+  },
+  "struct_constellation_archive_vault": {
+    "atlas": "batch_10",
+    "idx": 187,
+    "style": "heavy"
+  },
+  "struct_resonance_battery_tower": {
+    "atlas": "batch_10",
+    "idx": 188,
+    "style": "heavy"
+  },
+  "struct_star_alloy_tuning_anvil": {
+    "atlas": "batch_10",
+    "idx": 189,
+    "style": "heavy"
+  },
+  "summon_e13_celestial_baton": {
+    "atlas": "batch_10",
+    "idx": 190,
+    "style": "raised"
+  },
+  "summon_e13_astral_metronome": {
+    "atlas": "batch_10",
+    "idx": 191,
+    "style": "raised"
+  },
+  "relic_e13_orpheus_laurel_crown": {
+    "atlas": "batch_10",
+    "idx": 192,
+    "style": "carry"
+  },
+  "relic_e13_golden_astral_lyre": {
+    "atlas": "batch_10",
+    "idx": 193,
+    "style": "heavy"
+  },
+  "relic_e13_nebula_gramophone_horn": {
+    "atlas": "batch_10",
+    "idx": 194,
+    "style": "heavy"
+  },
+  "relic_e13_starlight_tuning_fork": {
+    "atlas": "batch_10",
+    "idx": 195,
+    "style": "carry"
+  },
+  "relic_e13_celestial_orrery_stand": {
+    "atlas": "batch_10",
+    "idx": 196,
+    "style": "heavy"
+  },
+  "relic_e13_symphony_score_lectern": {
+    "atlas": "batch_10",
+    "idx": 197,
+    "style": "heavy"
+  },
+  "relic_e13_prism_bell_chime": {
+    "atlas": "batch_10",
+    "idx": 198,
+    "style": "carry"
+  },
+  "relic_e13_maestro_constellation_mask": {
+    "atlas": "batch_10",
+    "idx": 199,
+    "style": "carry"
   }
 }

@@ -1100,5 +1100,130 @@
     "dash_cdr": 0.25,
     "mp_regen": 11.5,
     "defense": 7
+  },
+  "engineer_nebula_spectrum": {
+    "title": "TRỌN BỘ KỸ SƯ QUANG PHỔ TINH VÂN",
+    "desc": "+28% Sát thương · +1 Ô Tháp Pháo · +18% Tốc đánh · +8.5 Mana/giây & +7 Giáp!",
+    "class_id": "engineer",
+    "dmg_bonus": 0.28,
+    "turret_slots": 1,
+    "haste_bonus": 0.18,
+    "mp_regen": 8.5,
+    "defense": 7
+  },
+  "engineer_harmonic_wave": {
+    "title": "TRỌN BỘ KỸ SƯ CỘNG HƯỞNG ÂM SÓNG",
+    "desc": "+30% Sát thương · +2 Ô Tháp Pháo · +18% Chí mạng · +18% Tốc đánh · +8 Giáp & Giảm 6% Sát thương nhận!",
+    "class_id": "engineer",
+    "dmg_bonus": 0.3,
+    "turret_slots": 2,
+    "crit_bonus": 0.18,
+    "haste_bonus": 0.18,
+    "defense": 8,
+    "dmg_reduction": 0.06
+  },
+  "engineer_starlight_observatory": {
+    "title": "TRỌN BỘ KỸ SƯ ĐÀI THIÊN VĂN ÁNH SAO",
+    "desc": "+33% Sát thương · +2 Ô Tháp Pháo · +21% Tốc đánh · +18% Chí mạng · +10.0 Mana/giây · +8 Giáp & Giảm 8% Sát thương nhận!",
+    "class_id": "engineer",
+    "dmg_bonus": 0.33,
+    "turret_slots": 2,
+    "haste_bonus": 0.21,
+    "crit_bonus": 0.18,
+    "mp_regen": 10.0,
+    "defense": 8,
+    "dmg_reduction": 0.08
+  },
+  "constellation_vanguard_melee": {
+    "title": "TRỌN BỘ CHIẾN GIÁP CHÒM SAO TIÊN PHONG",
+    "desc": "+29% Sát thương Cận Chiến · Hút 4 Máu · +19% Tốc đánh · +7 Giáp & Giảm 7% Sát thương nhận!",
+    "class_id": "melee",
+    "dmg_bonus": 0.29,
+    "lifesteal": 4,
+    "haste_bonus": 0.19,
+    "defense": 7,
+    "dmg_reduction": 0.07
+  },
+  "quasar_marksman_ranger": {
+    "title": "TRỌN BỘ XẠ THỦ CHUẨN TINH QUANG PHỔ",
+    "desc": "+29% Sát thương Tầm Xa · +22% Chí mạng · +20% Tốc chạy · +17% Tốc đánh & +7 Giáp!",
+    "class_id": "ranger",
+    "dmg_bonus": 0.29,
+    "crit_bonus": 0.22,
+    "move_bonus": 0.2,
+    "haste_bonus": 0.17,
+    "defense": 7
+  },
+  "nebula_archmage_mage": {
+    "title": "TRỌN BỘ ĐẠI PHÁP SƯ TINH VÂN VŨ TRỤ",
+    "desc": "+32% Sát thương Phép · +17.0 Mana/giây Hồi Mana · -25% Hao Mana · +18% Tốc đánh & +6 Giáp!",
+    "class_id": "mage",
+    "dmg_bonus": 0.32,
+    "mp_regen": 17.0,
+    "mana_discount": 0.25,
+    "haste_bonus": 0.18,
+    "defense": 6
+  },
+  "constellation_choir_summoner": {
+    "title": "TRỌN BỘ TRIỆU HỒI SƯ HỢP XƯỚNG NGÂN HÀ",
+    "desc": "+31% Sát thương Triệu Hồi · +2 Ô Linh Thú · +15.0 Mana/giây Hồi Mana · +17% Tốc chạy & +7 Giáp!",
+    "class_id": "summoner",
+    "dmg_bonus": 0.31,
+    "summon_slots": 2,
+    "mp_regen": 15.0,
+    "move_bonus": 0.17,
+    "defense": 7
+  },
+  "eclipse_sonata_rogue": {
+    "title": "TRỌN BỘ SÁT THỦ DẠ KHÚC NHẬT THỰC",
+    "desc": "+30% Sát thương Ám Sát · +22% Chí mạng · +23% Tốc chạy · -28% Hồi lướt & +7 Giáp!",
+    "class_id": "rogue",
+    "dmg_bonus": 0.3,
+    "crit_bonus": 0.22,
+    "move_bonus": 0.23,
+    "dash_cdr": 0.28,
+    "defense": 7
+  },
+  "celestial_aegis_paladin": {
+    "title": "TRỌN BỘ THÁNH KỴ SĨ KHIÊN SAO THIÊN HÀ",
+    "desc": "+8 Giáp · Giảm 10% Sát thương nhận · +6.2 Máu/giây · Phản đòn 66% & +21% Sát thương!",
+    "class_id": "paladin",
+    "defense": 8,
+    "dmg_reduction": 0.1,
+    "hp_regen": 6.2,
+    "thorns_pct": 0.66,
+    "dmg_bonus": 0.21
+  },
+  "orpheus_symphony_bard": {
+    "title": "TRỌN BỘ NHẠC SƯ GIAO HƯỞNG THIÊN CẦM",
+    "desc": "+27% Sát thương · +22% Tốc đánh · +21% Tốc chạy · +5.8 Máu/giây · +10.5 Mana/giây & +6 Giáp!",
+    "class_id": "bard",
+    "dmg_bonus": 0.27,
+    "haste_bonus": 0.22,
+    "move_bonus": 0.21,
+    "hp_regen": 5.8,
+    "mp_regen": 10.5,
+    "defense": 6
+  },
+  "stardust_alchemist_reaper": {
+    "title": "TRỌN BỘ GIẢ KIM SƯ BỤI SAO VŨ TRỤ",
+    "desc": "+29% Sát thương · +44% Hiệu lực Bình Thuốc · Hút 4 Máu · +5.2 Máu/giây & +7 Giáp!",
+    "class_id": "alchemist",
+    "dmg_bonus": 0.29,
+    "potion_boost": 0.44,
+    "lifesteal": 4,
+    "hp_regen": 5.2,
+    "defense": 7
+  },
+  "astral_meridian_chrono": {
+    "title": "TRỌN BỘ THỜI KHÔNG SƯ KINH TUYẾN NGÂN HÀ",
+    "desc": "+30% Sát thương · +23% Tốc đánh · -23% Hao Mana · -26% Hồi lướt · +12.0 Mana/giây & +7 Giáp!",
+    "class_id": "chronomancer",
+    "dmg_bonus": 0.3,
+    "haste_bonus": 0.23,
+    "mana_discount": 0.23,
+    "dash_cdr": 0.26,
+    "mp_regen": 12.0,
+    "defense": 7
   }
 }
