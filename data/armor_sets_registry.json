@@ -850,5 +850,130 @@
     "dash_cdr": 0.23,
     "mp_regen": 10.5,
     "defense": 7
+  },
+  "engineer_blood_cathedral": {
+    "title": "TRỌN BỘ KỸ SƯ HUYẾT THIẾT THÁNH ĐƯỜNG",
+    "desc": "+26% Sát thương · +1 Ô Tháp Pháo · +16% Tốc đánh · +7.5 Mana/giây & +6 Giáp!",
+    "class_id": "engineer",
+    "dmg_bonus": 0.26,
+    "turret_slots": 1,
+    "haste_bonus": 0.16,
+    "mp_regen": 7.5,
+    "defense": 6
+  },
+  "engineer_silver_hunter": {
+    "title": "TRỌN BỘ KỸ SƯ DIỆT MA CÀ RỒNG BẠC",
+    "desc": "+28% Sát thương · +2 Ô Tháp Pháo · +16% Chí mạng · +16% Tốc đánh · +7 Giáp & Giảm 6% Sát thương nhận!",
+    "class_id": "engineer",
+    "dmg_bonus": 0.28,
+    "turret_slots": 2,
+    "crit_bonus": 0.16,
+    "haste_bonus": 0.16,
+    "defense": 7,
+    "dmg_reduction": 0.06
+  },
+  "engineer_crimson_organ": {
+    "title": "TRỌN BỘ KỸ SƯ ĐẠI PHONG CẦM ĐỎ",
+    "desc": "+31% Sát thương · +2 Ô Tháp Pháo · +19% Tốc đánh · +16% Chí mạng · +9.0 Mana/giây · +7 Giáp & Giảm 8% Sát thương nhận!",
+    "class_id": "engineer",
+    "dmg_bonus": 0.31,
+    "turret_slots": 2,
+    "haste_bonus": 0.19,
+    "crit_bonus": 0.16,
+    "mp_regen": 9.0,
+    "defense": 7,
+    "dmg_reduction": 0.08
+  },
+  "gargoyle_blood_melee": {
+    "title": "TRỌN BỘ TRỌNG GIÁP QUỶ ĐÁ HUYẾT THIẾT",
+    "desc": "+27% Sát thương Cận Chiến · Hút 4 Máu · +17% Tốc đánh · +7 Giáp & Giảm 6% Sát thương nhận!",
+    "class_id": "melee",
+    "dmg_bonus": 0.27,
+    "lifesteal": 4,
+    "haste_bonus": 0.17,
+    "defense": 7,
+    "dmg_reduction": 0.06
+  },
+  "bloodmoon_stalker_ranger": {
+    "title": "TRỌN BỘ THỢ SĂN NỎ TRĂNG MÁU",
+    "desc": "+27% Sát thương Tầm Xa · +20% Chí mạng · +18% Tốc chạy · +15% Tốc đánh & +6 Giáp!",
+    "class_id": "ranger",
+    "dmg_bonus": 0.27,
+    "crit_bonus": 0.2,
+    "move_bonus": 0.18,
+    "haste_bonus": 0.15,
+    "defense": 6
+  },
+  "stained_glass_mage": {
+    "title": "TRỌN BỘ ĐẠI GIÁM MỤC KÍNH MÀU ĐỎ",
+    "desc": "+30% Sát thương Phép · +16.0 Mana/giây Hồi Mana · -23% Hao Mana · +16% Tốc đánh & +6 Giáp!",
+    "class_id": "mage",
+    "dmg_bonus": 0.3,
+    "mp_regen": 16.0,
+    "mana_discount": 0.23,
+    "haste_bonus": 0.16,
+    "defense": 6
+  },
+  "nosferatu_coven_summoner": {
+    "title": "TRỌN BỘ HUYẾT VƯƠNG DƠI ĐÊM",
+    "desc": "+29% Sát thương Triệu Hồi · +2 Ô Linh Thú · +14.0 Mana/giây Hồi Mana · +15% Tốc chạy & +6 Giáp!",
+    "class_id": "summoner",
+    "dmg_bonus": 0.29,
+    "summon_slots": 2,
+    "mp_regen": 14.0,
+    "move_bonus": 0.15,
+    "defense": 6
+  },
+  "masquerade_phantom_rogue": {
+    "title": "TRỌN BỘ BÓNG MA VŨ HỘI ĐÊM ĐỎ",
+    "desc": "+28% Sát thương Ám Sát · +20% Chí mạng · +21% Tốc chạy · -26% Hồi lướt & +7 Giáp!",
+    "class_id": "rogue",
+    "dmg_bonus": 0.28,
+    "crit_bonus": 0.2,
+    "move_bonus": 0.21,
+    "dash_cdr": 0.26,
+    "defense": 7
+  },
+  "silver_inquisitor_paladin": {
+    "title": "TRỌN BỘ THÁNH PHÁN QUAN BẠC CỔ",
+    "desc": "+8 Giáp · Giảm 10% Sát thương nhận · +5.5 Máu/giây · Phản đòn 60% & +19% Sát thương!",
+    "class_id": "paladin",
+    "defense": 8,
+    "dmg_reduction": 0.1,
+    "hp_regen": 5.5,
+    "thorns_pct": 0.6,
+    "dmg_bonus": 0.19
+  },
+  "nocturne_opera_bard": {
+    "title": "TRỌN BỘ NHẠC SƯ DẠ KHÚC ĐỎ THẪM",
+    "desc": "+25% Sát thương · +20% Tốc đánh · +19% Tốc chạy · +5.0 Máu/giây · +9.5 Mana/giây & +5 Giáp!",
+    "class_id": "bard",
+    "dmg_bonus": 0.25,
+    "haste_bonus": 0.2,
+    "move_bonus": 0.19,
+    "hp_regen": 5.0,
+    "mp_regen": 9.5,
+    "defense": 5
+  },
+  "plague_beak_alchemist": {
+    "title": "TRỌN BỘ Y SƯ MỎ CHIM DỊCH HẠCH",
+    "desc": "+27% Sát thương · +40% Hiệu lực Bình Thuốc · Hút 4 Máu · +4.5 Máu/giây & +6 Giáp!",
+    "class_id": "alchemist",
+    "dmg_bonus": 0.27,
+    "potion_boost": 0.4,
+    "lifesteal": 4,
+    "hp_regen": 4.5,
+    "defense": 6
+  },
+  "belfry_clocktower_chrono": {
+    "title": "TRỌN BỘ THÁP CHUÔNG ĐÊM ĐỎ THỜI KHÔNG",
+    "desc": "+28% Sát thương · +21% Tốc đánh · -21% Hao Mana · -24% Hồi lướt · +11.0 Mana/giây & +7 Giáp!",
+    "class_id": "chronomancer",
+    "dmg_bonus": 0.28,
+    "haste_bonus": 0.21,
+    "mana_discount": 0.21,
+    "dash_cdr": 0.24,
+    "mp_regen": 11.0,
+    "defense": 7
   }
 }

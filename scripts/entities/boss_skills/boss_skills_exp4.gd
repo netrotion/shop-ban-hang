@@ -3,7 +3,25 @@ extends RefCounted
 
 ## Expansion Boss Skills Pack 4 (Batches 08-11): E12 Nosferatu, S21 Zephyrus, E13 Orpheus, S22 Malphas (48 unique skills).
 
-const BOSS_CONFIGS: Dictionary = {}
+const BOSS_CONFIGS: Dictionary = {
+	"boss_e12_crimson_count_nosferatu": [
+		# Phase 1 (Skills 1..4)
+		{"label": "SONG KIẾM NANH HUYẾT PHÓNG LOẠT TRÊN KHÔNG", "template": "radial_3d", "kin": "accel_lance", "count": 10, "speed": 21.5, "windup": 0.36, "active_dur": 1.16},
+		{"label": "ĐÔI CÁNH DƠI QUÝ TỘC QUẤT VÒNG HỒI HUYẾT", "template": "radial_3d", "kin": "boomerang", "count": 10, "speed": 21.0, "windup": 0.36, "active_dur": 1.18},
+		{"label": "CỘT SƯƠNG MÁU CỔ THÀNH TRỒI XUYÊN ĐỈNH MÂY", "template": "tall_pillar_grid", "kin": "lingering_mine", "pillars": 5, "count": 9, "speed": 19.5, "windup": 0.40, "active_dur": 1.22},
+		{"label": "BÁ TƯỚC ÁO CHOÀNG HẮC ÁM LƯỚT ĐÊM BỔ NHÀO", "template": "aerial_blitz_dive", "kin": "sine_slither", "count": 10, "speed": 23.0, "windup": 0.38, "active_dur": 1.18},
+		# Phase 2 (Skills 5..8)
+		{"label": "QUANG ÂM ĐẠI PHONG CẦM QUÉT XUYÊN TRĂNG MÁU", "template": "laser_sweep_3d", "kin": "accel_lance", "count": 10, "speed": 25.0, "windup": 0.38, "active_dur": 1.30},
+		{"label": "CHÉN THÁNH HUYẾT NGUYỆT HÚT XOÁY SINH KHÍ", "template": "vortex_pull_3d", "kin": "spiral_expand", "pull_strength": 14.2, "count": 11, "speed": 21.5, "windup": 0.38, "active_dur": 1.28},
+		{"label": "QUẢ CẦU HUYẾT NGỌC NỔ MẢNH NANH BẠC KHÔNG TRUNG", "template": "aerial_sphere_barrage", "kin": "split_cluster", "spheres": 4, "count": 11, "speed": 22.5, "windup": 0.40, "active_dur": 1.28},
+		{"label": "BẦY DƠI ĐỒNG HỒ HỒNG KIM XÉ TOẠC TẦNG ĐÊM", "template": "aerial_blitz_dive", "kin": "zigzag_bolt", "count": 11, "speed": 24.0, "windup": 0.38, "active_dur": 1.26},
+		# Phase 3 Ultimates (Skills 9..12)
+		{"label": "KHÚC DẠ KHÚC ĐỎ THẪM NGƯNG ĐỌNG KHÔNG GIAN", "template": "tall_pillar_grid", "kin": "time_freeze_resume", "pillars": 7, "count": 12, "speed": 23.5, "windup": 0.42, "active_dur": 1.40},
+		{"label": "SONG LUỒNG HUYẾT QUANG ĐẠI PHONG CẦM QUÉT VÒM TRỜI", "template": "laser_sweep_3d", "kin": "homing", "count": 12, "speed": 25.5, "windup": 0.40, "active_dur": 1.38},
+		{"label": "TRÁI TIM HUYẾT TÂM KHÓA MỤC TIÊU BẮN TỈA ĐỈNH MÂY", "template": "aerial_sphere_barrage", "kin": "halt_and_snipe", "spheres": 5, "count": 12, "speed": 23.5, "windup": 0.42, "active_dur": 1.40},
+		{"label": "BÁ TƯỚC HUYẾT NGUYỆT NOSFERATU — ĐẠI NHẬT THỰC ĐÊM VĨNH HẰNG", "template": "ultimate_cataclysm", "kin": "split_cluster", "count": 16, "speed": 25.5, "windup": 0.48, "active_dur": 1.72},
+	],
+}
 
 
 static func get_all_labels(boss_id: String) -> Array[String]:

@@ -6998,5 +6998,1005 @@
     "atlas": "batch_07",
     "idx": 199,
     "style": "carry"
+  },
+  "turret_blood_iron_organ_sentry": {
+    "atlas": "batch_08",
+    "idx": 0,
+    "style": "heavy"
+  },
+  "turret_silver_stake_repeater": {
+    "atlas": "batch_08",
+    "idx": 1,
+    "style": "heavy"
+  },
+  "turret_gargoyle_mortar_bastion": {
+    "atlas": "batch_08",
+    "idx": 2,
+    "style": "heavy"
+  },
+  "turret_crimson_prism_tower": {
+    "atlas": "batch_08",
+    "idx": 3,
+    "style": "heavy"
+  },
+  "turret_belfry_tesla_pylon": {
+    "atlas": "batch_08",
+    "idx": 4,
+    "style": "heavy"
+  },
+  "turret_vampire_fang_flak": {
+    "atlas": "batch_08",
+    "idx": 5,
+    "style": "heavy"
+  },
+  "turret_nosferatu_bloodmoon_cannon": {
+    "atlas": "batch_08",
+    "idx": 6,
+    "style": "heavy"
+  },
+  "drone_clockwork_vampire_bat": {
+    "atlas": "batch_08",
+    "idx": 7,
+    "style": "heavy"
+  },
+  "drone_silver_cross_hunter": {
+    "atlas": "batch_08",
+    "idx": 8,
+    "style": "heavy"
+  },
+  "drone_gothic_lantern_recon": {
+    "atlas": "batch_08",
+    "idx": 9,
+    "style": "heavy"
+  },
+  "drone_gargoyle_stone_imp": {
+    "atlas": "batch_08",
+    "idx": 10,
+    "style": "heavy"
+  },
+  "drone_crimson_rose_swarmer": {
+    "atlas": "batch_08",
+    "idx": 11,
+    "style": "heavy"
+  },
+  "drone_bloodmoon_nosferatu_eye": {
+    "atlas": "batch_08",
+    "idx": 12,
+    "style": "heavy"
+  },
+  "railgun_blood_iron_harquebus": {
+    "atlas": "batch_08",
+    "idx": 13,
+    "style": "raised"
+  },
+  "railgun_silver_stake_driver": {
+    "atlas": "batch_08",
+    "idx": 14,
+    "style": "raised"
+  },
+  "railgun_organ_pipe_accelerator": {
+    "atlas": "batch_08",
+    "idx": 15,
+    "style": "raised"
+  },
+  "railgun_stained_glass_sniper": {
+    "atlas": "batch_08",
+    "idx": 16,
+    "style": "raised"
+  },
+  "railgun_gargoyle_basalt_gauss": {
+    "atlas": "batch_08",
+    "idx": 17,
+    "style": "raised"
+  },
+  "railgun_rosegold_vampire_lance": {
+    "atlas": "batch_08",
+    "idx": 18,
+    "style": "raised"
+  },
+  "railgun_nosferatu_bloodmoon_cannon": {
+    "atlas": "batch_08",
+    "idx": 19,
+    "style": "raised"
+  },
+  "tesla_crimson_organ_arc": {
+    "atlas": "batch_08",
+    "idx": 20,
+    "style": "raised"
+  },
+  "tesla_silver_cross_inductor": {
+    "atlas": "batch_08",
+    "idx": 21,
+    "style": "raised"
+  },
+  "tesla_blood_ruby_capacitor": {
+    "atlas": "batch_08",
+    "idx": 22,
+    "style": "raised"
+  },
+  "tesla_gothic_belfry_coil": {
+    "atlas": "batch_08",
+    "idx": 23,
+    "style": "raised"
+  },
+  "tesla_vampire_fang_storm": {
+    "atlas": "batch_08",
+    "idx": 24,
+    "style": "raised"
+  },
+  "tesla_nosferatu_eclipse_dish": {
+    "atlas": "batch_08",
+    "idx": 25,
+    "style": "raised"
+  },
+  "wrench_blood_iron_caliper": {
+    "atlas": "batch_08",
+    "idx": 26,
+    "style": "tool"
+  },
+  "wrench_clockwork_rose_wheel": {
+    "atlas": "batch_08",
+    "idx": 27,
+    "style": "tool"
+  },
+  "wrench_gargoyle_jaw_ratchet": {
+    "atlas": "batch_08",
+    "idx": 28,
+    "style": "tool"
+  },
+  "wrench_cathedral_key_spanner": {
+    "atlas": "batch_08",
+    "idx": 29,
+    "style": "tool"
+  },
+  "wrench_rosegold_twin_socket": {
+    "atlas": "batch_08",
+    "idx": 30,
+    "style": "tool"
+  },
+  "wrench_nosferatu_organ_tuner": {
+    "atlas": "batch_08",
+    "idx": 31,
+    "style": "tool"
+  },
+  "mine_blood_chalice_charge": {
+    "atlas": "batch_08",
+    "idx": 32,
+    "style": "heavy"
+  },
+  "mine_silver_stake_caltrop": {
+    "atlas": "batch_08",
+    "idx": 33,
+    "style": "heavy"
+  },
+  "mine_crimson_rose_cluster": {
+    "atlas": "batch_08",
+    "idx": 34,
+    "style": "heavy"
+  },
+  "mine_stained_glass_prism_pod": {
+    "atlas": "batch_08",
+    "idx": 35,
+    "style": "heavy"
+  },
+  "mine_gargoyle_basalt_orb": {
+    "atlas": "batch_08",
+    "idx": 36,
+    "style": "heavy"
+  },
+  "mine_nosferatu_coffin_bomb": {
+    "atlas": "batch_08",
+    "idx": 37,
+    "style": "heavy"
+  },
+  "drill_blood_iron_spire_auger": {
+    "atlas": "batch_08",
+    "idx": 38,
+    "style": "tool"
+  },
+  "pickaxe_silver_fang_breaker": {
+    "atlas": "batch_08",
+    "idx": 39,
+    "style": "tool"
+  },
+  "drill_gargoyle_twin_crusher": {
+    "atlas": "batch_08",
+    "idx": 40,
+    "style": "tool"
+  },
+  "drill_bloodmoon_prism_cutter": {
+    "atlas": "batch_08",
+    "idx": 41,
+    "style": "tool"
+  },
+  "sword_silver_stake_rapier": {
+    "atlas": "batch_08",
+    "idx": 42,
+    "style": "tool"
+  },
+  "sword_blood_iron_claymore": {
+    "atlas": "batch_08",
+    "idx": 43,
+    "style": "tool"
+  },
+  "sword_gargoyle_obsidian_greatsword": {
+    "atlas": "batch_08",
+    "idx": 44,
+    "style": "tool"
+  },
+  "sword_nosferatu_crimson_edge": {
+    "atlas": "batch_08",
+    "idx": 45,
+    "style": "tool"
+  },
+  "crossbow_silver_stake_hunter": {
+    "atlas": "batch_08",
+    "idx": 46,
+    "style": "raised"
+  },
+  "bow_crimson_rose_longbow": {
+    "atlas": "batch_08",
+    "idx": 47,
+    "style": "raised"
+  },
+  "crossbow_belfry_twin_arbalest": {
+    "atlas": "batch_08",
+    "idx": 48,
+    "style": "raised"
+  },
+  "rifle_vampire_hunter_carbine": {
+    "atlas": "batch_08",
+    "idx": 49,
+    "style": "raised"
+  },
+  "tome_blood_rose_grimoire": {
+    "atlas": "batch_08",
+    "idx": 50,
+    "style": "heavy"
+  },
+  "staff_gothic_lantern_censer": {
+    "atlas": "batch_08",
+    "idx": 51,
+    "style": "raised"
+  },
+  "staff_bloodmoon_cathedral_spire": {
+    "atlas": "batch_08",
+    "idx": 52,
+    "style": "raised"
+  },
+  "whip_crimson_barbed_chain": {
+    "atlas": "batch_08",
+    "idx": 53,
+    "style": "tool"
+  },
+  "whip_nosferatu_thorn_scourge": {
+    "atlas": "batch_08",
+    "idx": 54,
+    "style": "tool"
+  },
+  "staff_vampire_bat_swarm": {
+    "atlas": "batch_08",
+    "idx": 55,
+    "style": "raised"
+  },
+  "dagger_silver_fang_stiletto": {
+    "atlas": "batch_08",
+    "idx": 56,
+    "style": "tool"
+  },
+  "chakram_crimson_rose_saw": {
+    "atlas": "batch_08",
+    "idx": 57,
+    "style": "heavy"
+  },
+  "dagger_nosferatu_bat_claws": {
+    "atlas": "batch_08",
+    "idx": 58,
+    "style": "tool"
+  },
+  "hammer_cathedral_silver_maul": {
+    "atlas": "batch_08",
+    "idx": 59,
+    "style": "tool"
+  },
+  "lance_silver_stake_joust": {
+    "atlas": "batch_08",
+    "idx": 60,
+    "style": "tool"
+  },
+  "hammer_crimson_sanctuary_bell": {
+    "atlas": "batch_08",
+    "idx": 61,
+    "style": "tool"
+  },
+  "lute_pipe_organ_baroque": {
+    "atlas": "batch_08",
+    "idx": 62,
+    "style": "heavy"
+  },
+  "violin_crimson_nocturne": {
+    "atlas": "batch_08",
+    "idx": 63,
+    "style": "heavy"
+  },
+  "flask_crimson_blood_vial": {
+    "atlas": "batch_08",
+    "idx": 64,
+    "style": "heavy"
+  },
+  "bomb_silver_mist_censer": {
+    "atlas": "batch_08",
+    "idx": 65,
+    "style": "heavy"
+  },
+  "scythe_crimson_moon_reaper": {
+    "atlas": "batch_08",
+    "idx": 66,
+    "style": "tool"
+  },
+  "scythe_nosferatu_twin_fang": {
+    "atlas": "batch_08",
+    "idx": 67,
+    "style": "tool"
+  },
+  "orb_bloodmoon_eclipse_astrolabe": {
+    "atlas": "batch_08",
+    "idx": 68,
+    "style": "heavy"
+  },
+  "orb_gothic_clocktower_pendulum": {
+    "atlas": "batch_08",
+    "idx": 69,
+    "style": "heavy"
+  },
+  "helm_engineer_blood_cathedral": {
+    "atlas": "batch_08",
+    "idx": 70,
+    "style": "heavy"
+  },
+  "chest_engineer_blood_cathedral": {
+    "atlas": "batch_08",
+    "idx": 71,
+    "style": "heavy"
+  },
+  "greaves_engineer_blood_cathedral": {
+    "atlas": "batch_08",
+    "idx": 72,
+    "style": "carry"
+  },
+  "helm_engineer_silver_hunter": {
+    "atlas": "batch_08",
+    "idx": 73,
+    "style": "carry"
+  },
+  "chest_engineer_silver_hunter": {
+    "atlas": "batch_08",
+    "idx": 74,
+    "style": "heavy"
+  },
+  "greaves_engineer_silver_hunter": {
+    "atlas": "batch_08",
+    "idx": 75,
+    "style": "carry"
+  },
+  "helm_engineer_crimson_organ": {
+    "atlas": "batch_08",
+    "idx": 76,
+    "style": "heavy"
+  },
+  "chest_engineer_crimson_organ": {
+    "atlas": "batch_08",
+    "idx": 77,
+    "style": "heavy"
+  },
+  "greaves_engineer_crimson_organ": {
+    "atlas": "batch_08",
+    "idx": 78,
+    "style": "carry"
+  },
+  "helm_gargoyle_blood_melee": {
+    "atlas": "batch_08",
+    "idx": 79,
+    "style": "heavy"
+  },
+  "chest_gargoyle_blood_melee": {
+    "atlas": "batch_08",
+    "idx": 80,
+    "style": "heavy"
+  },
+  "greaves_gargoyle_blood_melee": {
+    "atlas": "batch_08",
+    "idx": 81,
+    "style": "heavy"
+  },
+  "helm_bloodmoon_stalker_ranger": {
+    "atlas": "batch_08",
+    "idx": 82,
+    "style": "carry"
+  },
+  "chest_bloodmoon_stalker_ranger": {
+    "atlas": "batch_08",
+    "idx": 83,
+    "style": "carry"
+  },
+  "greaves_bloodmoon_stalker_ranger": {
+    "atlas": "batch_08",
+    "idx": 84,
+    "style": "carry"
+  },
+  "helm_stained_glass_mage": {
+    "atlas": "batch_08",
+    "idx": 85,
+    "style": "carry"
+  },
+  "chest_stained_glass_mage": {
+    "atlas": "batch_08",
+    "idx": 86,
+    "style": "heavy"
+  },
+  "greaves_stained_glass_mage": {
+    "atlas": "batch_08",
+    "idx": 87,
+    "style": "carry"
+  },
+  "helm_nosferatu_coven_summoner": {
+    "atlas": "batch_08",
+    "idx": 88,
+    "style": "carry"
+  },
+  "chest_nosferatu_coven_summoner": {
+    "atlas": "batch_08",
+    "idx": 89,
+    "style": "heavy"
+  },
+  "greaves_nosferatu_coven_summoner": {
+    "atlas": "batch_08",
+    "idx": 90,
+    "style": "carry"
+  },
+  "helm_masquerade_phantom_rogue": {
+    "atlas": "batch_08",
+    "idx": 91,
+    "style": "carry"
+  },
+  "chest_masquerade_phantom_rogue": {
+    "atlas": "batch_08",
+    "idx": 92,
+    "style": "carry"
+  },
+  "greaves_masquerade_phantom_rogue": {
+    "atlas": "batch_08",
+    "idx": 93,
+    "style": "carry"
+  },
+  "helm_silver_inquisitor_paladin": {
+    "atlas": "batch_08",
+    "idx": 94,
+    "style": "heavy"
+  },
+  "chest_silver_inquisitor_paladin": {
+    "atlas": "batch_08",
+    "idx": 95,
+    "style": "heavy"
+  },
+  "greaves_silver_inquisitor_paladin": {
+    "atlas": "batch_08",
+    "idx": 96,
+    "style": "heavy"
+  },
+  "helm_nocturne_opera_bard": {
+    "atlas": "batch_08",
+    "idx": 97,
+    "style": "carry"
+  },
+  "chest_nocturne_opera_bard": {
+    "atlas": "batch_08",
+    "idx": 98,
+    "style": "carry"
+  },
+  "greaves_nocturne_opera_bard": {
+    "atlas": "batch_08",
+    "idx": 99,
+    "style": "carry"
+  },
+  "helm_plague_beak_alchemist": {
+    "atlas": "batch_08",
+    "idx": 100,
+    "style": "carry"
+  },
+  "chest_plague_beak_alchemist": {
+    "atlas": "batch_08",
+    "idx": 101,
+    "style": "heavy"
+  },
+  "greaves_plague_beak_alchemist": {
+    "atlas": "batch_08",
+    "idx": 102,
+    "style": "carry"
+  },
+  "helm_belfry_clocktower_chrono": {
+    "atlas": "batch_08",
+    "idx": 103,
+    "style": "heavy"
+  },
+  "chest_belfry_clocktower_chrono": {
+    "atlas": "batch_08",
+    "idx": 104,
+    "style": "heavy"
+  },
+  "greaves_belfry_clocktower_chrono": {
+    "atlas": "batch_08",
+    "idx": 105,
+    "style": "carry"
+  },
+  "acc_blood_iron_cross_key": {
+    "atlas": "batch_08",
+    "idx": 106,
+    "style": "carry"
+  },
+  "acc_vampire_hunter_goggles": {
+    "atlas": "batch_08",
+    "idx": 107,
+    "style": "carry"
+  },
+  "acc_ruby_capacitor_bandolier": {
+    "atlas": "batch_08",
+    "idx": 108,
+    "style": "carry"
+  },
+  "acc_clockwork_batwing_jetpack": {
+    "atlas": "batch_08",
+    "idx": 109,
+    "style": "heavy"
+  },
+  "acc_stained_glass_crimson_wings": {
+    "atlas": "batch_08",
+    "idx": 110,
+    "style": "heavy"
+  },
+  "acc_bloodmoon_gothic_sextant": {
+    "atlas": "batch_08",
+    "idx": 111,
+    "style": "carry"
+  },
+  "acc_organ_bellows_backpack": {
+    "atlas": "batch_08",
+    "idx": 112,
+    "style": "carry"
+  },
+  "acc_silver_stake_gauntlet": {
+    "atlas": "batch_08",
+    "idx": 113,
+    "style": "carry"
+  },
+  "acc_gargoyle_piston_greaveboot": {
+    "atlas": "batch_08",
+    "idx": 114,
+    "style": "carry"
+  },
+  "acc_batspur_velvet_boots": {
+    "atlas": "batch_08",
+    "idx": 115,
+    "style": "carry"
+  },
+  "acc_silver_cross_ram_buckler": {
+    "atlas": "batch_08",
+    "idx": 116,
+    "style": "heavy"
+  },
+  "acc_cathedral_buttress_aegis": {
+    "atlas": "batch_08",
+    "idx": 117,
+    "style": "heavy"
+  },
+  "acc_gargoyle_wing_pauldron": {
+    "atlas": "batch_08",
+    "idx": 118,
+    "style": "heavy"
+  },
+  "acc_blood_conduit_vambrace": {
+    "atlas": "batch_08",
+    "idx": 119,
+    "style": "carry"
+  },
+  "acc_cathedral_bell_signet": {
+    "atlas": "batch_08",
+    "idx": 120,
+    "style": "carry"
+  },
+  "acc_crimson_fang_brooch": {
+    "atlas": "batch_08",
+    "idx": 121,
+    "style": "carry"
+  },
+  "acc_bloodmoon_hunter_scope": {
+    "atlas": "batch_08",
+    "idx": 122,
+    "style": "carry"
+  },
+  "acc_stained_rose_signet": {
+    "atlas": "batch_08",
+    "idx": 123,
+    "style": "carry"
+  },
+  "acc_nosferatu_bat_cape_clasp": {
+    "atlas": "batch_08",
+    "idx": 124,
+    "style": "carry"
+  },
+  "acc_phantom_opera_clasp": {
+    "atlas": "batch_08",
+    "idx": 125,
+    "style": "carry"
+  },
+  "acc_inquisitor_reliquary_kite": {
+    "atlas": "batch_08",
+    "idx": 126,
+    "style": "heavy"
+  },
+  "acc_nocturne_violin_brooch": {
+    "atlas": "batch_08",
+    "idx": 127,
+    "style": "carry"
+  },
+  "acc_plague_herb_thurible": {
+    "atlas": "batch_08",
+    "idx": 128,
+    "style": "carry"
+  },
+  "acc_crimson_coffin_reaper_signet": {
+    "atlas": "batch_08",
+    "idx": 129,
+    "style": "carry"
+  },
+  "acc_blood_pocket_chronometer": {
+    "atlas": "batch_08",
+    "idx": 130,
+    "style": "carry"
+  },
+  "acc_belfry_spur_boots": {
+    "atlas": "batch_08",
+    "idx": 131,
+    "style": "carry"
+  },
+  "acc_iron_maiden_bulwark": {
+    "atlas": "batch_08",
+    "idx": 132,
+    "style": "heavy"
+  },
+  "acc_crimson_vial_rosary": {
+    "atlas": "batch_08",
+    "idx": 133,
+    "style": "carry"
+  },
+  "acc_gargoyle_obsidian_wings": {
+    "atlas": "batch_08",
+    "idx": 134,
+    "style": "heavy"
+  },
+  "acc_nosferatu_bloodmoon_wings": {
+    "atlas": "batch_08",
+    "idx": 135,
+    "style": "heavy"
+  },
+  "mat_blood_iron_ingot": {
+    "atlas": "batch_08",
+    "idx": 136,
+    "style": "carry"
+  },
+  "mat_crimson_stained_glass": {
+    "atlas": "batch_08",
+    "idx": 137,
+    "style": "heavy"
+  },
+  "mat_silver_stake_alloy": {
+    "atlas": "batch_08",
+    "idx": 138,
+    "style": "carry"
+  },
+  "mat_gothic_organ_pipe": {
+    "atlas": "batch_08",
+    "idx": 139,
+    "style": "heavy"
+  },
+  "mat_vampire_ruby_capacitor": {
+    "atlas": "batch_08",
+    "idx": 140,
+    "style": "carry"
+  },
+  "mat_gargoyle_basalt_plate": {
+    "atlas": "batch_08",
+    "idx": 141,
+    "style": "heavy"
+  },
+  "mat_nocturne_velvet_weave": {
+    "atlas": "batch_08",
+    "idx": 142,
+    "style": "carry"
+  },
+  "mat_bloodmoon_lens_prism": {
+    "atlas": "batch_08",
+    "idx": 143,
+    "style": "carry"
+  },
+  "mat_nosferatu_blood_crystal": {
+    "atlas": "batch_08",
+    "idx": 144,
+    "style": "carry"
+  },
+  "mat_vampire_bat_membrane": {
+    "atlas": "batch_08",
+    "idx": 145,
+    "style": "carry"
+  },
+  "mat_gothic_silver_filigree": {
+    "atlas": "batch_08",
+    "idx": 146,
+    "style": "carry"
+  },
+  "mat_crimson_nocturne_essence": {
+    "atlas": "batch_08",
+    "idx": 147,
+    "style": "carry"
+  },
+  "mat_blood_iron_gearwheel": {
+    "atlas": "batch_08",
+    "idx": 148,
+    "style": "carry"
+  },
+  "mat_cathedral_bellows_unit": {
+    "atlas": "batch_08",
+    "idx": 149,
+    "style": "carry"
+  },
+  "mat_crimson_pneumatic_valve": {
+    "atlas": "batch_08",
+    "idx": 150,
+    "style": "carry"
+  },
+  "mat_silver_wire_spool": {
+    "atlas": "batch_08",
+    "idx": 151,
+    "style": "carry"
+  },
+  "mat_gothic_clockwork_escapement": {
+    "atlas": "batch_08",
+    "idx": 152,
+    "style": "carry"
+  },
+  "mat_vampire_coil_inductor": {
+    "atlas": "batch_08",
+    "idx": 153,
+    "style": "carry"
+  },
+  "mat_basalt_arch_keystone": {
+    "atlas": "batch_08",
+    "idx": 154,
+    "style": "heavy"
+  },
+  "mat_nocturne_acoustic_reed": {
+    "atlas": "batch_08",
+    "idx": 155,
+    "style": "carry"
+  },
+  "mat_blood_distiller_coil": {
+    "atlas": "batch_08",
+    "idx": 156,
+    "style": "carry"
+  },
+  "mat_gothic_rivet_cassette": {
+    "atlas": "batch_08",
+    "idx": 157,
+    "style": "carry"
+  },
+  "mat_cathedral_furnace_grate": {
+    "atlas": "batch_08",
+    "idx": 158,
+    "style": "heavy"
+  },
+  "mat_crimson_optical_shutter": {
+    "atlas": "batch_08",
+    "idx": 159,
+    "style": "carry"
+  },
+  "mat_velvet_filter_press": {
+    "atlas": "batch_08",
+    "idx": 160,
+    "style": "carry"
+  },
+  "mat_blueprint_cathedral_forge": {
+    "atlas": "batch_08",
+    "idx": 161,
+    "style": "carry"
+  },
+  "mat_blueprint_gothic_bench": {
+    "atlas": "batch_08",
+    "idx": 162,
+    "style": "carry"
+  },
+  "mat_blueprint_nocturne_altar": {
+    "atlas": "batch_08",
+    "idx": 163,
+    "style": "carry"
+  },
+  "cons_bloodmoon_vitality_flask": {
+    "atlas": "batch_08",
+    "idx": 164,
+    "style": "carry"
+  },
+  "cons_nosferatu_blood_injector": {
+    "atlas": "batch_08",
+    "idx": 165,
+    "style": "carry"
+  },
+  "cons_moonlight_mana_decanter": {
+    "atlas": "batch_08",
+    "idx": 166,
+    "style": "carry"
+  },
+  "cons_nocturne_mana_ampoule": {
+    "atlas": "batch_08",
+    "idx": 167,
+    "style": "carry"
+  },
+  "cons_dual_cathedral_vials": {
+    "atlas": "batch_08",
+    "idx": 168,
+    "style": "carry"
+  },
+  "cons_dual_crimson_basins": {
+    "atlas": "batch_08",
+    "idx": 169,
+    "style": "carry"
+  },
+  "cons_stim_bloodiron_overdrive": {
+    "atlas": "batch_08",
+    "idx": 170,
+    "style": "carry"
+  },
+  "cons_elixir_nosferatu_surge": {
+    "atlas": "batch_08",
+    "idx": 171,
+    "style": "carry"
+  },
+  "cons_elixir_gargoyle_ward": {
+    "atlas": "batch_08",
+    "idx": 172,
+    "style": "carry"
+  },
+  "cons_elixir_bloodmoon_focus": {
+    "atlas": "batch_08",
+    "idx": 173,
+    "style": "carry"
+  },
+  "cons_stim_batwing_haste": {
+    "atlas": "batch_08",
+    "idx": 174,
+    "style": "carry"
+  },
+  "cons_elixir_organ_aether": {
+    "atlas": "batch_08",
+    "idx": 175,
+    "style": "carry"
+  },
+  "cons_elixir_nocturne_instinct": {
+    "atlas": "batch_08",
+    "idx": 176,
+    "style": "carry"
+  },
+  "cons_elixir_vampire_hunter": {
+    "atlas": "batch_08",
+    "idx": 177,
+    "style": "carry"
+  },
+  "cons_elixir_silver_cryo_shield": {
+    "atlas": "batch_08",
+    "idx": 178,
+    "style": "carry"
+  },
+  "cons_elixir_crimson_fury": {
+    "atlas": "batch_08",
+    "idx": 179,
+    "style": "carry"
+  },
+  "struct_bloodiron_cathedral_forge": {
+    "atlas": "batch_08",
+    "idx": 180,
+    "style": "heavy"
+  },
+  "struct_gothic_drafting_desk": {
+    "atlas": "batch_08",
+    "idx": 181,
+    "style": "heavy"
+  },
+  "struct_silver_stake_bench": {
+    "atlas": "batch_08",
+    "idx": 182,
+    "style": "heavy"
+  },
+  "struct_organ_pipe_smelter": {
+    "atlas": "batch_08",
+    "idx": 183,
+    "style": "heavy"
+  },
+  "struct_crimson_relic_altar": {
+    "atlas": "batch_08",
+    "idx": 184,
+    "style": "heavy"
+  },
+  "struct_gargoyle_brazier_beacon": {
+    "atlas": "batch_08",
+    "idx": 185,
+    "style": "heavy"
+  },
+  "struct_bloodmoon_signal_spire": {
+    "atlas": "batch_08",
+    "idx": 186,
+    "style": "heavy"
+  },
+  "struct_velvet_reliquary_vault": {
+    "atlas": "batch_08",
+    "idx": 187,
+    "style": "heavy"
+  },
+  "struct_vampire_capacitor_pylon": {
+    "atlas": "batch_08",
+    "idx": 188,
+    "style": "heavy"
+  },
+  "struct_gothic_bell_anvil": {
+    "atlas": "batch_08",
+    "idx": 189,
+    "style": "heavy"
+  },
+  "summon_e12_crimson_goblet": {
+    "atlas": "batch_08",
+    "idx": 190,
+    "style": "raised"
+  },
+  "summon_e12_vampire_casket_key": {
+    "atlas": "batch_08",
+    "idx": 191,
+    "style": "raised"
+  },
+  "relic_e12_nosferatu_blood_crown": {
+    "atlas": "batch_08",
+    "idx": 192,
+    "style": "carry"
+  },
+  "relic_e12_crimson_organ_core": {
+    "atlas": "batch_08",
+    "idx": 193,
+    "style": "heavy"
+  },
+  "relic_e12_vampire_fang_signet": {
+    "atlas": "batch_08",
+    "idx": 194,
+    "style": "carry"
+  },
+  "relic_e12_bloodmoon_stained_rose": {
+    "atlas": "batch_08",
+    "idx": 195,
+    "style": "carry"
+  },
+  "relic_e12_gothic_bat_candelabra": {
+    "atlas": "batch_08",
+    "idx": 196,
+    "style": "heavy"
+  },
+  "relic_e12_obsidian_coffin_crest": {
+    "atlas": "batch_08",
+    "idx": 197,
+    "style": "heavy"
+  },
+  "relic_e12_scarlet_velvet_medallion": {
+    "atlas": "batch_08",
+    "idx": 198,
+    "style": "carry"
+  },
+  "relic_e12_nosferatu_blood_mirror": {
+    "atlas": "batch_08",
+    "idx": 199,
+    "style": "carry"
   }
 }

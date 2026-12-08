@@ -1080,15 +1080,15 @@ func _quick_place_torch() -> void:
 
 const ELIXIR_BUFF_META: Dictionary = {
 	"fury": {"label": "CUỒNG NỘ (+25% Sát thương, +12% Chí mạng)", "col": Color("#ff6838")},
-	"ironskin": {"label": "THIẾT GIÁP (+10 Giáp, +4 HP/s)", "col": Color("#ffd85c")},
+	"ironskin": {"label": "THIẾT GIÁP (+10 Giáp, +4 Máu/giây)", "col": Color("#ffd85c")},
 	"engineer_overdrive": {"label": "ÉP XUNG KỸ SƯ (+22% Sát thương, +18% Tốc đánh, +1 Tháp pháo)", "col": Color("#ffaa38")},
 	"titan_ward": {"label": "HỘ THUẪN KHỔNG LỒ (+14 Giáp, -12% Sát thương nhận)", "col": Color("#86d4ff")},
-	"starlight_focus": {"label": "TẬP TRUNG ÁNH SAO (+16% Chí mạng, +14 MP/s, -16% MP)", "col": Color("#c888ff")},
+	"starlight_focus": {"label": "TẬP TRUNG ÁNH SAO (+16% Chí mạng, +14 Mana/giây, -16% Hao Mana)", "col": Color("#c888ff")},
 	"hyper_haste": {"label": "SIÊU TỐC CƠ KHÍ (+22% Tốc chạy, +20% Tốc đánh)", "col": Color("#56f2ff")},
 	"void_hunter": {"label": "THỢ SĂN HƯ KHÔNG (+30% Sát thương, +18% Chí mạng)", "col": Color("#b464ff")},
 	"cryo_shield": {"label": "KHIÊN BĂNG GIÁ (+12 Giáp, +50% Phản sát thương)", "col": Color("#68e8ff")},
-	"solar_surge": {"label": "BÙNG NỔ THÁI DƯƠNG (+28% Sát thương, +5 Hút máu, +6 HP/s)", "col": Color("#ffbe42")},
-	"aether_flow": {"label": "DÒNG CHẢY AETHER (+8 MP/s, -20% MP)", "col": Color("#4ef2ff")},
+	"solar_surge": {"label": "BÙNG NỔ THÁI DƯƠNG (+28% Sát thương, +5 Hút máu, +6 Máu/giây)", "col": Color("#ffbe42")},
+	"aether_flow": {"label": "DÒNG CHẢY AETHER (+8 Mana/giây, -20% Hao Mana)", "col": Color("#4ef2ff")},
 	"void_instinct": {"label": "BẢN NĂNG HƯ KHÔNG (+20% Chí mạng, +15% Tốc chạy)", "col": Color("#d866ff")},
 }
 
@@ -1179,14 +1179,14 @@ func _consume_special_or_potion(item_id: String) -> bool:
 				var gain: int = mini(player.max_hp - player.hp, raw_h)
 				player.hp += gain
 				player.heal_cd = 1.6
-				parts.append("+" + str(gain) + " HP")
-				vfx.spawn_floating_text(player.pos3 + Vector3(0.0, 1.82, 0.0), "+" + str(gain) + " HP", Color("#5cff8d"), 1.1)
+				parts.append("+" + str(gain) + " Máu")
+				vfx.spawn_floating_text(player.pos3 + Vector3(0.0, 1.82, 0.0), "+" + str(gain) + " Máu", Color("#5cff8d"), 1.1)
 				burst_col = Color("#ff4d6d")
 			if mana_amt > 0.0:
 				var gain_m: int = player.restore_mana(mana_amt * (1.0 + player.equip_potion_boost))
 				player.mana_cd = 1.1
-				parts.append("+" + str(gain_m) + " MP")
-				vfx.spawn_floating_text(player.pos3 + Vector3(0.0, 2.05 if heal_amt > 0.0 else 1.85, 0.0), "+" + str(gain_m) + " MP", Color("#66dcff"), 1.1)
+				parts.append("+" + str(gain_m) + " Mana")
+				vfx.spawn_floating_text(player.pos3 + Vector3(0.0, 2.05 if heal_amt > 0.0 else 1.85, 0.0), "+" + str(gain_m) + " Mana", Color("#66dcff"), 1.1)
 				burst_col = Color("#46b8ff")
 			if has_buff:
 				var b_id: String = String(info["buff_id"])
